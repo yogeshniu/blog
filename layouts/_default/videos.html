@@ -2,8 +2,8 @@
 {{- /* Video series listed in data/videos.yaml */ -}}
 <header class="page-header">
   <h1>{{ .Title }}</h1>
-  {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
 </header>
+{{ partial "read-switch.html" "videos" }}
 <p class="videos-channel"><a class="btn btn--main" href="https://www.youtube.com/@yogesh_sn?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></p>
 {{- range site.Data.videos }}
 <section>

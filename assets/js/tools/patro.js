@@ -7,7 +7,7 @@
     ['Surkhet', 'सुर्खेत', 28.6019, 81.6339], ['Dhangadhi', 'धनगढी', 28.6833, 80.6000]];
 
   var set = T.store.get('patro-settings', {});
-  var opt = { ne: set.ne !== false, city: CITIES[set.city] ? set.city : 0, weekend: set.weekend === 2 ? 2 : 1, big: !!set.big, tab: 'today', list: 'month' };
+  var opt = { ne: set.ne !== false, city: CITIES[set.city] ? set.city : 0, weekend: set.weekend === 2 ? 2 : 1, size: /^[sml]$/.test(set.size) ? set.size : set.big ? 'l' : 'm', tab: 'today', list: 'month' };
 
   var now = BS.todayAd(), today = Date.UTC(now.y, now.m - 1, now.d) / 86400000;
   var todayBs = P.bsOf(today), view = { y: todayBs.y, m: todayBs.m }, selected = today;
@@ -49,7 +49,7 @@
     }
     return el;
   }
-  function save() { T.store.set('patro-settings', { ne: opt.ne, city: opt.city, weekend: opt.weekend, big: opt.big }); }
+  function save() { T.store.set('patro-settings', { ne: opt.ne, city: opt.city, weekend: opt.weekend, size: opt.size }); }
   function go(tab) { opt.tab = tab; render(); }
   function button(label, fn, extra) {
     var attrs = { type: 'button', class: 'tbtn', onclick: fn }, k;
@@ -255,8 +255,13 @@
       h('select', { 'aria-label': L('साप्ताहिक बिदा', 'Weekly holiday'), onchange: function (e) { opt.weekend = +e.target.value; save(); render(); } },
         h('option', { value: 1, selected: opt.weekend === 1 }, L('शनिबार बिदा', 'Saturday off')),
         h('option', { value: 2, selected: opt.weekend === 2 }, L('शनि र आइत बिदा', 'Sat and Sun off'))),
-      button(L('ठूलो अक्षर', 'Large text'), function () { opt.big = !opt.big; save(); render(); }, { 'aria-pressed': opt.big ? 'true' : 'false' }));
-    root.classList.toggle('pt-big', opt.big);
+      h('div', { class: 'pt-sizes', role: 'group', 'aria-label': L('अक्षरको आकार', 'Text size') },
+        [['s', 'सानो', 'Small'], ['m', 'सामान्य', 'Normal'], ['l', 'ठूलो', 'Large']].map(function (z) {
+          return button(L(z[1], z[2]), function () { opt.size = z[0]; save(); render(); }, { 'aria-pressed': opt.size === z[0] ? 'true' : 'false' });
+        })),
+      h('a', { class: 'tbtn', href: '/patro/widget/', target: '_blank', rel: 'noopener' }, L('डेस्कटप विजेट', 'Desktop widget')));
+    root.classList.toggle('pt-small', opt.size === 's');
+    root.classList.toggle('pt-big', opt.size === 'l');
     root.textContent = '';
     [bar, settings].concat(tab[3]()).forEach(function (el) { if (el) root.appendChild(el); });
   }

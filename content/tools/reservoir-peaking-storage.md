@@ -1,4 +1,6 @@
 +++
+hidden = true          # remove this and searchHidden to list the calculator again
+searchHidden = true
 title = "Reservoir Peaking Storage"
 description = "Usable reservoir volume between two levels from an area-elevation table, and how many hours of peaking it supports."
 layout = "tool"

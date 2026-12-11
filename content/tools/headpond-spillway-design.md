@@ -1,4 +1,6 @@
 +++
+hidden = true          # remove this and searchHidden to list the calculator again
+searchHidden = true
 title = "Headpond and Spillway"
 description = "Headpond storage and submergence check, and a headpond spillway weir and chute (flow regime, velocity, wall height)."
 layout = "tool"

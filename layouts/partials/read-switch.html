@@ -1,0 +1,7 @@
+{{- /* Blog, Videos and Study notes are one menu item; this switches between them. Pass the current one: "blog", "videos" or "notes". */ -}}
+<p class="section-links">
+  {{- $on := . }}
+  {{- range slice (slice "blog" "Blog") (slice "videos" "Videos") (slice "notes" "Study notes") }}
+  <a href="{{ printf "%s/" (index . 0) | relURL }}"{{ if eq (index . 0) $on }} aria-current="page"{{ end }}>{{ index . 1 }}</a>
+  {{- end }}
+</p>

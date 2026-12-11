@@ -3,6 +3,9 @@
   <h1>{{ .Title }}</h1>
   {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
 </header>
+{{- if eq .RelPermalink "/notes/" }}
+{{ partial "read-switch.html" "notes" }}
+{{- end }}
 <div class="topic-grid">
   {{- range .Sections.ByTitle }}
   <a class="topic-card" href="{{ .RelPermalink }}">

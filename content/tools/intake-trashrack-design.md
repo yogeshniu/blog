@@ -1,4 +1,6 @@
 +++
+hidden = true          # remove this and searchHidden to list the calculator again
+searchHidden = true
 title = "Intake and Trashrack Design"
 description = "Intake opening and invert, trashrack area and bars, pipe-intake submergence (four methods) and air vent size."
 layout = "tool"

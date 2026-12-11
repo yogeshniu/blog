@@ -1,4 +1,6 @@
 +++
+hidden = true          # remove this and searchHidden to list the calculator again
+searchHidden = true
 title = "Headworks Head Loss"
 description = "Head loss from intake to headpond, stage by stage: intake, trashrack, gravel trap, culvert, gates, transition, basin and exit."
 layout = "tool"

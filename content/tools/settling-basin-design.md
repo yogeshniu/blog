@@ -1,4 +1,6 @@
 +++
+hidden = true          # remove this and searchHidden to list the calculator again
+searchHidden = true
 title = "Settling Basin Design"
 description = "Size a settling basin (desander): depth, length, trap efficiency, sediment storage, transition and flushing orifice."
 layout = "tool"

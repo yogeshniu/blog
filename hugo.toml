@@ -36,10 +36,11 @@ enableRobotsTXT = true
     noClasses = false
 
 # ---------- Menu ----------
+# Study notes and Videos sit with Blog under Read & Watch, Apps from the Tools page, Research from the home and About pages.
 [[menu.main]]
-  identifier = "research"
-  name = "Research"
-  url = "/about/#publications"
+  identifier = "patro"
+  name = "Patro"
+  url = "/patro/"
   weight = 10
 
 [[menu.main]]
@@ -49,34 +50,10 @@ enableRobotsTXT = true
   weight = 20
 
 [[menu.main]]
-  identifier = "patro"
-  name = "Patro"
-  url = "/patro/"
-  weight = 22
-
-[[menu.main]]
-  identifier = "apps"
-  name = "Apps"
-  url = "/apps/"
-  weight = 25
-
-[[menu.main]]
-  identifier = "videos"
-  name = "Videos"
-  url = "/videos/"
-  weight = 27
-
-[[menu.main]]
   identifier = "blog"
-  name = "Writing"
+  name = "Read & Watch"
   url = "/blog/"
   weight = 30
-
-[[menu.main]]
-  identifier = "notes"
-  name = "Notes"
-  url = "/notes/"
-  weight = 40
 
 [[menu.main]]
   identifier = "about"
@@ -122,14 +99,14 @@ enableRobotsTXT = true
     apple_touch_icon = "apple-touch-icon.png"
 
   [params.footer]
-    text = "Dream, Discipline, and Dedication · Lalitpur, Nepal · [Archive](/archives/)"
+    text = "Dream, Discipline, and Dedication · Lalitpur, Nepal"
 
   # Home page: photo, short intro and buttons.
   # The image comes from assets/ys.webp
   [params.profileMode]
     enabled = true
     title = "Yogesh Sharma Neupane"
-    subtitle = "Civil and hydropower engineer working on reservoir optimization, climate-resilient infrastructure and computational modelling.\n\n*Currently learning metaheuristic optimization and machine learning.*"
+    subtitle = "Working as a hydraulic and hydropower engineer on reservoir optimization, climate-resilient infrastructure and computational modelling."
     imageUrl = "ys.webp"
     imageWidth = 250
     imageHeight = 250
@@ -140,23 +117,8 @@ enableRobotsTXT = true
       url = "/about/#publications"
 
     [[params.profileMode.buttons]]
-      name = "Use the design tools"
-      url = "/tools/"
-
-  # The four tools shown on the home page. "page" is the file name in content/tools/,
-  # "sketch" is a small line drawing (an SVG path in a 100 x 36 box).
-  [[params.homeTools]]
-    page = "settling-basin-design"
-    sketch = "M2 8H30L48 30H80L98 12"
-  [[params.homeTools]]
-    page = "flow-duration-curve"
-    sketch = "M2 6C12 24 30 26 50 28S86 31 98 33"
-  [[params.homeTools]]
-    page = "spillway-stilling-basin"
-    sketch = "M2 32H24C34 32 34 8 44 8C56 8 60 30 74 31H98"
-  [[params.homeTools]]
-    page = "headworks-headloss"
-    sketch = "M2 8L34 13V18L66 23V28L98 33"
+      name = "Hydrology Explorer"
+      url = "/hydrology/"
 
 [[params.socialIcons]]
   name = "youtube"

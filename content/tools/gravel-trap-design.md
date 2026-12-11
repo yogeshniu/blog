@@ -1,4 +1,6 @@
 +++
+hidden = true          # remove this and searchHidden to list the calculator again
+searchHidden = true
 title = "Gravel Trap Design"
 description = "Size a gravel trap and its flushing opening: depth, length, sediment storage hopper, flushing pipes."
 layout = "tool"

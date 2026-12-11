@@ -5,7 +5,8 @@
   <h1>{{ .Title }}</h1>
   {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
 </header>
-{{- $pages := .RegularPages }}
+<p class="section-links"><a href="{{ "apps/" | relURL }}">Android apps &rarr;</a></p>
+{{- $pages := where .RegularPages "Params.hidden" "!=" true }}
 {{- $groups := site.Data.tool_groups }}
 {{- if gt (len $pages) 8 }}
 <div class="tool-find"><input type="search" id="tool-q" class="tinput" placeholder="Search {{ len $pages }} tools…" aria-label="Search tools" autocomplete="off"><span id="tool-n" class="thint" aria-live="polite"></span></div>

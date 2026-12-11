@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b2545">
+<title>पात्रो</title>
+<link rel="icon" href="{{ "img/patro-192.png" | relURL }}">
+<link rel="manifest" href="{{ "patro-widget.webmanifest" | relURL }}">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b2545; color: #eef3fa; font-family: "Segoe UI", "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
+  #w { min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 10px; text-align: center; }
+  .day { font-size: min(34vw, 38vh); line-height: 1.15; font-weight: 700; color: #fff; }
+  .month { font-size: 1.25rem; font-weight: 700; }
+  .small { font-size: .85rem; color: #a9bbd6; }
+  .fest { margin-top: 4px; font-weight: 600; color: #ff9daf; }
+  nav { position: fixed; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; gap: 6px; }
+  button, a { border: 1px solid rgba(255,255,255,.25); border-radius: 8px; background: transparent; color: #a9c6f5; padding: 4px 10px; font: inherit; font-size: .75rem; text-decoration: none; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="w" aria-live="polite"></div>
+<nav>
+  <button type="button" id="install" hidden>Install</button>
+  <button type="button" id="float" hidden>Float on top</button>
+  <a href="{{ "patro/" | relURL }}" target="_blank" rel="noopener">Full Patro</a>
+</nav>
+{{- $js := slice (resources.Get "js/tools/bs.js") (resources.Get "js/tools/patrolib.js") (resources.Get "js/patro-widget.js") | resources.Concat "js/patro-widget-all.js" | resources.Minify | resources.Fingerprint }}
+<script src="{{ $js.RelPermalink }}"></script>
+</body>
+</html>

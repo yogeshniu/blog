@@ -1,4 +1,6 @@
 +++
+hidden = true          # remove this and searchHidden to list the calculator again
+searchHidden = true
 title = "Culvert and Canal Flow"
 description = "Normal depth, velocity, friction loss and self-cleansing check for a rectangular culvert, plus a slope comparison."
 layout = "tool"

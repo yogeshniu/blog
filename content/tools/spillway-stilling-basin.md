@@ -1,4 +1,6 @@
 +++
+hidden = true          # remove this and searchHidden to list the calculator again
+searchHidden = true
 title = "Spillway and Stilling Basin"
 description = "Gated overflow spillway sizing, ogee profile, hydraulic-jump stilling basin, ski-jump throw distance and cavitation index."
 layout = "tool"

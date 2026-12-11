@@ -70,16 +70,16 @@ window.HydroUI = (function () {
   function mount(def) {
     var T = window.T, root = T.root;
     root.innerHTML = def.sections.map(function (sec, si) {
-      return '<div class="tcard" id="hu-' + si + '"><h2>' + esc(sec.title) + '</h2>' +
+      return '<div class="tcard" id="hu-' + si + '"><h2>' + esc(sec.title) + '</h2>' + (sec.formula ? '<p class="hd-eq">' + esc(sec.formula) + '</p>' : '') +
         
         '<div class="tgrid">' + sec.fields.map(function (f, fi) {
           return typeof f === 'string' ? '<h3 class="hu-sub">' + esc(f) + '</h3>' : fieldHtml('hu-' + si + '-' + fi, f);
-        }).join('') + '</div><div class="hu-out" aria-live="polite"></div>' +
+        }).join('') + '</div><div class="hu-out" aria-live="polite"></div><div class="hu-plot"></div>' +
          '</div>';
     }).join('');
 
     def.sections.forEach(function (sec, si) {
-      var card = T.$('#hu-' + si), out = T.$('.hu-out', card);
+      var card = T.$('#hu-' + si), out = T.$('.hu-out', card), plot = T.$('.hu-plot', card);
       function go() {
         var v = {}, ok = true;
         sec.fields.forEach(function (f, fi) {
@@ -88,8 +88,12 @@ window.HydroUI = (function () {
           if (o.text) { v[f[0]] = el.value; return; }
           var x = T.num(el.value); if (isNaN(x)) ok = false; v[f[0]] = x;
         });
+        plot.innerHTML = '';
         if (!ok) { out.innerHTML = '<div class="tmsg tmsg--info">Enter a number in every box to see the results.</div>'; return; }
-        try { out.innerHTML = render(evaluate(sec, v)); }
+        try {
+          out.innerHTML = render(evaluate(sec, v));
+          if (sec.plot && window.HChart) window.HChart(plot, sec.plot(v));
+        }
         catch (e) { out.innerHTML = '<div class="tmsg tmsg--lose">Cannot calculate with these values: ' + esc(e && e.message ? e.message : 'check the inputs') + '</div>'; }
       }
       card.addEventListener('input', go); card.addEventListener('change', go); go();

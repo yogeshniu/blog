@@ -181,6 +181,9 @@
 /* ===== Patro ===== */
 .tool[data-tool="patro"] { display: flex; flex-direction: column; gap: 14px; }
 .pt-big { font-size: 1.18em; }
+.pt-small { font-size: .85em; }
+.pt-sizes { display: flex; gap: 4px; }
+.pt-sizes .tbtn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .pt-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .pt-tabs button { padding: 9px 4px; border: 1px solid var(--border); border-radius: 10px; background: var(--entry); color: var(--primary); font-weight: 600; cursor: pointer; }
 .pt-tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -243,3 +246,124 @@
   .pt-tabs, .pt-settings, .pt-nav, .tool[data-tool="patro"] > .pt-card:not(.pt-month), .tool-back, .page-header .post-description { display: none !important; }
   .pt-month { border: 0; }
 }
+
+/* ===== Map ===== */
+.map-find, .map-modes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.map-find .tinput { flex: 1; min-width: 160px; }
+.map-modes .tbtn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.map-box { height: 65vh; min-height: 360px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: var(--radius); z-index: 0; color: #14181f; }
+
+/* ===== Bagh-Chal ===== */
+.bc-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.bc-bar label { display: flex; flex-direction: column; font-size: .85rem; color: var(--secondary); }
+.bc-status { margin: 12px 0; font-weight: 600; text-align: center; }
+.bc-board { position: relative; width: min(100%, 60vh, 460px); aspect-ratio: 1; margin: 0 auto; border-radius: var(--radius); background: #e8c89a; }
+.bc-board svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #6b4a26; stroke-width: .6; }
+.bc-point { position: absolute; width: 17%; height: 17%; transform: translate(-50%, -50%); display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; font-size: clamp(1.4rem, 5.5vw, 2.4rem); line-height: 1; cursor: pointer; }
+.bc-point.is-tiger { background: #f59e0b; }
+.bc-point.is-goat { background: #fff; }
+.bc-point.is-tiger, .bc-point.is-goat { width: 14%; height: 14%; box-shadow: 0 2px 5px rgba(0,0,0,.3); }
+.bc-point.is-picked { outline: 4px solid #0b3a75; }
+.bc-point.is-target { background: rgba(11,58,117,.35); }
+.bc-count { margin-top: 10px; text-align: center; color: var(--secondary); }
+
+/* ===== Akshar ===== */
+.ak-tabs, .ak-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ak-tabs { margin-bottom: 12px; }
+.ak-tabs .tbtn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ak-main { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.ak-letter { font-size: 7rem; line-height: 1.3; font-weight: 700; color: var(--accent2); }
+.ak-word { font-size: 1.5rem; font-weight: 700; }
+#ak-pad { width: min(100%, 360px); aspect-ratio: 1; border: 2px dashed var(--border); border-radius: var(--radius); touch-action: none; cursor: crosshair; }
+.ak-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; margin-top: 14px; }
+.ak-grid button { padding: 8px 0; border: 1px solid var(--border); border-radius: 10px; background: var(--entry); color: var(--primary); font-size: 1.6rem; cursor: pointer; }
+.ak-grid button[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ak-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.ak-choices .tbtn { font-size: 2.4rem; padding: 10px 0; }
+
+/* ===== River and hydrology explorer ===== */
+body:has([data-tool="hydraulics"]) { --hc1: #2a78d6; --hc2: #eb6834; }
+body:has([data-tool="hydrology"]) { --hc1: #2a78d6; --hc2: #eb6834; }
+body:has([data-tool="map"]) { --hc1: #2a78d6; --hc2: #eb6834; }
+body:has([data-tool="hydrodesign"]) { --hc1: #2a78d6; --hc2: #eb6834; }
+body.dark:has([data-tool="hydrodesign"]) { --hc1: #3987e5; --hc2: #d95926; }
+body:has([data-tool="hydrolab"]) { --main-width: 980px; --nav-width: 980px; --hc1: #2a78d6; --hc2: #eb6834; }
+body.dark:has([data-tool="hydrolab"]) { --hc1: #3987e5; --hc2: #d95926; }
+.hl-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-bottom: 10px; }
+.hl-bar label { display: flex; flex-direction: column; font-size: .85rem; color: var(--secondary); }
+.hl-bar #hl-q { flex: 1; min-width: 150px; }
+.hl-map { height: 55vh; }
+.hl-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.hl-tabs .tbtn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.hl-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.hl-tiles div { padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--entry); }
+.hl-tiles span, .hl-tiles small { display: block; font-size: .8rem; color: var(--secondary); }
+.hl-tiles b { display: block; font-size: 1.2rem; line-height: 1.4; color: var(--primary); }
+.hl-scroll { overflow-x: auto; }
+.hl-scroll table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hl-scroll th, .hl-scroll td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+.hc svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.hc-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .82rem; color: var(--secondary); }
+.hc-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 2px; }
+.hc-key1 { background: var(--hc1); } .hc-key2 { background: var(--hc2); }
+.hc-band1 { background: var(--hc1); opacity: .18; } .hc-band2 { background: var(--hc1); opacity: .38; }
+.hc-tip { min-height: 1.5em; font-size: .85rem; color: var(--primary); }
+.hc-grid { stroke: var(--border); stroke-width: 1; }
+.hc-axis { fill: var(--secondary); font-size: 11px; }
+.hc-line1 { fill: none; stroke: var(--hc1); stroke-width: 2; stroke-linejoin: round; } .hc-line2 { fill: none; stroke: var(--hc2); stroke-width: 2; }
+.hc-bar1 { fill: var(--hc1); } .hc-bar2 { fill: var(--hc2); }
+.hc-fill1 { fill: var(--hc1); opacity: .15; } .hc-fill2 { fill: var(--hc1); opacity: .25; }
+.hc-mark { stroke: var(--secondary); stroke-width: 1; stroke-dasharray: 5 4; }
+.hc-cross { stroke: var(--secondary); stroke-width: 1; }
+@media print {
+  [data-tool="hydrolab"] .hl-bar, [data-tool="hydrolab"] .hl-tabs, [data-tool="hydrolab"] button, .tool-back { display: none !important; }
+  [data-tool="hydrolab"] .tcard, .hl-tiles div { break-inside: avoid; }
+  .hl-map { height: 320px; min-height: 0; }
+}
+
+/* ===== Hydropower design ===== */
+.hd-parts, .hd-move { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-bottom: 12px; }
+.hd-move { justify-content: space-between; margin-top: 14px; }
+.hd-parts label { display: flex; flex-direction: column; flex: 1; min-width: 180px; font-size: .85rem; color: var(--secondary); }
+.hd-parts .tbtn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.hd-lesson h3 { margin: 16px 0 6px; font-size: 1.05rem; }
+.hd-lesson ul { padding-left: 20px; }
+.hd-lesson li { margin: 4px 0; }
+.hd-eq { margin: 6px 0; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-soft); font-family: Cambria, "Times New Roman", serif; font-size: 1.05rem; }
+.hd-checks { list-style: none; margin: 0; padding: 0; }
+.hd-checks li { padding: 6px 0; border-top: 1px solid var(--border); }
+.hd-checks small { color: var(--secondary); }
+.hd-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) 120px; gap: 10px; align-items: center; padding: 5px 0; border-top: 1px solid var(--border); font-size: .85rem; }
+.hd-track { position: relative; height: 14px; background: linear-gradient(90deg, transparent calc(50% - .5px), var(--secondary) calc(50% - .5px), var(--secondary) calc(50% + .5px), transparent calc(50% + .5px)); }
+.hd-track i { position: absolute; top: 2px; height: 10px; border-radius: 2px; }
+.hd-row small { text-align: right; color: var(--secondary); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .hd-row { grid-template-columns: 1fr; gap: 2px; } .hd-row small { text-align: left; } }
+
+#m-wrap { position: relative; }
+#m-wrap:fullscreen .map-box { height: 100vh; margin: 0; border-radius: 0; }
+.map-cross { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 300 26px/1 sans-serif; color: #111; text-shadow: 0 0 3px #fff; pointer-events: none; z-index: 500; }
+.map-colour { width: 28px; height: 28px; border: 2px solid var(--border); border-radius: 50%; cursor: pointer; }
+
+.pt-list li > .tbtn, .pt-actions .tbtn { flex: none; white-space: nowrap; }
+
+/* third chart series (aqua-green), used where three curves are compared */
+.hc-key3 { background: #1baf7a; } .hc-line3 { fill: none; stroke: #1baf7a; stroke-width: 2; stroke-linejoin: round; } .hc-bar3 { fill: #1baf7a; }
+
+.hc-title { fill: var(--primary); font-size: 12px; font-weight: 600; }
+
+/* ===== Hydraulics drawings and learning extras ===== */
+.hx-draw { width: 100%; height: auto; display: block; }
+.hx-water { fill: #2a78d6; fill-opacity: .28; stroke: #2a78d6; stroke-width: 1.5; }
+.hx-wall { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linejoin: round; }
+.hx-pipe { fill: var(--code-bg); stroke: var(--primary); stroke-width: 2; }
+.hx-level { stroke: #eb6834; stroke-width: 2; stroke-dasharray: 7 5; fill: none; }
+.hx-critical { stroke: #1baf7a; stroke-width: 2; stroke-dasharray: 3 4; fill: none; }
+.hx-steps { padding-left: 22px; margin: 10px 0 0; }
+.hx-steps li { margin: 6px 0; font-variant-numeric: tabular-nums; }
+.hx-try h2 { font-size: 1rem; }
+.hx-refs summary { cursor: pointer; font-weight: 600; }
+.hx-refs h3 { margin: 12px 0 6px; font-size: .98rem; }
+.hx-refs ul { padding-left: 20px; margin: 0; }
+.hx-refs li { margin: 4px 0; font-size: .9rem; }
+.hx-refs a { color: var(--accent); }
+#hx-time { flex: 1; min-width: 160px; }

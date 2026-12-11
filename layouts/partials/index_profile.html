@@ -2,7 +2,7 @@
 {{- $cv := site.Data.cv -}}
 {{- $p := site.Params.profileMode -}}
 {{- $papers := where (where $cv.publications "type" "journal") "status" "Published" -}}
-{{- $tools := where site.RegularPages "Section" "tools" -}}
+{{- $tools := where (where site.RegularPages "Section" "tools") "Params.hidden" "!=" true -}}
 <div class="home">
 
 <div class="hero">
@@ -43,24 +43,6 @@
   </div>
 </section>
 {{- end }}
-
-<section class="band">
-  <div class="band__inner">
-    <div class="home-head"><h2>Engineering tools</h2><a href="{{ "tools/" | relURL }}">All {{ len $tools }} tools &rarr;</a></div>
-    <div class="band-grid">
-      {{- range site.Params.homeTools }}
-      {{- $sketch := .sketch }}
-      {{- with site.GetPage (printf "/tools/%s" .page) }}
-      <a class="band-card" href="{{ .RelPermalink }}">
-        <svg viewBox="0 0 100 36" aria-hidden="true" focusable="false"><path d="{{ $sketch }}"/></svg>
-        <span class="band-card__title">{{ .Title }}</span>
-        <span class="band-card__desc">{{ .Description }}</span>
-      </a>
-      {{- end }}
-      {{- end }}
-    </div>
-  </div>
-</section>
 
 {{- with index (site.Data.videos | default slice) 0 }}
 <section class="home-section">
