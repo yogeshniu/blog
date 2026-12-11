@@ -123,15 +123,30 @@
         '&daily=precipitation_sum,snowfall_sum,temperature_2m_max,temperature_2m_min&past_days=30&forecast_days=10&timezone=auto').then(function (d) { return d.daily; });
     });
   }
+  /* names the satellite river database gets wrong */
+  var RENAMED = { '45244500251': 'Karnali', '45244500261': 'Karnali' };
+  /* The reach to show for a point: at a confluence several are close, so take the widest within 1 km,
+     otherwise the nearest within 5 km. Distance is measured to the river line, not only to its vertices. */
   function nearestReach() {
-    var best = null, bestD = Infinity, c = Math.cos(here.lat * Math.PI / 180);
+    var c = Math.cos(here.lat * Math.PI / 180), close = null, best = null, bestD = Infinity;
+    function distance(line) {
+      var d = Infinity, i, a, b, dx, dy, t;
+      for (i = 0; i < line.length; i++) {
+        a = [(line[i][1] - here.lon) * 111 * c, (line[i][0] - here.lat) * 111];
+        b = i + 1 < line.length ? [(line[i + 1][1] - here.lon) * 111 * c, (line[i + 1][0] - here.lat) * 111] : a;
+        dx = b[0] - a[0]; dy = b[1] - a[1];
+        t = Math.max(0, Math.min(1, -(a[0] * dx + a[1] * dy) / (dx * dx + dy * dy || 1e-12)));
+        d = Math.min(d, Math.sqrt(Math.pow(a[0] + t * dx, 2) + Math.pow(a[1] + t * dy, 2)));
+      }
+      return d;
+    }
     reaches.forEach(function (r) {
-      r[4].forEach(function (p) {
-        var dy = (p[0] - here.lat) * 111, dx = (p[1] - here.lon) * 111 * c, d = Math.sqrt(dx * dx + dy * dy);
-        if (d < bestD) { bestD = d; best = r; }
-      });
+      var d = distance(r[4]);
+      if (d < bestD) { bestD = d; best = r; }
+      if (d < 1 && (!close || r[2] > close[2])) close = r;
     });
-    return best && bestD < 5 ? { id: best[0], name: best[1], width: best[2], area: best[3], level: best[5], km: bestD } : null;
+    var pick = close || (bestD < 5 ? best : null);
+    return pick ? { id: pick[0], name: RENAMED[pick[0]] || pick[1], width: pick[2], area: pick[3], level: pick[5] } : null;
   }
   function swot(id) {
     return once('s' + id, function () {
@@ -758,8 +773,8 @@
   function drawReaches() {
     if (!map) return;
     reaches.forEach(function (r) {
-      window.L.polyline(r[4], { color: '#1769c9', weight: 3, opacity: 0.75, bubblingMouseEvents: false }).addTo(map).bindTooltip(r[1])
-        .on('click', function (e) { go(e.latlng.lat, e.latlng.lng, r[1] + ' river'); });
+      window.L.polyline(r[4], { color: '#1769c9', weight: 3, opacity: 0.75, bubblingMouseEvents: false }).addTo(map).bindTooltip(RENAMED[r[0]] || r[1])
+        .on('click', function (e) { go(e.latlng.lat, e.latlng.lng, (RENAMED[r[0]] || r[1]) + ' river'); });
     });
     marker.bringToFront();
   }
