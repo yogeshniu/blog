@@ -20,7 +20,9 @@
         <h3>{{ .name }}</h3>
         <p>{{ .description }}</p>
         <div class="app__links">
+          {{- if site.Params.appDownloads }}
           <a class="app__get" href="https://github.com/yogeshhtr/{{ .repo }}/releases/latest/download/{{ .apk }}" aria-label="Download {{ .name }} APK" rel="noopener">Download APK</a>
+          {{- end }}
           <a href="https://github.com/yogeshhtr/{{ .repo }}" aria-label="{{ .name }} details on GitHub" target="_blank" rel="noopener">Details</a>
         </div>
       </div>

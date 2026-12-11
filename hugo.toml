@@ -80,6 +80,7 @@ enableRobotsTXT = true
 # ---------- Theme settings ----------
 [params]
   env = "production"
+  appDownloads = false         # true shows the "Download APK" buttons on the Apps page again
   author = "Yogesh Sharma Neupane"
   description = "Civil and hydropower engineer working on reservoir optimization, climate-resilient infrastructure and computational modelling."
   defaultTheme = "auto"        # follows the visitor's light/dark setting
