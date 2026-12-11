@@ -14,7 +14,7 @@
 <div id="tool-root" class="tool" data-tool="{{ $name }}">
   <noscript><p>This tool needs JavaScript. Please turn it on in your browser.</p></noscript>
 </div>
-{{- with .Content }}<div class="post-content tool-text">{{ . }}</div>{{ end }}
+{{- if .Params.showText }}{{ with .Content }}<div class="post-content tool-text">{{ . }}</div>{{ end }}{{ end }}
 <p class="tool-back"><a href="{{ "tools/" | relURL }}">&larr; All tools</a></p>
 <script src="{{ $js.RelPermalink }}" defer></script>
 {{- end }}

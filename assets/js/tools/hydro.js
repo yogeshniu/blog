@@ -5,13 +5,13 @@
   root.innerHTML =
     '<div class="tcard"><h2>1. Power and energy from flow and head</h2><div class="tgrid">' +
     field('a-q', 'Discharge Q (m³/s)', 20) + field('a-h', 'Net head H (m)', 150) + field('a-e', 'Overall efficiency (%)', 90) + field('a-c', 'Capacity factor (%)', 50) +
-    '</div><div class="tresult" id="a-out" aria-live="polite"></div><p class="thint">P = ρ · g · Q · H · η, with ρ = 1000 kg/m³ and g = 9.81 m/s². Annual energy = P × 8760 h × capacity factor.</p></div>' +
+    '</div><div class="tresult" id="a-out" aria-live="polite"></div></div>' +
     '<div class="tcard"><h2>2. Flow needed for a target power</h2><div class="tgrid">' +
     field('b-p', 'Target power (MW)', 30) + field('b-h', 'Net head H (m)', 150) + field('b-e', 'Overall efficiency (%)', 90) +
-    '</div><div class="tresult" id="b-out" aria-live="polite"></div><p class="thint">Q = P / (ρ · g · H · η)</p></div>' +
+    '</div><div class="tresult" id="b-out" aria-live="polite"></div></div>' +
     '<div class="tcard"><h2>3. Penstock diameter from velocity</h2><div class="tgrid">' +
     field('c-q', 'Design discharge Q (m³/s)', 20) + field('c-v', 'Allowable velocity V (m/s)', 4) +
-    '</div><div class="tresult" id="c-out" aria-live="polite"></div><p class="thint">D = √(4Q / (π V)). Many designs use roughly 3 to 6 m/s; check the guideline and economics for your project.</p></div>';
+    '</div><div class="tresult" id="c-out" aria-live="polite"></div></div>';
 
   function f(x, d) { return x.toLocaleString(undefined, { maximumFractionDigits: d === undefined ? 2 : d }); }
   function v(id) { return T.num($('#' + id).value); }

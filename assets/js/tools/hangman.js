@@ -19,7 +19,7 @@
     '<div><p class="thint" style="margin:0">Category: <b id="h-cat"></b> · <span id="h-n"></span> letters · Lives left: <b id="h-lives"></b></p><div class="hm-word" id="h-word" aria-live="polite"></div>' +
     '<div class="hm-keys" id="h-keys"></div><div id="h-msg" aria-live="assertive"></div>' +
     '<div class="trow" style="margin-top:14px"><button type="button" class="tbtn tbtn--primary" id="h-new">New word</button><button type="button" class="tbtn" id="h-hint">Hint (costs a life)</button></div>' +
-    '<p class="thint">You can also type letters on your keyboard.</p></div></div></div>';
+    '</div></div></div>';
 
   function save() { T.store.set('hangman', stats); }
   function pick() {

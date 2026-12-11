@@ -1,6 +1,6 @@
 baseURL = "https://yogeshsn.com.np/"
 languageCode = "en-us"
-title = "Yogesh SN"
+title = "Yogesh Sharma Neupane"
 theme = "PaperMod"
 enableRobotsTXT = true
 
@@ -30,6 +30,8 @@ enableRobotsTXT = true
     weight = 10
 
 [markup]
+  [markup.goldmark.renderer]
+    unsafe = true            # allows <br> and other HTML written inside posts and notes
   [markup.highlight]
     noClasses = false
 
@@ -47,10 +49,22 @@ enableRobotsTXT = true
   weight = 20
 
 [[menu.main]]
+  identifier = "patro"
+  name = "Patro"
+  url = "/patro/"
+  weight = 22
+
+[[menu.main]]
   identifier = "apps"
   name = "Apps"
   url = "/apps/"
   weight = 25
+
+[[menu.main]]
+  identifier = "videos"
+  name = "Videos"
+  url = "/videos/"
+  weight = 27
 
 [[menu.main]]
   identifier = "blog"
@@ -92,10 +106,14 @@ enableRobotsTXT = true
   ShowCodeCopyButtons = true
   ShowToc = true
   TocOpen = false
-  ShowShareButtons = false
+  ShowShareButtons = true
+  ShareButtons = ["facebook", "whatsapp", "linkedin", "x", "telegram"]
   ShowWordCount = false
   comments = true              # shows the "Keep reading" list (no comment box) at the end of articles
   images = ["og-image.png"]    # picture shown when a link is shared (WhatsApp, LinkedIn, ...)
+
+  [params.label]
+    text = "Yogesh SN"
 
   [params.assets]
     favicon = "favicon.ico"
@@ -119,7 +137,7 @@ enableRobotsTXT = true
 
     [[params.profileMode.buttons]]
       name = "Read my research"
-      url = "#research"
+      url = "/about/#publications"
 
     [[params.profileMode.buttons]]
       name = "Use the design tools"
@@ -141,6 +159,10 @@ enableRobotsTXT = true
     sketch = "M2 8L34 13V18L66 23V28L98 33"
 
 [[params.socialIcons]]
+  name = "youtube"
+  url = "https://www.youtube.com/@yogesh_sn"
+
+[[params.socialIcons]]
   name = "email"
   url = "mailto:yogeshsn1012@gmail.com"
 
@@ -151,10 +173,6 @@ enableRobotsTXT = true
 [[params.socialIcons]]
   name = "x"
   url = "https://x.com/yogesh__sn"
-
-[[params.socialIcons]]
-  name = "youtube"
-  url = "https://www.youtube.com/@palpasky6909/videos"
 
 [[params.socialIcons]]
   name = "instagram"

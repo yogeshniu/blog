@@ -1,0 +1,64 @@
+{{- define "main" }}
+{{- /* Blog page: every post grouped by year, with category filters. Categories come from each post's front matter. */ -}}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+</header>
+
+{{- $pages := .RegularPages }}
+{{- $counts := dict }}
+{{- range $pages }}
+  {{- range .Params.categories }}
+    {{- $counts = merge $counts (dict . (add 1 (index $counts . | default 0))) }}
+  {{- end }}
+{{- end }}
+{{- $cats := slice }}
+{{- range $name, $n := $counts }}{{ $cats = $cats | append (dict "name" $name "n" $n) }}{{ end }}
+
+<div class="blog-filter" id="blog-filter" role="group" aria-label="Filter posts by category" hidden>
+  <button type="button" data-cat="" aria-pressed="true">All <span>{{ len $pages }}</span></button>
+  {{- range sort $cats "n" "desc" }}
+  <button type="button" data-cat="{{ .name }}" aria-pressed="false">{{ .name }} <span>{{ .n }}</span></button>
+  {{- end }}
+</div>
+
+{{- range $pages.GroupByDate "2006" }}
+<section class="blog-year">
+  <h2>{{ .Key }}</h2>
+  <ul>
+    {{- range .Pages }}
+    <li data-cats="{{ delimit (.Params.categories | default slice) "|" }}">
+      <a href="{{ .RelPermalink }}">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan" }}</time>
+        <span class="blog-title">{{ .Title | strings.TrimSpace }}</span>
+        <span class="blog-meta">{{ delimit (.Params.categories | default slice) " · " }}{{ if .Params.categories }} · {{ end }}{{ .ReadingTime }} min</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+
+<script>
+(function () {
+  var bar = document.getElementById('blog-filter');
+  var buttons = bar.querySelectorAll('button'), years = document.querySelectorAll('.blog-year');
+  bar.hidden = false;
+  bar.addEventListener('click', function (e) {
+    var button = e.target.closest('button');
+    if (!button) return;
+    var cat = button.getAttribute('data-cat');
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === button); });
+    years.forEach(function (year) {
+      var shown = 0;
+      year.querySelectorAll('li').forEach(function (li) {
+        var ok = !cat || li.getAttribute('data-cats').split('|').indexOf(cat) !== -1;
+        li.hidden = !ok;
+        if (ok) shown++;
+      });
+      year.hidden = !shown;
+    });
+  });
+})();
+</script>
+{{- end }}

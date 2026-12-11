@@ -43,7 +43,7 @@
     '<div class="tcard" id="fc-study" hidden><p class="thint" id="fc-prog" style="margin:0 0 10px"></p>' +
     '<div class="fc-card" id="fc-card" tabindex="0" role="button" aria-label="Flip card"><div><div class="fc-side" id="fc-side"></div><div id="fc-face"></div></div></div>' +
     '<div class="fc-row"><button id="fc-again" class="tbtn" type="button" disabled>Again</button><button id="fc-know" class="tbtn tbtn--primary" type="button" disabled>Got it</button></div>' +
-    '<p class="thint">Tap the card or press Space to flip. After flipping: right arrow = got it, left arrow = again.</p><div id="fc-done"></div></div>';
+    '<div id="fc-done"></div></div>';
 
   function setChips() {
     var cur = $('#fc-text').value.trim();

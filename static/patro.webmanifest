@@ -1,0 +1,22 @@
+{
+  "name": "Nepali Patro",
+  "short_name": "पात्रो",
+  "start_url": "/patro/",
+  "scope": "/patro/",
+  "display": "standalone",
+  "background_color": "#f7f9fc",
+  "theme_color": "#0b2545",
+  "lang": "ne",
+  "icons": [
+    {
+      "src": "/img/patro-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/patro-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<li class="video">
+  <div class="yt-lite" data-id="{{ .id }}">
+    <a class="yt-lite__link" href="https://www.youtube.com/watch?v={{ .id }}" target="_blank" rel="noopener" aria-label="Play {{ .title }}">
+      <img src="https://i.ytimg.com/vi/{{ .id }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+      <span class="yt-lite__play" aria-hidden="true"></span>
+    </a>
+  </div>
+  <h3>{{ .title }}</h3>
+</li>

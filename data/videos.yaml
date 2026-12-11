@@ -1,0 +1,16 @@
+# Video series shown on the Videos page (and the first series on the home page).
+# To add an episode, copy a line. "id" is the part after youtu.be/ in the video link.
+- series: "Sharing a River"
+  episodes:
+    - {id: "WBba0f3SJR0", title: "Ep 1: Why a Full Reservoir Can Still Fail in April"}
+    - {id: "gm9BAFfgo44", title: "Ep 2: Counting Water: Storage, Mass Curves and How Big a Lake Must Be"}
+- series: "Learning YOLO"
+  episodes:
+    - {id: "Yi2fZZdXm1E", title: "Chapter 1: Understanding the YOLO Model"}
+    - {id: "lMyfqjF0Dpg", title: "Chapter 2: Mastering YOLO Datasets"}
+    - {id: "lTX8PFxZ9N8", title: "Chapter 3: Exploring YOLO Utilities"}
+    - {id: "C6r5fA3m_D8", title: "Chapter 4: Configuring YOLO Like a Pro"}
+    - {id: "hijPonI1jnc", title: "Chapter 5: Making Predictions with YOLO"}
+    - {id: "r8ySuPFIIhY", title: "Chapter 6: Evaluating YOLO with Validators"}
+    - {id: "cqeHS8oeSBY", title: "Chapter 7: Training YOLO Models"}
+    - {id: "oBOThtttv0I", title: "Chapter 8: Understanding YOLO Results"}

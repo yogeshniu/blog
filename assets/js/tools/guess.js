@@ -11,7 +11,7 @@
     '<div class="tcard"><p style="margin:0 0 4px" id="g-info"></p><div class="gs-bar"><i id="g-bar" style="width:100%"></i></div>' +
     '<div class="trow" style="margin-top:16px"><input class="tinput gs-input" id="g-in" type="number" inputmode="numeric" aria-label="Your guess" placeholder="?"><button type="button" class="tbtn tbtn--primary" id="g-go">Guess</button><button type="button" class="tbtn" id="g-new">New game</button></div>' +
     '<div id="g-msg" aria-live="polite"></div><div class="gs-hist" id="g-hist" aria-label="Your guesses"></div>' +
-    '<p class="thint">Tip: start in the middle and halve the range each time. That finds any number from 1 to 100 in 7 tries or fewer.</p></div>';
+    '</div>';
 
   function newGame() {
     secret = 1 + T.rnd(LV[lv].max); hist = []; over = false; $('#g-msg').innerHTML = ''; $('#g-in').value = ''; $('#g-in').disabled = false; $('#g-go').disabled = false; render(); $('#g-in').focus();

@@ -17,7 +17,7 @@
     html += '<label class="tfield" data-for="' + f[2] + '">' + f[1] + '<input id="ci-f' + i + '" type="' + f[3] + '" autocomplete="off"' + (f[3] === 'date' ? ' value="' + T.today() + '"' : '') + '></label>';
   });
   html += '</div><div id="ci-msg" aria-live="polite"></div></div><div id="ci-out"></div>' +
-    '<p class="thint">Citation styles have many variations between universities and journals. Check the result against your own style guide.</p>';
+    '';
   root.innerHTML = html;
 
   function copy(text, htmlText, btn) {

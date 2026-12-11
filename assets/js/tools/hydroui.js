@@ -71,11 +71,11 @@ window.HydroUI = (function () {
     var T = window.T, root = T.root;
     root.innerHTML = def.sections.map(function (sec, si) {
       return '<div class="tcard" id="hu-' + si + '"><h2>' + esc(sec.title) + '</h2>' +
-        (sec.intro ? '<p class="thint" style="margin:0 0 12px">' + esc(sec.intro) + '</p>' : '') +
+        
         '<div class="tgrid">' + sec.fields.map(function (f, fi) {
           return typeof f === 'string' ? '<h3 class="hu-sub">' + esc(f) + '</h3>' : fieldHtml('hu-' + si + '-' + fi, f);
         }).join('') + '</div><div class="hu-out" aria-live="polite"></div>' +
-        (sec.note ? '<p class="thint">' + esc(sec.note) + '</p>' : '') + '</div>';
+         '</div>';
     }).join('');
 
     def.sections.forEach(function (sec, si) {

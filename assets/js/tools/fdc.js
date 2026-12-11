@@ -15,10 +15,10 @@
     '<label class="tfield">Overall efficiency (%)<input id="fd-eta" type="number" step="any" value="85"></label>' +
     '<label class="tfield">Environmental flow (m³/s)<input id="fd-env" type="number" step="any" value="0"></label></div>' +
     '<div id="fd-plant" aria-live="polite"></div>' +
-    '<p class="thint">Energy = 9.81 · H · η · mean daily usable flow · 8760 h, where each day uses the flow above the environmental release, capped at the design flow. It ignores head-loss changes, outages and sediment shutdowns.</p></div>' +
+    '</div>' +
     '<div class="tcard"><h2>3. Flow duration curve</h2><div class="tgrid"><label class="tfield">Flow axis<select id="fd-scale"><option value="lin">Linear</option><option value="log">Logarithmic</option></select></label></div>' +
     '<div id="fd-chart"></div><div id="fd-table"></div>' +
-    '<p class="thint">Exceedance P = m / (n + 1) (Weibull), where m is the rank of the flow with the largest as 1. Flows between plotted points are interpolated.</p></div>';
+    '</div>';
 
   function example() {
     var a = [];

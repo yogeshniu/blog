@@ -8,7 +8,7 @@
     '<div class="tcard"><h2>Dream · Discipline · Dedication</h2><div class="trow"><label class="tfield" style="flex:1;min-width:220px">New habit' +
     '<input id="h-name" type="text" maxlength="60" placeholder="for example: Study 1 hour, Walk, Write code" autocomplete="off"></label>' +
     '<button type="button" class="tbtn tbtn--primary" id="h-add" style="align-self:flex-end">Add habit</button></div>' +
-    '<p class="thint">Tick today when you have done it. You can also tap a past day to fill it in or undo it.</p></div><div id="h-list"></div>' +
+    '</div><div id="h-list"></div>' +
     '<p class="thint" id="h-empty">No habits yet. Start with one small thing you can do every day.</p>';
 
   function save() { T.store.set('habits', habits); }

@@ -19,7 +19,7 @@
     '<label class="tfield">Long break<input type="number" min="1" max="90" id="s-long"></label>' +
     '<label class="tfield">Long break every<input type="number" min="2" max="10" id="s-every"></label></div>' +
     '<label class="trow" style="margin-top:12px"><input type="checkbox" id="s-auto" style="accent-color:var(--accent)"> Start the next session automatically</label>' +
-    '<p class="thint">A soft beep plays when a session ends. Your count is saved on this device and resets each day.</p></div>';
+    '</div>';
 
   function dur(m) { return s[m] * 60000; }
   function fmt(ms) { var t = Math.ceil(ms / 1000), m = Math.floor(t / 60), x = t % 60; return T.pad(m) + ':' + T.pad(x); }

@@ -4,7 +4,7 @@ date = 2024-07-08T16:05:44+05:45
 draft = false
 aliases = ["/references/optimization/gapso/"]
 +++
-[You can access pdf clicking in this link.](https://www.yogeshsn.com.np/pdf.html?file=pdfs/gapso.pdf&title=Hybrid%20GA%20PSO)
+[You can access pdf clicking in this link.](https://raw.githubusercontent.com/yogeshniu/ysn_images/e80107d5b1b6a116915980e7a77cbcb39b01fa2a/gapso.pdf)
 
 
 

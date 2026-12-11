@@ -18,7 +18,7 @@
 </script>
 {{- end }}
 {{- /* Click-to-load YouTube player. NOTE: PaperMod caches the footer per page type, so nothing in here may depend on a single page. */ -}}
-{{- if and .IsPage (not .IsHome) }}
+{{- if or .IsPage .IsHome }}
 <script>
 document.addEventListener('click', function (e) {
   var link = e.target.closest('.yt-lite__link');

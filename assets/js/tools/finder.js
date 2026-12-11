@@ -23,7 +23,7 @@
     '<div class="trow" style="margin-top:14px"><a class="tbtn tbtn--primary" id="f-yt" target="_blank" rel="noopener noreferrer">Search on YouTube</a>' +
     '<a class="tbtn" id="f-gv" target="_blank" rel="noopener noreferrer">Google Videos</a>' +
     '<button type="button" class="tbtn" id="f-copy">Copy phrase</button><button type="button" class="tbtn" id="f-save">Save this search</button></div>' +
-    '<p class="thint">Results open in a new tab on the video site. Tip: sort by upload date or add the software version (for example 2025) to avoid outdated lessons.</p></div>' +
+    '</div>' +
     '<div class="tcard"><h2>Saved searches</h2><ul class="tlist" id="f-saved"></ul><p class="thint" id="f-saved-empty">Nothing saved yet. Press “Save this search” to keep one here.</p></div>' +
     '<div class="tcard"><h2>Recent searches</h2><ul class="tlist" id="f-recent"></ul><p class="thint" id="f-recent-empty">Your last searches will appear here.</p>' +
     '<p style="margin:10px 0 0"><button type="button" class="tbtn tbtn--small" id="f-clear">Clear recent</button></p></div>';

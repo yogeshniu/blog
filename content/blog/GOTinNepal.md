@@ -1,5 +1,5 @@
 +++
-title = 'GOTinNepal'
+title = 'GOT in Nepal'
 date = 2023-11-23T14:43:53+05:45
 draft = false
 aliases = ["/posts/gotinnepal/"]

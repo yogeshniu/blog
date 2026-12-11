@@ -10,10 +10,7 @@
     '<label class="tfield" id="p-outlab">Result<textarea id="p-out" class="tinput pr-box" rows="8" readonly spellcheck="false"></textarea></label></div>' +
     '<div class="trow" style="margin-top:14px"><button type="button" class="tbtn tbtn--primary" id="p-copy">Copy result</button><button type="button" class="tbtn" id="p-swap">Swap</button><button type="button" class="tbtn" id="p-sample">Try a sample</button><button type="button" class="tbtn" id="p-clear">Clear</button>' +
     '<label class="trow" id="p-mixrow" style="margin-left:auto" hidden><input type="checkbox" id="p-mix" style="accent-color:var(--accent)"> Text mixes English and Preeti</label></div>' +
-    '<p class="thint" id="p-count"></p><div id="p-hint" aria-live="polite"></div></div>' +
-    '<div class="tcard"><h2>About Preeti</h2><p class="thint" style="margin-top:0">Preeti is an older font where Latin keys draw Nepali letters, so the text looks like <code>g]kfn</code> unless the Preeti font is installed. ' +
-    'Modern websites, phones and Google Docs use Unicode (\u0928\u0947\u092A\u093E\u0932). Use \u201CUnicode \u2192 Preeti\u201D when a printer, office form or older document needs Preeti, and paste the result into a document set in the Preeti font. ' +
-    'If you have the Preeti font installed, the result box will show Nepali letters automatically.</p></div>';
+    '<p class="thint" id="p-count"></p><div id="p-hint" aria-live="polite"></div></div>';
 
   function Dev(s) { return /[\u0900-\u097F]/.test(s); }
   function convert(text) {
