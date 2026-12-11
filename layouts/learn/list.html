@@ -1,0 +1,22 @@
+{{- define "main" }}
+{{- $css := resources.Get "css/tools.css" | resources.Minify | resources.Fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<header class="page-header">
+  <h1>Free engineering lessons</h1>
+  <div class="post-description">{{ .Description }}</div>
+  <p class="post-description" lang="ne">सिभिल, हाइड्रोपावर र जलस्रोतका विद्यार्थीका लागि निःशुल्क पाठहरू। हरेक पाठमा क्याल्कुलेटर, ग्राफ र हल गरिएको उदाहरण छ। दर्ता गर्नु पर्दैन।</p>
+</header>
+{{ partial "lesson-tools.html" . }}
+{{- range slice (slice "hydraulics" "Hydraulics") (slice "hydrology" "Hydrology") (slice "numerical" "Numerical modelling") }}
+{{- $key := index . 0 }}
+<section class="tcard lesson-list" id="{{ $key }}">
+  <h2>{{ index . 1 }}</h2>
+  <ol>
+    {{- range (where $.RegularPages "Params.subject" $key).ByWeight }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ol>
+</section>
+{{- end }}
+<p class="tool-back"><a href="{{ "tools/" | relURL }}">All tools &rarr;</a></p>
+{{- end }}

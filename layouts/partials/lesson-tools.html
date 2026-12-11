@@ -1,0 +1,51 @@
+{{- /* share, print and (on the lesson list) save for offline use */ -}}
+<div class="lesson-tools">
+  {{- if .IsSection }}
+  <button type="button" class="tbtn tbtn--primary" id="lt-save" hidden>⬇ Save all lessons for use without internet (about 1 MB)</button>
+  {{- end }}
+  <a class="tbtn" href="https://wa.me/?text={{ printf "%s – free on %s" .Title .Permalink }}" target="_blank" rel="noopener">Share on WhatsApp</a>
+  <a class="tbtn" href="https://www.facebook.com/sharer/sharer.php?u={{ .Permalink }}" target="_blank" rel="noopener">Facebook</a>
+  <button type="button" class="tbtn" id="lt-copy" data-link="{{ .Permalink }}">Copy link</button>
+  {{- if .Params.lesson }}
+  <button type="button" class="tbtn" onclick="window.print()">Print / save as PDF</button>
+  <a class="tbtn" href="mailto:{{ site.Data.cv.email }}?subject={{ printf "Lesson: %s" .Title }}">Report a mistake</a>
+  {{- end }}
+  <span id="lt-state" class="thint" aria-live="polite"></span>
+</div>
+<script>
+(function () {
+  var state = document.getElementById('lt-state'), copy = document.getElementById('lt-copy'), save = document.getElementById('lt-save');
+  copy.onclick = function () {
+    navigator.clipboard.writeText(copy.getAttribute('data-link')).then(function () { state.textContent = 'Link copied'; });
+  };
+  if (!('serviceWorker' in navigator) || !window.caches) return;
+  navigator.serviceWorker.register({{ "sw.js" | relURL }});
+  if (!save) return;
+  save.hidden = false;
+  save.onclick = function () {
+    var pages = [location.pathname, '/hydraulics/', '/learn-hydrology/', '/numerical-modelling/'];
+    document.querySelectorAll('.lesson-list a').forEach(function (a) { pages.push(a.getAttribute('href')); });
+    save.disabled = true;
+    caches.open('ysn-learn').then(function (store) {
+      var files = {}, done = 0;
+      function page(path) {
+        return fetch(path).then(function (r) {
+          if (!r.ok) throw new Error(path);
+          return r.clone().text().then(function (text) {
+            var doc = new DOMParser().parseFromString(text, 'text/html');
+            doc.querySelectorAll('script[src], link[rel=stylesheet]').forEach(function (el) {
+              var u = new URL(el.getAttribute('src') || el.getAttribute('href'), location.origin);
+              if (u.origin === location.origin) files[u.pathname] = true;
+            });
+            state.textContent = 'Saving ' + (++done) + ' of ' + pages.length;
+            return store.put(path, r);
+          });
+        });
+      }
+      return pages.reduce(function (p, path) { return p.then(function () { return page(path); }); }, Promise.resolve())
+        .then(function () { return store.addAll(Object.keys(files)); });
+    }).then(function () { state.textContent = 'Saved. These lessons now open without internet on this device.'; })
+      .catch(function () { state.textContent = 'Could not save everything. Check the connection and try again.'; save.disabled = false; });
+  };
+})();
+</script>

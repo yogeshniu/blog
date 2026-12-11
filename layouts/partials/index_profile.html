@@ -30,6 +30,17 @@
   <li><strong>M.Sc.</strong> Hydropower Engineering</li>
 </ul>
 
+{{- with where site.RegularPages "Params.lesson" true }}
+<section class="home-section">
+  <div class="home-head"><h2>Free lessons for students</h2><a href="{{ "learn/" | relURL }}">All {{ len . }} lessons &rarr;</a></div>
+  <div class="research-grid">
+    <a class="card" href="{{ "hydraulics/" | relURL }}"><span class="card__tag">{{ len (where . "Params.subject" "hydraulics") }} lessons</span><span class="card__title">Hydraulics: pipes, open channels, water hammer</span></a>
+    <a class="card" href="{{ "learn-hydrology/" | relURL }}"><span class="card__tag">{{ len (where . "Params.subject" "hydrology") }} lessons</span><span class="card__title">Hydrology: infiltration, hydrographs, floods</span></a>
+    <a class="card" href="{{ "numerical-modelling/" | relURL }}"><span class="card__tag">{{ len (where . "Params.subject" "numerical") }} lessons</span><span class="card__title">Numerical modelling: solvers you can watch</span></a>
+  </div>
+</section>
+{{- end }}
+
 {{- with where $cv.publications "featured" true }}
 <section class="home-section" id="research">
   <div class="home-head"><h2>Selected research</h2><a href="{{ "about/#publications" | relURL }}">All publications &rarr;</a></div>

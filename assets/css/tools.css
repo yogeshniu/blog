@@ -370,3 +370,11 @@ body.dark:has([data-tool="hydrolab"]) { --hc1: #3987e5; --hc2: #d95926; }
 
 .tgrid .hx-wide { grid-column: 1 / -1; }
 .tgrid .hx-wide input { width: 100%; }
+
+.lesson-list ol { columns: 2 260px; margin: 0; padding-left: 22px; }
+.lesson-list li { break-inside: avoid; padding: 2px 0; }
+.lesson-list a[aria-current="page"] { font-weight: 700; }
+
+.lesson-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
+.lesson-tools .tbtn { text-decoration: none; margin: 0; }
+@media print { .lesson-tools, .lesson-list, .hd-parts, .hd-move, .tool-back, .header, .footer, .top-link { display: none !important; } }

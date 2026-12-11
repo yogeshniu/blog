@@ -13,10 +13,32 @@
   <h1>{{ .Title }}</h1>
   {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
 </header>
-<div id="tool-root" class="tool" data-tool="{{ $name }}">
-  <noscript><p>This tool needs JavaScript. Please turn it on in your browser.</p></noscript>
+<div id="tool-root" class="tool" data-tool="{{ $name }}"{{ if .Params.lesson }} data-part="{{ .Params.part }}"{{ end }}>
+  <noscript><p>The calculator and graphs need JavaScript. Please turn it on in your browser.</p></noscript>
+  {{- if .Params.lesson }}{{ .Content }}{{ end }}
 </div>
-{{- if .Params.showText }}{{ with .Content }}<div class="post-content tool-text">{{ . }}</div>{{ end }}{{ end }}
-<p class="tool-back"><a href="{{ "tools/" | relURL }}">&larr; All tools</a></p>
+{{- if .Params.subject }}
+{{ partial "lesson-tools.html" . }}
+{{- end }}
+{{- /* links to the page of every lesson in the same subject */ -}}
+{{- with .Params.subject }}
+{{- $all := (where (where site.RegularPages "Params.lesson" true) "Params.subject" .).ByWeight }}
+{{- with $all }}
+{{- if $.Params.lesson }}
+{{- $urls := slice }}{{ range . }}{{ $urls = $urls | append .RelPermalink }}{{ end }}
+<script type="application/json" id="lesson-urls">{{ $urls | jsonify | safeJS }}</script>
+{{- end }}
+<nav class="tcard lesson-list" aria-label="Lessons">
+  <h2>All lessons in this subject</h2>
+  <ol>
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $.RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
+    {{- end }}
+  </ol>
+</nav>
+{{- end }}
+{{- end }}
+{{- if and .Params.showText (not .Params.lesson) }}{{ with .Content }}<div class="post-content tool-text">{{ . }}</div>{{ end }}{{ end }}
+<p class="tool-back">{{ if .Params.lesson }}<a href="{{ "learn/" | relURL }}">&larr; All lessons</a>{{ else }}<a href="{{ "tools/" | relURL }}">&larr; All tools</a>{{ end }}</p>
 <script src="{{ $js.RelPermalink }}" defer></script>
 {{- end }}

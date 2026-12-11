@@ -5,7 +5,7 @@
   <h1>{{ .Title }}</h1>
   {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
 </header>
-<p class="section-links"><a href="{{ "apps/" | relURL }}">Android apps &rarr;</a></p>
+<p class="section-links"><a href="{{ "learn/" | relURL }}">Free lessons &rarr;</a> <a href="{{ "apps/" | relURL }}">Android apps &rarr;</a></p>
 {{- $pages := where .RegularPages "Params.hidden" "!=" true }}
 {{- $groups := site.Data.tool_groups }}
 {{- if gt (len $pages) 8 }}

@@ -348,7 +348,15 @@
 
   var XT = window.HXTRA;
   PARTS = XT.only || PARTS.concat(XT.more);
-  var part = Math.max(0, Math.min(PARTS.length - 1, T.store.get(XT.key || 'hydraulics-part', 0))), kept = {}, timer = null;
+  /* on a lesson's own page the topic comes from the page, and choosing another opens its page */
+  var urlList = document.getElementById('lesson-urls'), urls = urlList ? JSON.parse(urlList.textContent) : null;
+  var asked = root.getAttribute('data-part');
+  var part = Math.max(0, Math.min(PARTS.length - 1, asked === null ? T.store.get(XT.key || 'hydraulics-part', 0) : +asked)), kept = {}, timer = null;
+  function open(next) {
+    if (urls && urls[next]) { location.href = urls[next]; return false; }
+    part = next;
+    return true;
+  }
 
   function $(id) { return document.getElementById(id); }
   function values() {
@@ -430,7 +438,7 @@
     };
   }
   root.addEventListener('change', function (e) {
-    if (e.target.id === 'hx-part') { part = +e.target.value; frame(); return; }
+    if (e.target.id === 'hx-part') { if (open(+e.target.value)) frame(); return; }
     var key = e.target.getAttribute('data-in');
     if (!key) return;
     if (e.target.tagName === 'SELECT' || e.target.type === 'text') values()[key] = e.target.value;
@@ -439,7 +447,7 @@
   });
   root.addEventListener('click', function (e) {
     if (e.target.id === 'hx-reset') { delete kept[part]; frame(); }
-    else if (e.target.id === 'hx-prev' || e.target.id === 'hx-next') { part += e.target.id === 'hx-next' ? 1 : -1; stop(); frame(); root.scrollIntoView(); }
+    else if (e.target.id === 'hx-prev' || e.target.id === 'hx-next') { stop(); if (open(part + (e.target.id === 'hx-next' ? 1 : -1))) { frame(); root.scrollIntoView(); } }
   });
   frame();
 })();
