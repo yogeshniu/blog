@@ -5,7 +5,9 @@
 {{- $parts := slice (resources.Get "js/tools/common.js") -}}
 {{- range .Params.scripts }}{{ $parts = $parts | append (resources.Get (printf "js/%s.js" .)) }}{{ end -}}
 {{- $parts = $parts | append (resources.Get (printf "js/tools/%s.js" $name)) -}}
-{{- $js := $parts | resources.Concat (printf "js/tool-%s.js" $name) | resources.Minify | resources.Fingerprint -}}
+{{- /* the name includes the script list, so two pages sharing a tool get their own bundle */ -}}
+{{- $bundle := printf "js/tool-%s-%s.js" $name (delimit (.Params.scripts | default (slice)) "," | md5 | truncate 8 "") -}}
+{{- $js := $parts | resources.Concat $bundle | resources.Minify | resources.Fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 <header class="page-header">
   <h1>{{ .Title }}</h1>

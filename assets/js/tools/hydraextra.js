@@ -208,7 +208,35 @@
           plots: [chartOf('Boundary layer growth', xs, [{ name: 'Thickness', values: xs.map(function (x) { var r = v.U * x / nu; return (r < 5e5 ? 5 * x / Math.sqrt(r) : 0.37 * x / Math.pow(r, 0.2)) * 1000; }) }], 'thickness (mm)', 'distance (m)'),
             chartOf('Velocity across the layer', zs, [{ name: 'Laminar', values: zs.map(function (z) { return v.U * (1.5 * z - 0.5 * z * z * z); }) }, { name: 'Turbulent (1/7 power)', values: zs.map(function (z) { return v.U * Math.pow(z, 1 / 7); }), color: 2 }], 'velocity (m/s)', 'height ÷ thickness')] };
       },
-      tips: 'Find the distance where the flow turns turbulent, then double the velocity.' }
+      tips: 'Find the distance where the flow turns turbulent, then double the velocity.' },
+    { name: '26. Method of characteristics (open channel)',
+      theory: 'The two Saint-Venant equations can be turned into ordinary equations along two moving paths, the <b>characteristics</b>, travelling at V + c and V − c. Along them V ± 2c changes only through slope and friction (the Riemann invariants). Here a gate at the downstream end changes the flow and the waves travel upstream. This solution uses fixed grid points (specified intervals).',
+      formulas: ['Along dx/dt = V + c:  d(V + 2c)/dt = g (S₀ − S_f)', 'Along dx/dt = V − c:  d(V − 2c)/dt = g (S₀ − S_f)', 'c = √(g y); stable when Δt ≤ Δx / (|V| + c)'],
+      inputs: [['y0', 'Starting depth (m)', 2], ['V0', 'Starting velocity (m/s)', 1], ['L', 'Channel length (m)', 1000], ['n', 'Manning n (0 for frictionless)', 0], ['S', 'Bed slope', 0], ['share', 'Gate: final velocity as a share of the start', 0.2], ['Tc', 'Gate moving time (s)', 30], ['dur', 'Time to simulate (s)', 350]],
+      solve: function (v) {
+        var c = Math.sqrt(g * v.y0);
+        need(v.y0 > 0 && v.V0 >= 0 && v.V0 < c && v.L > 0 && v.n >= 0 && v.share >= 0 && v.share <= 2 && v.Tc > 0 && v.dur > 0 && v.dur <= 3000, 'The starting flow must be subcritical; check the other values.');
+        var r = HX.characteristics(v.y0, v.V0, v.L, v.n, v.S, v.share, v.Tc, v.dur, 60);
+        need(r, 'The flow became supercritical or dry: use a gentler gate movement.');
+        var surge = Math.abs(v.share - 1) > 1e-6 ? HX.surge(v.y0, v.V0, v.V0 * v.share) : { height: 0, speed: c - v.V0 };
+        var step = Math.max(1, Math.floor(r.time.length / 120)), ts = r.time.filter(function (t, i) { return i % step === 0; });
+        function pick(a) { return a.filter(function (x, i) { return i % step === 0; }); }
+        return { out: [['Wave speed upstream, c − V', c - v.V0, 'm/s'], ['Time for the wave to reach the upstream end', v.L / (c - v.V0), 's'], ['Highest depth at the gate', Math.max.apply(null, r.gate), 'm'], ['Lowest depth at the gate', Math.min.apply(null, r.gate), 'm'], ['Surge height by momentum (instant)', surge.height, 'm']],
+          note: v.share < 1 ? 'Closing the gate raises the water. A steep front becomes a surge, which this method smooths out; compare with the momentum value.' : 'Opening the gate lowers the water with a spreading wave.',
+          plots: [chartOf('Depth over time', ts, [{ name: 'At the gate', values: pick(r.gate) }, { name: 'Upstream end', values: pick(r.upstream), color: 2 }], 'depth (m)', 'time (s)')] };
+      },
+      anim: function (v) {
+        var r = HX.characteristics(v.y0, v.V0, v.L, v.n, v.S, v.share, v.Tc, v.dur, 60);
+        if (!r) return null;
+        return { title: 'The wave travelling up the channel', x: r.x.map(function (x) { return Math.round(x); }), unit: 'depth (m)', xLabel: 'distance from upstream end (m)',
+          frames: r.profiles.map(function (p, i) { return { label: 't = ' + r.frameTime[i].toFixed(0) + ' s', series: [{ name: 'Water depth', values: p }] }; }) };
+      },
+      steps: function (v) {
+        var c = Math.sqrt(g * v.y0), v2 = v.V0 * v.share;
+        return ['Celerity c = √(g y) = ' + n(c) + ' m/s, so the characteristics move at V + c = ' + n(v.V0 + c) + ' m/s and V − c = ' + n(v.V0 - c) + ' m/s.', 'At the gate the C+ path brings V + 2c = ' + n(v.V0 + 2 * c) + ' (flat, frictionless case).',
+          'When the gate sets V = ' + n(v2) + ' m/s there: 2c = ' + n(v.V0 + 2 * c) + ' − ' + n(v2) + ', so c = ' + n((v.V0 + 2 * c - v2) / 2) + ' m/s.', 'Depth at the gate y = c²/g = ' + n(Math.pow((v.V0 + 2 * c - v2) / 2, 2) / g) + ' m.', 'Inside the channel each point is found where a C+ and a C− path meet.'];
+      },
+      tips: 'Open the gate instead (share = 1.5) and play the animation: the wave front spreads rather than staying sharp.' }
   ];
 
   var references = [

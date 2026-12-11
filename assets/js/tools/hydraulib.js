@@ -413,7 +413,51 @@
     return { time: time, inflow: inflow, outflow: outflow, upstreamDepth: depth, midDepth: mid };
   }
 
-  window.HX = { g: g, compound: compound, fallVelocity: fallVelocity, shields: shields, reservoir: reservoir, cunge: cunge, preissmann: preissmann, bisect: bisect, geom: geom, manningQ: manningQ, normalDepth: normalDepth, criticalDepth: criticalDepth, energy: energy, froude2: froude2,
+  /* Wide rectangular channel: upstream constant discharge per metre, downstream gate changing the velocity to
+     `share` of its starting value in Tc seconds. Subcritical flow only. */
+  function characteristics(y0, V0, L, n, S0, share, Tc, duration, N) {
+    var dx = L / N, y = [], V = [], i, t = 0, q = V0 * y0, times = [0], gate = [y0], up = [y0], frames = [y0], profiles = [], frameTime = [0], nextFrame = duration / 60;
+    for (i = 0; i <= N; i++) { y.push(y0); V.push(V0); }
+    profiles.push(y.slice());
+    function Sf(v, h) { return n * n * v * Math.abs(v) / Math.pow(h, 4 / 3); }
+    function at(arr, j, k, f) { return arr[j] + (arr[k] - arr[j]) * f; }
+    var guard = 0;
+    while (t < duration - 1e-9 && guard++ < 20000) {
+      var fastest = 0;
+      for (i = 0; i <= N; i++) fastest = Math.max(fastest, Math.abs(V[i]) + Math.sqrt(g * y[i]));
+      var dt = Math.min(0.9 * dx / fastest, duration - t), ny = y.slice(), nV = V.slice();
+      for (i = 0; i <= N; i++) {
+        var c = Math.sqrt(g * y[i]), plus = null, minus = null, f, vv, cc;
+        if (i > 0) {                       /* C+ arrives from upstream */
+          f = Math.min(1, (V[i] + c) * dt / dx);
+          vv = at(V, i, i - 1, f); cc = Math.sqrt(g * at(y, i, i - 1, f));
+          plus = vv + 2 * cc + g * (S0 - Sf(vv, cc * cc / g)) * dt;
+        }
+        if (i < N) {                       /* C- arrives from downstream */
+          f = Math.min(1, (c - V[i]) * dt / dx);
+          vv = at(V, i, i + 1, f); cc = Math.sqrt(g * at(y, i, i + 1, f));
+          minus = vv - 2 * cc + g * (S0 - Sf(vv, cc * cc / g)) * dt;
+        }
+        var cp, vp;
+        if (i === 0) {                     /* upstream: keep the discharge */
+          cp = bisect(function (x) { return (minus + 2 * x) * x * x / g - q; }, Math.max(1e-3, -minus / 2), 60);
+          vp = minus + 2 * cp;
+        } else if (i === N) {              /* downstream: gate sets the velocity */
+          var now = t + dt;
+          vp = V0 * (now >= Tc ? share : 1 + (share - 1) * now / Tc);
+          cp = (plus - vp) / 2;
+        } else { vp = (plus + minus) / 2; cp = (plus - minus) / 4; }
+        if (!(cp > 0) || Math.abs(vp) >= cp * 1.5) return null;
+        ny[i] = cp * cp / g; nV[i] = vp;
+      }
+      y = ny; V = nV; t += dt;
+      times.push(t); gate.push(y[N]); up.push(y[0]);
+      if (t >= nextFrame - 1e-9) { profiles.push(y.slice()); frameTime.push(t); nextFrame += duration / 60; }
+    }
+    return { time: times, gate: gate, upstream: up, profiles: profiles, frameTime: frameTime, x: y.map(function (v, k) { return k * dx; }), y: y, V: V };
+  }
+
+  window.HX = { g: g, characteristics: characteristics, compound: compound, fallVelocity: fallVelocity, shields: shields, reservoir: reservoir, cunge: cunge, preissmann: preissmann, bisect: bisect, geom: geom, manningQ: manningQ, normalDepth: normalDepth, criticalDepth: criticalDepth, energy: energy, froude2: froude2,
     frictionSlope: frictionSlope, momentum: momentum, conjugate: conjugate, classify: classify, directStep: directStep, profile: profile, spatially: spatially,
     surge: surge, damExact: damExact, damNumeric: damNumeric, kinematic: kinematic, friction: friction, pipe: pipe, pipeFlow: pipeFlow, hammer: hammer,
     surgeTank: surgeTank, culvert: culvert, transport: transport };

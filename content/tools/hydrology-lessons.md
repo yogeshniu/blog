@@ -1,0 +1,14 @@
++++
+title = "Hydrology Lessons"
+description = "Learn hydrology with calculators and graphs: infiltration, water balance, tank model, unit hydrographs, routing, floods and low flows."
+url = "/learn-hydrology/"
+layout = "tool"
+tool = "hydraulics"
+scripts = ["tools/hydraulib", "tools/hchart", "tools/hydrolearn"]
+weight = 36
+group = "Engineering"
+icon = "🌧️"
+hideMeta = true
+ShowToc = false
+comments = false
++++

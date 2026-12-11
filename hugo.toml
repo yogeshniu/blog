@@ -102,12 +102,12 @@ enableRobotsTXT = true
     text = "Dream, Discipline, and Dedication · Lalitpur, Nepal"
 
   # Home page: photo, short intro and buttons.
-  # The image comes from assets/ys.webp
+  # The image comes from assets/photos/portrait.webp
   [params.profileMode]
     enabled = true
     title = "Yogesh Sharma Neupane"
     subtitle = "Working as a hydraulic and hydropower engineer on reservoir optimization, climate-resilient infrastructure and computational modelling."
-    imageUrl = "ys.webp"
+    imageUrl = "photos/portrait.webp"
     imageWidth = 250
     imageHeight = 250
     imageTitle = "Yogesh Sharma Neupane"

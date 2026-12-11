@@ -347,8 +347,8 @@
   ];
 
   var XT = window.HXTRA;
-  PARTS = PARTS.concat(XT.more);
-  var part = Math.max(0, Math.min(PARTS.length - 1, T.store.get('hydraulics-part', 0))), kept = {}, timer = null;
+  PARTS = XT.only || PARTS.concat(XT.more);
+  var part = Math.max(0, Math.min(PARTS.length - 1, T.store.get(XT.key || 'hydraulics-part', 0))), kept = {}, timer = null;
 
   function $(id) { return document.getElementById(id); }
   function values() {
@@ -356,12 +356,13 @@
     return kept[part];
   }
   function frame() {
-    T.store.set('hydraulics-part', part);
+    T.store.set(XT.key || 'hydraulics-part', part);
     var p = PARTS[part], v = values();
     root.innerHTML = '<div class="hd-parts"><label>Topic<select class="tinput" id="hx-part">' + PARTS.map(function (x, i) { return '<option value="' + i + '"' + (i === part ? ' selected' : '') + '>' + x.name + '</option>'; }).join('') + '</select></label></div>' +
       '<div class="tcard hd-lesson"><p>' + p.theory + '</p>' + p.formulas.map(function (f) { return '<p class="hd-eq">' + f + '</p>'; }).join('') + '</div>' +
       '<div class="tcard"><h2>Calculate</h2><div class="tgrid">' + p.inputs.map(function (i) {
         if (i[3]) return '<label>' + i[1] + '<select class="tinput" data-in="' + i[0] + '">' + i[3].map(function (o) { return '<option value="' + o[0] + '"' + (v[i[0]] === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>';
+        if (i[4] === 'text') return '<label class="hx-wide">' + i[1] + '<input class="tinput" type="text" data-in="' + i[0] + '" value="' + String(v[i[0]]).replace(/[&<>"]/g, '') + '"></label>';
         return '<label>' + i[1] + '<input class="tinput" type="number" step="any" data-in="' + i[0] + '" value="' + v[i[0]] + '"></label>';
       }).join('') + '</div><button class="tbtn" type="button" id="hx-reset">Reset to the example</button></div><div id="hx-out" aria-live="polite"></div>' +
       (tip(part) ? '<div class="tcard hx-try"><h2>💡 Try this</h2><p>' + tip(part) + '</p></div>' : '') +
@@ -372,8 +373,8 @@
   function tip(i) { return (XT.extra[i] && XT.extra[i].tips) || PARTS[i].tips || ''; }
   /* drawing, worked steps and animation for the topics that have them */
   function extras(out) {
-    var x = XT.extra[part];
-    if (!x) return;
+    var x = XT.extra[part] || PARTS[part];
+    if (!x.draw && !x.anim && !x.steps) return;
     var v = values(), html = '', anim = null;
     try {
       if (x.draw) { var d = x.draw(v); if (d) html += '<div class="tcard"><h2>Picture</h2>' + d + '</div>'; }
@@ -432,7 +433,7 @@
     if (e.target.id === 'hx-part') { part = +e.target.value; frame(); return; }
     var key = e.target.getAttribute('data-in');
     if (!key) return;
-    if (e.target.tagName === 'SELECT') values()[key] = e.target.value;
+    if (e.target.tagName === 'SELECT' || e.target.type === 'text') values()[key] = e.target.value;
     else { var n = T.num(e.target.value); if (!isFinite(n)) return; values()[key] = n; }
     solve();
   });

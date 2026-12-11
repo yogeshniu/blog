@@ -12,7 +12,7 @@
   <!-- ============ HERO ============ -->
   <section class="a-hero" aria-label="Introduction">
     <div class="a-hero__photo">
-      {{- with resources.Get "ys.webp" }}{{ $p := .Resize "300x webp q85" }}
+      {{- with resources.Get "photos/portrait.webp" }}{{ $p := .Resize "300x webp q85" }}
       <img src="{{ $p.RelPermalink }}" width="{{ $p.Width }}" height="{{ $p.Height }}" alt="{{ $d.name }}">
       {{- end }}
     </div>
@@ -39,6 +39,16 @@
     <div class="a-stat"><strong data-count="{{ len $accepted }}">{{ len $accepted }}</strong><span>Accepted paper</span></div>
     <div class="a-stat"><strong data-count="{{ len $d.posters }}">{{ len $d.posters }}</strong><span>Conference posters</span></div>
     <div class="a-stat"><strong data-count="{{ len $d.certificates }}">{{ len $d.certificates }}</strong><span>Certificates</span></div>
+  </section>
+
+  <!-- ============ PHOTOS ============ -->
+  <section class="a-photos" aria-label="Photos">
+    {{- range slice (slice "photos/site.webp" "On a construction site in a safety vest and hard hat") (slice "photos/lake.webp" "Sitting on a bench beside a lake") (slice "photos/sky.webp" "Looking aside against a clear sky") }}
+    {{- $alt := index . 1 }}
+    {{- with resources.Get (index . 0) }}{{ $p := .Resize "420x webp q82" }}
+    <img src="{{ $p.RelPermalink }}" width="{{ $p.Width }}" height="{{ $p.Height }}" alt="{{ $d.name }}: {{ $alt }}" loading="lazy">
+    {{- end }}
+    {{- end }}
   </section>
 
   <!-- ============ SECTION NAV ============ -->

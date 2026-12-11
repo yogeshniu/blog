@@ -367,3 +367,6 @@ body.dark:has([data-tool="hydrolab"]) { --hc1: #3987e5; --hc2: #d95926; }
 .hx-refs li { margin: 4px 0; font-size: .9rem; }
 .hx-refs a { color: var(--accent); }
 #hx-time { flex: 1; min-width: 160px; }
+
+.tgrid .hx-wide { grid-column: 1 / -1; }
+.tgrid .hx-wide input { width: 100%; }

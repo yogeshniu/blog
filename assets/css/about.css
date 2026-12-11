@@ -183,3 +183,7 @@
   .a-tl details:not([open]) > *:not(summary) { display: block; }
   .js .a-reveal { opacity: 1 !important; transform: none !important; }
 }
+
+.a-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0; }
+.a-photos img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; margin: 0; }
+@media print { .a-photos { display: none; } }
