@@ -372,11 +372,12 @@
         if (i[3]) return '<label>' + i[1] + '<select class="tinput" data-in="' + i[0] + '">' + i[3].map(function (o) { return '<option value="' + o[0] + '"' + (v[i[0]] === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>';
         if (i[4] === 'text') return '<label class="hx-wide">' + i[1] + '<input class="tinput" type="text" data-in="' + i[0] + '" value="' + String(v[i[0]]).replace(/[&<>"]/g, '') + '"></label>';
         return '<label>' + i[1] + '<input class="tinput" type="number" step="any" data-in="' + i[0] + '" value="' + v[i[0]] + '"></label>';
-      }).join('') + '</div><button class="tbtn" type="button" id="hx-reset">Reset to the example</button></div><div id="hx-out" aria-live="polite"></div>' +
+      }).join('') + '</div><button class="tbtn" type="button" id="hx-reset">Reset to the example</button></div>' + (ASK[topic(part)] ? '<div class="tcard" id="hx-practice"></div>' : '') + '<div id="hx-out" aria-live="polite"></div>' +
       (tip(part) ? '<div class="tcard hx-try"><h2>💡 Try this</h2><p>' + tip(part) + '</p></div>' : '') +
       '<div class="hd-move"><button class="tbtn" type="button" id="hx-prev"' + (part === 0 ? ' disabled' : '') + '>← Previous topic</button><button class="tbtn" type="button" id="hx-next"' + (part === PARTS.length - 1 ? ' disabled' : '') + '>Next topic →</button></div>' +
       '<details class="tcard hx-refs"><summary>📚 References and further study</summary>' + XT.references.map(function (g) { return '<h3>' + g[0] + '</h3><ul><li>' + g[1].join('</li><li>') + '</li></ul>'; }).join('') + '</details>';
     solve();
+    practice();
   }
   function tip(i) { return (XT.extra[i] && XT.extra[i].tips) || PARTS[i].tips || ''; }
   /* drawing, worked steps and animation for the topics that have them */
@@ -416,6 +417,130 @@
     };
     show(0);
   }
+  /* ---- practice questions, and links that carry the values ---- */
+  /* only results a student can work out by hand, by the start of their label */
+  var ASK = {
+    'Uniform and critical flow': ['Normal depth', 'Critical depth', 'Velocity', 'Froude', 'Bed shear'],
+    'Specific energy and specific force': ['Specific energy', 'Alternate', 'Critical depth', 'Minimum energy', 'Conjugate', 'Depth over'],
+    'Hydraulic jump (rapidly varied flow)': ['Froude', 'Depth after', 'Energy head lost', 'Power'],
+    'Oblique jump': ['Froude number F₁', 'Wave angle', 'Depth behind'],
+    'Waves and surges': ['Wave celerity', 'Depth after', 'Surge height', 'Wave speed'],
+    'Pipe flow and losses': ['Total head loss', 'Friction loss', 'Velocity', 'Reynolds'],
+    'Pipes in series and parallel': ['Series', 'Parallel: head', 'Parallel: flow in pipe 1'],
+    'Water hammer': ['Wave speed', 'Critical time', 'Joukowsky'],
+    'Surge tank oscillation': ['Period', 'Frictionless amplitude', 'Thoma area'],
+    'Compound channel (river with flood plains)': ['Discharge', 'Mean velocity', 'Share carried'],
+    'Channel design: efficient and stable section': ['Best trapezium', 'Best rectangle'],
+    'Sluice gate and weirs': ['Gate discharge', 'Sharp-crested', 'Broad-crested', 'V-notch', 'Tailwater'],
+    'Sediment: settling, threshold and bed load': ['Shields number', 'Shear velocity', 'Rouse'],
+    'Pipe network (Hardy Cross)': ['A to B', 'A to C', 'B to C'],
+    'Pump and system curve': ['Operating discharge', 'Operating head', 'Shaft power', 'NPSH'],
+    'Boundary layer on a flat plate': ['Reynolds', 'Layer thickness', 'Wall shear'],
+    'Infiltration: Green-Ampt': ['Time to ponding', 'Water infiltrated', 'Rate at the end', 'Runoff'],
+    'Philip and Horton infiltration compared': ['Philip rate', 'Philip total', 'Horton rate', 'Horton total'],
+    'Rainfall excess: the φ index': ['φ index'],
+    'Unit hydrograph from a storm': ['Direct runoff depth', 'Peak of unit'],
+    'Design flood by convolution': ['Peak flood', 'Flood volume'],
+    'Snyder’s synthetic unit hydrograph': ['Basin lag', 'Storm duration', 'Peak'],
+    'Nash’s cascade of reservoirs': ['Time to peak', 'Lag'],
+    'Time-area and Clark routing': ['Peak without', 'Routing coefficient', 'Peak after'],
+    'Convex channel routing': ['Outflow peak'],
+    'Flood frequency with your own data': ['Gumbel', 'Normal', 'Log-normal'],
+    'Finite differences and order of accuracy': ['Forward', 'Central', 'Second derivative'],
+    'Grid convergence: how far can you trust the answer?': ['Observed order', 'Extrapolated', 'GCI, fine']
+  };
+  var quiz = null;
+  function topic(i) { return PARTS[i].name.replace(/^\d+\.\s*/, ''); }
+  function askable(r) {
+    var wanted = ASK[topic(part)] || [];
+    return r.out.filter(function (o) {
+      var number = typeof o[1] === 'string' ? Number(o[1]) : o[1];
+      return isFinite(number) && Math.abs(number) > 1e-6 && wanted.some(function (w) { return o[0].indexOf(w) === 0; });
+    });
+  }
+  /* the example with its measured values moved by up to a fifth */
+  function vary() {
+    var p = PARTS[part], attempt, i;
+    for (attempt = 0; attempt < 40; attempt++) {
+      var v = {};
+      for (i = 0; i < p.inputs.length; i++) {
+        var spec = p.inputs[i], value = spec[2];
+        if (!spec[3] && spec[4] !== 'text' && value !== 0 && !/number|cells|grid|points|θ|ratio|time to simulate/i.test(spec[1])) {
+          value = Number((value * (0.8 + 0.4 * Math.random())).toPrecision(value >= 100 ? 3 : 2));
+        }
+        v[spec[0]] = value;
+      }
+      try {
+        var options = askable(p.solve(v));
+        if (options.length) return { values: v, label: options[Math.floor(Math.random() * options.length)][0] };
+      } catch (e) { /* those values are outside the method: try others */ }
+    }
+    return null;
+  }
+  function link(ask) {
+    var v = values(), q = new URLSearchParams();
+    if (!urls) q.set('t', part);
+    PARTS[part].inputs.forEach(function (i) { if (v[i[0]] !== i[2]) q.set('v.' + i[0], v[i[0]]); });
+    if (ask) q.set('ask', ask);
+    return location.origin + location.pathname + (q.toString() ? '?' + q : '');
+  }
+  /* values arriving in the address are accepted only as plain numbers, listed choices or lists of numbers */
+  function fromLink() {
+    var q = new URLSearchParams(location.search), t = Number(q.get('t'));
+    if (asked === null && q.has('t') && PARTS[t]) part = t;
+    var v = values(), changed = false;
+    PARTS[part].inputs.forEach(function (i) {
+      var given = q.get('v.' + i[0]);
+      if (given === null || given.length > 2000) return;
+      if (i[3]) { if (i[3].some(function (o) { return o[0] === given; })) { v[i[0]] = given; changed = true; } }
+      else if (i[4] === 'text') { if (/^[\d\s.,;eE+\-]+$/.test(given)) { v[i[0]] = given; changed = true; } }
+      else if (given.trim() !== '' && isFinite(Number(given))) { v[i[0]] = Number(given); changed = true; }
+    });
+    var ask = q.get('ask');
+    if (ask) try { if (askable(PARTS[part].solve(v)).some(function (o) { return o[0] === ask; })) quiz = { label: ask }; } catch (e) { /* ignore a bad link */ }
+    return changed;
+  }
+  function copy(text, done) {
+    navigator.clipboard.writeText(text).then(function () { done.textContent = 'Link copied'; }, function () { done.textContent = text; });
+  }
+  function practice() {
+    var box = $('hx-practice');
+    if (!box) return;
+    var out = $('hx-out');
+    if (!quiz) {
+      out.hidden = false;
+      box.innerHTML = '<h2>✏️ Practice</h2><p>Get new values, work it out yourself, then check your answer.</p><div class="lesson-tools"><button class="tbtn tbtn--primary" type="button" id="hx-quiz">Give me a question</button><button class="tbtn" type="button" id="hx-link">Copy a link to these values</button><span class="thint" id="hx-said" aria-live="polite"></span></div>';
+      return;
+    }
+    out.hidden = true;
+    var unit = '';
+    try { PARTS[part].solve(values()).out.forEach(function (o) { if (o[0] === quiz.label) unit = o[2] || ''; }); } catch (e) { /* shown by solve() */ }
+    box.innerHTML = '<h2>✏️ Question</h2><p>Using the values above, find: <b></b></p><div class="lesson-tools"><input class="tinput" type="number" step="any" id="hx-answer" aria-label="Your answer"><span></span><button class="tbtn tbtn--primary" type="button" id="hx-check">Check</button><button class="tbtn" type="button" id="hx-show">Show the solution</button></div><p id="hx-verdict" aria-live="polite"></p><div class="lesson-tools"><button class="tbtn" type="button" id="hx-quiz">Another question</button><button class="tbtn" type="button" id="hx-link">Copy this question for students</button><span class="thint" id="hx-said" aria-live="polite"></span></div>';
+    box.querySelector('b').textContent = quiz.label;
+    box.querySelector('.lesson-tools span').textContent = unit;
+  }
+  function reveal() {
+    $('hx-out').hidden = false;
+    solve();
+  }
+  function check() {
+    var given = Number($('hx-answer').value), say = $('hx-verdict'), right = NaN;
+    if ($('hx-answer').value.trim() === '' || !isFinite(given)) { say.textContent = 'Type a number first.'; return; }
+    PARTS[part].solve(values()).out.forEach(function (o) { if (o[0] === quiz.label) right = Number(o[1]); });
+    var off = Math.abs(given - right), ok = off <= Math.max(0.03 * Math.abs(right), Math.abs(right) < 1 ? 0.005 : 0);
+    say.textContent = ok ? '✅ Correct. The calculator gets ' + Number(right.toPrecision(4)) + '.' : '❌ Not yet. ' + (off <= 0.1 * Math.abs(right) ? 'You are close: check rounding and units.' : 'Check the formula and the units, then try again.');
+    if (ok) reveal();
+  }
+  root.addEventListener('click', function (e) {
+    if (e.target.id === 'hx-quiz') {
+      var next = vary();
+      if (!next) return;
+      kept[part] = next.values; quiz = { label: next.label }; stop(); frame(); $('hx-practice').scrollIntoView({ block: 'center' });
+    } else if (e.target.id === 'hx-check') check();
+    else if (e.target.id === 'hx-show') { var v = $('hx-verdict'); PARTS[part].solve(values()).out.forEach(function (o) { if (o[0] === quiz.label) v.textContent = 'Answer: ' + Number(Number(o[1]).toPrecision(4)) + '. The full solution is below.'; }); reveal(); }
+    else if (e.target.id === 'hx-link') copy(link(quiz && quiz.label), $('hx-said'));
+  });
+  root.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.id === 'hx-answer') check(); });
   function stop() { if (timer) clearInterval(timer); timer = null; if ($('hx-play')) $('hx-play').textContent = '▶ Play'; }
   function solve() {
     var out = $('hx-out'), r;
@@ -438,16 +563,19 @@
     };
   }
   root.addEventListener('change', function (e) {
-    if (e.target.id === 'hx-part') { if (open(+e.target.value)) frame(); return; }
+    if (e.target.id === 'hx-part') { quiz = null; if (open(+e.target.value)) frame(); return; }
+    if (e.target.id === 'hx-answer') return;
     var key = e.target.getAttribute('data-in');
     if (!key) return;
     if (e.target.tagName === 'SELECT' || e.target.type === 'text') values()[key] = e.target.value;
     else { var n = T.num(e.target.value); if (!isFinite(n)) return; values()[key] = n; }
     solve();
+    if (quiz) { quiz = null; practice(); }
   });
   root.addEventListener('click', function (e) {
-    if (e.target.id === 'hx-reset') { delete kept[part]; frame(); }
-    else if (e.target.id === 'hx-prev' || e.target.id === 'hx-next') { stop(); if (open(part + (e.target.id === 'hx-next' ? 1 : -1))) { frame(); root.scrollIntoView(); } }
+    if (e.target.id === 'hx-reset') { delete kept[part]; quiz = null; frame(); }
+    else if (e.target.id === 'hx-prev' || e.target.id === 'hx-next') { quiz = null; stop(); if (open(part + (e.target.id === 'hx-next' ? 1 : -1))) { frame(); root.scrollIntoView(); } }
   });
+  fromLink();
   frame();
 })();

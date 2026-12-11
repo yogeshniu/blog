@@ -24,7 +24,7 @@ comments = false
 <li>Demand at C (L/s): 40</li>
 <li>Length of each outer pipe (m): 500</li>
 <li>Outer pipe diameter (mm): 250</li>
-<li>Middle pipe A–C diameter (mm): 200</li>
+<li>Diagonal pipe A–C diameter (mm); its length is 1.41 × outer: 200</li>
 <li>Friction factor: 0.02</li>
 </ul><h3>Results</h3><ul>
 <li>A to B: <b>40.1 L/s</b></li>

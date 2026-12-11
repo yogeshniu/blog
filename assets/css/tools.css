@@ -378,3 +378,7 @@ body.dark:has([data-tool="hydrolab"]) { --hc1: #3987e5; --hc2: #d95926; }
 .lesson-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
 .lesson-tools .tbtn { text-decoration: none; margin: 0; }
 @media print { .lesson-tools, .lesson-list, .hd-parts, .hd-move, .tool-back, .header, .footer, .top-link { display: none !important; } }
+
+.lesson-tools input.tinput { width: 170px; flex: 0 0 auto; }
+#hx-practice[hidden], #hx-out[hidden] { display: none; }
+@media print { #hx-practice .lesson-tools { display: none !important; } }

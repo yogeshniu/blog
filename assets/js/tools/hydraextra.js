@@ -154,7 +154,7 @@
     { name: '23. Pipe network (Hardy Cross)',
       theory: 'In a looped network the flows must satisfy two rules: what enters a junction leaves it, and the head losses round every loop add to zero. <b>Hardy Cross</b> starts from flows that satisfy the first rule and corrects each loop until the second is met. This is a two-loop network: water enters at A and is drawn at B, C and D.',
       formulas: ['h = r Q|Q|,  r = 8 f L / (g π² D⁵)', 'Loop correction ΔQ = −Σ h / Σ (2 r |Q|)'],
-      inputs: [['Qin', 'Inflow at A (L/s)', 100], ['qB', 'Demand at B (L/s)', 30], ['qC', 'Demand at C (L/s)', 40], ['L', 'Length of each outer pipe (m)', 500], ['D', 'Outer pipe diameter (mm)', 250], ['Dm', 'Middle pipe A–C diameter (mm)', 200], ['f', 'Friction factor', 0.02]],
+      inputs: [['Qin', 'Inflow at A (L/s)', 100], ['qB', 'Demand at B (L/s)', 30], ['qC', 'Demand at C (L/s)', 40], ['L', 'Length of each outer pipe (m)', 500], ['D', 'Outer pipe diameter (mm)', 250], ['Dm', 'Diagonal pipe A–C diameter (mm); its length is 1.41 × outer', 200], ['f', 'Friction factor', 0.02]],
       solve: function (v) {
         var qD = v.Qin - v.qB - v.qC;
         need(v.Qin > 0 && v.qB >= 0 && v.qC >= 0 && qD >= 0 && v.D > 0 && v.Dm > 0 && v.L > 0, 'Demands at B and C cannot exceed the inflow.');
