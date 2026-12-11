@@ -46,7 +46,7 @@
 .tstat b { color: var(--accent); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
 .tmsg { margin: 12px 0 0; padding: 12px 16px; border-radius: 12px; font-weight: 600; }
 .tmsg--win { background: rgba(22,128,60,.12); color: #15803d; }
-.tmsg--lose { background: var(--accent-soft); color: var(--accent); }
+.tmsg--lose { background: var(--accent2-soft); color: var(--accent2); }
 .tmsg--info { background: var(--accent2-soft); color: var(--accent2); }
 .dark .tmsg--win { color: #4ade80; }
 
@@ -70,7 +70,7 @@
 .todo-item.is-done .todo-text { text-decoration: line-through; color: var(--secondary); }
 .tbadge { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 2px 9px; border-radius: 999px; background: var(--code-bg); color: var(--secondary); }
 .tbadge--high { background: var(--accent-soft); color: var(--accent); }
-.tbadge--late { background: var(--accent); color: var(--on-accent); }
+.tbadge--late { background: var(--accent2); color: var(--on-accent); }
 
 /* streaks */
 .habit { display: grid; gap: 10px; }
@@ -91,12 +91,12 @@
 .hm .part.show { display: inline; }
 .hm-word { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; }
 .hm-letter { width: 34px; height: 44px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 3px solid var(--primary); font-size: 1.6rem; font-weight: 700; text-transform: uppercase; font-family: var(--font-display); }
-.hm-letter.missed { color: var(--accent); }
+.hm-letter.missed { color: var(--accent2); }
 .hm-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; margin-top: 14px; }
 .hm-key { font: inherit; font-weight: 700; text-transform: uppercase; cursor: pointer; padding: 8px 0; border-radius: 8px; border: 1px solid var(--border); background: var(--theme); color: var(--primary); }
 .hm-key:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 .hm-key.ok { background: rgba(22,128,60,.15); border-color: #15803d; color: #15803d; }
-.hm-key.no { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.hm-key.no { background: var(--accent2-soft); border-color: var(--accent2); color: var(--accent2); }
 .hm-key:disabled { cursor: default; }
 @media (max-width: 640px) { .hm { grid-template-columns: 1fr; } .hm svg { max-width: 200px; margin: 0 auto; display: block; } }
 
@@ -126,7 +126,7 @@
 .cal-span { margin: 10px 0 12px; text-align: center; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 .cal-h { text-align: center; font-size: .8rem; font-weight: 700; color: var(--secondary); text-transform: uppercase; letter-spacing: .04em; padding: 4px 0; }
-.cal-h.sat, .cal-day.sat b { color: var(--accent); }
+.cal-h.sat, .cal-day.sat b { color: var(--accent2); }
 .cal-day {
   font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
   aspect-ratio: 1 / 1; min-height: 52px; padding: 2px; border-radius: 12px; border: 1px solid var(--border); background: var(--theme); color: var(--primary);
@@ -166,7 +166,7 @@
 .hu-checks small { color: var(--secondary); }
 .hu-val { color: var(--secondary); font-variant-numeric: tabular-nums; }
 .hu-ok b { color: #15803d; } .dark .hu-ok b { color: #4ade80; }
-.hu-bad { border-color: var(--accent); } .hu-bad b { color: var(--accent); }
+.hu-bad { border-color: var(--accent2); } .hu-bad b { color: var(--accent2); }
 .hu-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---- Land, flow duration, citation and flashcard tools ---- */

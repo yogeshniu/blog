@@ -9,6 +9,8 @@ Personal site: <https://yogeshsn.com.np>. Built with [Hugo](https://gohugo.io) a
 | Blog posts | `content/blog/` |
 | Notes (study notes, tutorials, resources) | `content/notes/` |
 | About page text (CV) | `data/cv.yaml` (edit this one) |
+| Four tools shown on the home page | `homeTools` in `hugo.toml` |
+| Android apps and their download links | `data/apps.yaml` (logos in `static/img/apps/`) |
 | Profile photo | `assets/ys.webp` |
 | Images used inside posts | next to the post (`content/posts/<name>/index.md` + image) or `static/img/` |
 | Colours, fonts, spacing | `assets/css/extended/custom.css` (colours are at the top) |

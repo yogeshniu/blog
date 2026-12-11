@@ -35,22 +35,34 @@ enableRobotsTXT = true
 
 # ---------- Menu ----------
 [[menu.main]]
-  identifier = "blog"
-  name = "Blog"
-  url = "/blog/"
+  identifier = "research"
+  name = "Research"
+  url = "/about/#publications"
   weight = 10
-
-[[menu.main]]
-  identifier = "notes"
-  name = "Notes"
-  url = "/notes/"
-  weight = 20
 
 [[menu.main]]
   identifier = "tools"
   name = "Tools"
   url = "/tools/"
+  weight = 20
+
+[[menu.main]]
+  identifier = "apps"
+  name = "Apps"
+  url = "/apps/"
+  weight = 25
+
+[[menu.main]]
+  identifier = "blog"
+  name = "Writing"
+  url = "/blog/"
   weight = 30
+
+[[menu.main]]
+  identifier = "notes"
+  name = "Notes"
+  url = "/notes/"
+  weight = 40
 
 [[menu.main]]
   identifier = "about"
@@ -59,16 +71,11 @@ enableRobotsTXT = true
   weight = 50
 
 [[menu.main]]
-  identifier = "archive"
-  name = "Archive"
-  url = "/archives/"
-  weight = 40
-
-[[menu.main]]
   identifier = "search"
   name = "Search"
   url = "/search/"
   weight = 60
+  pre = '<svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'
 
 # ---------- Theme settings ----------
 [params]
@@ -96,7 +103,7 @@ enableRobotsTXT = true
     apple_touch_icon = "apple-touch-icon.png"
 
   [params.footer]
-    text = "Dream, Discipline, and Dedication · Lalitpur, Nepal"
+    text = "Dream, Discipline, and Dedication · Lalitpur, Nepal · [Archive](/archives/)"
 
   # Home page: photo, short intro and buttons.
   # The image comes from assets/ys.webp
@@ -110,20 +117,27 @@ enableRobotsTXT = true
     imageTitle = "Yogesh Sharma Neupane"
 
     [[params.profileMode.buttons]]
-      name = "About me"
-      url = "/about/"
+      name = "Read my research"
+      url = "#research"
 
     [[params.profileMode.buttons]]
-      name = "Blog"
-      url = "/blog/"
-
-    [[params.profileMode.buttons]]
-      name = "Notes"
-      url = "/notes/"
-
-    [[params.profileMode.buttons]]
-      name = "Tools"
+      name = "Use the design tools"
       url = "/tools/"
+
+  # The four tools shown on the home page. "page" is the file name in content/tools/,
+  # "sketch" is a small line drawing (an SVG path in a 100 x 36 box).
+  [[params.homeTools]]
+    page = "settling-basin-design"
+    sketch = "M2 8H30L48 30H80L98 12"
+  [[params.homeTools]]
+    page = "flow-duration-curve"
+    sketch = "M2 6C12 24 30 26 50 28S86 31 98 33"
+  [[params.homeTools]]
+    page = "spillway-stilling-basin"
+    sketch = "M2 32H24C34 32 34 8 44 8C56 8 60 30 74 31H98"
+  [[params.homeTools]]
+    page = "headworks-headloss"
+    sketch = "M2 8L34 13V18L66 23V28L98 33"
 
 [[params.socialIcons]]
   name = "email"

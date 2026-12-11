@@ -1,5 +1,5 @@
 +++
-title = 'SedimentLoadAnalysis'
+title = 'Sediment Load Analysis'
 date = 2024-01-17T21:21:14+05:45
 draft = false
 math = true

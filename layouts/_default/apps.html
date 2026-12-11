@@ -1,0 +1,32 @@
+{{- define "main" }}
+{{- /* Apps listed in data/apps.yaml */ -}}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+</header>
+<div class="apps-note">{{ .Content }}</div>
+{{- range site.Data.apps }}
+<section class="apps-group">
+  <h2>{{ .group }}</h2>
+  <ul class="apps-grid">
+    {{- range .apps }}
+    <li class="app">
+      {{- if .icon }}
+      <img class="app__icon" src="{{ .icon | relURL }}" alt="" width="64" height="64" loading="lazy">
+      {{- else }}
+      <span class="app__icon app__icon--letter" aria-hidden="true">Y</span>
+      {{- end }}
+      <div class="app__text">
+        <h3>{{ .name }}</h3>
+        <p>{{ .description }}</p>
+        <div class="app__links">
+          <a class="app__get" href="https://github.com/yogeshhtr/{{ .repo }}/releases/latest/download/{{ .apk }}" aria-label="Download {{ .name }} APK" rel="noopener">Download APK</a>
+          <a href="https://github.com/yogeshhtr/{{ .repo }}" aria-label="{{ .name }} details on GitHub" target="_blank" rel="noopener">Details</a>
+        </div>
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{- end }}
