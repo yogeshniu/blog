@@ -11,7 +11,7 @@
     ['Bagmati near Karmaiya', 27.1300, 85.4800]];
   var PERIODS = [2, 5, 10, 25, 50, 100, 1000, 10000];
   var here = T.store.get('hydrolab-place', { name: PLACES[0][0], lat: PLACES[0][1], lon: PLACES[0][2] });
-  var cache = {}, tab = 'flow', token = 0, reaches = [], map, marker;
+  var cache = {}, tab = 'flow', token = 0, reaches = [], reachesLoaded = false, reachesReady, map, marker;
 
   function $(id) { return document.getElementById(id); }
   function day(offset) { return new Date(Date.now() + offset * 86400000).toISOString().slice(0, 10); }
@@ -72,9 +72,9 @@
   }
   function riverId() { return river().then(function (r) { return r.id; }); }
   /* keep long downloads in the browser for a week, so a second visit is instant */
-  function kept(url) {
+  function kept(url, ttl) {
     if (!window.caches) return json(url);
-    var tag = url + '&week=' + Math.floor(Date.now() / 6048e5);
+    var tag = url + '&t=' + Math.floor(Date.now() / (ttl || 6048e5));
     return window.caches.open('hydrolab').then(function (store) {
       return store.match(tag).then(function (hit) {
         if (hit) return hit.json();
@@ -82,13 +82,35 @@
       });
     }).catch(function () { return json(url); });
   }
+  /* The preset rivers come with a ready-made copy of their 1990-to-now record (data/geoglows), so their first view
+     does not wait for the model service, which needs about 15 seconds for a river it has not read recently. The live
+     record is fetched in the background and replaces the copy if it has more days. */
+  var STORED = {};
+  Object.keys(KNOWN).forEach(function (k) { STORED[KNOWN[k][0]] = true; });
+  function storedRecord(id) {
+    return fetch('/data/geoglows/' + id + '.json').then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('no copy')); }).then(function (d) {
+      var t0 = Date.UTC(+d.start.slice(0, 4), +d.start.slice(5, 7) - 1, +d.start.slice(8, 10));
+      return { id: id, dates: d.values.map(function (v, i) { return new Date(t0 + i * 864e5).toISOString().slice(0, 10); }), values: d.values };
+    });
+  }
   function history() {
     var from = $('hl-from').value, k = key() + from;
     return once('q' + k, function () {
       return riverId().then(function (id) {
-        return kept(GEO + 'retrospectivedaily/' + id + '?format=json&start_date=' + from).then(function (d) {
-          return { id: id, dates: d.datetime.map(function (s) { return s.slice(0, 10); }), values: d[String(id)] };
-        });
+        function live() {
+          return kept(GEO + 'retrospectivedaily/' + id + '?format=json&start_date=' + from).then(function (d) {
+            return { id: id, dates: d.datetime.map(function (s) { return s.slice(0, 10); }), values: d[String(id)] };
+          });
+        }
+        if (from !== '19900101' || !STORED[id]) return live();
+        return storedRecord(id).then(function (copy) {
+          live().then(function (fresh) {
+            if (fresh.values.length <= copy.values.length) return;
+            cache['q' + k] = Promise.resolve(fresh);
+            if (key() + $('hl-from').value === k && (tab === 'flow' || tab === 'flood')) show();
+          }).catch(function () { /* the copy is good enough */ });
+          return copy;
+        }, live);
       });
     });
   }
@@ -99,7 +121,7 @@
       return riverId().then(function (id) {
         function runFrom(back) {
           var url = GEO + 'forecaststats/' + id + '?format=json' + (back ? '&date=' + day(-back).replace(/-/g, '') : '');
-          return json(url).catch(function (e) {
+          return kept(url, 3 * 36e5).catch(function (e) {
             if (back >= 3) throw new Error('The flood forecast service is not answering. The flood frequency in “River flow” still works.');
             return runFrom(back + 1);
           });
@@ -317,7 +339,7 @@
 
   /* ---- live Nepal gauges (DHM data through the BIPAD portal) ---- */
   var BIPAD = 'https://bipadportal.gov.np/api/v1/', gaugeLayer = null, stationCache = null, stationTime = 0;
-  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function esc(t) { return T.esc(t); }
   function mm(v) { return v === null || v === undefined ? '–' : fmt(v); }
   function number(v) { return v === null || v === undefined || !isFinite(+v) ? null : +v; }
   function stations() {
@@ -677,6 +699,7 @@
       });
     },
     swot: function (out) {
+      if (!reachesLoaded) return reachesReady.then(function () { return VIEWS.swot(out); });
       var reach = nearestReach();
       if (!reach) {
         return Promise.resolve(function () {
@@ -710,10 +733,16 @@
     var out = $('hl-out'), mine = ++token;
     if (tab !== 'live' && gaugeLayer) { map.removeLayer(gaugeLayer); gaugeLayer = null; }
     Array.prototype.forEach.call(root.querySelectorAll('[data-tab]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tab') === tab); });
-    out.innerHTML = '<div class="tcard"><p>⏳ Getting data… long river records can take up to a minute.</p></div>';
-    var holder = document.createElement('div');
-    VIEWS[tab](out).then(function (draw) { if (mine === token) draw(); })
+    out.innerHTML = '<div class="tcard"><p id="hl-wait">⏳ Getting data…</p></div>';
+    var holder = document.createElement('div'), started = Date.now(), tick = setInterval(function () {
+      var w = $('hl-wait');
+      if (!w || mine !== token) { clearInterval(tick); return; }
+      var secs = Math.round((Date.now() - started) / 1000);
+      w.textContent = '⏳ Getting data… ' + secs + ' s' + (secs > 6 ? '. The free river-data service takes about 15 seconds for a river it has not read recently. This device remembers it afterwards, so the next visit is instant.' : '');
+    }, 1000);
+    VIEWS[tab](out).then(function (draw) { clearInterval(tick); if (mine === token) draw(); })
       .catch(function (e) {
+        clearInterval(tick);
         if (mine !== token) return;
         holder.textContent = e && e.message ? e.message : 'Something went wrong.';
         out.innerHTML = '<div class="tcard"><p>Could not get this data. ' + holder.innerHTML + '</p><button class="tbtn" type="button" id="hl-retry">Try again</button></div>';
@@ -816,10 +845,12 @@
   document.head.appendChild(css);
   document.head.appendChild(js);
 
-  fetch('/data/swot-reaches-nepal.json').then(function (r) { return r.json(); }).catch(function () { return []; }).then(function (list) {
-    reaches = list;
-    site();
-    mapReady.then(drawReaches);
-    show();
+  /* the satellite river list (about 300 KB) loads beside the first view instead of before it */
+  reachesReady = fetch('/data/swot-reaches-nepal.json').then(function (r) { return r.json(); }).catch(function () { return []; }).then(function (list) {
+    reaches = list; reachesLoaded = true;
+    return list;
   });
+  site();
+  show();
+  reachesReady.then(function () { site(); return mapReady; }).then(drawReaches);
 })();

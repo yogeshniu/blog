@@ -1,0 +1,41 @@
+{{- define "main" }}
+{{- $css := resources.Get "css/tools.css" | resources.Minify | resources.Fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{- $names := dict "hydraulics" "Hydraulics" "hydrology" "Hydrology" "numerical" "Numerical modelling" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  <div class="post-description">{{ .Description }}</div>
+</header>
+<div class="finder-bar no-print">
+  <input class="tinput" type="search" id="fq" placeholder="Search formulas, e.g. Manning or Reynolds" aria-label="Search formulas" autocomplete="off">
+  <div class="lesson-tools"><button type="button" class="tbtn tbtn--primary" onclick="window.print()">Print or save as PDF</button><a class="tbtn" href="{{ "learn/" | relURL }}">← All lessons</a><span id="fcount" class="thint" aria-live="polite"></span></div>
+</div>
+<div class="formula-sheet" id="fs">
+{{- range slice "hydraulics" "hydrology" "numerical" }}
+{{- $key := . }}
+<h2 class="fs-subject">{{ index $names $key }}</h2>
+{{- range (where $.Site.RegularPages "Params.subject" $key).ByWeight }}
+{{- $eqs := findRE `<p class="hd-eq">.*?</p>` .Content }}
+{{- if $eqs }}
+<section class="fs-lesson" data-text="{{ printf "%s %s %s" .Title (delimit $eqs " " | plainify) (.Plain | truncate 600) | lower }}">
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{- range $eqs }}{{ . | safeHTML }}{{ end }}
+</section>
+{{- end }}
+{{- end }}
+{{- end }}
+</div>
+<p class="finder-empty" id="fempty" hidden>No formula matches that search.</p>
+<script>
+(function () {
+  var q = document.getElementById('fq'), items = Array.prototype.slice.call(document.querySelectorAll('.fs-lesson')), n = document.getElementById('fcount');
+  function apply() {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+    items.forEach(function (s) { var ok = words.every(function (w) { return s.dataset.text.indexOf(w) !== -1; }); s.hidden = !ok; if (ok) shown++; });
+    n.textContent = shown + ' of ' + items.length + ' lessons';
+    document.getElementById('fempty').hidden = shown !== 0;
+  }
+  q.addEventListener('input', apply); apply();
+})();
+</script>
+{{- end }}

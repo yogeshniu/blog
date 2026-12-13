@@ -1,0 +1,37 @@
+{{- define "main" }}
+{{- $css := resources.Get "css/tools.css" | resources.Minify | resources.Fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  <div class="post-description">{{ .Description }}</div>
+</header>
+{{- $games := .RegularPages.ByWeight }}
+<div class="chips" role="group" aria-label="Kind of game" id="game-kinds">
+  <button type="button" class="tbtn tbtn--small" data-kind="" aria-pressed="true">All {{ len $games }}</button>
+  {{- range $games.GroupByParam "genre" }}
+  <button type="button" class="tbtn tbtn--small" data-kind="{{ .Key }}" aria-pressed="false">{{ .Key }} ({{ len .Pages }})</button>
+  {{- end }}
+</div>
+<div class="topic-grid" id="game-grid">
+  {{- range $games }}
+  <a class="topic-card tool-card" href="{{ .RelPermalink }}" data-kind="{{ .Params.genre }}">
+    <span class="tool-card__icon" aria-hidden="true">{{ .Params.icon }}</span>
+    <span class="topic-card__title">{{ .Title }}</span>
+    <span class="topic-card__desc">{{ .Description }}</span>
+    <span class="topic-card__meta">Play <i aria-hidden="true">&rarr;</i></span>
+  </a>
+  {{- end }}
+</div>
+<p class="tool-back"><a href="{{ "tools/" | relURL }}">&larr; All tools</a></p>
+<script>
+(function () {
+  var chips = document.querySelectorAll('#game-kinds button'), cards = document.querySelectorAll('#game-grid .tool-card');
+  chips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      cards.forEach(function (c) { c.hidden = b.dataset.kind && c.dataset.kind !== b.dataset.kind; });
+    });
+  });
+})();
+</script>
+{{- end }}

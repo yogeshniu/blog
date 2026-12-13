@@ -3,8 +3,8 @@
  */
 (function () {
   var HX = window.HX, g = 9.81;
+  var NL = window.NL, span = NL.span, need = NL.need, lab = NL.lab, chartOf = NL.chartOf;
   function n(v, d) { return !isFinite(v) ? '–' : Number(v.toFixed(d === undefined ? (Math.abs(v) >= 100 ? 1 : Math.abs(v) >= 1 ? 3 : 5) : d)).toLocaleString('en-US', { maximumFractionDigits: 6 }); }
-  function span(a, b, m) { var out = [], i; for (i = 0; i <= m; i++) out.push(a + (b - a) * i / m); return out; }
   function sec(v) { return { shape: v.shape, b: Math.max(0, v.b), z: Math.max(0, v.z), D: v.D }; }
 
   /* ---- drawings (plain SVG) ---- */
@@ -147,9 +147,6 @@
   } };
 
   /* ---- three more topics ---- */
-  function need(ok, m) { if (!ok) throw new Error(m); }
-  function lab(v) { return Math.abs(v) >= 100 ? String(Math.round(v)) : String(Math.round(v * 100) / 100); }
-  function chartOf(title, xs, series, unit, xName) { return { title: title, x: xs.map(lab), series: series, unit: unit, xLabel: xName }; }
   var more = [
     { name: '23. Pipe network (Hardy Cross)',
       theory: 'In a looped network the flows must satisfy two rules: what enters a junction leaves it, and the head losses round every loop add to zero. <b>Hardy Cross</b> starts from flows that satisfy the first rule and corrects each loop until the second is met. This is a two-loop network: water enters at A and is drawn at B, C and D.',

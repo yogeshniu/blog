@@ -19,7 +19,7 @@
   var map, shapes, helpers, route = [];
 
   function $(id) { return document.getElementById(id); }
-  function esc(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function esc(t) { return T.esc(t); }
   function persist() { T.store.set('map2', store); }
   function metres(v) { return v < 1000 ? v.toFixed(1) + ' m' : (v / 1000).toFixed(3) + ' km'; }
   function say(text) { $('m-msg').textContent = text; }

@@ -13,7 +13,7 @@
    }
    Everything a visitor types is only ever read as a number or shown with textContent / escaped. */
 window.HydroUI = (function () {
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function esc(t) { return T.esc(t); }
 
   function fmt(x, d) {
     if (typeof x === 'string') return esc(x);

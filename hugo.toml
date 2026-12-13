@@ -38,6 +38,12 @@ enableRobotsTXT = true
 # ---------- Menu ----------
 # Study notes and Videos sit with Blog under Read & Watch, Apps from the Tools page, Research from the home and About pages.
 [[menu.main]]
+  identifier = "learn"
+  name = "Learn"
+  url = "/learn/"
+  weight = 5
+
+[[menu.main]]
   identifier = "patro"
   name = "Patro"
   url = "/patro/"
@@ -111,6 +117,10 @@ enableRobotsTXT = true
     imageWidth = 250
     imageHeight = 250
     imageTitle = "Yogesh Sharma Neupane"
+
+    [[params.profileMode.buttons]]
+      name = "Start learning"
+      url = "/learn/"
 
     [[params.profileMode.buttons]]
       name = "Read my research"

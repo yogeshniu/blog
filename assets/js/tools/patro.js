@@ -259,7 +259,7 @@
         [['s', 'सानो', 'Small'], ['m', 'सामान्य', 'Normal'], ['l', 'ठूलो', 'Large']].map(function (z) {
           return button(L(z[1], z[2]), function () { opt.size = z[0]; save(); render(); }, { 'aria-pressed': opt.size === z[0] ? 'true' : 'false' });
         })),
-      h('a', { class: 'tbtn', href: '/patro/widget/', target: '_blank', rel: 'noopener' }, L('डेस्कटप विजेट', 'Desktop widget')));
+      h('a', { class: 'tbtn pt-widget', href: '/patro/widget/', target: '_blank', rel: 'noopener' }, L('डेस्कटप विजेट', 'Desktop widget')));
     root.classList.toggle('pt-small', opt.size === 's');
     root.classList.toggle('pt-big', opt.size === 'l');
     root.textContent = '';

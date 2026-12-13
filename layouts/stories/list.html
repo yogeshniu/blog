@@ -1,0 +1,20 @@
+{{- define "main" }}
+{{- $css := resources.Get "css/tools.css" | resources.Minify | resources.Fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<header class="page-header">
+  <h1>Hydropower stories</h1>
+  <div class="post-description">{{ .Description }}</div>
+</header>
+<div class="topic-grid">
+  {{- range .RegularPages.ByWeight }}
+  <a class="topic-card" href="{{ .RelPermalink }}">
+    <span class="tool-card__icon" aria-hidden="true">{{ .Params.icon }}</span>
+    <span class="topic-card__title">{{ .Title }}</span>
+    <span class="topic-card__desc">{{ .Description }}</span>
+    <span class="topic-card__meta">{{ .Params.minutes }} min read · with an interactive picture <i aria-hidden="true">&rarr;</i></span>
+  </a>
+  {{- end }}
+</div>
+<p class="finder-help">Every story is written from scratch in plain words. The numbers on real Nepal plants come from the open <a href="https://github.com/abinashkarki/NepalHydroAndEnergy" rel="noopener">Nepal Energy Wiki</a> dataset (MIT licence), checked against basic physics. For deeper study, the NTNU “Hydropower Development” series is the classic reference.</p>
+<p class="tool-back"><a href="{{ "learn/" | relURL }}">&larr; All lessons</a></p>
+{{- end }}

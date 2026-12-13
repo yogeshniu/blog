@@ -1,0 +1,45 @@
+# Suggested orders for the lessons. Each step is the address of a lesson page.
+- title: Open-channel flow
+  blurb: From uniform flow to jumps and dam breaks.
+  steps:
+    - /learn/hydraulics/uniform-and-critical-flow/
+    - /learn/hydraulics/specific-energy-and-specific-force/
+    - /learn/hydraulics/gradually-varied-flow-backwater/
+    - /learn/hydraulics/hydraulic-jump-rapidly-varied-flow/
+    - /learn/hydraulics/spatially-varied-flow/
+    - /learn/hydraulics/dam-break-saint-venant-equations/
+- title: Pipes, pumps and hydropower
+  blurb: Losses, networks, pumps and the surges that follow a valve closing.
+  steps:
+    - /learn/hydraulics/pipe-flow-and-losses/
+    - /learn/hydraulics/pipes-in-series-and-parallel/
+    - /learn/hydraulics/pipe-network-hardy-cross/
+    - /learn/hydraulics/pump-and-system-curve/
+    - /learn/hydraulics/water-hammer/
+    - /learn/hydraulics/surge-tank-oscillation/
+- title: From rain to flood
+  blurb: Losses, hydrographs and design floods.
+  steps:
+    - /learn/hydrology/infiltration-green-ampt/
+    - /learn/hydrology/rainfall-excess-the-phi-index/
+    - /learn/hydrology/unit-hydrograph-from-a-storm/
+    - /learn/hydrology/design-flood-by-convolution/
+    - /learn/hydrology/snyders-synthetic-unit-hydrograph/
+    - /learn/hydrology/flood-frequency-with-your-own-data/
+- title: Routing floods
+  blurb: How a flood changes as it moves through channels and reservoirs.
+  steps:
+    - /learn/hydrology/convex-channel-routing/
+    - /learn/hydraulics/flood-routing-kinematic-wave/
+    - /learn/hydraulics/reservoir-routing-level-pool/
+    - /learn/hydraulics/river-routing-muskingum-cunge-and-implicit-scheme/
+- title: How numerical models work
+  blurb: From finite differences to trusting a result.
+  steps:
+    - /learn/numerical/finite-differences-and-order-of-accuracy/
+    - /learn/numerical/seepage-under-a-dam-jacobi-gauss-seidel-sor/
+    - /learn/numerical/convection-and-diffusion-which-scheme/
+    - /learn/numerical/false-diffusion-sediment-in-a-sand-trap/
+    - /learn/numerical/unsteady-diffusion-explicit-implicit-crank-nicolson/
+    - /learn/numerical/transport-schemes-upwind-lax-lax-wendroff-leap-frog/
+    - /learn/numerical/grid-convergence-how-far-can-you-trust-the-answer/

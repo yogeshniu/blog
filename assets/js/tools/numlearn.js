@@ -2,21 +2,8 @@
  * Sets window.HXTRA.only, which hydraulics.js displays.
  */
 (function () {
-  function need(ok, m) { if (!ok) throw new Error(m); }
-  function span(a, b, n) { var out = [], i; for (i = 0; i <= n; i++) out.push(a + (b - a) * i / n); return out; }
-  function lab(v) { return Math.abs(v) >= 100 ? String(Math.round(v)) : String(Math.round(v * 1000) / 1000); }
+  var NL = window.NL, need = NL.need, span = NL.span, lab = NL.lab, chartOf = NL.chartOf, zeros = NL.zeros, tdma = NL.tdma;
   function n(v, d) { return !isFinite(v) ? '–' : Number(v.toFixed(d === undefined ? 4 : d)).toString(); }
-  function chartOf(title, xs, series, unit, xName) { return { title: title, x: xs.map(lab), series: series, unit: unit, xLabel: xName }; }
-  function zeros(k) { var a = [], i; for (i = 0; i < k; i++) a.push(0); return a; }
-  /* tridiagonal solver: a below, b diagonal, c above, d right side */
-  function tdma(a, b, c, d) {
-    var k = d.length, p = [], q = [], x = zeros(k), i, m;
-    p[0] = c[0] / b[0]; q[0] = d[0] / b[0];
-    for (i = 1; i < k; i++) { m = b[i] - a[i] * p[i - 1]; p[i] = c[i] / m; q[i] = (d[i] - a[i] * q[i - 1]) / m; }
-    x[k - 1] = q[k - 1];
-    for (i = k - 2; i >= 0; i--) x[i] = q[i] - p[i] * x[i + 1];
-    return x;
-  }
   /* coloured cells: grid[row][column], values between 0 and max */
   function cells(grid, max, title, numbers) {
     var rows = grid.length, cols = grid[0].length, w = 600 / cols, h = Math.min(36, 220 / rows), s = '', i, j;

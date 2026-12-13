@@ -1,22 +1,119 @@
 {{- define "main" }}
 {{- $css := resources.Get "css/tools.css" | resources.Minify | resources.Fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{- $lessons := slice }}
+{{- range slice "hydraulics" "hydrology" "numerical" }}{{ $lessons = $lessons | append (where $.RegularPages "Params.subject" .).ByWeight }}{{ end }}
+{{- $names := dict "hydraulics" "Hydraulics" "hydrology" "Hydrology" "numerical" "Numerical modelling" }}
 <header class="page-header">
   <h1>Free engineering lessons</h1>
   <div class="post-description">{{ .Description }}</div>
   <p class="post-description" lang="ne">सिभिल, हाइड्रोपावर र जलस्रोतका विद्यार्थीका लागि निःशुल्क पाठहरू। हरेक पाठमा क्याल्कुलेटर, ग्राफ र हल गरिएको उदाहरण छ। दर्ता गर्नु पर्दैन।</p>
 </header>
-{{ partial "lesson-tools.html" . }}
-{{- range slice (slice "hydraulics" "Hydraulics") (slice "hydrology" "Hydrology") (slice "numerical" "Numerical modelling") }}
-{{- $key := index . 0 }}
-<section class="tcard lesson-list" id="{{ $key }}">
-  <h2>{{ index . 1 }}</h2>
-  <ol>
-    {{- range (where $.RegularPages "Params.subject" $key).ByWeight }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+
+<section class="paths" aria-labelledby="paths-h">
+  <h2 id="paths-h">Start here: pick a path</h2>
+  <div class="path-grid">
+    {{- range site.Data.paths }}
+    <div class="path-card" data-steps="{{ len .steps }}">
+      <span class="card__tag"><span class="path-done">0</span> of {{ len .steps }} opened</span>
+      <h3>{{ .title }}</h3>
+      <p>{{ .blurb }}</p>
+      <ol class="path-steps">
+        {{- range .steps }}{{ $step := . }}{{ with where $lessons "RelPermalink" $step }}{{ with index . 0 }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ else }}{{ errorf "path step not found: %s" $step }}{{ end }}{{ end }}
+      </ol>
+      <a class="path-go btn-small" href="{{ index .steps 0 }}">Start →</a>
+    </div>
     {{- end }}
-  </ol>
+  </div>
 </section>
-{{- end }}
-<p class="tool-back"><a href="{{ "tools/" | relURL }}">All tools &rarr;</a></p>
+
+<div class="finder-bar">
+  <input class="tinput" type="search" id="lq" placeholder="Search {{ len $lessons }} lessons, e.g. infiltration" aria-label="Search lessons" autocomplete="off">
+  <div class="chips" role="group" aria-label="Filter lessons" id="lchips">
+    <button type="button" class="tbtn tbtn--small" data-s="" aria-pressed="true">All {{ len $lessons }}</button>
+    {{- range slice "hydraulics" "hydrology" "numerical" }}
+    <button type="button" class="tbtn tbtn--small" data-s="{{ . }}" aria-pressed="false">{{ index $names . }} ({{ len (where $lessons "Params.subject" .) }})</button>
+    {{- end }}
+    <button type="button" class="tbtn tbtn--small" data-s="practice" aria-pressed="false">✏️ With practice ({{ len (where $lessons "Params.practice" true) }})</button>
+  </div>
+  <p class="finder-status" aria-live="polite"><span id="lcount"></span> <span id="lprogress"></span></p>
+  <p class="finder-continue" id="continue" hidden></p>
+  <p class="finder-continue"><button type="button" class="tbtn tbtn--small" id="revise">🔁 Revise: give me a question</button> <span id="revise-why"></span> &nbsp; <a href="{{ "learn/formulas/" | relURL }}">Formula sheet →</a> &nbsp; <a href="{{ "stories/" | relURL }}">Hydropower stories →</a></p>
+</div>
+
+<div class="lesson-grid" id="lgrid">
+  {{- range $lessons }}
+  <a class="topic-card lesson-card" href="{{ .RelPermalink }}" data-s="{{ .Params.subject }}" data-practice="{{ .Params.practice }}" data-text="{{ printf "%s %s" .Title .Description | lower }}">
+    <span class="card__tag">{{ index $names .Params.subject }}</span>
+    <span class="topic-card__title">{{ .Title }}<i class="seen" aria-label="opened" hidden>✓</i></span>
+    <span class="topic-card__desc">{{ .Description | strings.TrimSuffix " Free online calculator with graphs and a worked example." }}</span>
+    <span class="topic-card__meta">{{ if .Params.practice }}✏️ Practice · {{ end }}Open <i aria-hidden="true">&rarr;</i></span>
+  </a>
+  {{- end }}
+</div>
+<p class="finder-empty" id="lempty" hidden>No lesson matches. Try fewer or different words, or <a href="{{ "search/" | relURL }}">search the whole site</a>.</p>
+
+{{ partial "lesson-tools.html" . }}
+<p class="finder-help">Missing a topic? <a href="mailto:{{ site.Data.cv.email }}?subject=Lesson%20request">Tell me</a> and I will add it.</p>
+<p class="tool-back"><a href="{{ "games/" | relURL }}">Play a game &rarr;</a> &nbsp; <a href="{{ "tools/" | relURL }}">All tools &rarr;</a></p>
+<script>
+(function () {
+  var q = document.getElementById('lq'), chips = document.querySelectorAll('#lchips button'), cards = Array.prototype.slice.call(document.querySelectorAll('.lesson-card'));
+  var count = document.getElementById('lcount'), prog = document.getElementById('lprogress'), empty = document.getElementById('lempty'), mode = '';
+  var seen = {};
+  try { seen = JSON.parse(localStorage.getItem('ysn:seen') || '{}') || {}; } catch (e) { seen = {}; }
+  var done = 0;
+  cards.forEach(function (c) { if (seen[c.getAttribute('href')]) { done++; c.querySelector('.seen').hidden = false; c.classList.add('is-seen'); } });
+  if (done) prog.textContent = '· You have opened ' + done + ' of ' + cards.length + '.';
+  try {
+    var last = JSON.parse(localStorage.getItem('ysn:last-lesson') || 'null'), box = document.getElementById('continue');
+    if (last && last.url && box) { var a = document.createElement('a'); a.href = last.url; a.textContent = last.title + ' →'; box.append('Continue where you left off: '); box.appendChild(a); box.hidden = false; }
+  } catch (e) { /* nothing saved */ }
+  function apply() {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+    cards.forEach(function (c) {
+      var ok = words.every(function (w) { return c.dataset.text.indexOf(w) !== -1; }) &&
+        (!mode || (mode === 'practice' ? c.dataset.practice === 'true' : c.dataset.s === mode));
+      c.hidden = !ok; if (ok) shown++;
+    });
+    count.textContent = shown === cards.length ? cards.length + ' lessons' : shown + ' of ' + cards.length + ' lessons';
+    empty.hidden = shown !== 0;
+  }
+  chips.forEach(function (b) { b.addEventListener('click', function () { mode = b.dataset.s; chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); apply(); }); });
+  q.addEventListener('input', apply);
+  var params = new URLSearchParams(location.search);
+  if (params.get('q')) q.value = params.get('q').slice(0, 80);
+  var s = params.get('s');
+  chips.forEach(function (b) { if (s && b.dataset.s === s) b.click(); });
+  apply();
+  /* paths: how many steps are opened, and where to go next */
+  document.querySelectorAll('.path-card').forEach(function (card) {
+    var links = card.querySelectorAll('.path-steps a'), open = 0, next = null;
+    links.forEach(function (a) { if (seen[a.getAttribute('href')]) { open++; a.parentNode.classList.add('is-seen'); } else if (!next) next = a; });
+    card.querySelector('.path-done').textContent = open;
+    var go = card.querySelector('.path-go');
+    if (next) { go.setAttribute('href', next.getAttribute('href')); go.textContent = open ? 'Continue →' : 'Start →'; } else go.textContent = 'Done: revise ↺';
+  });
+  /* revise: spaced practice. Weak or long-unpractised lessons come first, then lessons opened but never practised. */
+  var prac = {};
+  try { prac = JSON.parse(localStorage.getItem('ysn:prac') || '{}') || {}; } catch (e) { prac = {}; }
+  cards.forEach(function (c) {
+    var r = prac[c.getAttribute('href')];
+    if (r) { var m = c.querySelector('.topic-card__meta'); m.insertAdjacentHTML('afterbegin', '<span class="prac-score">' + r.ok + '/' + r.n + ' right · </span>'); }
+  });
+  document.getElementById('revise').addEventListener('click', function () {
+    var day = 864e5, now = Date.now(), best = null, bestScore = -1, why = '';
+    cards.filter(function (c) { return c.dataset.practice === 'true'; }).forEach(function (c) {
+      var href = c.getAttribute('href'), r = prac[href], score, reason;
+      if (r) {
+        var acc = r.ok / r.n, days = (now - r.t) / day;
+        score = (1 - acc) * 3 + Math.min(days, 14) / 4; reason = acc < 0.7 ? 'you found it hard' : 'it is time to revisit it';
+      } else if (seen[href]) { score = 2; reason = 'you opened it but have not practised'; }
+      else { score = 0.5 + Math.random() * 0.4; reason = 'a new one to try'; }
+      if (score > bestScore) { bestScore = score; best = href; why = reason; }
+    });
+    if (best) { document.getElementById('revise-why').textContent = 'Opening a lesson: ' + why + '…'; location.href = best + '?practice=1'; }
+  });
+})();
+</script>
 {{- end }}

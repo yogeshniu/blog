@@ -1,0 +1,43 @@
+{
+  "name": "Yogesh SN: free engineering lessons",
+  "short_name": "YSN Learn",
+  "description": "Free hydraulics, hydrology and numerical modelling lessons with calculators, practice and games. Works offline.",
+  "start_url": "/learn/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f9fc",
+  "theme_color": "#0b3a75",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/img/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/app-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Free lessons",
+      "url": "/learn/"
+    },
+    {
+      "name": "Games",
+      "url": "/games/"
+    },
+    {
+      "name": "Patro",
+      "url": "/patro/"
+    }
+  ]
+}

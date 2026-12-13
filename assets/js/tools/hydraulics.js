@@ -1,11 +1,8 @@
 /* Hydraulics: short theory, calculator, plots and a result table for each topic. Needs common.js, hydraulib.js, hchart.js. */
 (function () {
   var T = window.T, root = T.root, HX = window.HX, chart = window.HChart, fmt = chart.fmt, g = 9.81;
+  var NL = window.NL, need = NL.need, span = NL.span, lab = NL.lab, chartOf = NL.chartOf;
 
-  function need(ok, message) { if (!ok) throw new Error(message); }
-  function span(a, b, n) { var out = [], i; for (i = 0; i <= n; i++) out.push(a + (b - a) * i / n); return out; }
-  function lab(v) { return Math.abs(v) >= 100 ? String(Math.round(v)) : String(Math.round(v * 100) / 100); }
-  function chartOf(title, xs, series, unit, xName) { return { title: title, x: xs.map(lab), series: series, unit: unit, xLabel: xName }; }
   /* straight-line interpolation of (xs, ys) at the points `at` */
   function resample(xs, ys, at) {
     return at.map(function (x) {
@@ -445,6 +442,7 @@
     'Nash’s cascade of reservoirs': ['Time to peak', 'Lag'],
     'Time-area and Clark routing': ['Peak without', 'Routing coefficient', 'Peak after'],
     'Convex channel routing': ['Outflow peak'],
+    'Baseflow separation (digital filters)': ['Baseflow index'],
     'Flood frequency with your own data': ['Gumbel', 'Normal', 'Log-normal'],
     'Finite differences and order of accuracy': ['Forward', 'Central', 'Second derivative'],
     'Grid convergence: how far can you trust the answer?': ['Observed order', 'Extrapolated', 'GCI, fine']
@@ -496,6 +494,7 @@
       else if (i[4] === 'text') { if (/^[\d\s.,;eE+\-]+$/.test(given)) { v[i[0]] = given; changed = true; } }
       else if (given.trim() !== '' && isFinite(Number(given))) { v[i[0]] = Number(given); changed = true; }
     });
+    if (q.has('practice') && ASK[topic(part)]) { var first = vary(); if (first) { kept[part] = first.values; v = values(); quiz = { label: first.label }; changed = true; } }
     var ask = q.get('ask');
     if (ask) try { if (askable(PARTS[part].solve(v)).some(function (o) { return o[0] === ask; })) quiz = { label: ask }; } catch (e) { /* ignore a bad link */ }
     return changed;
@@ -523,11 +522,21 @@
     $('hx-out').hidden = false;
     solve();
   }
+  /* what the visitor has practised, kept on this device so the lesson list can suggest what to revise */
+  function remember(ok) {
+    if (!urls) return;
+    try {
+      var all = JSON.parse(localStorage.getItem('ysn:prac') || '{}'), k = location.pathname, r = all[k] || { n: 0, ok: 0 };
+      r.n++; if (ok) r.ok++; r.t = Date.now(); all[k] = r;
+      localStorage.setItem('ysn:prac', JSON.stringify(all));
+    } catch (e) { /* private mode: nothing is kept */ }
+  }
   function check() {
     var given = Number($('hx-answer').value), say = $('hx-verdict'), right = NaN;
     if ($('hx-answer').value.trim() === '' || !isFinite(given)) { say.textContent = 'Type a number first.'; return; }
     PARTS[part].solve(values()).out.forEach(function (o) { if (o[0] === quiz.label) right = Number(o[1]); });
     var off = Math.abs(given - right), ok = off <= Math.max(0.03 * Math.abs(right), Math.abs(right) < 1 ? 0.005 : 0);
+    remember(ok);
     say.textContent = ok ? '✅ Correct. The calculator gets ' + Number(right.toPrecision(4)) + '.' : '❌ Not yet. ' + (off <= 0.1 * Math.abs(right) ? 'You are close: check rounding and units.' : 'Check the formula and the units, then try again.');
     if (ok) reveal();
   }

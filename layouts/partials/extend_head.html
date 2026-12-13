@@ -16,7 +16,10 @@
 {{- end }}
 {{- with .Params.manifest }}
 <link rel="manifest" href="{{ . | relURL }}">
+{{- else }}
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
 {{- end }}
+<script>try{var fs=+localStorage.getItem('ysn:fs');if(fs>=.85&&fs<=1.5)document.documentElement.style.setProperty('--fs',fs)}catch(e){}</script>
 {{- if .IsHome }}
 {{- $cv := site.Data.cv }}
 <script type="application/ld+json">

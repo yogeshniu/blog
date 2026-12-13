@@ -26,18 +26,35 @@
 <ul class="stats" aria-label="At a glance">
   <li><strong>{{ len $papers }}</strong> published papers</li>
   <li><strong>{{ len $cv.posters }}</strong> conference posters</li>
-  <li><strong>{{ len $tools }}</strong> free online tools</li>
+  <li><strong>{{ len (where site.RegularPages "Params.lesson" true) }}</strong> free lessons</li>
   <li><strong>M.Sc.</strong> Hydropower Engineering</li>
 </ul>
 
 {{- with where site.RegularPages "Params.lesson" true }}
 <section class="home-section">
   <div class="home-head"><h2>Free lessons for students</h2><a href="{{ "learn/" | relURL }}">All {{ len . }} lessons &rarr;</a></div>
-  <div class="research-grid">
+  <form class="finder" action="{{ "learn/" | relURL }}" method="get" role="search">
+    <input class="finder__input" type="search" name="q" placeholder="Search {{ len . }} lessons, e.g. water hammer" aria-label="Search lessons" autocomplete="off">
+    <button class="btn btn--main" type="submit">Search</button>
+  </form>
+  <p class="finder-continue" id="continue" hidden></p>
+  <div class="research-grid research-grid--4">
     <a class="card" href="{{ "hydraulics/" | relURL }}"><span class="card__tag">{{ len (where . "Params.subject" "hydraulics") }} lessons</span><span class="card__title">Hydraulics: pipes, open channels, water hammer</span></a>
     <a class="card" href="{{ "learn-hydrology/" | relURL }}"><span class="card__tag">{{ len (where . "Params.subject" "hydrology") }} lessons</span><span class="card__title">Hydrology: infiltration, hydrographs, floods</span></a>
     <a class="card" href="{{ "numerical-modelling/" | relURL }}"><span class="card__tag">{{ len (where . "Params.subject" "numerical") }} lessons</span><span class="card__title">Numerical modelling: solvers you can watch</span></a>
+    <a class="card" href="{{ "games/" | relURL }}"><span class="card__tag">15 games</span><span class="card__title">Play: puzzles, arcade and board games</span></a>
+    <a class="card" href="{{ "stories/" | relURL }}"><span class="card__tag">5 stories</span><span class="card__title">Hydropower explained: history, pictures, play</span></a>
   </div>
+  <script>
+  (function () {
+    try {
+      var last = JSON.parse(localStorage.getItem('ysn:last-lesson') || 'null'), box = document.getElementById('continue');
+      if (!last || !last.url || !box) return;
+      var a = document.createElement('a'); a.href = last.url; a.textContent = last.title + ' →';
+      box.append('Continue where you left off: '); box.appendChild(a); box.hidden = false;
+    } catch (e) { /* no saved place */ }
+  })();
+  </script>
 </section>
 {{- end }}
 

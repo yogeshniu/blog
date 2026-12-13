@@ -1,0 +1,36 @@
+{{- define "main" }}
+{{- $css := resources.Get "css/tools.css" | resources.Minify | resources.Fingerprint -}}
+{{- $js := slice (resources.Get "js/tools/common.js") (resources.Get "js/tools/story.js") | resources.Concat "js/story-bundle.js" | resources.Minify | resources.Fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<article class="story">
+  <header class="story-head">
+    <p class="story-eyebrow"><a href="{{ "stories/" | relURL }}">Hydropower stories</a> &middot; {{ .Params.minutes }} minute read</p>
+    <h1>{{ .Title }}</h1>
+    <p class="story-lead">{{ .Description }}</p>
+    {{- with .Params.nepali }}<p class="story-ne" lang="ne">{{ . }}</p>{{ end }}
+  </header>
+  <div class="story-body">
+    {{ .Content }}
+  </div>
+  <aside class="story-more" aria-label="Go deeper">
+    <h2>Go deeper</h2>
+    {{- with .Params.lessons }}
+    <p><b>Try the full calculators:</b></p>
+    <ul>
+      {{- range . }}{{ $step := . }}{{ with where (where site.RegularPages "Params.lesson" true) "RelPermalink" $step }}{{ with index . 0 }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ else }}<li><a href="{{ $step }}">{{ $step }}</a></li>{{ end }}{{ end }}
+    </ul>
+    {{- end }}
+    {{- with .Params.books }}
+    <p><b>Read more in the books:</b></p>
+    <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+    {{- end }}
+  </aside>
+  {{- $all := (where site.RegularPages "Section" "stories").ByWeight }}
+  {{- $i := 0 }}{{ range $k, $p := $all }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $i = $k }}{{ end }}{{ end }}
+  <nav class="story-next" aria-label="More stories">
+    {{- if gt $i 0 }}{{ with index $all (sub $i 1) }}<a href="{{ .RelPermalink }}">&larr; {{ .Title }}</a>{{ end }}{{ else }}<span></span>{{ end }}
+    {{- if lt $i (sub (len $all) 1) }}{{ with index $all (add $i 1) }}<a href="{{ .RelPermalink }}">{{ .Title }} &rarr;</a>{{ end }}{{ end }}
+  </nav>
+</article>
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{- end }}

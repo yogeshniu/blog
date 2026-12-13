@@ -3,20 +3,8 @@
  */
 (function () {
   var g = 9.81;
-  function need(ok, m) { if (!ok) throw new Error(m); }
-  function span(a, b, n) { var out = [], i; for (i = 0; i <= n; i++) out.push(a + (b - a) * i / n); return out; }
-  function lab(v) { return Math.abs(v) >= 100 ? String(Math.round(v)) : String(Math.round(v * 100) / 100); }
+  var NL = window.NL, need = NL.need, span = NL.span, lab = NL.lab, nums = NL.nums, sum = NL.sum, mean = NL.mean, sd = NL.sd, chartOf = NL.chartOf, bisect = NL.bisect;
   function n(v, d) { return !isFinite(v) ? '–' : Number(v.toFixed(d === undefined ? (Math.abs(v) >= 100 ? 1 : Math.abs(v) >= 1 ? 2 : 4) : d)).toLocaleString('en-US', { maximumFractionDigits: 6 }); }
-  function nums(text, min) {
-    var out = String(text).split(/[\s,;]+/).filter(Boolean).map(Number);
-    need(out.every(isFinite) && out.length >= (min || 1), 'Enter at least ' + (min || 1) + ' numbers separated by commas.');
-    return out;
-  }
-  function sum(a) { return a.reduce(function (s, v) { return s + v; }, 0); }
-  function mean(a) { return sum(a) / a.length; }
-  function sd(a) { var m = mean(a); return Math.sqrt(a.reduce(function (s, v) { return s + (v - m) * (v - m); }, 0) / (a.length - 1)); }
-  function chartOf(title, xs, series, unit, xName) { return { title: title, x: xs.map(lab), series: series, unit: unit, xLabel: xName }; }
-  function bisect(f, lo, hi) { var flo = f(lo), i, m, fm; for (i = 0; i < 80; i++) { m = (lo + hi) / 2; fm = f(m); if ((fm < 0) === (flo < 0)) { lo = m; flo = fm; } else hi = m; } return (lo + hi) / 2; }
   function gamma(x) {
     if (x < 0.5) return Math.PI / (Math.sin(Math.PI * x) * gamma(1 - x));
     var c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7], a = c[0], i, t;
@@ -292,8 +280,50 @@
         return { out: [['7Q2', low(2), 'm³/s'], ['7Q10', low(10), 'm³/s'], ['7Q50', low(50), 'm³/s'], ['Smallest observed', sorted[0], 'm³/s']],
           plots: [{ title: 'Low flow against return period', x: ts.map(String), series: [{ name: 'Low flow', values: ts.map(low) }], unit: 'flow (m³/s)', xLabel: 'return period (years)' }],
           table: { head: ['Rank', 'Low flow', 'Return period (years)'], rows: sorted.map(function (q, i) { return [i + 1, q, (Q.length + 1) / (i + 1)]; }) } };
-      } }
+      } },
+    { name: '15. Baseflow separation (digital filters)',
+      theory: 'After a flood the river does not fall straight back: part of the flow is <b>quickflow</b> that ran off the surface, and part is <b>baseflow</b>, water that seeped out of the ground slowly. Engineers split a daily record into the two with a filter. The <b>Lyne–Hollick</b> filter passes over the record three times (forward, back, forward); the <b>Eckhardt</b> filter uses one extra number, the largest baseflow share the catchment can have.',
+      formulas: ['Lyne–Hollick: q_t = α q_(t−1) + (1 + α)/2 (Q_t − Q_(t−1)),  baseflow = Q − q', 'Eckhardt: b_t = [(1 − BFImax) α b_(t−1) + (1 − α) BFImax Q_t] / (1 − α BFImax)', 'Baseflow index BFI = total baseflow / total flow'],
+      inputs: [['Q', 'Daily flow (m³/s)', '12, 12, 11, 11, 10, 10, 9, 40, 95, 120, 90, 60, 42, 31, 25, 21, 18, 16, 14, 13, 12, 11, 11, 10, 10, 9, 9, 8, 8, 8', null, 'text'], ['alpha', 'Filter parameter α (0.9 to 0.98)', 0.925], ['maxbfi', 'Eckhardt BFImax (0.25 to 0.8)', 0.8]],
+      solve: function (v) {
+        var Q = nums(v.Q, 6);
+        need(v.alpha > 0.5 && v.alpha < 1 && v.maxbfi > 0.1 && v.maxbfi < 0.95, 'α between 0.5 and 1, BFImax between 0.1 and 0.95.');
+        need(Q.every(function (q) { return q >= 0; }), 'Flows cannot be negative.');
+        var lh = lyneHollick(Q, v.alpha), ec = eckhardt(Q, v.alpha, v.maxbfi), x = Q.map(function (q, i) { return i + 1; });
+        var total = sum(Q), bl = sum(lh), be = sum(ec);
+        return { out: [['Baseflow index: Lyne–Hollick', bl / total, ''], ['Baseflow index: Eckhardt', be / total, ''], ['Quickflow volume (Lyne–Hollick)', (total - bl) * 86400 / 1e6, 'million m³'], ['Highest flow', Math.max.apply(null, Q), 'm³/s']],
+          note: 'The two methods rarely agree exactly: the filters are tools for comparing catchments, not measurements of groundwater.',
+          plots: [chartOf('Flow split into baseflow and quickflow', x, [{ name: 'Total flow', values: Q, color: 2 }, { name: 'Baseflow (Lyne–Hollick)', values: lh }, { name: 'Baseflow (Eckhardt)', values: ec, color: 3 }], 'flow (m³/s)', 'day')],
+          table: { head: ['Day', 'Flow', 'Baseflow L–H', 'Baseflow Eckhardt'], rows: x.map(function (d, i) { return [d, Q[i], lh[i], ec[i]]; }) } };
+      },
+      steps: function (v) {
+        var Q = nums(v.Q, 6), a = v.alpha, k = 1, i;
+        for (i = 2; i < Q.length; i++) if (Q[i] - Q[i - 1] > Q[k] - Q[k - 1]) k = i;
+        var f = Q[k] - Q[k - 1];
+        return ['The biggest one-day rise is on day ' + (k + 1) + ': the flow jumps from ' + Q[k - 1] + ' to ' + Q[k] + ' m³/s, a rise of ' + n(f) + '.', 'The quickflow answers that jump: about (1 + α)/2 × ' + n(f) + ' = ' + n((1 + a) / 2 * f) + ' m³/s on that first day, then it fades by the factor α = ' + a + ' each day.', 'Subtract the quickflow from the total flow to get the baseflow, then repeat backwards and forwards to smooth it.', 'Add up all the baseflow and divide by all the flow: that is the baseflow index.'];
+      },
+      tips: 'Raise α towards 0.98. Does the baseflow get smoother or noisier? Then raise BFImax and see which filter reacts.' }
   ];
+
+  /* Lyne and Hollick (1979) filter, three passes as in Nathan and McMahon (1990); returns the baseflow series */
+  function lyneHollick(Q, a) {
+    function pass(series, backward) {
+      var s = backward ? series.slice().reverse() : series.slice(), q = [0], i, b = [s[0]];
+      for (i = 1; i < s.length; i++) {
+        q[i] = Math.max(0, a * q[i - 1] + (1 + a) / 2 * (s[i] - s[i - 1]));
+        if (q[i] > s[i]) q[i] = s[i];
+        b[i] = s[i] - q[i];
+      }
+      return backward ? b.reverse() : b;
+    }
+    return pass(pass(pass(Q, false), true), false);
+  }
+  /* Eckhardt (2005) two-parameter recursive filter */
+  function eckhardt(Q, a, maxbfi) {
+    var b = [Q[0] * maxbfi], i;
+    for (i = 1; i < Q.length; i++) b[i] = Math.min(Q[i], ((1 - maxbfi) * a * b[i - 1] + (1 - a) * maxbfi * Q[i]) / (1 - a * maxbfi));
+    return b;
+  }
 
   function tank(v) {
     var rain = nums(v.rain, 3);
@@ -315,7 +345,7 @@
     ['Books', ['Chow, V. T., Maidment, D. R. and Mays, L. W. (1988). Applied Hydrology. McGraw-Hill.', 'Ponce, V. M. (1989). Engineering Hydrology: Principles and Practices. Prentice Hall.', 'Subramanya, K. Engineering Hydrology. McGraw-Hill.', 'Maidment, D. R., editor (1993). Handbook of Hydrology. McGraw-Hill.']],
     ['Original papers and manuals', ['Green, W. H. and Ampt, G. A. (1911). Studies on soil physics. Journal of Agricultural Science, 4, 1–24.', 'Philip, J. R. (1957). The theory of infiltration. Soil Science, 83–85.', 'Thornthwaite, C. W. (1948). An approach toward a rational classification of climate. Geographical Review, 38, 55–94.',
       'Sherman, L. K. (1932). Streamflow from rainfall by the unit-graph method. Engineering News-Record, 108, 501–505.', 'Snyder, F. F. (1938). Synthetic unit-graphs. Transactions of the American Geophysical Union, 19, 447–454.', 'Nash, J. E. (1957). The form of the instantaneous unit hydrograph. IASH Publication 45, 114–121.',
-      'Clark, C. O. (1945). Storage and the unit hydrograph. Transactions of ASCE, 110, 1419–1446.', 'World Meteorological Organization (2008). Manual on Low-flow Estimation and Prediction, WMO-No. 1029.']],
+      'Clark, C. O. (1945). Storage and the unit hydrograph. Transactions of ASCE, 110, 1419–1446.', 'World Meteorological Organization (2008). Manual on Low-flow Estimation and Prediction, WMO-No. 1029.', 'Lyne, V. and Hollick, M. (1979). Stochastic time-variable rainfall-runoff modelling. Hydrology and Water Resources Symposium, Institution of Engineers Australia, 89–93.', 'Nathan, R. J. and McMahon, T. A. (1990). Evaluation of automated techniques for base flow and recession analyses. Water Resources Research, 26, 1465–1473.', 'Eckhardt, K. (2005). How to construct recursive digital filters for baseflow separation. Hydrological Processes, 19, 507–515.']],
     ['Free software to go further', ['<a href="https://www.hec.usace.army.mil/software/hec-hms/" target="_blank" rel="noopener">HEC-HMS</a>: rainfall-runoff modelling.', '<a href="https://swat.tamu.edu/" target="_blank" rel="noopener">SWAT</a>: catchment water balance and water quality.']]
   ] };
 })();

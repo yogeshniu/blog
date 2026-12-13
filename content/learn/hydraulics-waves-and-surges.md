@@ -4,9 +4,10 @@ description = "A small disturbance travels at the celerity c = √(g D) relative
 url = "/learn/hydraulics/waves-and-surges/"
 layout = "tool"
 tool = "hydraulics"
-scripts = ["tools/hydraulib", "tools/hchart", "tools/hydraextra"]
+scripts = ["tools/hydraulib", "tools/numlib", "tools/hchart", "tools/hydraextra"]
 subject = "hydraulics"
 lesson = true
+practice = true
 part = 6
 weight = 7
 hideMeta = true

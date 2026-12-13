@@ -62,7 +62,7 @@
 {{- if .Params.lesson }}
 {{- $info = merge $info (dict "@type" "LearningResource" "learningResourceType" (slice "Lesson" "Interactive calculator" "Worked example") "teaches" .Title "educationalLevel" "University") }}
 {{- else }}
-{{- $info = merge $info (dict "@type" "WebApplication" "applicationCategory" "EducationalApplication" "operatingSystem" "Any web browser" "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD")) }}
+{{- $info = merge $info (dict "@type" "WebApplication" "applicationCategory" (cond (eq .Params.group "Games") "GameApplication" "EducationalApplication") "operatingSystem" "Any web browser" "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD")) }}
 {{- end }}
 <script type="application/ld+json">{{ $info | jsonify (dict "noHTMLEscape" true) | safeJS }}</script>
 {{- else if .IsPage }}

@@ -1,7 +1,8 @@
 /* Keeps lessons readable without internet. Pages come from the network first, so updates always show;
    the saved copy is used only when there is no connection. */
 var STORE = 'ysn-learn';
-var LESSONS = /^\/(learn|hydraulics|learn-hydrology|numerical-modelling)(\/|$)/;
+var LESSONS = /^\/(learn|hydraulics|learn-hydrology|numerical-modelling|games|stories)(\/|$)/;
+var DATA = /^\/data\/(nepal-hydro\.json|geoglows\/)/;   /* small files the stories draw their pictures from */
 var FIXED = /\.[0-9a-f]{32,}\.(js|css)$/;   /* file names that change whenever their content does */
 
 self.addEventListener('install', function () { self.skipWaiting(); });
@@ -17,6 +18,10 @@ self.addEventListener('fetch', function (e) {
         return hit || fetch(req).then(function (res) { if (res.ok) c.put(req, res.clone()); return res; });
       });
     }));
+    return;
+  }
+  if (DATA.test(url.pathname)) {
+    e.respondWith(fetch(req).then(function (res) { if (res.ok) { var copy = res.clone(); caches.open(STORE).then(function (c) { c.put(url.pathname, copy); }); } return res; }).catch(function () { return caches.match(url.pathname); }));
     return;
   }
   if (!page) return;
