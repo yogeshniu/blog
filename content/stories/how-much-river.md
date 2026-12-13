@@ -3,6 +3,7 @@ title = "How much of the river should we use?"
 description = "A river is generous in the monsoon and stingy in winter. Learn the flow duration curve, the picture engineers use to decide how big the turbines should be."
 url = "/stories/how-much-river/"
 layout = "story"
+series = "Hydropower"
 weight = 2
 minutes = 7
 icon = "📈"

@@ -3,6 +3,7 @@ title = "Choosing the heart of the plant"
 description = "Pelton, Francis and Kaplan: three turbines, three kinds of site. See which one fits a given head and flow, and which ones Nepal really uses."
 url = "/stories/choose-a-turbine/"
 layout = "story"
+series = "Hydropower"
 weight = 3
 minutes = 6
 icon = "⚙️"

@@ -3,6 +3,7 @@ title = "The day the valve hit back"
 description = "Close a valve too fast and a long pipe can burst. The story of water hammer, why it is so strong, and how engineers tame it."
 url = "/stories/valve-hit-back/"
 layout = "story"
+series = "Hydropower"
 weight = 4
 minutes = 7
 icon = "🔨"

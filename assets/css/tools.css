@@ -567,3 +567,5 @@ body.dark:has([data-tool="hydrolab"]) { --hc1: #3987e5; --hc2: #d95926; }
 .sw-grid { stroke: var(--border); stroke-width: 1; } .sw-tick { font-size: 10px; fill: var(--secondary); } .sw-axis { font-size: 11px; fill: var(--secondary); } .sw-lab { font-size: 11px; fill: var(--primary); font-weight: 600; }
 .sw-plot [data-part] { cursor: pointer; } .sw-plot [data-part]:hover rect, .sw-plot [data-part]:hover path, .sw-plot [data-part]:focus rect, .sw-plot [data-part]:focus path { filter: brightness(1.25); } .sw-plot [data-part]:focus { outline: none; }
 @media print { .story-widget, .story-next { display: none; } }
+
+.series-h { margin: 28px 0 4px; font-size: 1.25rem; }

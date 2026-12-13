@@ -3,7 +3,7 @@
  * All of it is written for this site; the plant data (data/nepal-hydro.json) comes from the Nepal Energy Wiki (MIT licence).
  */
 (function () {
-  var g = 9.81, NS = 'http://www.w3.org/2000/svg';
+  var g = 9.81, HX = window.HX;
 
   /* ---------- small helpers ---------- */
   function esc(t) { return T.esc(t); }
@@ -51,7 +51,7 @@
     s += '<text transform="translate(14 ' + ((Tp + H - B) / 2) + ') rotate(-90)" text-anchor="middle" class="sw-axis">' + esc(opt.ylab) + '</text>';
     (opt.areas || []).forEach(function (a) { s += '<rect x="' + sx(a.x0) + '" y="' + Tp + '" width="' + Math.max(0, sx(a.x1) - sx(a.x0)) + '" height="' + (H - B - Tp) + '" fill="' + a.fill + '" opacity=".16"/>'; });
     (opt.lines || []).forEach(function (ln) {
-      var d = ln.pts.filter(function (p) { return p[1] >= Y0 * (yl ? 1 : -Infinity) && isFinite(p[1]); }).map(function (p, i) { return (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ' ' + sy(Math.min(Math.max(p[1], yl ? Y0 : -1e9), Y1)).toFixed(1); }).join('');
+      var d = ln.pts.filter(function (p) { return isFinite(p[1]) && (!yl || p[1] >= Y0); }).map(function (p, i) { return (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ' ' + sy(Math.min(Math.max(p[1], yl ? Y0 : -1e9), Y1)).toFixed(1); }).join('');
       s += '<path d="' + d + '" fill="none" stroke="' + ln.color + '" stroke-width="' + (ln.w || 2.2) + '"' + (ln.dash ? ' stroke-dasharray="5 4"' : '') + '/>';
       if (ln.label) { var last = ln.pts[ln.labelAt === undefined ? ln.pts.length - 1 : ln.labelAt]; s += '<text x="' + (sx(last[0]) - 4) + '" y="' + (sy(last[1]) - 6) + '" text-anchor="end" class="sw-lab" fill="' + ln.color + '">' + esc(ln.label) + '</text>'; }
     });
@@ -266,6 +266,124 @@
     box.addEventListener('input', draw); draw();
   }
 
-  var WIDGETS = { scheme: scheme, power: power, fdc: fdc, turbine: turbine, hammer: hammer, money: money };
+
+  /* ---------- 7. slow water and fast water (flow regime) ---------- */
+  function regime(box) {
+    box.innerHTML = '<div class="sw-card"><h3>Is your channel slow or fast?</h3>' + logSlider('rg-q', 'Water flowing (discharge)', 0.5, 400, 20, 'm³/s') + logSlider('rg-s', 'Slope of the bed', 0.0001, 0.05, 0.001, '') +
+      slider('rg-b', 'Width of the channel', 3, 60, 1, 15, 'm') + slider('rg-n', 'Roughness (Manning n: smooth concrete 0.013, grassy earth 0.03, rocky 0.05)', 0.012, 0.06, 0.002, 0.03, '') +
+      '<div class="sw-out" id="rg-out" aria-live="polite"></div><div id="rg-chart"></div><p class="sw-hint">The curve is the energy of the water at each depth. Two depths carry the same flow with the same energy: a deep slow one and a shallow fast one. The dashed lines mark the depth the channel really settles at (normal depth) and the dividing line between slow and fast (critical depth).</p></div>';
+    function draw() {
+      var Q = read(box, 'rg-q'), S = read(box, 'rg-s'), b = read(box, 'rg-b'), n = read(box, 'rg-n'), sec = { shape: 'rect', b: b, z: 0 };
+      show(box, 'rg-q', num(Q)); show(box, 'rg-s', num(S, S < 0.001 ? 5 : 4)); show(box, 'rg-b', b); show(box, 'rg-n', num(n, 3));
+      var yn = HX.normalDepth(sec, Q, n, S), yc = HX.criticalDepth(sec, Q);
+      if (!yn || !yc) { box.querySelector('#rg-out').innerHTML = '<div class="sw-bad">This much water cannot flow in an open channel of this size. Widen the channel.</div>'; box.querySelector('#rg-chart').innerHTML = ''; return; }
+      var A = b * yn, V = Q / A, Fr = V / Math.sqrt(g * yn), c = Math.sqrt(g * yn);
+      var kind = Math.abs(Fr - 1) < 0.05 ? 'About critical: the water is on the edge' : Fr < 1 ? 'Slow (subcritical)' : 'Fast (supercritical)';
+      box.querySelector('#rg-out').innerHTML = '<div class="sw-big">' + kind + '</div><div class="sw-grid3"><div><span>Depth the channel settles at</span><b>' + num(yn, 2) + ' m</b></div><div><span>Dividing depth (critical)</span><b>' + num(yc, 2) + ' m</b></div><div><span>Froude number</span><b>' + num(Fr, 2) + '</b></div><div><span>Water speed</span><b>' + num(V, 2) + ' m/s</b></div></div>' +
+        '<div class="sw-math">A ripple travels at √(g × depth) = ' + num(c, 2) + ' m/s across still water. ' + (Fr < 1 ? 'The current (' + num(V, 2) + ' m/s) is slower, so ripples can swim upstream.' : 'The current (' + num(V, 2) + ' m/s) is faster, so ripples are swept downstream and cannot go back.') + '</div>';
+      var pts = [], y, top = Math.max(yn, yc) * 3, lo = Math.min(yn, yc) * 0.25;
+      for (y = lo; y <= top; y += (top - lo) / 140) pts.push([HX.energy(sec, Q, y), y]);
+      var e0 = pts.reduce(function (m, p) { return Math.min(m, p[0]); }, Infinity), e1 = pts.reduce(function (m, p) { return Math.max(m, p[0]); }, 0);
+      box.querySelector('#rg-chart').innerHTML = plot({ label: 'Energy against depth', xmin: Math.max(0, e0 * 0.9), xmax: e1, ymin: 0, ymax: top, xlab: 'Energy of the water, measured in metres', ylab: 'Depth (m)', lines: [{ pts: pts, color: C.a }],
+        marks: [{ y: yn, color: C.b, label: 'settles at ' + num(yn, 2) + ' m' }, { y: yc, color: C.g, label: 'critical ' + num(yc, 2) + ' m' }] });
+    }
+    box.addEventListener('input', draw); draw();
+  }
+
+  /* ---------- 8. water piling up behind a weir (backwater) ---------- */
+  function backwater(box) {
+    box.innerHTML = '<div class="sw-card"><h3>Build a weir and watch the river back up</h3>' + logSlider('bw-q', 'River flow', 5, 400, 60, 'm³/s') + logSlider('bw-s', 'Slope of the river bed', 0.0002, 0.01, 0.001, '') + slider('bw-h', 'Water depth held at the weir', 1, 12, 0.5, 5, 'm') +
+      '<div class="sw-out" id="bw-out" aria-live="polite"></div><div id="bw-chart"></div><p class="sw-hint">A river 30 m wide with Manning n = 0.03. Heights are drawn along the river looking from the side; the vertical scale is much larger than the horizontal one so the water surface is easy to see.</p></div>';
+    function draw() {
+      var Q = read(box, 'bw-q'), S = read(box, 'bw-s'), y1 = read(box, 'bw-h'), sec = { shape: 'rect', b: 30, z: 0 }, n = 0.03;
+      show(box, 'bw-q', num(Q)); show(box, 'bw-s', num(S, S < 0.001 ? 5 : 4)); show(box, 'bw-h', num(y1, 1));
+      var yn = HX.normalDepth(sec, Q, n, S), yc = HX.criticalDepth(sec, Q);
+      if (!yn || !yc) { box.querySelector('#bw-out').innerHTML = '<div class="sw-bad">This river cannot carry that flow in this size of channel.</div>'; box.querySelector('#bw-chart').innerHTML = ''; return; }
+      if (yn < yc * 1.01) { box.querySelector('#bw-out').innerHTML = '<div class="sw-bad">On this steep a slope the river flows fast and a weir does not push water far upstream. Choose a gentler slope.</div>'; box.querySelector('#bw-chart').innerHTML = ''; return; }
+      if (y1 <= yn * 1.03) { box.querySelector('#bw-out').innerHTML = '<div class="sw-ok">The natural depth is ' + num(yn, 2) + ' m. The weir holds less water than the river already carries, so nothing backs up. Raise the weir.</div>'; box.querySelector('#bw-chart').innerHTML = ''; return; }
+      var steps = HX.directStep(sec, Q, n, S, y1, yn * 1.02, 160), pts = steps.map(function (p) { return { d: -p.x, y: p.y }; }), reach = pts[pts.length - 1].d;
+      var bed = [], surf = [], nat = [];
+      pts.forEach(function (p) { var z = S * p.d; bed.push([p.d / 1000, z]); surf.push([p.d / 1000, z + p.y]); nat.push([p.d / 1000, z + yn]); });
+      box.querySelector('#bw-out').innerHTML = '<div class="sw-big">' + num(reach / 1000, 1) + ' km</div><div>is how far upstream the weir changes the river.</div><div class="sw-grid3"><div><span>Natural depth</span><b>' + num(yn, 2) + ' m</b></div><div><span>Depth at the weir</span><b>' + num(y1, 1) + ' m</b></div><div><span>Extra water at the weir</span><b>+' + num(y1 - yn, 1) + ' m</b></div></div>';
+      var zmax = surf.reduce(function (m, p) { return Math.max(m, p[1]); }, 0);
+      box.querySelector('#bw-chart').innerHTML = plot({ label: 'Water surface upstream of a weir', xmin: 0, xmax: reach / 1000, ymin: 0, ymax: zmax * 1.05, xlab: 'Distance upstream of the weir (km)', ylab: 'Height above the bed at the weir (m)',
+        lines: [{ pts: bed, color: C.mute, w: 2.5, label: 'river bed', labelAt: 130 }, { pts: nat, color: C.g, dash: true, label: 'natural water level', labelAt: 95 }, { pts: surf, color: C.a, w: 3, label: 'with the weir', labelAt: 40 }] });
+    }
+    box.addEventListener('input', draw); draw();
+  }
+
+  /* ---------- 9. the jump ---------- */
+  function jump(box) {
+    box.innerHTML = '<div class="sw-card"><h3>Make a hydraulic jump</h3>' + logSlider('jp-q', 'Water per metre of width', 0.3, 30, 6, 'm³/s per m') + slider('jp-y', 'Depth of the fast shallow water', 0.1, 2, 0.05, 0.4, 'm') +
+      '<div class="sw-out" id="jp-out" aria-live="polite"></div><div id="jp-pic"></div><div id="jp-chart"></div><p class="sw-hint">Left: a side view of the water surface. Right: for the same flow, the push of the water (its “specific force”) is equal before and after the jump. That equality decides how high the jump rises.</p></div>';
+    function draw() {
+      var q = read(box, 'jp-q'), y1 = read(box, 'jp-y'); show(box, 'jp-q', num(q)); show(box, 'jp-y', num(y1, 2));
+      var Fr = q / y1 / Math.sqrt(g * y1);
+      if (Fr <= 1.05) { box.querySelector('#jp-out').innerHTML = '<div class="sw-bad">Froude number ' + num(Fr, 2) + ': this water is not faster than a ripple, so it cannot jump. Make the water shallower or add more flow.</div>'; box.querySelector('#jp-pic').innerHTML = ''; box.querySelector('#jp-chart').innerHTML = ''; return; }
+      var y2 = y1 / 2 * (Math.sqrt(1 + 8 * Fr * Fr) - 1), loss = Math.pow(y2 - y1, 3) / (4 * y1 * y2), e1 = y1 + q * q / (2 * g * y1 * y1);
+      box.querySelector('#jp-out').innerHTML = '<div class="sw-big">' + num(y1, 2) + ' m → ' + num(y2, 2) + ' m</div><div class="sw-grid3"><div><span>Froude number before</span><b>' + num(Fr, 2) + '</b></div><div><span>Energy burnt in the jump</span><b>' + num(loss, 2) + ' m (' + num(loss / e1 * 100, 0) + ' %)</b></div><div><span>Length of the roller</span><b>about ' + num(6 * y2, 0) + ' m</b></div></div>' +
+        '<div class="sw-math">y₂ = y₁ / 2 × (√(1 + 8 Fr²) − 1) = ' + num(y1, 2) + ' / 2 × (√(1 + 8 × ' + num(Fr, 2) + '²) − 1)</div>';
+      var W = 560, H = 170, sc = Math.min(110 / y2, 110 / 1), base = 140, xj = 250, svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="sw-plot" role="img" aria-label="Side view of a hydraulic jump">';
+      svg += '<rect x="0" y="' + base + '" width="' + W + '" height="10" fill="var(--secondary)" opacity=".5"/>';
+      svg += '<path d="M0 ' + (base - y1 * sc) + ' L' + xj + ' ' + (base - y1 * sc) + ' Q' + (xj + 22) + ' ' + (base - y2 * sc * 1.18) + ' ' + (xj + 52) + ' ' + (base - y2 * sc) + ' L' + W + ' ' + (base - y2 * sc) + ' L' + W + ' ' + base + ' L0 ' + base + 'Z" fill="var(--accent)" opacity=".35" stroke="var(--accent)" stroke-width="2"/>';
+      for (var i = 0; i < 9; i++) svg += '<circle cx="' + (xj + 8 + i * 6 + (i % 3) * 4) + '" cy="' + (base - y2 * sc * (0.5 + 0.35 * ((i * 37) % 10) / 10)) + '" r="' + (2.5 + i % 3) + '" fill="#fff" opacity=".7"/>';
+      svg += '<text x="20" y="' + (base - y1 * sc - 10) + '" class="sw-lab">fast and shallow</text><text x="' + (W - 160) + '" y="' + (base - y2 * sc - 10) + '" class="sw-lab">slow and deep</text><text x="' + (xj - 24) + '" y="18" class="sw-lab">the jump</text>';
+      box.querySelector('#jp-pic').innerHTML = svg + '</svg>';
+      var pts = [], y, M = function (d) { return q * q / (g * d) + d * d / 2; };
+      for (y = Math.max(0.05, y1 * 0.4); y <= y2 * 1.5; y += (y2 * 1.5) / 160) pts.push([M(y), y]);
+      var m0 = pts.reduce(function (m, p) { return Math.min(m, p[0]); }, Infinity), m1 = pts.reduce(function (m, p) { return Math.max(m, p[0]); }, 0);
+      box.querySelector('#jp-chart').innerHTML = plot({ label: 'Specific force against depth', xmin: m0 * 0.95, xmax: m1, ymin: 0, ymax: y2 * 1.5, xlab: 'Push of the water per metre of width (specific force)', ylab: 'Depth (m)', lines: [{ pts: pts, color: C.a }], marks: [{ y: y1, color: C.b, label: 'before ' + num(y1, 2) + ' m' }, { y: y2, color: C.g, label: 'after ' + num(y2, 2) + ' m' }, { x: M(y1), color: C.mute, label: 'same push' }] });
+    }
+    box.addEventListener('input', draw); draw();
+  }
+
+  /* ---------- 10. when a dam lets go ---------- */
+  function dambreak(box) {
+    box.innerHTML = '<div class="sw-card"><h3>The first minutes after a dam fails</h3>' + slider('db-h', 'Water depth behind the dam', 5, 100, 1, 30, 'm') + slider('db-t', 'Time since the dam failed', 5, 600, 5, 120, 's') +
+      '<label class="sw-field"><span>The river below the dam is</span><select class="tinput" id="db-d"><option value="0">Dry (the worst case)</option><option value="0.1">A trickle (10 % of the lake depth)</option><option value="0.25">A calm river (25 % of the lake depth)</option></select></label>' +
+      slider('db-x', 'A village is this far downstream', 1, 60, 1, 10, 'km') +
+      '<div class="sw-out" id="db-out" aria-live="polite"></div><div id="db-chart"></div><p class="sw-hint">An ideal textbook case: a straight, level channel, a dam that disappears at once, and no friction. Real valleys slow the wave down and spread it, so treat the times as the fastest possible, not as a forecast.</p></div>';
+    function draw() {
+      var h0 = read(box, 'db-h'), t = read(box, 'db-t'), hd = +box.querySelector('#db-d').value * h0, x = read(box, 'db-x');
+      show(box, 'db-h', h0); show(box, 'db-t', t); show(box, 'db-x', x);
+      var c0 = Math.sqrt(g * h0), pts = [], k, xs = -c0 * t * 1.1, xe = c0 * t * 2.2;
+      for (k = 0; k <= 220; k++) { var xx = xs + (xe - xs) * k / 220; pts.push([xx / 1000, HX.damExact(h0, hd, t, xx)]); }
+      /* front speed: dry bed 2 c0; wet bed from the same solution, found by scanning for where the depth falls back to hd */
+      var front = hd <= 0 ? 2 * c0 : (function () { var S = 0, xx; for (xx = 0; xx < c0 * 2.5; xx += c0 / 400) if (HX.damExact(h0, hd, 1, xx) > hd * 1.001) S = xx; return S; })();
+      var arrive = x * 1000 / front, atDam = HX.damExact(h0, hd, t, 0);
+      box.querySelector('#db-out').innerHTML = '<div class="sw-big">' + (arrive < 90 ? num(arrive, 0) + ' seconds' : num(arrive / 60, 1) + ' minutes') + '</div><div>for the flood front to reach a village ' + x + ' km below the dam (front speed ' + num(front, 1) + ' m/s, or ' + num(front * 3.6, 0) + ' km/h).</div>' +
+        '<div class="sw-grid3"><div><span>Depth at the dam site now</span><b>' + num(atDam, 1) + ' m</b></div><div><span>Lake depth before failure</span><b>' + num(h0, 0) + ' m</b></div><div><span>Wave speed in the lake</span><b>' + num(c0, 1) + ' m/s</b></div></div>';
+      box.querySelector('#db-chart').innerHTML = plot({ label: 'Water depth along the valley', xmin: xs / 1000, xmax: xe / 1000, ymin: 0, ymax: h0 * 1.05, xlab: 'Distance from the dam (km); the lake is on the left, the river on the right', ylab: 'Water depth (m)', lines: [{ pts: pts, color: C.a, w: 3 }], marks: [{ x: 0, color: C.mute, label: 'dam' }] });
+    }
+    box.addEventListener('input', draw); box.addEventListener('change', draw); draw();
+  }
+
+  /* ---------- 11. the thin layer that rules (boundary layer) ---------- */
+  function boundary(box) {
+    box.innerHTML = '<div class="sw-card"><h3>Flow along a flat wall</h3>' + logSlider('bl-u', 'Speed of the flow far from the wall', 0.05, 40, 1, 'm/s') + slider('bl-l', 'Length of the wall', 0.1, 10, 0.1, 2, 'm') +
+      '<label class="sw-field"><span>The fluid is</span><select class="tinput" id="bl-f"><option value="1e-6">Water</option><option value="1.5e-5">Air</option></select></label>' +
+      '<div class="sw-out" id="bl-out" aria-live="polite"></div><div id="bl-chart"></div><p class="sw-hint">Layer thickness δ is where the flow reaches 99 % of its free speed. The layer starts smooth (laminar). At a certain distance it turns churning (turbulent) and thickens abruptly, as the solid line shows; the dashed line is what a smooth layer would have done. The thickness is far smaller than the length, so the picture is stretched upwards.</p></div>';
+    function draw() {
+      var U = read(box, 'bl-u'), L = read(box, 'bl-l'), nu = +box.querySelector('#bl-f').value, rho = nu < 1e-5 ? 1000 : 1.2;
+      show(box, 'bl-u', num(U)); show(box, 'bl-l', num(L, 1));
+      var xt = 5e5 * nu / U, ReL = U * L / nu, pts = [], k;
+      function delta(x) {
+        var Re = U * x / nu;
+        if (x <= xt) return 5 * x / Math.sqrt(Re);
+        return 0.37 * x / Math.pow(Re, 0.2);                   /* once turbulent: the usual estimate for a turbulent layer, the same as the lesson uses */
+      }
+      for (k = 1; k <= 160; k++) { var x = L * k / 160; pts.push([x, delta(x) * 1000]); }
+      var lam = []; for (k = 1; k <= 160; k++) { var x2 = L * k / 160; lam.push([x2, 5 * x2 / Math.sqrt(U * x2 / nu) * 1000]); }
+      var dEnd = delta(L), cf = ReL < 5e5 ? 1.328 / Math.sqrt(ReL) : Math.max(0.074 / Math.pow(ReL, 0.2) - 1742 / ReL, 0.0005), tau = 0.5 * rho * U * U * cf;
+      box.querySelector('#bl-out').innerHTML = '<div class="sw-big">' + (dEnd >= 0.01 ? num(dEnd * 1000, 0) + ' mm' : num(dEnd * 1000, 2) + ' mm') + '</div><div>is the thickness of the layer at the end of the wall (' + num(L, 1) + ' m long).</div><div class="sw-grid3"><div><span>Reynolds number at the end</span><b>' + num(ReL, 0) + '</b></div><div><span>Turns turbulent after</span><b>' + (xt < L ? num(xt, 2) + ' m' : 'not within this wall') + '</b></div><div><span>Average rubbing force</span><b>' + num(tau, 2) + ' N per m²</b></div></div>' +
+        '<div class="sw-math">Reynolds number = speed × distance ÷ viscosity. Below about 500,000 the layer stays smooth.</div>';
+      var lines = [{ pts: pts, color: C.a, w: 3, label: 'layer thickness' }];
+      if (xt < L) lines.push({ pts: lam, color: C.mute, dash: true, w: 1.5, label: 'if it stayed smooth' });
+      box.querySelector('#bl-chart').innerHTML = plot({ label: 'Boundary layer thickness along the wall', xmin: 0, xmax: L, ymin: 0, ymax: Math.max(dEnd * 1000, 0.01) * 1.1, xlab: 'Distance along the wall (m)', ylab: 'Layer thickness δ (mm)', lines: lines, marks: xt < L ? [{ x: xt, color: C.b, label: 'turns turbulent' }] : [] });
+    }
+    box.addEventListener('input', draw); box.addEventListener('change', draw); draw();
+  }
+
+  var WIDGETS = { scheme: scheme, power: power, fdc: fdc, turbine: turbine, hammer: hammer, money: money, regime: regime, backwater: backwater, jump: jump, dambreak: dambreak, boundary: boundary };
   T.$$('.story-widget').forEach(function (box) { var f = WIDGETS[box.getAttribute('data-widget')]; if (f) f(box); });
 })();

@@ -2,11 +2,14 @@
 {{- $css := resources.Get "css/tools.css" | resources.Minify | resources.Fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 <header class="page-header">
-  <h1>Hydropower stories</h1>
+  <h1>Stories</h1>
   <div class="post-description">{{ .Description }}</div>
 </header>
+{{- range slice "Hydropower" "Rivers, channels and floods" }}
+{{- $series := . }}
+<h2 class="series-h">{{ $series }}</h2>
 <div class="topic-grid">
-  {{- range .RegularPages.ByWeight }}
+  {{- range (where $.RegularPages "Params.series" $series).ByWeight }}
   <a class="topic-card" href="{{ .RelPermalink }}">
     <span class="tool-card__icon" aria-hidden="true">{{ .Params.icon }}</span>
     <span class="topic-card__title">{{ .Title }}</span>
@@ -15,6 +18,7 @@
   </a>
   {{- end }}
 </div>
-<p class="finder-help">Every story is written from scratch in plain words. The numbers on real Nepal plants come from the open <a href="https://github.com/abinashkarki/NepalHydroAndEnergy" rel="noopener">Nepal Energy Wiki</a> dataset (MIT licence), checked against basic physics. For deeper study, the NTNU “Hydropower Development” series is the classic reference.</p>
+{{- end }}
+<p class="finder-help">Every story is written from scratch in plain words. The numbers on real Nepal plants come from the open <a href="https://github.com/abinashkarki/NepalHydroAndEnergy" rel="noopener">Nepal Energy Wiki</a> dataset (MIT licence), checked against basic physics. The pictures use the same solvers as the lessons, so the numbers agree.</p>
 <p class="tool-back"><a href="{{ "learn/" | relURL }}">&larr; All lessons</a></p>
 {{- end }}
