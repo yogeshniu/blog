@@ -1,10 +1,10 @@
 {{- define "main" }}
 {{- $css := resources.Get "css/tools.css" | resources.Minify | resources.Fingerprint -}}
-{{- $js := slice (resources.Get "js/tools/common.js") (resources.Get "js/tools/hydraulib.js") (resources.Get "js/tools/story.js") | resources.Concat "js/story-bundle.js" | resources.Minify | resources.Fingerprint -}}
+{{- $js := slice (resources.Get "js/tools/common.js") (resources.Get "js/tools/hydraulib.js") (resources.Get "js/tools/numlib.js") (resources.Get "js/tools/hchart.js") (resources.Get "js/tools/designlearn.js") (resources.Get "js/tools/story.js") | resources.Concat "js/story-bundle.js" | resources.Minify | resources.Fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 <article class="story">
   <header class="story-head">
-    <p class="story-eyebrow"><a href="{{ "stories/" | relURL }}">{{ .Params.series | default "Hydropower" }} stories</a> &middot; {{ .Params.minutes }} minute read</p>
+    <p class="story-eyebrow"><a href="{{ "stories/" | relURL }}">Stories</a> &middot; {{ .Params.series | default "Hydropower" }}{{ with .Params.volume }} &middot; NTNU volume {{ . }}{{ end }} &middot; {{ .Params.minutes }} minute read</p>
     <h1>{{ .Title }}</h1>
     <p class="story-lead">{{ .Description }}</p>
     {{- with .Params.nepali }}<p class="story-ne" lang="ne">{{ . }}</p>{{ end }}

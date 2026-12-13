@@ -3,8 +3,9 @@ title = "A drop of water, a light in a village"
 description = "How falling water becomes electricity: the two things that matter, one simple formula, and the real plants of Nepal on a chart."
 url = "/stories/drop-of-water/"
 layout = "story"
-series = "Hydropower"
-weight = 1
+series = "Hydropower from river to grid"
+volume = 5
+weight = 50
 minutes = 6
 icon = "💧"
 nepali = "पानीको उचाइ र बहावले बिजुली बनाउँछ: शक्ति = ९.८१ × बहाव × उचाइ × दक्षता।"

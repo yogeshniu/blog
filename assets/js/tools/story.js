@@ -384,6 +384,49 @@
     box.addEventListener('input', draw); box.addEventListener('change', draw); draw();
   }
 
-  var WIDGETS = { scheme: scheme, power: power, fdc: fdc, turbine: turbine, hammer: hammer, money: money, regime: regime, backwater: backwater, jump: jump, dambreak: dambreak, boundary: boundary };
+
+  /* ---------- a design calculator from the lessons, placed inside a story ---------- */
+  function calc(box) {
+    var part = window.DESIGN && window.DESIGN[box.getAttribute('data-key')];
+    if (!part) return;
+    var v = {}, html = '';
+    part.inputs.forEach(function (i) {
+      v[i[0]] = i[2];
+      if (i[3]) html += '<label class="sw-field"><span>' + esc(i[1]) + '</span><select class="tinput" data-k="' + i[0] + '">' + i[3].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === i[2] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>';
+      else if (i[4] === 'text') html += '<label class="sw-field sw-wide"><span>' + esc(i[1]) + '</span><input class="tinput" type="text" data-k="' + i[0] + '" value="' + esc(i[2]) + '"></label>';
+      else html += '<label class="sw-field"><span>' + esc(i[1]) + '</span><input class="tinput" type="number" step="any" data-k="' + i[0] + '" value="' + i[2] + '"></label>';
+    });
+    box.innerHTML = '<div class="sw-card"><h3>' + esc(part.name.replace(/^\d+\.\s*/, '')) + ': try your own numbers</h3><div class="sw-inputs">' + html + '</div><div class="sw-out" id="out"></div><div class="sw-charts"></div>' +
+      (box.getAttribute('data-lesson') ? '<p class="sw-hint"><a href="' + esc(box.getAttribute('data-lesson')) + '">Open the full design lesson, with formulas, steps and practice questions →</a></p>' : '') + '</div>';
+    function draw() {
+      var out = box.querySelector('.sw-out'), charts = box.querySelector('.sw-charts'), r;
+      try { r = part.solve(v); } catch (e) { out.innerHTML = '<div class="sw-bad">' + esc(e.message || 'Check the numbers.') + '</div>'; charts.innerHTML = ''; return; }
+      out.innerHTML = '<div class="sw-grid3">' + r.out.map(function (o) { return '<div><span>' + esc(o[0]) + '</span><b>' + esc(typeof o[1] === 'string' ? o[1] : num(o[1]) + (o[2] ? ' ' + o[2] : '')) + '</b></div>'; }).join('') + '</div>' + (r.note ? '<div class="' + (/^✅/.test(r.note) ? 'sw-ok' : /^⚠/.test(r.note) ? 'sw-bad' : 'sw-hint') + '">' + esc(r.note) + '</div>' : '');
+      charts.innerHTML = ''; (r.plots || []).slice(0, 2).forEach(function (p) { var d = document.createElement('div'); d.className = 'sw-plotbox'; charts.appendChild(d); window.HChart(d, p); });
+    }
+    box.addEventListener('input', function (e) {
+      var k = e.target.getAttribute('data-k'); if (!k) return;
+      if (e.target.tagName === 'SELECT' || e.target.type === 'text') v[k] = e.target.value; else { var x = parseFloat(String(e.target.value).replace(',', '.')); if (!isFinite(x)) return; v[k] = x; }
+      draw();
+    });
+    draw();
+  }
+
+  /* ---------- the stages of a hydropower project ---------- */
+  var STAGES = [['Reconnaissance', 'Maps, satellite pictures and a walk along the river: is there a promising site at all?'], ['Pre-feasibility', 'First flow data, a rough layout and a first cost guess. Many sites stop here.'], ['Feasibility', 'Field surveys, drilling, flow measurement, environmental study and a careful cost and income estimate.'],
+                ['Detailed design and tendering', 'Final drawings, contracts and the money in place. The design is fixed.'], ['Construction', 'Roads, tunnels, dam and powerhouse. By far the most expensive stage.'], ['Commissioning', 'Testing, filling the tunnel with water, the first electricity to the grid.']];
+  function stages(box) {
+    var spent = [0.5, 2, 6, 12, 90, 100], influence = [100, 90, 70, 40, 10, 0];
+    box.innerHTML = '<div class="sw-card"><h3>The stages of a hydropower project</h3><p class="sw-hint">Pick a stage. The chart is an illustration of a common pattern: money is spent late, but most of the cost is decided early.</p><div class="sw-presets" id="st-pre"></div><div class="sw-note" id="st-text" aria-live="polite"></div><div id="st-chart"></div></div>';
+    function pick(i) {
+      box.querySelector('#st-text').innerHTML = '<b>' + (i + 1) + '. ' + STAGES[i][0] + '.</b> ' + STAGES[i][1];
+      box.querySelector('#st-chart').innerHTML = plot({ label: 'Money spent and the power to change the cost', xmin: 1, xmax: 6, ymin: 0, ymax: 100, xlab: 'Stage (1 = reconnaissance, 6 = commissioning)', ylab: 'Per cent',
+        lines: [{ pts: spent.map(function (y, k) { return [k + 1, y]; }), color: C.b, label: 'money spent' }, { pts: influence.map(function (y, k) { return [k + 1, y]; }), color: C.a, label: 'power to change the cost' }], marks: [{ x: i + 1, color: C.mute, label: STAGES[i][0] }] });
+    }
+    STAGES.forEach(function (s, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'tbtn tbtn--small'; b.textContent = (i + 1) + '. ' + s[0]; b.addEventListener('click', function () { pick(i); }); box.querySelector('#st-pre').appendChild(b); });
+    pick(0);
+  }
+
+  var WIDGETS = { calc: calc, stages: stages, scheme: scheme, power: power, fdc: fdc, turbine: turbine, hammer: hammer, money: money, regime: regime, backwater: backwater, jump: jump, dambreak: dambreak, boundary: boundary };
   T.$$('.story-widget').forEach(function (box) { var f = WIDGETS[box.getAttribute('data-widget')]; if (f) f(box); });
 })();

@@ -1,7 +1,7 @@
 {{- define "main" }}
 {{- $css := resources.Get "css/tools.css" | resources.Minify | resources.Fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
-{{- $names := dict "hydraulics" "Hydraulics" "hydrology" "Hydrology" "numerical" "Numerical modelling" }}
+{{- $names := dict "hydraulics" "Hydraulics" "hydrology" "Hydrology" "numerical" "Numerical modelling" "design" "Hydropower design" }}
 <header class="page-header">
   <h1>{{ .Title }}</h1>
   <div class="post-description">{{ .Description }}</div>
@@ -11,7 +11,7 @@
   <div class="lesson-tools"><button type="button" class="tbtn tbtn--primary" onclick="window.print()">Print or save as PDF</button><a class="tbtn" href="{{ "learn/" | relURL }}">← All lessons</a><span id="fcount" class="thint" aria-live="polite"></span></div>
 </div>
 <div class="formula-sheet" id="fs">
-{{- range slice "hydraulics" "hydrology" "numerical" }}
+{{- range slice "hydraulics" "hydrology" "numerical" "design" }}
 {{- $key := . }}
 <h2 class="fs-subject">{{ index $names $key }}</h2>
 {{- range (where $.Site.RegularPages "Params.subject" $key).ByWeight }}

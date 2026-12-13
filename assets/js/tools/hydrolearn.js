@@ -3,15 +3,8 @@
  */
 (function () {
   var g = 9.81;
-  var NL = window.NL, need = NL.need, span = NL.span, lab = NL.lab, nums = NL.nums, sum = NL.sum, mean = NL.mean, sd = NL.sd, chartOf = NL.chartOf, bisect = NL.bisect;
+  var NL = window.NL, gamma = NL.gamma, need = NL.need, span = NL.span, lab = NL.lab, nums = NL.nums, sum = NL.sum, mean = NL.mean, sd = NL.sd, chartOf = NL.chartOf, bisect = NL.bisect;
   function n(v, d) { return !isFinite(v) ? '–' : Number(v.toFixed(d === undefined ? (Math.abs(v) >= 100 ? 1 : Math.abs(v) >= 1 ? 2 : 4) : d)).toLocaleString('en-US', { maximumFractionDigits: 6 }); }
-  function gamma(x) {
-    if (x < 0.5) return Math.PI / (Math.sin(Math.PI * x) * gamma(1 - x));
-    var c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7], a = c[0], i, t;
-    x -= 1; t = x + 7.5;
-    for (i = 1; i < 9; i++) a += c[i] / (x + i);
-    return Math.sqrt(2 * Math.PI) * Math.pow(t, x + 0.5) * Math.exp(-t) * a;
-  }
   /* standard normal value exceeded once in T */
   function normalK(T) {
     if (T === 2) return 0;

@@ -43,3 +43,15 @@
     - /learn/numerical/unsteady-diffusion-explicit-implicit-crank-nicolson/
     - /learn/numerical/transport-schemes-upwind-lax-lax-wendroff-leap-frog/
     - /learn/numerical/grid-convergence-how-far-can-you-trust-the-answer/
+- title: Designing a hydropower scheme
+  blurb: "From water to the grid: tunnel, penstock, dams, concrete, machines and lines."
+  steps:
+    - /learn/design/economic-tunnel-diameter/
+    - /learn/design/rock-cover-for-a-pressure-tunnel/
+    - /learn/design/penstock-wall-thickness/
+    - /learn/design/gravity-dam-stability/
+    - /learn/design/rockfill-dam-section-and-volume/
+    - /learn/design/heat-in-mass-concrete/
+    - /learn/design/turbine-setting-and-cavitation/
+    - /learn/design/generator-speed-and-size/
+    - /learn/design/transmission-line-loss-and-voltage/

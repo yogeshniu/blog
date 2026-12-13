@@ -569,3 +569,5 @@ body.dark:has([data-tool="hydrolab"]) { --hc1: #3987e5; --hc2: #d95926; }
 @media print { .story-widget, .story-next { display: none; } }
 
 .series-h { margin: 28px 0 4px; font-size: 1.25rem; }
+
+.sw-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 4px 14px; } .sw-wide { grid-column: 1 / -1; } .sw-plotbox { margin: 10px 0; }
