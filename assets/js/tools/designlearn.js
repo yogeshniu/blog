@@ -462,7 +462,138 @@
         var Q = v.Qd - v.Qo, Hn = v.H * (1 - v.loss / 100), P = 9.81 * v.eta * Q * Hn;
         return ['Design flow = ' + v.Qd + ' − ' + v.Qo + ' = ' + n(Q) + ' m³/s.', 'Net head = ' + v.H + ' × (1 − ' + v.loss + ' %) = ' + n(Hn) + ' m.', 'P = 9.81 × ' + v.eta + ' × ' + n(Q) + ' × ' + n(Hn) + ' = ' + n(P) + ' kW, enough for ' + Math.floor(P * 1000 / v.w) + ' households at ' + v.w + ' W.'];
       },
-      tips: 'What happens if households want 300 W each instead of 100 W?' }
+      tips: 'What happens if households want 300 W each instead of 100 W?' },
+    { key: 'graveltrap', name: '27. Gravel trap',
+      theory: 'A river in the monsoon rolls gravel and coarse sand along its bed. If it enters the canal it fills it up and grinds everything downstream. A <b>gravel trap</b> is a short deeper chamber just after the intake where the water slows enough for stones to drop, and from where they can be flushed back to the river.</p><p>The Nepal micro-hydro guideline asks for a length of at least three canal widths or 2 m, and a speed of about 0.6 m/s.',
+      formulas: ['Width B = Q / (v h)', 'Length L ≥ larger of 3 × canal width and 2 m', 'A grain is caught if its fall time h / w is shorter than the travel time L / v'],
+      inputs: [['Q', 'Flow (m³/s)', 0.45], ['h', 'Water depth in the trap (m)', 0.6], ['v', 'Flow speed (m/s)', 0.6], ['bc', 'Width of the headrace canal (m)', 0.8], ['d', 'Smallest stone to catch (mm)', 3]],
+      solve: function (v) {
+        need(v.Q > 0 && v.h > 0.1 && v.v > 0.1 && v.bc > 0.1 && v.d >= 1, 'Check the inputs; this method is for grains of 1 mm and larger.');
+        var B = v.Q / (v.v * v.h), L = Math.max(3 * v.bc, 2), w = HX.fallVelocity(v.d / 1000, 2.65), tf = v.h / w, tt = L / v.v, ds = span(1, 10, 9);
+        return { out: [['Trap width', B, 'm'], ['Trap length', L, 'm'], ['Time a grain takes to fall', tf, 's'], ['Time the water stays', tt, 's']],
+          note: ok(tf <= tt, '✅ Stones of this size have time to settle.', '⚠ The water leaves before the grain reaches the floor: lengthen the trap or slow the flow.'),
+          plots: [chartOf('Fall time against grain size', ds, [{ name: 'Time to fall', values: ds.map(function (d) { return v.h / HX.fallVelocity(d / 1000, 2.65); }) }, { name: 'Time available', values: ds.map(function () { return tt; }), color: 2 }], 'seconds', 'grain size (mm)')] };
+      },
+      steps: function (v) {
+        var B = v.Q / (v.v * v.h), L = Math.max(3 * v.bc, 2), w = HX.fallVelocity(v.d / 1000, 2.65);
+        return ['B = ' + v.Q + ' / (' + v.v + ' × ' + v.h + ') = ' + n(B) + ' m.', 'L = larger of 3 × ' + v.bc + ' and 2 = ' + n(L) + ' m.', 'A ' + v.d + ' mm grain falls at ' + n(w) + ' m/s, so it needs ' + n(v.h / w) + ' s; the water stays ' + n(L / v.v) + ' s.'];
+      },
+      tips: 'What is the smallest grain this trap can still catch? Try 1 mm.' },
+    { key: 'spill', name: '28. Canal spillway',
+      theory: 'In a flood the intake lets in more water than the canal can carry. A <b>spillway</b> is a lowered length of the canal wall that lets the extra flow back to the river safely. Without it the canal overtops, and the water cuts the hillside below, often the start of a landslide.</p><p>Spillways are placed just after the intake, and again at the forebay, where the whole design flow must be able to escape if the turbine stops.',
+      formulas: ['Q = C_w L h^(3/2)', 'so L = Q / (C_w h^(3/2))', 'h = height of water over the spillway lip'],
+      inputs: [['Qf', 'Flow entering in a flood (m³/s)', 1.9], ['Qd', 'Design flow that continues down the canal (m³/s)', 0.45], ['Cw', 'Spillway coefficient C_w', 1.6], ['h', 'Head over the spillway lip (m)', 0.2]],
+      solve: function (v) {
+        need(v.Qf > v.Qd && v.Qd >= 0 && v.Cw > 1 && v.h > 0.01, 'The flood flow must exceed the flow that continues.');
+        var Qs = v.Qf - v.Qd, L = Qs / (v.Cw * Math.pow(v.h, 1.5)), hs = span(0.1, 0.4, 6);
+        return { out: [['Flow to spill', Qs, 'm³/s'], ['Spillway length', L, 'm'], ['Length if the turbine stops too', v.Qf / (v.Cw * Math.pow(v.h, 1.5)), 'm']],
+          plots: [chartOf('A higher head needs a shorter lip, but higher walls', hs, [{ name: 'Spillway length', values: hs.map(function (h) { return Qs / (v.Cw * Math.pow(h, 1.5)); }) }], 'length (m)', 'head over the lip (m)')] };
+      },
+      steps: function (v) {
+        var Qs = v.Qf - v.Qd;
+        return ['Extra flow = ' + v.Qf + ' − ' + v.Qd + ' = ' + n(Qs) + ' m³/s.', 'L = ' + n(Qs) + ' / (' + v.Cw + ' × ' + v.h + '^1.5) = ' + n(Qs / (v.Cw * Math.pow(v.h, 1.5))) + ' m.'];
+      },
+      tips: 'Halve the head over the lip. How much longer must the spillway be?' },
+    { key: 'pipedia', name: '29. Penstock diameter for small hydro',
+      theory: 'A thin penstock is cheap but steals head through friction; a fat one costs more. For small and micro hydro, designers usually aim for a friction loss of <b>5 to 10 per cent of the gross head</b>. If the loss is above 10 %, choose a larger pipe; below 5 %, a smaller one may save money.</p><p>Head lost is power lost for the whole life of the plant.',
+      formulas: ['h_f = 10.29 n² Q² L / D^(16/3)', 'D = (10.29 n² Q² L / h_f)^(3/16)', 'n ≈ 0.012 for welded steel, 0.009 for HDPE'],
+      inputs: [['Q', 'Flow (m³/s)', 0.45], ['L', 'Penstock length (m)', 250], ['H', 'Gross head (m)', 60], ['p', 'Loss you accept (% of gross head)', 7], ['n', 'Manning n', 0.012]],
+      solve: function (v) {
+        need(v.Q > 0 && v.L > 0 && v.H > 0 && v.p > 0.5 && v.p < 40 && v.n > 0.005, 'Check the inputs.');
+        var K = 10.29 * v.n * v.n * v.Q * v.Q * v.L, D = Math.pow(K / (v.p / 100 * v.H), 3 / 16), V = v.Q / (Math.PI * D * D / 4), Ds = span(D * 0.75, D * 1.4, 10);
+        return { out: [['Diameter needed', D, 'm'], ['Water speed', V, 'm/s'], ['Head lost', v.p / 100 * v.H, 'm'], ['Net head', v.H * (1 - v.p / 100), 'm'], ['Power lost in the pipe', 9.81 * v.Q * v.p / 100 * v.H * 0.7, 'kW']],
+          plots: [chartOf('Loss falls steeply as the pipe grows', Ds, [{ name: 'Head lost (% of gross)', values: Ds.map(function (d) { return K / Math.pow(d, 16 / 3) / v.H * 100; }) }], 'loss (%)', 'pipe diameter (m)')] };
+      },
+      steps: function (v) {
+        var K = 10.29 * v.n * v.n * v.Q * v.Q * v.L, hf = v.p / 100 * v.H;
+        return ['Loss allowed h_f = ' + v.p + ' % of ' + v.H + ' = ' + n(hf) + ' m.', '10.29 n² Q² L = ' + n(K) + '.', 'D = (' + n(K) + ' / ' + n(hf) + ')^(3/16) = ' + n(Math.pow(K / hf, 3 / 16)) + ' m.'];
+      },
+      tips: 'Choose HDPE (n = 0.009). How much smaller can the pipe be?' },
+    { key: 'pier', name: '30. Penstock support pier spacing',
+      theory: 'Between anchor blocks, an exposed penstock rests on <b>support piers</b>. The pipe full of water is heavy and spans from pier to pier like a beam. Piers too far apart make it bend too much or overstress the wall; piers too close waste money.</p><p>Two limits are checked: the bending stress, and the sag in the middle of the span.',
+      formulas: ['Weight per metre w = steel + water', 'Stress limit: L = √(8 σ Z / w),  Z = π D² t / 4', 'Sag limit L/360: L = (384 E I / (5 × 360 w))^(1/3),  I = π D³ t / 8'],
+      inputs: [['D', 'Pipe diameter (m)', 0.5], ['t', 'Wall thickness (mm)', 4], ['sig', 'Bending stress allowed for the span (MPa)', 40], ['E', 'Steel modulus (GPa)', 200]],
+      solve: function (v) {
+        need(v.D > 0.05 && v.t >= 1.5 && v.sig > 5 && v.E > 1, 'Check the inputs.');
+        var t = v.t / 1000, w = Math.PI * (v.D + t) * t * 77 + Math.PI * v.D * v.D / 4 * 9.81, Z = Math.PI * v.D * v.D * t / 4, I = Math.PI * Math.pow(v.D, 3) * t / 8;
+        var Ls = Math.sqrt(8 * v.sig * 1000 * Z / w), Ld = Math.pow(384 * v.E * 1e6 * I / (5 * 360 * w), 1 / 3), ts = span(2, 10, 8);
+        return { out: [['Weight of pipe and water', w, 'kN per m'], ['Longest span by stress', Ls, 'm'], ['Longest span by sag', Ld, 'm'], ['Pier spacing to use (the smaller)', Math.min(Ls, Ld), 'm']],
+          note: 'Guidelines give tables that also allow for wear, corrosion and manufacturing; they usually ask for shorter spans than this simple beam result.',
+          plots: [chartOf('Thicker walls allow longer spans', ts, [{ name: 'Span', values: ts.map(function (tt) { var a = tt / 1000, q = Math.PI * (v.D + a) * a * 77 + Math.PI * v.D * v.D / 4 * 9.81; return Math.min(Math.sqrt(8 * v.sig * 1000 * Math.PI * v.D * v.D * a / 4 / q), Math.pow(384 * v.E * 1e6 * Math.PI * Math.pow(v.D, 3) * a / 8 / (5 * 360 * q), 1 / 3)); }) }], 'spacing (m)', 'wall thickness (mm)')] };
+      },
+      steps: function (v) {
+        var t = v.t / 1000, w = Math.PI * (+v.D + t) * t * 77 + Math.PI * v.D * v.D / 4 * 9.81;
+        return ['w = steel ' + n(Math.PI * (+v.D + t) * t * 77) + ' + water ' + n(Math.PI * v.D * v.D / 4 * 9.81) + ' = ' + n(w) + ' kN/m.', 'Stress span = √(8 × ' + v.sig + ' MPa × Z / w) = ' + n(Math.sqrt(8 * v.sig * 1000 * Math.PI * v.D * v.D * t / 4 / w)) + ' m.', 'Sag span = ' + n(Math.pow(384 * v.E * 1e6 * Math.PI * Math.pow(v.D, 3) * t / 8 / (5 * 360 * w), 1 / 3)) + ' m. Use the smaller.'];
+      },
+      tips: 'Make the pipe twice as wide with the same wall. Does the span grow or shrink?' },
+    { key: 'specific', name: '31. Turbine choice by specific speed',
+      theory: 'The <b>specific speed</b> is a single number that describes the shape of turbine a site needs, from its power, head and rotating speed. Low values mean a Pelton wheel, middle values a Francis, high values a Kaplan. Each type also has a typical value that falls as the head rises; the European small hydro guidebook lists these from statistics of built plants.</p><p>If one jet is not enough for a Pelton, more jets raise the specific speed by the square root of their number.',
+      formulas: ['n_s = n √P / H^(5/4)   (n rpm, P kW, H m)', 'Typical: Pelton (1 jet) 85.49 / H^0.243', 'Francis 3763 / H^0.854,  Kaplan 2283 / H^0.486'],
+      inputs: [['P', 'Turbine power (kW)', 500], ['H', 'Net head (m)', 120], ['n', 'Rotating speed (rpm; 750, 1000 and 1500 suit common generators)', 1000]],
+      solve: function (v) {
+        need(v.P > 0 && v.H > 1 && v.n > 50, 'Check the inputs.');
+        var ns = v.n * Math.sqrt(v.P) / Math.pow(v.H, 1.25), pe = 85.49 / Math.pow(v.H, 0.243), fr = 3763 / Math.pow(v.H, 0.854), ka = 2283 / Math.pow(v.H, 0.486);
+        var jets = Math.max(1, Math.ceil(Math.pow(ns / pe, 2) - 0.05)), best = jets <= 6 && ns < Math.sqrt(pe * fr) * 2 && v.H > 50 ? 'Pelton' : ns > Math.sqrt(fr * ka) ? 'Kaplan or propeller' : 'Francis';
+        if (best === 'Pelton' && ns > 0.75 * fr) best = 'Francis or multi-jet Pelton';
+        var hs = [20, 40, 60, 100, 150, 250, 400];
+        return { out: [['Specific speed of your site', ns, ''], ['Typical Pelton (one jet)', pe, ''], ['Typical Francis', fr, ''], ['Typical Kaplan', ka, ''], ['Pelton jets that would fit', String(jets), ''], ['Suggested type', best, '']],
+          note: 'This narrows the choice. The maker’s hill chart, the flow variation and the sediment decide finally; a cross-flow turbine is a cheap robust option below about 1 MW.',
+          plots: [chartOf('Typical specific speed against head', hs, [{ name: 'Francis', values: hs.map(function (h) { return 3763 / Math.pow(h, 0.854); }) }, { name: 'Kaplan', values: hs.map(function (h) { return 2283 / Math.pow(h, 0.486); }), color: 2 }, { name: 'Pelton one jet', values: hs.map(function (h) { return 85.49 / Math.pow(h, 0.243); }), color: 3 }], 'specific speed', 'head (m)')] };
+      },
+      steps: function (v) {
+        return ['n_s = ' + v.n + ' × √' + v.P + ' / ' + v.H + '^1.25 = ' + n(v.n * Math.sqrt(v.P) / Math.pow(v.H, 1.25)) + '.', 'Typical values at ' + v.H + ' m: Pelton ' + n(85.49 / Math.pow(v.H, 0.243)) + ', Francis ' + n(3763 / Math.pow(v.H, 0.854)) + ', Kaplan ' + n(2283 / Math.pow(v.H, 0.486)) + '.', 'Pick the type whose typical value is nearest, using more Pelton jets if needed.'];
+      },
+      tips: 'Lower the speed to 500 rpm. Which turbine suits now?' },
+    { key: 'retaining', name: '32. Retaining wall stability',
+      theory: 'Cut a bench in a hillside for a canal or a powerhouse and the soil behind wants to slide into it. A <b>gravity retaining wall</b> holds it back by its own weight. The soil pushes sideways; the wall must not slide, must not tip over its toe, and must not press too hard on the ground.</p><p>Water behind a wall adds a large extra push. Weep holes and a drainage layer are cheap and essential.',
+      formulas: ['Active earth pressure coefficient K_a = tan²(45° − φ/2)', 'Push P = ½ K_a γ H², acting at H/3', 'Sliding safety μW/P ≥ 1.5; overturning safety ≥ 2'],
+      inputs: [['H', 'Wall height (m)', 3], ['t', 'Top width (m)', 0.5], ['B', 'Base width (m)', 1.8], ['gs', 'Soil unit weight (kN/m³)', 18], ['phi', 'Soil friction angle φ (degrees)', 32], ['gw', 'Wall unit weight (kN/m³, stone masonry about 22)', 22], ['mu', 'Friction under the base μ', 0.55]],
+      solve: function (v) {
+        need(v.H > 0.3 && v.t > 0.1 && v.B >= v.t && v.phi > 10 && v.phi < 45 && v.mu > 0.1, 'The base cannot be narrower than the top.');
+        var Ka = Math.pow(Math.tan((45 - v.phi / 2) * Math.PI / 180), 2), P = 0.5 * Ka * v.gs * v.H * v.H, area = v.H * (v.t + v.B) / 2, W = v.gw * area, a = v.B - v.t;
+        var xbar = (a * v.H / 2 * (2 * a / 3) + v.t * v.H * (v.B - v.t / 2)) / area, Mr = W * xbar, Mo = P * v.H / 3, x = (Mr - Mo) / W, e = v.B / 2 - x, Bs = span(v.H * 0.3, v.H * 0.9, 8);
+        return { out: [['Earth push', P, 'kN per m'], ['Weight of the wall', W, 'kN per m'], ['Sliding safety factor', v.mu * W / P, ''], ['Overturning safety factor', Mr / Mo, ''], ['Highest ground pressure', W / v.B * (1 + 6 * Math.abs(e) / v.B), 'kPa']],
+          note: ok(v.mu * W / P >= 1.5 && Mr / Mo >= 2 && Math.abs(e) <= v.B / 6, '✅ Safe by these checks, for drained soil.', '⚠ Widen the base: a safety factor is low or the load falls outside the middle third.'),
+          plots: [chartOf('Safety against base width', Bs, [{ name: 'Sliding', values: Bs.map(function (b) { return v.mu * v.gw * v.H * (v.t + b) / 2 / P; }) }, { name: 'Overturning', values: Bs.map(function (b) { var ar = v.H * (v.t + b) / 2, aa = b - v.t; return v.gw * (aa * v.H / 2 * (2 * aa / 3) + v.t * v.H * (b - v.t / 2)) / Mo; }), color: 2 }], 'safety factor', 'base width (m)')] };
+      },
+      steps: function (v) {
+        var Ka = Math.pow(Math.tan((45 - v.phi / 2) * Math.PI / 180), 2), P = 0.5 * Ka * v.gs * v.H * v.H, W = v.gw * v.H * (+v.t + +v.B) / 2;
+        return ['K_a = tan²(45 − ' + v.phi + '/2) = ' + n(Ka) + '.', 'P = ½ × ' + n(Ka) + ' × ' + v.gs + ' × ' + v.H + '² = ' + n(P) + ' kN per metre.', 'W = ' + v.gw + ' × ' + v.H + ' × (' + v.t + ' + ' + v.B + ')/2 = ' + n(W) + ' kN, sliding safety μW/P = ' + n(v.mu * W / P) + '.'];
+      },
+      tips: 'Use a weaker soil, φ = 25°. What base width makes the wall safe again?' },
+    { key: 'slope', name: '33. Slope stability: the infinite slope',
+      theory: 'Many Himalayan landslides are a thin layer of soil sliding over rock, parallel to the surface. For that shape a simple formula compares the <b>strength</b> holding the layer with the <b>weight</b> pulling it down.</p><p>Monsoon rain fills the soil with water, the water pressure carries part of the weight, the friction drops, and a slope that stood all winter fails in July. Drainage is often the best cure.',
+      formulas: ['FS = [c + (γ z cos²β − u) tan φ] / (γ z sin β cos β)', 'Water pressure u = m γ_w z cos²β  (m = share of the soil depth that is saturated)', 'FS below 1 means failure; designers want about 1.3 to 1.5'],
+      inputs: [['beta', 'Slope angle β (degrees)', 32], ['z', 'Depth of the soil layer (m)', 2], ['c', 'Cohesion c (kPa)', 5], ['phi', 'Friction angle φ (degrees)', 32], ['gam', 'Soil unit weight γ (kN/m³)', 19], ['m', 'Saturated share of the layer (0 dry, 1 full)', 0.5]],
+      solve: function (v) {
+        need(v.beta > 1 && v.beta < 70 && v.z > 0.1 && v.c >= 0 && v.phi > 0 && v.phi < 50 && v.gam > 10 && v.m >= 0 && v.m <= 1, 'Check the inputs.');
+        function fs(beta, m) { var b = beta * Math.PI / 180, u = m * 9.81 * v.z * Math.cos(b) * Math.cos(b); return (v.c + (v.gam * v.z * Math.cos(b) * Math.cos(b) - u) * Math.tan(v.phi * Math.PI / 180)) / (v.gam * v.z * Math.sin(b) * Math.cos(b)); }
+        var f = fs(v.beta, v.m), bs = span(20, 45, 10);
+        return { out: [['Safety factor now', f, ''], ['Safety factor if dry', fs(v.beta, 0), ''], ['Safety factor if fully saturated', fs(v.beta, 1), ''], ['Water pressure on the slip surface', v.m * 9.81 * v.z * Math.pow(Math.cos(v.beta * Math.PI / 180), 2), 'kPa']],
+          note: ok(f >= 1.3, '✅ Reasonable margin.', ok(f >= 1, '⚠ Little margin: a wet monsoon or a cut at the toe could start it moving.', '⚠ Below 1: this slope would fail.')),
+          plots: [chartOf('Wet slopes are much weaker', bs, [{ name: 'Dry', values: bs.map(function (b) { return fs(b, 0); }) }, { name: 'Saturated', values: bs.map(function (b) { return fs(b, 1); }), color: 2 }], 'safety factor', 'slope angle (degrees)')] };
+      },
+      steps: function (v) {
+        var b = v.beta * Math.PI / 180, u = v.m * 9.81 * v.z * Math.cos(b) * Math.cos(b), res = +v.c + (v.gam * v.z * Math.cos(b) * Math.cos(b) - u) * Math.tan(v.phi * Math.PI / 180), dr = v.gam * v.z * Math.sin(b) * Math.cos(b);
+        return ['Water pressure u = ' + n(u) + ' kPa.', 'Strength = c + (γ z cos²β − u) tan φ = ' + n(res) + ' kPa.', 'Pull = γ z sin β cos β = ' + n(dr) + ' kPa.', 'FS = ' + n(res) + ' / ' + n(dr) + ' = ' + n(res / dr) + '.'];
+      },
+      tips: 'Drain the slope (m = 0). How much safety do you gain?' },
+    { key: 'earthseep', name: '34. Seepage through an earth dam',
+      theory: 'No earth dam is completely watertight. Water moves slowly through it, and the surface of the saturated part, the <b>phreatic line</b>, slopes down from the reservoir towards the downstream side.</p><p>The seepage itself is usually small. The danger is where it comes out: if the phreatic line breaks out on the downstream face, soil washes away. A toe drain or filter pulls the line down inside the dam.',
+      formulas: ['Dupuit: q = k (h₁² − h₂²) / (2 L)', 'Phreatic line h(x) = √(h₁² − (h₁² − h₂²) x / L)', 'k = permeability; q = flow per metre of dam'],
+      inputs: [['k', 'Permeability k (m/s; silt 1e-7, silty sand 1e-6)', 0.000001], ['h1', 'Water depth upstream h₁ (m)', 20], ['h2', 'Water depth downstream h₂ (m)', 2], ['L', 'Seepage length through the dam (m)', 80], ['W', 'Length of the dam (m)', 300]],
+      solve: function (v) {
+        need(v.k > 0 && v.h1 > v.h2 && v.h2 >= 0 && v.L > 1 && v.W > 0, 'The upstream water must be higher than downstream.');
+        var q = v.k * (v.h1 * v.h1 - v.h2 * v.h2) / (2 * v.L), xs = span(0, v.L, 10);
+        return { out: [['Seepage per metre of dam', (q * 86400).toFixed(3) + ' m³/day', ''], ['Seepage for the whole dam', q * v.W * 1000, 'litres per second'], ['Depth of saturation at mid-length', Math.sqrt(v.h1 * v.h1 - (v.h1 * v.h1 - v.h2 * v.h2) / 2), 'm'], ['Average hydraulic gradient', (v.h1 - v.h2) / v.L, '']],
+          note: 'This is Dupuit’s simple estimate for a dam of one soil on a tight base. Real dams have zones and drains and are analysed numerically.',
+          plots: [chartOf('The phreatic line inside the dam', xs, [{ name: 'Water surface in the soil', values: xs.map(function (x) { return Math.sqrt(v.h1 * v.h1 - (v.h1 * v.h1 - v.h2 * v.h2) * x / v.L); }) }], 'height (m)', 'distance from the upstream side (m)')] };
+      },
+      steps: function (v) {
+        var q = v.k * (v.h1 * v.h1 - v.h2 * v.h2) / (2 * v.L);
+        return ['q = ' + v.k + ' × (' + v.h1 + '² − ' + v.h2 + '²) / (2 × ' + v.L + ') = ' + q.toExponential(2) + ' m³/s per metre.', 'For ' + v.W + ' m of dam: ' + n(q * v.W * 1000) + ' litres per second.'];
+      },
+      tips: 'Change the soil from silty sand to silt. How does the seepage change?' }
   ];
 
   window.DESIGN = {};

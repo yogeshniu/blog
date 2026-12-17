@@ -60,6 +60,8 @@
   steps:
     - /learn/design/weir-flood-level-and-ogee-shape/
     - /learn/design/side-intake-orifice/
+    - /learn/design/gravel-trap/
+    - /learn/design/canal-spillway/
     - /learn/design/trash-rack-and-its-head-loss/
     - /learn/design/settling-basin-vetter/
     - /learn/design/forebay-tank-and-submergence/
