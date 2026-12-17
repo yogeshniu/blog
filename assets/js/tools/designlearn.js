@@ -636,7 +636,7 @@
         var q = k.map(function (c) { return c[0] * Math.pow(v.A, c[1]) * Math.pow(v.A5 + 1, c[2]) * Math.pow(v.M, c[3]); });
         var mean = q.reduce(function (s, x) { return s + x; }, 0) / 12, low = Math.min.apply(null, q), high = Math.max.apply(null, q);
         return { out: names.map(function (m, i) { return [m, q[i], 'm³/s']; }).concat([['Mean of the year', mean, 'm³/s'], ['Wettest month divided by driest', high / low, '']]),
-          plots: [chartOf('A year of flow', span(1, 12, 12), [{ name: 'Monthly flow', values: q }], 'flow (m³/s)', 'month (1 = January)')] };
+          plots: [chartOf('A year of flow', span(1, 12, 11), [{ name: 'Monthly flow', values: q }], 'flow (m³/s)', 'month (1 = January)')] };
       },
       steps: function (v) {
         var jul = 0.02123 * Math.pow(+v.A5 + 1, 1.0093) * Math.pow(v.M, 0.2523), mar = 0.009988 * Math.pow(+v.A5 + 1, 0.9948);
@@ -652,7 +652,7 @@
         var t = [[2.4, 2.24, 2.71, 2.59, 2.42, 2.03, 3.3], [1.8, 1.7, 1.88, 1.88, 1.82, 1.62, 2.2], [1.3, 1.33, 1.38, 1.38, 1.36, 1.27, 1.4], [1, 1, 1, 1, 1, 1, 1], [2.3, 1.21, 1.88, 2.19, 0.91, 2.57, 3.5], [6, 7.27, 3.13, 3.75, 2.73, 6.08, 6], [14.5, 18.18, 13.54, 6.89, 11.21, 24.32, 14], [25, 27.27, 25, 27.27, 13.94, 33.78, 35], [16.5, 20.91, 20.83, 20.91, 10, 27.03, 24], [8, 9.09, 10.42, 6.89, 6.52, 6.08, 12], [4.1, 3.94, 5, 5, 4.55, 3.38, 7.5], [3.1, 3.03, 3.75, 3.44, 3.33, 2.57, 5]];
         var names = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], r = v.r - 1, ap = v.Q / t[+v.mo][r], q = t.map(function (row) { return ap * row[r]; });
         return { out: [['April flow', ap, 'm³/s']].concat(names.map(function (m, i) { return [m, q[i], 'm³/s']; })).concat([['Mean of the year', q.reduce(function (s, x) { return s + x; }, 0) / 12, 'm³/s']]),
-          plots: [chartOf('Predicted year of flow', span(1, 12, 12), [{ name: 'Monthly flow', values: q }], 'flow (m³/s)', 'month (1 = January)')] };
+          plots: [chartOf('Predicted year of flow', span(1, 12, 11), [{ name: 'Monthly flow', values: q }], 'flow (m³/s)', 'month (1 = January)')] };
       },
       steps: function (v) {
         return ['Find the ratio of the measured month in region ' + v.r + ' and divide: April flow = measured / ratio.', 'Multiply the April flow by each month’s ratio. Region 3, for example, has August = 25 times April.', 'Compare the dry months with the WECS/DHM estimate and, when in doubt, use the lower value for design.'];
@@ -678,7 +678,555 @@
         var P2 = +v.b + 2 * lo * Math.sqrt(1 + v.z * v.z);
         return ['Try depths until Manning’s formula gives ' + v.Q + ' m³/s: y = ' + n(lo) + ' m.', 'Wetted perimeter P = ' + n(P2) + ' m, so wetted area over ' + v.L + ' m is ' + n(P2 * v.L) + ' m².', 'Seepage = ' + v.sr + ' × ' + n(P2 * v.L) + ' / 1000 = ' + n(v.sr * P2 * v.L / 1000) + ' litres per second.'];
       },
-      tips: 'Line the canal with concrete (n = 0.015). What happens to depth and speed?' }
+      tips: 'Line the canal with concrete (n = 0.015). What happens to depth and speed?' },
+    { key: 'powerenergy', name: '40. Power and energy from head and flow',
+      theory: 'Every hydropower plant turns falling water into electricity. Two things decide how much: the <b>head</b>, the height the water falls, and the <b>flow</b>, how much water falls each second. Power is what the plant can do right now; energy is power added up over time, and energy is what gets sold.</p><p>Not all of the fall is useful. Friction in the tunnel and pipe eats part of the head, and the turbine, generator and transformer each lose a little more. A good large plant turns about 85 to 90 % of the water’s energy into electricity.',
+      formulas: ['P = ρ g Q H_net η  (watts)', 'H_net = H_gross − losses', 'η = η_turbine × η_generator × η_transformer', 'Energy a year = P × 8760 × plant factor'],
+      inputs: [['Q', 'Flow (m³/s)', 50], ['Hg', 'Gross head (m)', 120], ['hl', 'Head lost in the waterway (m)', 6], ['et', 'Turbine efficiency', 0.92], ['eg', 'Generator efficiency', 0.97], ['ex', 'Transformer efficiency', 0.99], ['pf', 'Plant factor', 0.6]],
+      solve: function (v) {
+        need(v.Q > 0 && v.Hg > 0 && v.hl >= 0 && v.hl < v.Hg && v.et > 0 && v.et <= 1 && v.eg > 0 && v.eg <= 1 && v.ex > 0 && v.ex <= 1 && v.pf > 0 && v.pf <= 1, 'Losses must be below the gross head, and efficiencies and plant factor between 0 and 1.');
+        var H = v.Hg - v.hl, eta = v.et * v.eg * v.ex, P = 9.81 * v.Q * H * eta / 1000, Qs = span(0, v.Q * 1.5, 10);
+        return { out: [['Net head', H, 'm'], ['Overall efficiency', eta * 100, '%'], ['Power', P, 'MW'], ['Energy in a year', P * 8760 * v.pf / 1000, 'GWh'], ['Water used per kilowatt-hour', 3600000 / (1000 * 9.81 * H * eta), 'm³']],
+          plots: [chartOf('Power against flow at this head', Qs, [{ name: 'Power', values: Qs.map(function (q) { return 9.81 * q * H * eta / 1000; }) }], 'power (MW)', 'flow (m³/s)')] };
+      },
+      steps: function (v) {
+        var H = v.Hg - v.hl, eta = v.et * v.eg * v.ex, P = 9.81 * v.Q * H * eta / 1000;
+        return ['H_net = ' + v.Hg + ' − ' + v.hl + ' = ' + n(H) + ' m.', 'η = ' + v.et + ' × ' + v.eg + ' × ' + v.ex + ' = ' + n(eta) + '.', 'P = 1000 × 9.81 × ' + v.Q + ' × ' + n(H) + ' × ' + n(eta) + ' = ' + n(P) + ' MW.', 'Energy = ' + n(P) + ' × 8760 × ' + v.pf + ' / 1000 = ' + n(P * 8760 * v.pf / 1000) + ' GWh.'];
+      },
+      tips: 'Which gains more power: 10 % more head or 10 % more flow?' },
+    { key: 'capacity', name: '41. Installed capacity from a flow duration curve',
+      theory: 'How big should the plant be? A river’s flow changes all year. A small plant runs nearly full all year but lets the monsoon water pass; a big plant catches more water but its extra machines sit idle for months.</p><p>The <b>flow duration curve</b> answers this. Cut it off at the design flow, take away the water that must stay in the river, and the area underneath is the energy. Each step up in size adds less energy than the step before.',
+      formulas: ['Flow used = min(river flow − environmental flow, design flow)', 'Power = 9.81 η Q H (kW); zero below the turbine’s smallest flow', 'Energy = average power over the curve × 8760 h', 'Plant factor = energy / (capacity × 8760)'],
+      inputs: [['q', 'Flows exceeded 0, 10, 20 … 100 % of the time (m³/s)', '180, 105, 72, 48, 33, 25, 20, 16, 13, 11, 8', null, 'text'], ['Qd', 'Design flow (m³/s)', 33], ['env', 'Flow left in the river (m³/s)', 1.5], ['H', 'Net head (m)', 100], ['eta', 'Overall efficiency', 0.86], ['min', 'Smallest turbine flow (% of design)', 20]],
+      solve: function (v) {
+        var q = NL.nums(v.q, 11);
+        need(q.length === 11 && v.Qd > 0 && v.env >= 0 && v.H > 0 && v.eta > 0 && v.eta <= 1 && v.min >= 0 && v.min < 100, 'Give exactly eleven flows, from the largest (0 %) to the smallest (100 %).');
+        need(q.every(function (x, i) { return x >= 0 && (i === 0 || x <= q[i - 1]); }), 'The flows must fall from left to right.');
+        function year(Qd) { var sum = 0, i, k, m = 40; for (i = 0; i < 10; i++) for (k = 0; k < m; k++) { var f = (k + 0.5) / m, r = q[i] + (q[i + 1] - q[i]) * f, u = Math.min(Math.max(0, r - v.env), Qd); if (u < v.min / 100 * Qd) u = 0; sum += 9.81 * v.eta * u * v.H / 1000; } var E = sum / (10 * m) * 8760 / 1000, P = 9.81 * v.eta * Qd * v.H / 1000; return { E: E, P: P, pf: E * 1000 / (P * 8760) }; }
+        var a = year(v.Qd), Ds = span(v.Qd * 0.3, v.Qd * 2.5, 11), more = year(v.Qd * 1.1);
+        return { out: [['Installed capacity', a.P, 'MW'], ['Energy in an average year', a.E, 'GWh'], ['Plant factor', a.pf * 100, '%'], ['Extra energy from 10 % more design flow', more.E - a.E, 'GWh'], ['Energy from each extra MW of that', (more.E - a.E) / (more.P - a.P), 'GWh']],
+          note: 'Choose a bigger size only while the extra energy pays for the extra civil works and machines.',
+          plots: [chartOf('Energy against design flow', Ds, [{ name: 'Energy', values: Ds.map(function (d) { return year(d).E; }) }], 'energy (GWh)', 'design flow (m³/s)'),
+            chartOf('Flow duration curve and design flow', span(0, 100, 10), [{ name: 'River', values: q }, { name: 'Design flow', values: q.map(function () { return v.Qd; }), color: 2 }], 'flow (m³/s)', 'share of time exceeded (%)')] };
+      },
+      steps: function (v) {
+        return ['Capacity = 9.81 × ' + v.eta + ' × ' + v.Qd + ' × ' + v.H + ' / 1000 = ' + n(9.81 * v.eta * v.Qd * v.H / 1000) + ' MW.', 'At each point of the curve take away ' + v.env + ' m³/s, cap the flow at ' + v.Qd + ', and drop it if below ' + v.min + ' % of design.', 'Average the power over the whole curve and multiply by 8760 hours.'];
+      },
+      tips: 'Double the design flow. Does the energy double?' },
+    { key: 'loadcurve', name: '42. Load curve, load factor and plant factor',
+      theory: 'Demand for electricity is never steady. In Nepal it climbs in the early morning and again, higher, in the evening. The graph of demand through a day is the <b>load curve</b>, and plants must be able to meet its highest point, not its average.</p><p>The <b>load factor</b> tells how flat the demand is. The <b>plant factor</b> tells how busy a plant is compared with what it could do. Plants with storage serve the peaks; run-of-river plants give the base.',
+      formulas: ['Load factor = average load / peak load', 'Plant factor = average load / installed capacity', 'Reserve = installed capacity − peak load', 'Daily energy = sum of the hourly loads'],
+      inputs: [['L', '24 hourly loads, midnight first (MW)', '40, 36, 34, 34, 38, 55, 82, 90, 78, 66, 62, 60, 58, 56, 57, 62, 75, 105, 130, 128, 110, 85, 62, 48', null, 'text'], ['C', 'Installed capacity (MW)', 150]],
+      solve: function (v) {
+        var L = NL.nums(v.L, 24);
+        need(L.length === 24 && L.every(function (x) { return x >= 0; }) && v.C > 0, 'Give exactly 24 loads, none negative.');
+        var E = L.reduce(function (s, x) { return s + x; }, 0), pk = Math.max.apply(null, L), av = E / 24;
+        need(pk > 0, 'At least one load must be above zero.');
+        var sorted = L.slice().sort(function (a, b) { return b - a; });
+        return { out: [['Peak load', pk, 'MW'], ['Average load', av, 'MW'], ['Energy in the day', E, 'MWh'], ['Load factor', av / pk * 100, '%'], ['Plant factor', av / v.C * 100, '%'], ['Reserve capacity', v.C - pk, 'MW']],
+          note: ok(v.C >= pk, 'The plant can meet the peak.', '⚠ The peak is higher than the capacity: there will be load shedding.'),
+          plots: [chartOf('Daily load curve', span(0, 23, 23), [{ name: 'Load', values: L }, { name: 'Average', values: L.map(function () { return av; }), color: 2 }], 'load (MW)', 'hour of the day'),
+            chartOf('Load duration curve', span(1, 24, 23), [{ name: 'Load sorted', values: sorted }], 'load (MW)', 'hours that the load is at least this high')] };
+      },
+      steps: function (v) {
+        var L = NL.nums(v.L, 24), E = L.reduce(function (s, x) { return s + x; }, 0), pk = Math.max.apply(null, L);
+        return ['Energy = sum of the 24 loads = ' + n(E) + ' MWh.', 'Average = ' + n(E) + ' / 24 = ' + n(E / 24) + ' MW.', 'Load factor = ' + n(E / 24) + ' / ' + n(pk) + ' = ' + n(E / 24 / pk * 100) + ' %.', 'Plant factor = ' + n(E / 24) + ' / ' + v.C + ' = ' + n(E / 24 / v.C * 100) + ' %.'];
+      },
+      tips: 'Move 20 MW from the evening peak to midnight. What happens to the load factor?' },
+    { key: 'seqpeak', name: '43. Reservoir size by the sequent peak method',
+      theory: 'A river gives too much in the monsoon and too little in spring. A <b>reservoir</b> saves the surplus for the dry months. How big must it be to deliver a steady demand every month?</p><p>Keep a running account of the shortage: add the demand, subtract the inflow, and never let the account fall below zero. The largest shortage reached is the storage needed. The year is run twice so that a dry season crossing into the next year is not missed.',
+      formulas: ['K_t = max(0, K_(t−1) + demand − inflow)', 'Storage needed = largest K_t', 'Demand cannot exceed the average inflow'],
+      inputs: [['I', '12 monthly inflows, January first (million m³)', '40, 32, 28, 30, 45, 160, 420, 500, 380, 170, 85, 55', null, 'text'], ['D', 'Steady demand (% of the mean monthly inflow)', 60]],
+      solve: function (v) {
+        var I = NL.nums(v.I, 12);
+        need(I.length === 12 && I.every(function (x) { return x >= 0; }) && v.D > 0 && v.D <= 100, 'Give twelve inflows; demand cannot exceed 100 % of the mean.');
+        var mean = I.reduce(function (s, x) { return s + x; }, 0) / 12, D = mean * v.D / 100;
+        function need_(pc) { var d = mean * pc / 100, k = 0, max = 0, t; for (t = 0; t < 24; t++) { k = Math.max(0, k + d - I[t % 12]); max = Math.max(max, k); } return max; }
+        var k = 0, series = [], ds = span(10, 100, 9);
+        for (var t = 0; t < 24; t++) { k = Math.max(0, k + D - I[t % 12]); series.push(k); }
+        return { out: [['Mean monthly inflow', mean, 'million m³'], ['Monthly demand', D, 'million m³'], ['Storage needed', need_(v.D), 'million m³'], ['Storage as a share of the yearly inflow', need_(v.D) / (mean * 12) * 100, '%']],
+          plots: [chartOf('Storage needed against demand', ds, [{ name: 'Storage', values: ds.map(need_) }], 'million m³', 'demand (% of mean inflow)'),
+            chartOf('Running shortage over two years', span(1, 24, 23), [{ name: 'Shortage', values: series }], 'million m³', 'month')] };
+      },
+      steps: function (v) {
+        var I = NL.nums(v.I, 12), mean = I.reduce(function (s, x) { return s + x; }, 0) / 12, D = mean * v.D / 100;
+        return ['Mean inflow = ' + n(mean) + ', so demand = ' + v.D + ' % of it = ' + n(D) + ' million m³ a month.', 'Month by month: K = larger of 0 and (last K + ' + n(D) + ' − inflow).', 'Run January to December twice and take the largest K.'];
+      },
+      tips: 'Ask for 90 % of the mean instead of 60 %. Why does the reservoir grow so fast?' },
+    { key: 'resop', name: '44. Reservoir operation month by month',
+      theory: 'Once a reservoir is built, someone must decide how much to release each month. The simplest rule, the <b>standard operating policy</b>, says: give the full demand if there is enough water, give all there is if not, and spill what will not fit.</p><p>Running this rule through the inflows shows when the demand fails and how much water is wasted over the spillway. Better rules save a little in good months to soften the bad ones.',
+      formulas: ['Water available = storage + inflow − evaporation', 'Release = min(demand, available)', 'Spill = what is left above full capacity', 'Reliability = months fully met / all months'],
+      inputs: [['I', '12 monthly inflows, January first (million m³)', '40, 32, 28, 30, 45, 160, 420, 500, 380, 170, 85, 55', null, 'text'], ['K', 'Live storage (million m³)', 300], ['D', 'Monthly demand (million m³)', 120], ['S0', 'Storage on 1 January (million m³)', 200], ['E', 'Evaporation loss each month (million m³)', 2]],
+      solve: function (v) {
+        var I = NL.nums(v.I, 12);
+        need(I.length === 12 && I.every(function (x) { return x >= 0; }) && v.K >= 0 && v.D > 0 && v.S0 >= 0 && v.S0 <= v.K && v.E >= 0, 'Starting storage must fit in the reservoir.');
+        var s = v.S0, store = [], rel = [], spill = 0, short = 0, met = 0, y, t;
+        for (y = 0; y < 3; y++) { store = []; rel = []; spill = 0; short = 0; met = 0; for (t = 0; t < 12; t++) { var a = Math.max(0, s + I[t] - v.E), r = Math.min(v.D, a), left = a - r, sp = Math.max(0, left - v.K); s = left - sp; store.push(s); rel.push(r); spill += sp; short += v.D - r; if (v.D - r < 1e-9) met++; } }
+        var m = span(1, 12, 11);
+        return { out: [['Months the demand is fully met', met + ' of 12', ''], ['Reliability', met / 12 * 100, '%'], ['Total shortage in the year', short, 'million m³'], ['Water spilled in the year', spill, 'million m³'], ['Storage at the end of December', s, 'million m³']],
+          note: 'The year is repeated three times so that the starting storage no longer matters much.',
+          plots: [chartOf('Storage through the year', m, [{ name: 'Storage', values: store }, { name: 'Capacity', values: store.map(function () { return v.K; }), color: 2 }], 'million m³', 'month (1 = January)'),
+            chartOf('Inflow and release', m, [{ name: 'Inflow', values: I }, { name: 'Release', values: rel, color: 2 }], 'million m³', 'month (1 = January)')] };
+      },
+      steps: function (v) {
+        var I = NL.nums(v.I, 12);
+        return ['January: available = ' + v.S0 + ' + ' + I[0] + ' − ' + v.E + ' = ' + n(Math.max(0, +v.S0 + I[0] - v.E)) + ' million m³.', 'Release the smaller of the demand (' + v.D + ') and the water available.', 'Keep what fits in ' + v.K + ' million m³ and spill the rest, then repeat for each month.'];
+      },
+      tips: 'Halve the storage. Which months fail first?' },
+    { key: 'sediment', name: '45. Reservoir sedimentation and useful life',
+      theory: 'Rivers carry soil and rock as well as water. In a reservoir the water slows and drops its load, so storage is slowly lost. In the Himalaya, with young mountains and heavy monsoon rain, this is one of the most serious problems a storage project faces.</p><p>The share trapped depends on how large the reservoir is compared with the yearly inflow. A tiny pond lets most silt pass; a big lake keeps nearly all of it. Sluicing and flushing through low gates can extend the life.',
+      formulas: ['Brown–Dendy: trap efficiency = 100 × 0.97^(0.19^log₁₀(C/I)) %', 'Trapped volume a year = TE × sediment load / density', 'Capacity shrinks year by year; TE falls as it does'],
+      inputs: [['C', 'Reservoir capacity (million m³)', 300], ['I', 'Inflow in a year (million m³)', 2000], ['A', 'Catchment area (km²)', 1500], ['y', 'Sediment yield (tonnes per km² per year)', 2500], ['d', 'Density of the deposit (t/m³)', 1.2], ['lim', 'Life ends when this share of capacity is lost (%)', 50]],
+      solve: function (v) {
+        need(v.C > 0 && v.I > 0 && v.A > 0 && v.y > 0 && v.d > 0.5 && v.lim > 5 && v.lim <= 100, 'Check the inputs.');
+        function te(c) { return c <= 0 ? 0 : Math.pow(0.97, Math.pow(0.19, Math.log(c / v.I) / Math.LN10)); }
+        var load = v.y * v.A / 1e6, first = te(v.C) * load / v.d, c = v.C, years = 0, hist = [v.C];
+        while (c > v.C * (1 - v.lim / 100) && years < 2000) { c -= te(c) * load / v.d; years++; hist.push(Math.max(0, c)); }
+        var step = Math.max(1, Math.ceil(years / 30)), pts = [], yrs = [], k; for (k = 0; k < hist.length; k += step) { pts.push(hist[k]); yrs.push(k); }
+        return { out: [['Trap efficiency when new', te(v.C) * 100, '%'], ['Storage lost in the first year', first, 'million m³'], ['Years until ' + v.lim + ' % is lost', years >= 2000 ? 'over 2000' : String(years), ''], ['Sediment arriving each year', load, 'million tonnes']],
+          note: 'One great flood or landslide can bring many years of sediment at once.',
+          plots: [chartOf('Capacity left as the years pass', yrs, [{ name: 'Capacity', values: pts }], 'million m³', 'years')] };
+      },
+      steps: function (v) {
+        var te = Math.pow(0.97, Math.pow(0.19, Math.log(v.C / v.I) / Math.LN10)), load = v.y * v.A / 1e6;
+        return ['C/I = ' + v.C + ' / ' + v.I + ' = ' + n(v.C / v.I) + ', so trap efficiency = ' + n(te * 100) + ' %.', 'Sediment load = ' + v.y + ' × ' + v.A + ' = ' + n(load) + ' million tonnes a year.', 'First year loss = ' + n(te) + ' × ' + n(load) + ' / ' + v.d + ' = ' + n(te * load / v.d) + ' million m³.'];
+      },
+      tips: 'Make the reservoir ten times larger. Does its life grow ten times?' },
+    { key: 'pondage', name: '46. Daily pondage for peaking',
+      theory: 'In the dry season a run-of-river plant may only have enough water to run part of its machines all day. With a small pond it can hold the water through the night and release it in the evening, when power is worth most. This is <b>peaking run-of-river</b>.</p><p>The pond only needs to hold a day’s difference between what arrives and what is used, far less than a storage reservoir. Sudden releases change the river level downstream, so warnings and limits are needed.',
+      formulas: ['Peak flow = river flow × 24 / peaking hours', 'Pond volume = river flow × (24 − hours) × 3600', 'Peak power = 9.81 η Q_peak H'],
+      inputs: [['Q', 'Dry season river flow available (m³/s)', 15], ['h', 'Hours of peaking a day', 6], ['H', 'Net head (m)', 250], ['eta', 'Overall efficiency', 0.86]],
+      solve: function (v) {
+        need(v.Q > 0 && v.h > 0 && v.h <= 24 && v.H > 0 && v.eta > 0 && v.eta <= 1, 'Peaking hours must be between 0 and 24.');
+        var Qp = v.Q * 24 / v.h, hs = span(2, 24, 11);
+        return { out: [['Peak flow', Qp, 'm³/s'], ['Pond volume needed', v.Q * (24 - v.h) * 3600, 'm³'], ['Peak power', 9.81 * v.eta * Qp * v.H / 1000, 'MW'], ['Power without a pond', 9.81 * v.eta * v.Q * v.H / 1000, 'MW'], ['Energy a day (same either way)', 9.81 * v.eta * v.Q * v.H * 24 / 1000, 'MWh']],
+          plots: [chartOf('Shorter peak, more power', hs, [{ name: 'Peak power', values: hs.map(function (x) { return 9.81 * v.eta * v.Q * 24 / x * v.H / 1000; }) }], 'power (MW)', 'peaking hours a day')] };
+      },
+      steps: function (v) {
+        return ['Peak flow = ' + v.Q + ' × 24 / ' + v.h + ' = ' + n(v.Q * 24 / v.h) + ' m³/s.', 'Pond = ' + v.Q + ' × (24 − ' + v.h + ') × 3600 = ' + n(v.Q * (24 - v.h) * 3600) + ' m³.', 'Peak power = 9.81 × ' + v.eta + ' × ' + n(v.Q * 24 / v.h) + ' × ' + v.H + ' / 1000 = ' + n(9.81 * v.eta * v.Q * 24 / v.h * v.H / 1000) + ' MW.'];
+      },
+      tips: 'Peak for 4 hours instead of 6. What must change?' },
+    { key: 'trench', name: '47. Trench (bottom) intake',
+      theory: 'Steep mountain streams roll boulders that would wreck a weir or a side intake. A <b>trench intake</b>, also called a Tyrolean intake, is a channel sunk across the stream bed and covered with sloping bars. Water falls through the bars; boulders roll over the top.</p><p>Small stones do get through, so a gravel trap and settling basin must follow. Bars clog with leaves and pebbles, so the rack is made longer than the clean-water sum needs.',
+      formulas: ['Q = μ p b L √(2 g h₀)', 'L = Q / (μ p b √(2 g h₀)), then multiply by a clogging allowance', 'p = clear gap / (gap + bar width)', 'μ about 0.45 to 0.65; h₀ = energy head of the stream above the rack'],
+      inputs: [['Q', 'Flow to take (m³/s)', 1.2], ['b', 'Width of the intake across the stream (m)', 4], ['gap', 'Clear gap between bars (mm)', 15], ['bar', 'Bar width (mm)', 30], ['mu', 'Coefficient μ', 0.5], ['h0', 'Energy head above the rack h₀ (m)', 0.3], ['cl', 'Clogging allowance (times)', 1.5]],
+      solve: function (v) {
+        need(v.Q > 0 && v.b > 0 && v.gap > 0 && v.bar > 0 && v.mu > 0.2 && v.mu < 0.9 && v.h0 > 0.01 && v.cl >= 1, 'Check the inputs.');
+        var p = v.gap / (v.gap + v.bar), Lc = v.Q / (v.mu * p * v.b * Math.sqrt(2 * g * v.h0)), bs = span(v.b * 0.5, v.b * 2, 9);
+        return { out: [['Open share of the rack', p * 100, '%'], ['Rack length for clean bars', Lc, 'm'], ['Rack length to build', Lc * v.cl, 'm'], ['Flow taken per metre of width', v.Q / v.b, 'm²/s']],
+          plots: [chartOf('A wider intake needs a shorter rack', bs, [{ name: 'Rack length', values: bs.map(function (b) { return v.Q * v.cl / (v.mu * p * b * Math.sqrt(2 * g * v.h0)); }) }], 'length (m)', 'intake width (m)')] };
+      },
+      steps: function (v) {
+        var p = v.gap / (+v.gap + +v.bar), L = v.Q / (v.mu * p * v.b * Math.sqrt(2 * g * v.h0));
+        return ['p = ' + v.gap + ' / (' + v.gap + ' + ' + v.bar + ') = ' + n(p) + '.', 'L = ' + v.Q + ' / (' + v.mu + ' × ' + n(p) + ' × ' + v.b + ' × √(2 × 9.81 × ' + v.h0 + ')) = ' + n(L) + ' m.', 'With the clogging allowance: ' + n(L) + ' × ' + v.cl + ' = ' + n(L * v.cl) + ' m.'];
+      },
+      tips: 'Narrow the gaps to 8 mm to keep out more stones. What must the length become?' },
+    { key: 'gate', name: '48. Water force on a gate and the hoist',
+      theory: 'Gates on spillways, intakes and flushing outlets hold back great weights of water. Pressure grows with depth, so the force on a gate grows with the <b>square</b> of the water height: twice as deep means four times the push, acting a third of the way up from the bottom.</p><p>To lift a vertical gate the hoist must raise its weight and also overcome the friction caused by that push in the guide slots. This is why large gates use rollers.',
+      formulas: ['F = ½ ρ g b h²', 'Acts at h/3 above the sill', 'Hoist force = gate weight + friction coefficient × F'],
+      inputs: [['b', 'Gate width (m)', 8], ['h', 'Water depth on the gate (m)', 6], ['W', 'Gate weight (tonnes)', 18], ['mu', 'Friction', 0.3, [[0.01, 'Fixed wheels or rollers (0.01)'], [0.15, 'Self-lubricating pads (0.15)'], [0.3, 'Steel on brass or bronze (0.3)']]]],
+      solve: function (v) {
+        need(v.b > 0 && v.h > 0 && v.W >= 0, 'Width and depth must be above zero.');
+        var F = 0.5 * 9.81 * v.b * v.h * v.h, hs = span(0, v.h * 1.4, 10);
+        return { out: [['Water force', F, 'kN'], ['Height of the force above the sill', v.h / 3, 'm'], ['Pressure at the sill', 9.81 * v.h, 'kPa'], ['Force needed to lift', v.W * 9.81 + v.mu * F, 'kN'], ['Friction share of the lift', v.mu * F / (v.W * 9.81 + v.mu * F) * 100, '%']],
+          plots: [chartOf('Force grows with the square of depth', hs, [{ name: 'Water force', values: hs.map(function (h) { return 0.5 * 9.81 * v.b * h * h; }) }], 'force (kN)', 'water depth (m)')] };
+      },
+      steps: function (v) {
+        var F = 0.5 * 9.81 * v.b * v.h * v.h;
+        return ['F = ½ × 9.81 × ' + v.b + ' × ' + v.h + '² = ' + n(F) + ' kN.', 'It acts ' + n(v.h / 3) + ' m above the sill.', 'Lift = ' + v.W + ' × 9.81 + ' + v.mu + ' × ' + n(F) + ' = ' + n(v.W * 9.81 + v.mu * F) + ' kN.'];
+      },
+      tips: 'Change to rollers. How much smaller can the hoist be?' },
+    { key: 'riprap', name: '49. Riprap: stone size to resist flowing water',
+      theory: 'Loose heavy stones, <b>riprap</b>, protect river banks, the toe below a stilling basin and dam faces. They work because each stone is too heavy for the water to drag away, and the gaps let water pressure escape.</p><p>Isbash’s formula shows that the stone size needed grows with the <b>square</b> of the speed. Stone <i>weight</i> grows with the sixth power, which is why a fast river can move house-sized boulders.',
+      formulas: ['d = V² / (2 g C² (S_s − 1))', 'C = 0.86 for very turbulent flow, 1.20 for calm flow', 'Stone mass = ρ_s π d³ / 6'],
+      inputs: [['V', 'Water speed near the stones (m/s)', 4], ['C', 'Flow condition', 0.86, [[0.86, 'Very turbulent, below a basin (0.86)'], [1.2, 'Smooth flow along a bank (1.20)']]], ['Ss', 'Relative density of the rock', 2.65]],
+      solve: function (v) {
+        need(v.V > 0 && v.Ss > 1.5, 'Speed must be above zero and the rock denser than 1.5.');
+        var C = +v.C, d = v.V * v.V / (2 * g * C * C * (v.Ss - 1)), Vs = span(1, 7, 12);
+        return { out: [['Median stone diameter', d, 'm'], ['Mass of that stone', v.Ss * 1000 * Math.PI * d * d * d / 6, 'kg'], ['Layer thickness (about twice the diameter)', 2 * d, 'm']],
+          plots: [chartOf('Stone size against water speed', Vs, [{ name: 'Diameter', values: Vs.map(function (x) { return x * x / (2 * g * C * C * (v.Ss - 1)); }) }], 'diameter (m)', 'speed (m/s)')] };
+      },
+      steps: function (v) {
+        var d = v.V * v.V / (2 * g * v.C * v.C * (v.Ss - 1));
+        return ['d = ' + v.V + '² / (2 × 9.81 × ' + v.C + '² × (' + v.Ss + ' − 1)) = ' + n(d) + ' m.', 'Mass = ' + v.Ss + ' × 1000 × π × ' + n(d) + '³ / 6 = ' + n(v.Ss * 1000 * Math.PI * d * d * d / 6) + ' kg.'];
+      },
+      tips: 'Double the speed. By how much does the stone mass grow?' },
+    { key: 'econpipe', name: '50. Economic penstock diameter',
+      theory: 'A narrow penstock saves steel but loses head, and lost head is lost sales every year for fifty years. A wide one does the opposite. Adding the yearly cost of steel to the yearly value of lost energy gives a curve with a lowest point: the <b>economic diameter</b>.</p><p>The curve is flat near the bottom, so a diameter a little smaller than the optimum costs little extra and saves money today.',
+      formulas: ['Friction loss h_f = 10.29 n² Q² L / D^(16/3)', 'Wall t = larger of pρD/(2σ) + allowance and (D + 800)/400 mm', 'Yearly cost = CRF × steel cost + 9.81 η Q h_f × hours × tariff', 'CRF = r(1+r)^N / ((1+r)^N − 1)'],
+      inputs: [['Q', 'Flow (m³/s)', 20], ['L', 'Penstock length (m)', 600], ['H', 'Design head with water hammer (m)', 250], ['hrs', 'Full-load hours a year', 5000], ['tar', 'Value of energy (US$ per kWh)', 0.07], ['uc', 'Installed steel cost (US$ per kg)', 4], ['r', 'Discount rate', 0.1], ['N', 'Life (years)', 40]],
+      solve: function (v) {
+        need(v.Q > 0 && v.L > 0 && v.H > 0 && v.hrs > 0 && v.hrs <= 8760 && v.tar > 0 && v.uc > 0 && v.r > 0 && v.r < 0.5 && v.N >= 1, 'Check the inputs.');
+        var crf = v.r * Math.pow(1 + v.r, v.N) / (Math.pow(1 + v.r, v.N) - 1);
+        function cost(D) { var t = Math.max(9810 * v.H * D / (2 * 150e6 * 0.9) + 0.0015, (D * 1000 + 800) / 400 / 1000), steel = Math.PI * (D + t) * t * v.L * 7850, hf = 10.29 * 0.012 * 0.012 * v.Q * v.Q * v.L / Math.pow(D, 16 / 3), a = crf * steel * v.uc, b = 9.81 * 0.88 * v.Q * hf * v.hrs * v.tar; return { a: a, b: b, sum: a + b, hf: hf, t: t }; }
+        var best = 0, bv = Infinity, D;
+        for (D = 0.3; D <= 12; D += 0.01) { var c = cost(D).sum; if (c < bv) { bv = c; best = D; } }
+        var o = cost(best), Ds = span(best * 0.7, best * 1.5, 16);
+        return { out: [['Economic diameter', best, 'm'], ['Water speed', v.Q / (Math.PI * best * best / 4), 'm/s'], ['Wall thickness', o.t * 1000, 'mm'], ['Head lost', o.hf, 'm'], ['Lowest yearly cost', bv / 1000, 'thousand US$']],
+          note: 'Steel stress 150 MPa, weld efficiency 0.9, efficiency 0.88 and Manning n 0.012 are assumed.',
+          plots: [chartOf('The two costs and their total', Ds, [{ name: 'Total', values: Ds.map(function (d) { return cost(d).sum / 1000; }) }, { name: 'Steel', values: Ds.map(function (d) { return cost(d).a / 1000; }), color: 2 }, { name: 'Lost energy', values: Ds.map(function (d) { return cost(d).b / 1000; }), color: 3 }], 'thousand US$ a year', 'diameter (m)')] };
+      },
+      steps: function (v) {
+        var crf = v.r * Math.pow(1 + +v.r, v.N) / (Math.pow(1 + +v.r, v.N) - 1);
+        return ['Capital recovery factor = ' + n(crf) + ', which turns the steel cost into a yearly cost.', 'For a trial diameter: find wall thickness, steel mass, friction loss and the value of lost energy.', 'Repeat for many diameters and keep the one with the lowest total.'];
+      },
+      tips: 'Raise the price of energy. Should the pipe grow or shrink?' },
+    { key: 'headloss', name: '51. Head loss budget and net head',
+      theory: 'Between the reservoir and the turbine, water loses head at the entrance, the trash rack, every bend and valve, and by friction along the whole length. Friction usually dominates on long waterways; the small “local” losses matter on short ones.</p><p>Listing each loss shows where money spent on a smoother or wider waterway would help most.',
+      formulas: ['Local loss = K V² / 2g', 'Friction h_f = L V² n² / R^(4/3), with R = D/4', 'Net head = gross head − all losses'],
+      inputs: [['Q', 'Flow (m³/s)', 30], ['D', 'Diameter (m)', 3], ['L', 'Length (m)', 1500], ['n', 'Manning n (steel 0.012, concrete 0.014, shotcrete 0.025)', 0.014], ['H', 'Gross head (m)', 150], ['ke', 'Entrance and trash rack K', 0.4], ['nb', 'Number of bends', 3], ['kb', 'K for each bend', 0.15], ['kv', 'Valve and exit K', 0.3]],
+      solve: function (v) {
+        need(v.Q > 0 && v.D > 0 && v.L >= 0 && v.n > 0.005 && v.H > 0 && v.ke >= 0 && v.nb >= 0 && v.kb >= 0 && v.kv >= 0, 'Check the inputs.');
+        var V = v.Q / (Math.PI * v.D * v.D / 4), hv = V * V / (2 * g), hf = v.L * V * V * v.n * v.n / Math.pow(v.D / 4, 4 / 3), he = v.ke * hv, hb = v.nb * v.kb * hv, hx = v.kv * hv, tot = hf + he + hb + hx;
+        need(tot < v.H, 'The losses exceed the head: use a larger diameter.');
+        var Qs = span(0, v.Q * 1.5, 10);
+        return { out: [['Water speed', V, 'm/s'], ['Friction loss', hf, 'm'], ['Entrance and rack loss', he, 'm'], ['Bend losses', hb, 'm'], ['Valve and exit loss', hx, 'm'], ['Net head', v.H - tot, 'm'], ['Share of head lost', tot / v.H * 100, '%']],
+          plots: [chartOf('Net head falls as the flow rises', Qs, [{ name: 'Net head', values: Qs.map(function (q) { return v.H - tot * Math.pow(q / v.Q, 2); }) }], 'net head (m)', 'flow (m³/s)')] };
+      },
+      steps: function (v) {
+        var V = v.Q / (Math.PI * v.D * v.D / 4), hv = V * V / (2 * g), hf = v.L * V * V * v.n * v.n / Math.pow(v.D / 4, 4 / 3), loc = (+v.ke + v.nb * v.kb + +v.kv) * hv;
+        return ['V = ' + n(V) + ' m/s, so V²/2g = ' + n(hv) + ' m.', 'Friction = ' + v.L + ' × ' + n(V) + '² × ' + v.n + '² / (' + v.D + '/4)^(4/3) = ' + n(hf) + ' m.', 'Local losses = sum of K × V²/2g = ' + n(loc) + ' m.', 'Net head = ' + v.H + ' − ' + n(hf + loc) + ' = ' + n(v.H - hf - loc) + ' m.'];
+      },
+      tips: 'Line a shotcrete tunnel with concrete. How much head do you win back?' },
+    { key: 'lining', name: '52. Stress in a concrete tunnel lining',
+      theory: 'A pressure tunnel tries to burst its lining. Concrete is strong when squeezed but weak when stretched, so an unreinforced lining cracks at a fairly small water pressure. The stretch is greatest at the <b>inside face</b>.</p><p>Good rock around the tunnel carries much of the pressure, and pressure grouting squeezes the lining beforehand. The sum below ignores that help, so it shows the worst case.',
+      formulas: ['Thick cylinder, inner face: σ = p (b² + a²) / (b² − a²)', 'a = inner radius, b = outer radius', 'p = ρ g H'],
+      inputs: [['D', 'Inside diameter (m)', 4], ['t', 'Lining thickness (mm)', 350], ['H', 'Water head in the tunnel (m)', 30], ['ft', 'Tensile strength of the concrete (MPa)', 2.5]],
+      solve: function (v) {
+        need(v.D > 0 && v.t > 0 && v.H >= 0 && v.ft > 0, 'Check the inputs.');
+        var a = v.D / 2, b = a + v.t / 1000, k = (b * b + a * a) / (b * b - a * a), p = 9810 * v.H / 1e6, s = p * k, ts = span(150, 800, 13);
+        return { out: [['Water pressure', p, 'MPa'], ['Hoop tension at the inside face', s, 'MPa'], ['Head at which it would crack', v.ft / k * 1e6 / 9810, 'm']],
+          note: ok(s <= v.ft, 'The concrete can take this tension by itself.', '⚠ The lining would crack unless the rock carries the load: use grouting, reinforcement or a steel liner.'),
+          plots: [chartOf('A thicker lining helps only slowly', ts, [{ name: 'Hoop tension', values: ts.map(function (x) { var bb = a + x / 1000; return p * (bb * bb + a * a) / (bb * bb - a * a); }) }], 'stress (MPa)', 'thickness (mm)')] };
+      },
+      steps: function (v) {
+        var a = v.D / 2, b = a + v.t / 1000, p = 9810 * v.H / 1e6;
+        return ['a = ' + n(a) + ' m, b = ' + n(b) + ' m.', 'p = 1000 × 9.81 × ' + v.H + ' = ' + n(p) + ' MPa.', 'σ = ' + n(p) + ' × (' + n(b) + '² + ' + n(a) + '²) / (' + n(b) + '² − ' + n(a) + '²) = ' + n(p * (b * b + a * a) / (b * b - a * a)) + ' MPa.'];
+      },
+      tips: 'Double the thickness. Does the stress halve?' },
+    { key: 'thoma', name: '53. Surge tank size (Thoma)',
+      theory: 'A surge tank calms the pressure swings when a plant changes load. If the tank is too <b>narrow</b>, the water level can swing wider and wider instead of dying down, because the governor keeps opening the gates to hold the power while the head falls.</p><p>Thoma showed in 1910 that there is a smallest tank area for stable swings. Designers take a margin of about one and a half times that area.',
+      formulas: ['Thoma area A_th = V² L A_t / (2 g h_f H)', 'V = tunnel speed, h_f = tunnel head loss, H = net head', 'Design area ≈ 1.5 × A_th'],
+      inputs: [['Q', 'Flow (m³/s)', 40], ['D', 'Tunnel diameter (m)', 4.5], ['L', 'Tunnel length to the surge tank (m)', 4000], ['n', 'Manning n', 0.014], ['H', 'Net head on the turbine (m)', 180], ['sf', 'Safety factor on area', 1.5]],
+      solve: function (v) {
+        need(v.Q > 0 && v.D > 0 && v.L > 0 && v.n > 0.005 && v.H > 0 && v.sf >= 1, 'Check the inputs.');
+        var At = Math.PI * v.D * v.D / 4, V = v.Q / At, hf = v.L * V * V * v.n * v.n / Math.pow(v.D / 4, 4 / 3), Ath = V * V * v.L * At / (2 * g * hf * v.H), Ds = span(v.D * 0.7, v.D * 1.4, 10);
+        return { out: [['Tunnel head loss', hf, 'm'], ['Thoma area', Ath, 'm²'], ['Tank area to provide', Ath * v.sf, 'm²'], ['Tank diameter', Math.sqrt(4 * Ath * v.sf / Math.PI), 'm']],
+          note: 'A smoother tunnel has less friction to damp the swings, so it needs a larger tank.',
+          plots: [chartOf('A bigger tunnel needs a much bigger tank', Ds, [{ name: 'Tank diameter', values: Ds.map(function (d) { var a = Math.PI * d * d / 4, u = v.Q / a, h = v.L * u * u * v.n * v.n / Math.pow(d / 4, 4 / 3); return Math.sqrt(4 * v.sf * u * u * v.L * a / (2 * g * h * v.H) / Math.PI); }) }], 'tank diameter (m)', 'tunnel diameter (m)')] };
+      },
+      steps: function (v) {
+        var At = Math.PI * v.D * v.D / 4, V = v.Q / At, hf = v.L * V * V * v.n * v.n / Math.pow(v.D / 4, 4 / 3), Ath = V * V * v.L * At / (2 * g * hf * v.H);
+        return ['Tunnel area = ' + n(At) + ' m², speed = ' + n(V) + ' m/s, loss = ' + n(hf) + ' m.', 'A_th = ' + n(V) + '² × ' + v.L + ' × ' + n(At) + ' / (2 × 9.81 × ' + n(hf) + ' × ' + v.H + ') = ' + n(Ath) + ' m².', 'With factor ' + v.sf + ': ' + n(Ath * v.sf) + ' m².'];
+      },
+      tips: 'A higher head plant: does it need a larger or smaller surge tank?' },
+    { key: 'pelton', name: '54. Sizing a Pelton wheel',
+      theory: 'For high heads the water is turned into fast jets that strike bucket-shaped cups on a wheel, the <b>Pelton turbine</b>. Lester Pelton’s split bucket, from California gold country in the 1870s, turns the jet almost back on itself and takes nearly all its speed.</p><p>The wheel works best when the buckets move at a little under half the speed of the jet.',
+      formulas: ['Jet speed V = C_v √(2 g H),  C_v ≈ 0.98', 'Jet diameter d = √(4 Q / (π z V))  for z jets', 'Wheel diameter D = 60 u / (π N),  u ≈ 0.46 V', 'Number of buckets ≈ 15 + D / (2 d)'],
+      inputs: [['Q', 'Flow (m³/s)', 5], ['H', 'Net head (m)', 400], ['N', 'Rotating speed (rpm)', 500], ['z', 'Number of jets', 4]],
+      solve: function (v) {
+        need(v.Q > 0 && v.H > 20 && v.N > 50 && v.z >= 1 && v.z <= 6, 'A Pelton suits heads above 20 m and 1 to 6 jets.');
+        var V = 0.98 * Math.sqrt(2 * g * v.H), d = Math.sqrt(4 * v.Q / (Math.PI * v.z * V)), D = 60 * 0.46 * V / (Math.PI * v.N), m = D / d, zs = [1, 2, 3, 4, 5, 6];
+        return { out: [['Jet speed', V, 'm/s'], ['Jet diameter', d * 1000, 'mm'], ['Wheel pitch diameter', D, 'm'], ['Wheel to jet ratio', m, ''], ['Number of buckets', String(Math.round(15 + m / 2)), ''], ['Power', 9.81 * v.Q * v.H * 0.89 / 1000, 'MW']],
+          note: ok(m >= 10 && m <= 20, 'The wheel to jet ratio is in the usual range of 10 to 20.', ok(m < 10, '⚠ The buckets would be too big for the wheel: use more jets or a lower speed.', 'A large ratio: fewer jets or a higher speed would give a smaller wheel.')),
+          plots: [chartOf('More jets, smaller jets', zs, [{ name: 'Jet diameter', values: zs.map(function (z) { return Math.sqrt(4 * v.Q / (Math.PI * z * V)) * 1000; }) }], 'jet diameter (mm)', 'number of jets')] };
+      },
+      steps: function (v) {
+        var V = 0.98 * Math.sqrt(2 * g * v.H), d = Math.sqrt(4 * v.Q / (Math.PI * v.z * V)), D = 60 * 0.46 * V / (Math.PI * v.N);
+        return ['V = 0.98 × √(2 × 9.81 × ' + v.H + ') = ' + n(V) + ' m/s.', 'd = √(4 × ' + v.Q + ' / (π × ' + v.z + ' × ' + n(V) + ')) = ' + n(d * 1000) + ' mm.', 'D = 60 × 0.46 × ' + n(V) + ' / (π × ' + v.N + ') = ' + n(D) + ' m.'];
+      },
+      tips: 'Double the rotating speed. What happens to the wheel and the ratio?' },
+    { key: 'reaction', name: '55. Francis and Kaplan runner size and the draft tube',
+      theory: 'At medium and low heads the runner sits full of water and works with both pressure and speed: the <b>Francis</b> turbine and, for low heads, the <b>Kaplan</b> with adjustable blades. A first runner diameter comes from formulas fitted to hundreds of built machines.</p><p>Below the runner, the <b>draft tube</b> widens gradually. It slows the water and recovers head that would otherwise be thrown away into the tailrace.',
+      formulas: ['Specific speed n_s = N √P / H^(5/4)  (P in kW)', 'Francis outlet D = 84.5 (0.31 + 0.0025 n_s) √H / N', 'Kaplan D = 84.5 (0.79 + 0.0016 n_s) √H / N', 'Draft tube recovery = η_d (V₂² − V₃²) / 2g'],
+      inputs: [['Q', 'Flow (m³/s)', 40], ['H', 'Net head (m)', 80], ['N', 'Rotating speed (rpm)', 300], ['type', 'Runner type', 1, [[1, 'Francis'], [2, 'Kaplan']]], ['V2', 'Speed leaving the runner (m/s)', 7], ['V3', 'Speed leaving the draft tube (m/s)', 2], ['ed', 'Draft tube efficiency', 0.8]],
+      solve: function (v) {
+        need(v.Q > 0 && v.H > 1 && v.N > 30 && v.V2 >= v.V3 && v.V3 >= 0 && v.ed > 0 && v.ed <= 1, 'The draft tube must slow the water down.');
+        var P = 9.81 * v.Q * v.H * 0.9, ns = v.N * Math.sqrt(P) / Math.pow(v.H, 1.25), ku = +v.type === 1 ? 0.31 + 0.0025 * ns : 0.79 + 0.001602 * ns, D = 84.5 * ku * Math.sqrt(v.H) / v.N, rec = v.ed * (v.V2 * v.V2 - v.V3 * v.V3) / (2 * g), Ns = span(v.N * 0.5, v.N * 1.8, 9);
+        return { out: [['Turbine power', P / 1000, 'MW'], ['Specific speed', ns, ''], ['Runner diameter', D, 'm'], ['Head recovered by the draft tube', rec, 'm'], ['Extra power from that', 9.81 * v.Q * rec * 0.9, 'kW']],
+          note: 'Treat this as a first estimate for layout; the maker sets the final size.',
+          plots: [chartOf('A faster machine has a smaller runner', Ns, [{ name: 'Diameter', values: Ns.map(function (N) { var s = N * Math.sqrt(P) / Math.pow(v.H, 1.25), k = +v.type === 1 ? 0.31 + 0.0025 * s : 0.79 + 0.001602 * s; return 84.5 * k * Math.sqrt(v.H) / N; }) }], 'diameter (m)', 'speed (rpm)')] };
+      },
+      steps: function (v) {
+        var P = 9.81 * v.Q * v.H * 0.9, ns = v.N * Math.sqrt(P) / Math.pow(v.H, 1.25);
+        return ['P = 9.81 × ' + v.Q + ' × ' + v.H + ' × 0.9 = ' + n(P) + ' kW.', 'n_s = ' + v.N + ' × √' + n(P) + ' / ' + v.H + '^1.25 = ' + n(ns) + '.', 'Put n_s into the diameter formula for the chosen type.', 'Recovered head = ' + v.ed + ' × (' + v.V2 + '² − ' + v.V3 + '²) / 19.62 = ' + n(v.ed * (v.V2 * v.V2 - v.V3 * v.V3) / (2 * g)) + ' m.'];
+      },
+      tips: 'Remove the draft tube (V3 = V2). How much power is lost?' },
+    { key: 'model', name: '56. Turbine model tests and affinity laws',
+      theory: 'No one builds a 100 MW turbine and hopes. A small <b>model</b> is tested first, and the <b>affinity laws</b> scale its flow, head and power up to the real machine. The same laws tell what happens when a machine runs at a different speed.</p><p>Large machines are a little more efficient than their models, because friction matters relatively less. Moody’s formula estimates the gain.',
+      formulas: ['Q_p = Q_m (N_p/N_m) (D_p/D_m)³', 'H_p = H_m (N_p/N_m)² (D_p/D_m)²', 'P ∝ N³ D⁵', 'Moody: (1 − η_p)/(1 − η_m) = (D_m/D_p)^0.2'],
+      inputs: [['Dm', 'Model diameter (m)', 0.4], ['Nm', 'Model speed (rpm)', 1200], ['Qm', 'Model flow (m³/s)', 0.45], ['Hm', 'Model test head (m)', 20], ['em', 'Model efficiency', 0.9], ['Dp', 'Prototype diameter (m)', 3.2], ['Hp', 'Prototype head (m)', 120]],
+      solve: function (v) {
+        need(v.Dm > 0 && v.Nm > 0 && v.Qm > 0 && v.Hm > 0 && v.em > 0.3 && v.em < 1 && v.Dp >= v.Dm && v.Hp > 0, 'The real machine should be at least as large as the model.');
+        var r = v.Dp / v.Dm, Np = v.Nm * Math.sqrt(v.Hp / v.Hm) / r, Qp = v.Qm * (Np / v.Nm) * r * r * r, ep = 1 - (1 - v.em) * Math.pow(1 / r, 0.2), P = 9.81 * Qp * v.Hp * ep / 1000, Ds = span(v.Dm, v.Dp * 1.5, 10);
+        return { out: [['Prototype speed', Np, 'rpm'], ['Prototype flow', Qp, 'm³/s'], ['Prototype efficiency', ep * 100, '%'], ['Prototype power', P, 'MW'], ['Unit speed N D / √H', v.Nm * v.Dm / Math.sqrt(v.Hm), ''], ['Unit flow Q / (D² √H)', v.Qm / (v.Dm * v.Dm * Math.sqrt(v.Hm)), '']],
+          plots: [chartOf('Efficiency improves with size', Ds, [{ name: 'Efficiency', values: Ds.map(function (D) { return (1 - (1 - v.em) * Math.pow(v.Dm / D, 0.2)) * 100; }) }], 'efficiency (%)', 'diameter (m)')] };
+      },
+      steps: function (v) {
+        var r = v.Dp / v.Dm, Np = v.Nm * Math.sqrt(v.Hp / v.Hm) / r;
+        return ['Same flow pattern means N D / √H is the same: N_p = ' + v.Nm + ' × √(' + v.Hp + '/' + v.Hm + ') / ' + n(r) + ' = ' + n(Np) + ' rpm.', 'Q_p = ' + v.Qm + ' × (' + n(Np) + '/' + v.Nm + ') × ' + n(r) + '³ = ' + n(v.Qm * Np / v.Nm * r * r * r) + ' m³/s.', 'η_p = 1 − (1 − ' + v.em + ') × (1/' + n(r) + ')^0.2 = ' + n(1 - (1 - v.em) * Math.pow(1 / r, 0.2)) + '.'];
+      },
+      tips: 'Run the same machine at 90 % speed. What happens to power?' },
+    { key: 'npv', name: '57. Is the project worth it? NPV, IRR and benefit-cost',
+      theory: 'A hydropower plant costs a great deal today and earns for decades. Money later is worth less than money now, so each future year is <b>discounted</b>. The sum of discounted earnings minus the cost is the <b>net present value</b>: above zero, the project is worth doing at that rate.</p><p>The <b>internal rate of return</b> is the discount rate at which the value is exactly zero. Compare it with what the money costs to borrow.',
+      formulas: ['NPV = Σ (yearly net benefit) / (1 + r)^t − capital cost', 'IRR: the r that gives NPV = 0', 'Benefit-cost ratio = present value of benefits / present value of costs'],
+      inputs: [['C', 'Capital cost (million US$)', 90], ['E', 'Energy sold a year (GWh)', 250], ['t', 'Tariff (US$ per kWh)', 0.065], ['om', 'Operation and maintenance (% of capital a year)', 1.5], ['N', 'Years of operation', 30], ['r', 'Discount rate', 0.1]],
+      solve: function (v) {
+        need(v.C > 0 && v.E > 0 && v.t > 0 && v.om >= 0 && v.N >= 1 && v.N <= 100 && v.r > 0 && v.r < 1, 'Check the inputs.');
+        var rev = v.E * v.t, om = v.C * v.om / 100, net = rev - om;
+        function pv(r) { return r === 0 ? v.N : (1 - Math.pow(1 + r, -v.N)) / r; }
+        var irr = null, lo = 0, hi = 2;
+        if (net * v.N > v.C) { for (var i = 0; i < 80; i++) { var m = (lo + hi) / 2; if (net * pv(m) > v.C) lo = m; else hi = m; } irr = (lo + hi) / 2; }
+        var rs = span(0.02, 0.24, 11);
+        return { out: [['Revenue a year', rev, 'million US$'], ['Net benefit a year', net, 'million US$'], ['Net present value', net * pv(v.r) - v.C, 'million US$'], ['Internal rate of return', irr === null ? 'never pays back' : (irr * 100).toFixed(2) + ' %', ''], ['Benefit-cost ratio', rev * pv(v.r) / (v.C + om * pv(v.r)), ''], ['Simple payback', net > 0 ? (v.C / net).toFixed(1) + ' years' : 'never', '']],
+          note: ok(net * pv(v.r) > v.C, '✅ Worth doing at this discount rate, if the energy and price hold.', '⚠ Not worth doing at this rate: the value is negative.'),
+          plots: [chartOf('Net present value against discount rate', rs, [{ name: 'NPV', values: rs.map(function (r) { return net * pv(r) - v.C; }) }], 'million US$', 'discount rate')] };
+      },
+      steps: function (v) {
+        var rev = v.E * v.t, om = v.C * v.om / 100, a = (1 - Math.pow(1 + +v.r, -v.N)) / v.r;
+        return ['Revenue = ' + v.E + ' GWh × ' + v.t + ' = ' + n(rev) + ' million US$ a year.', 'Net = ' + n(rev) + ' − ' + n(om) + ' = ' + n(rev - om) + '.', 'Present value factor for ' + v.N + ' years at ' + v.r + ' = ' + n(a) + '.', 'NPV = ' + n(rev - om) + ' × ' + n(a) + ' − ' + v.C + ' = ' + n((rev - om) * a - v.C) + ' million US$.'];
+      },
+      tips: 'Lower the energy by 20 % for a dry decade. Is it still worth it?' },
+    { key: 'lcoe', name: '58. Cost of each unit of energy (levelised cost)',
+      theory: 'To compare a hydro plant with solar, wind or diesel, work out what each kilowatt-hour really costs over the plant’s whole life. This is the <b>levelised cost of energy</b>: every cost, spread fairly over every unit produced.</p><p>Hydro costs almost nothing to run, so its price is set by the cost of building it and the interest rate. Cheap long-term money makes hydropower cheap.',
+      formulas: ['CRF = r(1+r)^N / ((1+r)^N − 1)', 'LCOE = (capital × CRF + yearly running cost) / yearly energy'],
+      inputs: [['cap', 'Installed capacity (MW)', 50], ['uc', 'Cost of building (US$ per kW)', 2000], ['pf', 'Plant factor', 0.6], ['om', 'Running cost (% of capital a year)', 1.5], ['r', 'Interest or discount rate', 0.1], ['N', 'Life (years)', 40]],
+      solve: function (v) {
+        need(v.cap > 0 && v.uc > 0 && v.pf > 0 && v.pf <= 1 && v.om >= 0 && v.r > 0 && v.r < 1 && v.N >= 1, 'Check the inputs.');
+        function cost(r) { var crf = r * Math.pow(1 + r, v.N) / (Math.pow(1 + r, v.N) - 1); return v.uc * (crf + v.om / 100) / (8760 * v.pf); }
+        var rs = span(0.02, 0.2, 9);
+        return { out: [['Capital cost', v.cap * v.uc / 1000, 'million US$'], ['Energy a year', v.cap * 8760 * v.pf / 1000, 'GWh'], ['Cost per kilowatt-hour', (cost(+v.r) * 100).toFixed(2) + ' US cents', ''], ['Share of that due to running costs', v.om / 100 * v.uc / (8760 * v.pf) / cost(+v.r) * 100, '%']],
+          plots: [chartOf('Interest rate matters enormously', rs, [{ name: 'Cost', values: rs.map(function (r) { return cost(r) * 100; }) }], 'US cents per kWh', 'discount rate')] };
+      },
+      steps: function (v) {
+        var crf = v.r * Math.pow(1 + +v.r, v.N) / (Math.pow(1 + +v.r, v.N) - 1), C = v.cap * v.uc * 1000, E = v.cap * 1000 * 8760 * v.pf;
+        return ['CRF = ' + n(crf) + '.', 'Yearly cost = ' + n(C / 1e6) + ' million × (' + n(crf) + ' + ' + v.om / 100 + ') = ' + n(C * (crf + v.om / 100) / 1e6) + ' million US$.', 'Divide by ' + n(E / 1e6) + ' GWh to get ' + (C * (crf + v.om / 100) / E * 100).toFixed(2) + ' US cents per kWh.'];
+      },
+      tips: 'Compare 5 % and 15 % interest for the same plant.' },
+    { key: 'loan', name: '59. Loan repayment and debt cover',
+      theory: 'Most of a project’s cost is borrowed. The bank wants to know that each year’s earnings comfortably cover that year’s repayment. The ratio of the two is the <b>debt service coverage ratio</b>.</p><p>Lenders often look for about 1.2 to 1.5. Below 1, the project cannot pay, however good it looks over forty years. Longer loans ease the early years.',
+      formulas: ['Yearly payment = loan × i(1+i)^n / ((1+i)^n − 1)', 'Coverage = (revenue − running cost) / payment'],
+      inputs: [['C', 'Project cost (million US$)', 90], ['d', 'Share borrowed (%)', 70], ['i', 'Loan interest rate', 0.11], ['n', 'Years to repay', 12], ['rev', 'Revenue a year (million US$)', 16], ['om', 'Running cost a year (million US$)', 1.5]],
+      solve: function (v) {
+        need(v.C > 0 && v.d > 0 && v.d <= 100 && v.i > 0 && v.i < 1 && v.n >= 1 && v.rev >= 0 && v.om >= 0, 'Check the inputs.');
+        var L = v.C * v.d / 100;
+        function pay(yr) { return L * v.i * Math.pow(1 + +v.i, yr) / (Math.pow(1 + +v.i, yr) - 1); }
+        var p = pay(v.n), ns = span(6, 20, 14);
+        return { out: [['Amount borrowed', L, 'million US$'], ['Own money needed', v.C - L, 'million US$'], ['Yearly payment', p, 'million US$'], ['Coverage ratio', (v.rev - v.om) / p, ''], ['Total interest paid', p * v.n - L, 'million US$']],
+          note: ok((v.rev - v.om) / p >= 1.2, '✅ Earnings cover the payments with a margin.', '⚠ Thin cover: lengthen the loan, borrow less or earn more.'),
+          plots: [chartOf('A longer loan improves cover', ns, [{ name: 'Coverage', values: ns.map(function (y) { return (v.rev - v.om) / pay(y); }) }], 'coverage ratio', 'years to repay')] };
+      },
+      steps: function (v) {
+        var L = v.C * v.d / 100, p = L * v.i * Math.pow(1 + +v.i, v.n) / (Math.pow(1 + +v.i, v.n) - 1);
+        return ['Loan = ' + v.d + ' % of ' + v.C + ' = ' + n(L) + ' million US$.', 'Payment = ' + n(p) + ' million US$ a year.', 'Coverage = (' + v.rev + ' − ' + v.om + ') / ' + n(p) + ' = ' + n((v.rev - v.om) / p) + '.'];
+      },
+      tips: 'What happens to cover if construction runs 20 % over budget?' },
+    { key: 'pumped', name: '60. Pumped storage: a water battery',
+      theory: 'Solar panels make power at noon; homes want it at night. <b>Pumped storage</b> uses cheap surplus power to pump water up to a high pond, then lets it fall through turbines when power is scarce. It is the largest way of storing electricity in the world.</p><p>It loses energy on the round trip, typically returning 70 to 80 %, so it earns only if the selling price is well above the buying price.',
+      formulas: ['Energy stored = ρ g V H × η_generating', 'Energy to pump = ρ g V H / η_pumping', 'Round trip efficiency = η_pumping × η_generating'],
+      inputs: [['V', 'Water volume moved each day (million m³)', 2], ['H', 'Head between the ponds (m)', 300], ['ep', 'Pumping efficiency', 0.88], ['eg', 'Generating efficiency', 0.89], ['h', 'Hours of generating', 6], ['buy', 'Price paid for pumping (US$ per kWh)', 0.04], ['sell', 'Price earned at peak (US$ per kWh)', 0.09]],
+      solve: function (v) {
+        need(v.V > 0 && v.H > 0 && v.ep > 0.3 && v.ep <= 1 && v.eg > 0.3 && v.eg <= 1 && v.h > 0 && v.h <= 24 && v.buy >= 0 && v.sell >= 0, 'Check the inputs.');
+        var base = 1000 * 9.81 * v.V * 1e6 * v.H / 3.6e9, out = base * v.eg, inp = base / v.ep, profit = (out * v.sell - inp * v.buy) * 1000, ss = span(v.buy, Math.max(v.sell, v.buy) * 2, 10);
+        return { out: [['Energy given back', out, 'MWh'], ['Energy used to pump', inp, 'MWh'], ['Round trip efficiency', v.ep * v.eg * 100, '%'], ['Generating power', out / v.h, 'MW'], ['Earning a day', profit, 'US$'], ['Selling price needed to break even', (v.buy / (v.ep * v.eg)).toFixed(3) + ' US$ per kWh', '']],
+          plots: [chartOf('Daily earning against peak price', ss, [{ name: 'Earning', values: ss.map(function (s) { return (out * s - inp * v.buy) * 1000; }) }], 'US$ a day', 'selling price (US$ per kWh)')] };
+      },
+      steps: function (v) {
+        var base = 1000 * 9.81 * v.V * 1e6 * v.H / 3.6e9;
+        return ['ρgVH = ' + n(base) + ' MWh.', 'Given back = ' + n(base) + ' × ' + v.eg + ' = ' + n(base * v.eg) + ' MWh; used = ' + n(base) + ' / ' + v.ep + ' = ' + n(base / v.ep) + ' MWh.', 'Earning = (' + n(base * v.eg) + ' × ' + v.sell + ' − ' + n(base / v.ep) + ' × ' + v.buy + ') × 1000 US$.'];
+      },
+      tips: 'At what price difference does it stop earning?' },
+    { key: 'rockshare', name: '61. Steel liner and rock sharing the pressure',
+      theory: 'Inside a mountain a steel tunnel liner does not have to hold the water pressure alone. As it swells it presses on the concrete and the rock, and <b>good rock takes a large share</b>. That can save a great deal of steel in a high head pressure shaft.</p><p>Steel first has to close the tiny gap left by shrinkage and cooling. Until it touches, the rock does nothing. Designers therefore grout the gap and use rock sharing only where the rock cover is ample and tests support it.',
+      formulas: ['Steel expansion u = p_s r² / (E_s t)', 'Rock expansion = gap + p_r r (1 + ν) / E_r', 'Both are equal, and p = p_s + p_r', 'Hoop stress σ = p_s r / t'],
+      inputs: [['H', 'Design head with water hammer (m)', 400], ['D', 'Liner inside diameter (m)', 2.5], ['t', 'Liner thickness (mm)', 22], ['Er', 'Rock deformation modulus (GPa)', 10], ['gap', 'Gap between steel and concrete (mm)', 0.3], ['nu', 'Poisson ratio of rock', 0.25]],
+      solve: function (v) {
+        need(v.H > 0 && v.D > 0 && v.t > 0 && v.Er > 0 && v.gap >= 0 && v.nu >= 0 && v.nu < 0.5, 'Check the inputs.');
+        var p = 9810 * v.H / 1e6, r = v.D / 2, t = v.t / 1000, d0 = v.gap / 1000, Es = 200000;
+        function ps(Er) { var a = r * r / (Es * t), b = r * (1 + v.nu) / (Er * 1000); return Math.min(p, (d0 + p * b) / (a + b)); }
+        var s = ps(v.Er), Es_ = span(1, 40, 13);
+        return { out: [['Internal pressure', p, 'MPa'], ['Pressure carried by the steel', s, 'MPa'], ['Share taken by the rock', (1 - s / p) * 100, '%'], ['Hoop stress in the liner', s * r / t, 'MPa'], ['Stress if the steel stood alone', p * r / t, 'MPa']],
+          note: 'This is a simplified thin-liner estimate. Codes add limits on rock cover and on how much sharing may be counted.',
+          plots: [chartOf('Better rock relieves the steel', Es_, [{ name: 'Hoop stress', values: Es_.map(function (E) { return ps(E) * r / t; }) }], 'stress (MPa)', 'rock modulus (GPa)')] };
+      },
+      steps: function (v) {
+        var p = 9810 * v.H / 1e6, r = v.D / 2, t = v.t / 1000, a = r * r / (200000 * t), b = r * (1 + +v.nu) / (v.Er * 1000), s = Math.min(p, (v.gap / 1000 + p * b) / (a + b));
+        return ['p = ' + n(p) + ' MPa.', 'Make the two expansions equal and solve for the steel share p_s = ' + n(s) + ' MPa.', 'Rock takes ' + n((1 - s / p) * 100) + ' %.', 'σ = ' + n(s) + ' × ' + n(r) + ' / ' + n(t) + ' = ' + n(s * r / t) + ' MPa.'];
+      },
+      tips: 'Poor grouting leaves a 2 mm gap. What happens to the rock share?' },
+    { key: 'buckling', name: '62. Buckling of a steel liner under outside water',
+      theory: 'A steel liner is strong when pushed from inside and surprisingly weak when pushed from outside. When a tunnel is <b>emptied</b> for inspection, groundwater trapped behind the liner can crumple it inwards like a drinks can.</p><p>Remedies are a thicker shell, stiffener rings or anchors, and drains that lower the water pressure. The formula below is for a free tube, which is cautious: concrete around the liner raises the real buckling pressure, as Amstutz and others showed.',
+      formulas: ['Free tube: p_cr = 2E (t/D)³ / (1 − ν²)', 'Allowable = p_cr / safety factor (at least 1.5)', 'Outside pressure = ρ g h of the water table above the tunnel'],
+      inputs: [['D', 'Liner diameter (m)', 2.5], ['t', 'Thickness (mm)', 22], ['hw', 'Groundwater head above the tunnel (m)', 80], ['SF', 'Safety factor', 1.5]],
+      solve: function (v) {
+        need(v.D > 0 && v.t > 0 && v.hw >= 0 && v.SF >= 1, 'Check the inputs.');
+        var k = 2 * 200000 / (1 - 0.09), pc = k * Math.pow(v.t / 1000 / v.D, 3), p = 9810 * v.hw / 1e6, need_t = Math.pow(v.SF * p / k, 1 / 3) * v.D * 1000, ts = span(v.t * 0.6, v.t * 2, 10);
+        return { out: [['Outside water pressure', p, 'MPa'], ['Buckling pressure of a free tube', pc, 'MPa'], ['Safety factor', p > 0 ? pc / p : 0, ''], ['Thickness needed without stiffeners', need_t, 'mm']],
+          note: ok(pc >= v.SF * p, '✅ Safe even without help from stiffeners.', '⚠ Add stiffeners or anchors, drain the rock, or use a thicker shell.'),
+          plots: [chartOf('Buckling strength grows with the cube of thickness', ts, [{ name: 'Buckling pressure', values: ts.map(function (x) { return k * Math.pow(x / 1000 / v.D, 3); }) }, { name: 'Needed', values: ts.map(function () { return v.SF * p; }), color: 2 }], 'pressure (MPa)', 'thickness (mm)')] };
+      },
+      steps: function (v) {
+        var pc = 2 * 200000 / 0.91 * Math.pow(v.t / 1000 / v.D, 3);
+        return ['Outside pressure = 9810 × ' + v.hw + ' = ' + n(9810 * v.hw / 1e6) + ' MPa.', 'p_cr = 2 × 200000 × (' + v.t / 1000 + '/' + v.D + ')³ / 0.91 = ' + n(pc) + ' MPa.', 'Compare p_cr with ' + v.SF + ' times the outside pressure.'];
+      },
+      tips: 'Make the shell half as thick. By what factor does the buckling pressure fall?' },
+    { key: 'thermal', name: '63. Temperature movement and expansion joints',
+      theory: 'An exposed steel penstock grows on a hot day and shrinks on a cold night. A long pipe can move several centimetres. An <b>expansion joint</b> just below each anchor block lets it slide.</p><p>If the pipe is held at both ends instead, it cannot move and the steel is stressed: the force can be hundreds of tonnes, enough to shift a badly designed anchor.',
+      formulas: ['Movement ΔL = α L ΔT,  α = 12 × 10⁻⁶ per °C for steel', 'Stress if held σ = E α ΔT', 'Force = σ × π D t'],
+      inputs: [['L', 'Length between anchor blocks (m)', 120], ['dT', 'Temperature change (°C)', 30], ['D', 'Pipe diameter (m)', 1], ['t', 'Wall thickness (mm)', 8]],
+      solve: function (v) {
+        need(v.L > 0 && v.dT >= 0 && v.D > 0 && v.t > 0, 'Check the inputs.');
+        var dl = 12e-6 * v.L * v.dT * 1000, s = 200000 * 12e-6 * v.dT, F = s * Math.PI * v.D * v.t / 1000 * 1000, ts = span(0, 60, 12);
+        return { out: [['Free movement of the pipe', dl, 'mm'], ['Stress if it is held at both ends', s, 'MPa'], ['Force on the anchors if held', F, 'kN']],
+          plots: [chartOf('Movement against temperature change', ts, [{ name: 'Movement', values: ts.map(function (x) { return 12e-6 * v.L * x * 1000; }) }], 'movement (mm)', 'temperature change (°C)')] };
+      },
+      steps: function (v) {
+        var s = 200000 * 12e-6 * v.dT;
+        return ['ΔL = 12×10⁻⁶ × ' + v.L + ' × ' + v.dT + ' = ' + n(12e-6 * v.L * v.dT * 1000) + ' mm.', 'Held: σ = 200000 × 12×10⁻⁶ × ' + v.dT + ' = ' + n(s) + ' MPa.', 'Force = σ × π × ' + v.D + ' × ' + v.t / 1000 + ' = ' + n(s * Math.PI * v.D * v.t) + ' kN.'];
+      },
+      tips: 'Why does an empty penstock in the sun move more than a full one?' },
+    { key: 'combined', name: '64. Combined stresses in a penstock shell',
+      theory: 'The wall of a penstock is stretched in two directions at once: <b>around</b> the pipe by water pressure and <b>along</b> it by temperature and by being held. Checking only one direction can miss a failure.</p><p>Steel designers combine them into one equivalent stress (the Hencky–Mises rule) and compare that with the allowable stress.',
+      formulas: ['Hoop σ₁ = p D / (2 t)', 'Along, anchored pipe: σ₂ = ν σ₁ + E α ΔT (temperature drop positive)', 'Equivalent σ = √(σ₁² + σ₂² − σ₁ σ₂)'],
+      inputs: [['H', 'Head with water hammer (m)', 300], ['D', 'Diameter (m)', 1.5], ['t', 'Thickness without corrosion allowance (mm)', 18], ['dT', 'Temperature drop from installation (°C)', 20], ['all', 'Allowable stress (MPa)', 160]],
+      solve: function (v) {
+        need(v.H >= 0 && v.D > 0 && v.t > 0 && v.all > 0, 'Check the inputs.');
+        var p = 9810 * v.H / 1e6, s1 = p * v.D / (2 * v.t / 1000), s2 = 0.3 * s1 + 200000 * 12e-6 * v.dT, se = Math.sqrt(s1 * s1 + s2 * s2 - s1 * s2), ts = span(v.t * 0.6, v.t * 1.8, 10);
+        return { out: [['Hoop stress', s1, 'MPa'], ['Stress along the pipe', s2, 'MPa'], ['Equivalent stress', se, 'MPa'], ['Share of allowable used', se / v.all * 100, '%']],
+          note: ok(se <= v.all, '✅ Within the allowable stress.', '⚠ Overstressed: thicken the wall or add an expansion joint.'),
+          plots: [chartOf('Stress against wall thickness', ts, [{ name: 'Equivalent stress', values: ts.map(function (x) { var a = p * v.D / (2 * x / 1000), b = 0.3 * a + 2.4 * v.dT; return Math.sqrt(a * a + b * b - a * b); }) }, { name: 'Allowable', values: ts.map(function () { return v.all; }), color: 2 }], 'stress (MPa)', 'thickness (mm)')] };
+      },
+      steps: function (v) {
+        var p = 9810 * v.H / 1e6, s1 = p * v.D / (2 * v.t / 1000), s2 = 0.3 * s1 + 2.4 * v.dT;
+        return ['σ₁ = ' + n(p) + ' × ' + v.D + ' / (2 × ' + v.t / 1000 + ') = ' + n(s1) + ' MPa.', 'σ₂ = 0.3 × ' + n(s1) + ' + 2.4 × ' + v.dT + ' = ' + n(s2) + ' MPa.', 'Equivalent = ' + n(Math.sqrt(s1 * s1 + s2 * s2 - s1 * s2)) + ' MPa.'];
+      },
+      tips: 'Add an expansion joint (ΔT effect removed). How much stress do you save?' },
+    { key: 'radial', name: '65. Forces on a radial (Tainter) gate',
+      theory: 'A <b>radial gate</b> has a curved face that turns about two pins, the trunnions. Water pressure always acts at right angles to the face, so every bit of it points at the centre of the curve, straight through the trunnion.</p><p>That is the clever part: the water has no turning effect about the pin, so a small hoist can lift a very large gate. The trunnions and their anchors must carry the whole push.',
+      formulas: ['Horizontal force F_h = ½ ρ g b h²', 'Vertical force F_v = ρ g b × (area between the curved face and the vertical line through the sill), upward', 'Resultant F = √(F_h² + F_v²), through the trunnion'],
+      inputs: [['b', 'Gate width (m)', 10], ['h', 'Water depth above the sill (m)', 8], ['R', 'Radius of the gate face (m)', 10], ['a', 'Trunnion height above the sill (m)', 6]],
+      solve: function (v) {
+        need(v.b > 0 && v.h > 0 && v.R > 0 && v.a >= 0 && v.a < v.R && v.h - v.a <= v.R, 'The trunnion must be lower than the radius, and the water must stay within reach of the face.');
+        function area(h) { var N = 400, s = 0, i, x0 = Math.sqrt(v.R * v.R - v.a * v.a); for (i = 0; i < N; i++) { var y = (i + 0.5) * h / N; s += Math.sqrt(Math.max(0, v.R * v.R - (y - v.a) * (y - v.a))) - x0; } return s * h / N; }
+        var Fh = 0.5 * 9.81 * v.b * v.h * v.h, Fv = 9.81 * v.b * area(v.h), hs = span(0, v.h, 8);
+        return { out: [['Horizontal force', Fh, 'kN'], ['Vertical force (upward)', Fv, 'kN'], ['Resultant on the two trunnions', Math.sqrt(Fh * Fh + Fv * Fv), 'kN'], ['Angle of the resultant above horizontal', Math.atan2(Fv, Fh) * 180 / Math.PI, 'degrees']],
+          plots: [chartOf('Trunnion load as the water rises', hs, [{ name: 'Resultant', values: hs.map(function (h) { var x = 0.5 * 9.81 * v.b * h * h, y = 9.81 * v.b * area(h); return Math.sqrt(x * x + y * y); }) }], 'force (kN)', 'water depth (m)')] };
+      },
+      steps: function (v) {
+        return ['F_h = ½ × 9.81 × ' + v.b + ' × ' + v.h + '² = ' + n(0.5 * 9.81 * v.b * v.h * v.h) + ' kN.', 'Find the area between the curved face and the vertical through the sill, by adding thin horizontal strips.', 'F_v = 9.81 × ' + v.b + ' × that area, upward.', 'Combine the two; the line of the resultant passes through the trunnion.'];
+      },
+      tips: 'Lower the trunnion to 3 m. How does the vertical force change?' },
+    { key: 'shape', name: '66. Tunnel shape and size',
+      theory: 'A <b>circle</b> is best for resisting pressure, but its curved floor is awkward to drive machines on. A <b>D shape</b> gives a flat floor and suits good rock. A <b>horseshoe</b> is the compromise for weaker ground.</p><p>Size comes from the water speed. The Indian code suggests about 6 m/s on average in a concrete lined tunnel; unlined tunnels are run much slower, and every tunnel must still be big enough to build.',
+      formulas: ['Area needed A = Q / V', 'Circle A = 0.785 D²', 'D shape (half circle on half square) A = 0.893 D²', 'Standard horseshoe A = 0.829 D²'],
+      inputs: [['Q', 'Flow (m³/s)', 60], ['V', 'Water speed (m/s)', 4], ['min', 'Smallest size you can excavate (m)', 2]],
+      solve: function (v) {
+        need(v.Q > 0 && v.V > 0 && v.min > 0, 'Check the inputs.');
+        var A = v.Q / v.V, Dc = Math.sqrt(A / 0.7854), Dd = Math.sqrt(A / 0.8927), Dh = Math.sqrt(A / 0.8293), Vs = span(1, 7, 12);
+        return { out: [['Flow area needed', A, 'm²'], ['Circular diameter', Math.max(Dc, v.min), 'm'], ['D shaped width and height', Math.max(Dd, v.min), 'm'], ['Horseshoe diameter', Math.max(Dh, v.min), 'm']],
+          note: ok(Dc < v.min, 'Construction, not water, decides the size here.', ok(v.V > 6, '⚠ Faster than about 6 m/s: high head loss and risk of damage.', 'The speed is within the usual range.')),
+          plots: [chartOf('Faster water, smaller tunnel', Vs, [{ name: 'Circular diameter', values: Vs.map(function (u) { return Math.sqrt(v.Q / u / 0.7854); }) }], 'diameter (m)', 'speed (m/s)')] };
+      },
+      steps: function (v) {
+        var A = v.Q / v.V;
+        return ['A = ' + v.Q + ' / ' + v.V + ' = ' + n(A) + ' m².', 'Circle: D = √(A / 0.785) = ' + n(Math.sqrt(A / 0.7854)) + ' m.', 'D shape: ' + n(Math.sqrt(A / 0.8927)) + ' m; horseshoe: ' + n(Math.sqrt(A / 0.8293)) + ' m.'];
+      },
+      tips: 'For the same flow, which shape needs the least excavation width?' },
+    { key: 'compn', name: '67. Friction when the floor and walls differ',
+      theory: 'Many Himalayan tunnels are not lined all round. The floor is concreted so vehicles can pass, while walls and roof are sprayed concrete or bare rock. Each surface has its own roughness.</p><p>An <b>equivalent n</b> weighs each surface by its length around the section. It shows how much head a smoother floor really buys, which is often less than people hope.',
+      formulas: ['n_e = [ Σ (P_i n_i^1.5) / Σ P_i ]^(2/3)', 'h_f = L V² n_e² / R^(4/3)', 'R = area / wetted perimeter'],
+      inputs: [['Q', 'Flow (m³/s)', 40], ['W', 'Width of D shaped tunnel (m)', 4.5], ['nf', 'n of the floor (concrete 0.014)', 0.014], ['nw', 'n of walls and roof (shotcrete 0.022, rock 0.033)', 0.025], ['L', 'Length (m)', 3000]],
+      solve: function (v) {
+        need(v.Q > 0 && v.W > 0 && v.nf > 0.008 && v.nw > 0.008 && v.L > 0, 'Check the inputs.');
+        var A = 0.8927 * v.W * v.W, Pf = v.W, Pw = v.W + Math.PI * v.W / 2, P = Pf + Pw, V = v.Q / A, R = A / P;
+        function hf(nn) { return v.L * V * V * nn * nn / Math.pow(R, 4 / 3); }
+        var ne = Math.pow((Pf * Math.pow(v.nf, 1.5) + Pw * Math.pow(v.nw, 1.5)) / P, 2 / 3), ns = span(0.012, 0.04, 14);
+        return { out: [['Equivalent n', ne.toFixed(4), ''], ['Water speed', V, 'm/s'], ['Head loss', hf(ne), 'm'], ['Head loss if fully lined with the floor material', hf(v.nf), 'm'], ['Head loss if the floor were like the walls', hf(v.nw), 'm']],
+          plots: [chartOf('Head loss against wall roughness', ns, [{ name: 'Head loss', values: ns.map(function (x) { return hf(Math.pow((Pf * Math.pow(v.nf, 1.5) + Pw * Math.pow(x, 1.5)) / P, 2 / 3)); }) }], 'head loss (m)', 'n of walls and roof')] };
+      },
+      steps: function (v) {
+        var Pw = +v.W + Math.PI * v.W / 2, P = +v.W + Pw, ne = Math.pow((v.W * Math.pow(v.nf, 1.5) + Pw * Math.pow(v.nw, 1.5)) / P, 2 / 3);
+        return ['Floor perimeter ' + v.W + ' m, walls and roof ' + n(Pw) + ' m.', 'n_e = ' + ne.toFixed(4) + '.', 'R = ' + n(0.8927 * v.W * v.W) + ' / ' + n(P) + ' = ' + n(0.8927 * v.W * v.W / P) + ' m, then Manning gives the head loss.'];
+      },
+      tips: 'Which saves more head: smoothing the floor or smoothing the walls?' },
+    { key: 'ribs', name: '68. Rock load and steel rib supports (Terzaghi)',
+      theory: 'When a tunnel is cut, some rock above it loses its support and hangs. Karl Terzaghi described how high that loosened block reaches for different kinds of rock. Solid rock puts almost no load on a support; crushed or squeezing rock puts a great deal.</p><p>Curved <b>steel ribs</b> at regular spacing carry the load down to the floor. The Indian tunnel code still refers to this classification when better measurements are missing.',
+      formulas: ['Rock load height H_p = k × (B + H_t)', 'Pressure p = γ H_p', 'Thrust in each rib leg ≈ p B s / 2', 'Steel area = thrust / allowable stress'],
+      inputs: [['B', 'Tunnel width (m)', 4.5], ['Ht', 'Tunnel height (m)', 4.5], ['k', 'Rock condition', 0.35, [[0.05, 'Hard and intact (about 0)'], [0.12, 'Hard stratified or moderately jointed'], [0.35, 'Moderately blocky and seamy'], [0.75, 'Very blocky and seamy'], [1.1, 'Completely crushed'], [1.6, 'Squeezing, moderate depth'], [3.3, 'Squeezing, great depth']]], ['gam', 'Rock unit weight (kN/m³)', 26], ['s', 'Rib spacing (m)', 1], ['fa', 'Allowable steel stress (MPa)', 165]],
+      solve: function (v) {
+        need(v.B > 0 && v.Ht > 0 && v.gam > 0 && v.s > 0 && v.fa > 0, 'Check the inputs.');
+        var Hp = v.k * (v.B + v.Ht), p = v.gam * Hp, T = p * v.B * v.s / 2, ss = span(0.5, 2, 6);
+        return { out: [['Rock load height', Hp, 'm'], ['Pressure on the supports', p, 'kPa'], ['Thrust in each rib leg', T, 'kN'], ['Steel area needed for thrust', T / v.fa * 10, 'cm²']],
+          note: 'Real ribs also bend, so the section chosen is larger than this thrust area. Measure loads in poor ground.',
+          plots: [chartOf('Wider rib spacing, heavier ribs', ss, [{ name: 'Thrust', values: ss.map(function (x) { return p * v.B * x / 2; }) }], 'thrust (kN)', 'rib spacing (m)')] };
+      },
+      steps: function (v) {
+        var Hp = v.k * (+v.B + +v.Ht), p = v.gam * Hp;
+        return ['H_p = ' + v.k + ' × (' + v.B + ' + ' + v.Ht + ') = ' + n(Hp) + ' m.', 'p = ' + v.gam + ' × ' + n(Hp) + ' = ' + n(p) + ' kPa.', 'Thrust = ' + n(p) + ' × ' + v.B + ' × ' + v.s + ' / 2 = ' + n(p * v.B * v.s / 2) + ' kN.'];
+      },
+      tips: 'The rock turns from blocky to crushed. How many times heavier is the load?' },
+    { key: 'bolts', name: '69. Rock bolt length and spacing',
+      theory: 'A <b>rock bolt</b> ties loose rock to sound rock behind it, so that the arch of rock helps to hold itself. It is quick, cheap and flexible, and it is the backbone of modern tunnel support in Norway and Nepal.</p><p>Length grows with the width of the opening. Spacing follows from how much loose rock each bolt must carry.',
+      formulas: ['Bolt length L = (2 + 0.15 B) / ESR  (metres)', 'Load per bolt = p × spacing²', 'Spacing s = √(capacity / (p × safety factor))'],
+      inputs: [['B', 'Tunnel span (m)', 6], ['ESR', 'Excavation support ratio (1.6 for water tunnels, 1.0 for powerhouses)', 1.6], ['p', 'Support pressure needed (kPa)', 100], ['T', 'Bolt capacity (kN)', 150], ['SF', 'Safety factor', 1.5]],
+      solve: function (v) {
+        need(v.B > 0 && v.ESR > 0 && v.p > 0 && v.T > 0 && v.SF >= 1, 'Check the inputs.');
+        var L = (2 + 0.15 * v.B) / v.ESR, s = Math.sqrt(v.T / (v.p * v.SF)), ps = span(20, 250, 10);
+        return { out: [['Bolt length', L, 'm'], ['Bolt spacing', s, 'm'], ['Rock area per bolt', s * s, 'm²'], ['Spacing to length ratio', s / L, '']],
+          note: ok(s <= L / 2 * 1.2, 'The bolts overlap well enough to act as an arch.', '⚠ Spacing is large compared with length: keep it to about half the bolt length.'),
+          plots: [chartOf('Higher rock pressure, closer bolts', ps, [{ name: 'Spacing', values: ps.map(function (x) { return Math.sqrt(v.T / (x * v.SF)); }) }], 'spacing (m)', 'support pressure (kPa)')] };
+      },
+      steps: function (v) {
+        return ['L = (2 + 0.15 × ' + v.B + ') / ' + v.ESR + ' = ' + n((2 + 0.15 * v.B) / v.ESR) + ' m.', 's = √(' + v.T + ' / (' + v.p + ' × ' + v.SF + ')) = ' + n(Math.sqrt(v.T / (v.p * v.SF))) + ' m.'];
+      },
+      tips: 'A powerhouse cavern has ESR 1.0 and a span of 20 m. How long are its bolts?' },
+    { key: 'prelining', name: '70. First estimate of concrete lining',
+      theory: 'A concrete lining smooths the flow, stops leakage and holds loose rock. For reasonably stable rock the Indian code gives a simple starting thickness: about <b>6 cm for each metre of finished diameter</b>.</p><p>It recommends at least 15 cm for hand placed plain concrete and 30 cm where there is reinforcement. Rock is never cut exactly to line, so real concrete use is more than the neat sum: this <b>overbreak</b> matters in the budget.',
+      formulas: ['t ≈ 6 cm × finished diameter (m)', 'At least 15 cm plain, 30 cm reinforced', 'Concrete per metre = π (D + t) t, plus overbreak'],
+      inputs: [['D', 'Finished inside diameter (m)', 4], ['reinf', 'Lining type', 0.15, [[0.15, 'Plain concrete (min 15 cm)'], [0.3, 'Reinforced (min 30 cm)']]], ['ob', 'Overbreak beyond the neat line (cm)', 15], ['L', 'Tunnel length (m)', 3000]],
+      solve: function (v) {
+        need(v.D > 0 && v.ob >= 0 && v.L > 0, 'Check the inputs.');
+        var t = Math.max(0.06 * v.D, +v.reinf), neat = Math.PI * (+v.D + t) * t, to = t + v.ob / 100, real = Math.PI * (+v.D + to) * to, Ds = span(2, 10, 8);
+        return { out: [['Lining thickness', t * 100, 'cm'], ['Neat concrete per metre', neat, 'm³'], ['With overbreak, per metre', real, 'm³'], ['Concrete for the whole tunnel', real * v.L, 'm³'], ['Extra due to overbreak', (real / neat - 1) * 100, '%']],
+          plots: [chartOf('Thickness against diameter', Ds, [{ name: 'Thickness', values: Ds.map(function (d) { return Math.max(0.06 * d, +v.reinf) * 100; }) }], 'thickness (cm)', 'finished diameter (m)')] };
+      },
+      steps: function (v) {
+        var t = Math.max(0.06 * v.D, +v.reinf);
+        return ['t = larger of 0.06 × ' + v.D + ' and ' + v.reinf + ' = ' + n(t * 100) + ' cm.', 'Neat volume = π × (' + v.D + ' + ' + n(t) + ') × ' + n(t) + ' = ' + n(Math.PI * (+v.D + t) * t) + ' m³ per metre.', 'Add ' + v.ob + ' cm of overbreak and multiply by ' + v.L + ' m.'];
+      },
+      tips: 'Cut the overbreak in half by careful blasting. How much concrete is saved?' },
+    { key: 'extpress', name: '71. Lining squeezed by outside water',
+      theory: 'When a tunnel is drained, the groundwater outside presses inward on the lining. Concrete is strong in <b>compression</b>, so this is usually less of a problem than internal pressure, but deep under a saturated mountain the values grow large.</p><p>Drainage holes through the lining relieve the water pressure and are often cheaper than thicker concrete.',
+      formulas: ['Inside face compression σ = 2 p b² / (b² − a²)', 'p = ρ g h of water above the tunnel', 'Keep σ below the allowable compression of the concrete'],
+      inputs: [['D', 'Inside diameter (m)', 4], ['t', 'Thickness (mm)', 300], ['h', 'Groundwater head (m)', 100], ['fc', 'Allowable compression of concrete (MPa)', 8], ['dr', 'Pressure relieved by drain holes (%)', 0]],
+      solve: function (v) {
+        need(v.D > 0 && v.t > 0 && v.h >= 0 && v.fc > 0 && v.dr >= 0 && v.dr <= 100, 'Check the inputs.');
+        var a = v.D / 2, b = a + v.t / 1000, k = 2 * b * b / (b * b - a * a), p = 9810 * v.h / 1e6 * (1 - v.dr / 100), hs = span(0, Math.max(v.h * 1.5, 10), 10);
+        return { out: [['Outside pressure on the lining', p, 'MPa'], ['Compression at the inside face', p * k, 'MPa'], ['Highest water head the lining can take', v.dr >= 100 ? 'any' : n(v.fc / k / (1 - v.dr / 100) * 1e6 / 9810) + ' m', '']],
+          note: ok(p * k <= v.fc, '✅ Within the allowable compression.', '⚠ Too high: add drain holes or thicken the lining.'),
+          plots: [chartOf('Compression against groundwater head', hs, [{ name: 'Compression', values: hs.map(function (h) { return k * 9810 * h / 1e6 * (1 - v.dr / 100); }) }, { name: 'Allowable', values: hs.map(function () { return v.fc; }), color: 2 }], 'stress (MPa)', 'groundwater head (m)')] };
+      },
+      steps: function (v) {
+        var a = v.D / 2, b = a + v.t / 1000, p = 9810 * v.h / 1e6 * (1 - v.dr / 100);
+        return ['p = ' + n(p) + ' MPa after drainage.', 'σ = 2 × ' + n(p) + ' × ' + n(b) + '² / (' + n(b) + '² − ' + n(a) + '²) = ' + n(2 * p * b * b / (b * b - a * a)) + ' MPa.'];
+      },
+      tips: 'Drain half the pressure. What head can the lining now take?' },
+    { key: 'plug', name: '72. Concrete plug in a tunnel',
+      theory: 'After construction, side tunnels used to get in and out (adits) and river diversion tunnels are closed with a thick <b>concrete plug</b>. The plug must not be pushed out by the water behind it.</p><p>It resists by shear along its surface against the rock. The Indian code also asks that it be at least as long as the diameter of the tunnel, and grouting all round it is essential.',
+      formulas: ['Water force F = ρ g H × area', 'Length L = F / (allowable shear × perimeter)', 'L not less than the tunnel diameter'],
+      inputs: [['H', 'Water head at the plug (m)', 120], ['D', 'Excavated diameter (m)', 5], ['tau', 'Allowable shear stress on the contact (MPa)', 0.3]],
+      solve: function (v) {
+        need(v.H > 0 && v.D > 0 && v.tau > 0, 'All values must be above zero.');
+        var F = 9810 * v.H * Math.PI * v.D * v.D / 4 / 1e6, L = F / (v.tau * Math.PI * v.D), use = Math.max(L, +v.D), hs = span(20, Math.max(v.H * 1.5, 40), 10);
+        return { out: [['Water force on the plug', F, 'MN'], ['Length needed for shear', L, 'm'], ['Length to build', use, 'm'], ['Concrete volume', Math.PI * v.D * v.D / 4 * use, 'm³']],
+          note: ok(L < v.D, 'The minimum length (one diameter) governs.', 'Shear governs the length.'),
+          plots: [chartOf('Plug length against head', hs, [{ name: 'Length to build', values: hs.map(function (h) { return Math.max(9810 * h * v.D / 4 / 1e6 / v.tau, +v.D); }) }], 'length (m)', 'water head (m)')] };
+      },
+      steps: function (v) {
+        var F = 9810 * v.H * Math.PI * v.D * v.D / 4 / 1e6, L = F / (v.tau * Math.PI * v.D);
+        return ['F = 9810 × ' + v.H + ' × π × ' + v.D + '² / 4 = ' + n(F) + ' MN.', 'L = ' + n(F) + ' / (' + v.tau + ' × π × ' + v.D + ') = ' + n(L) + ' m.', 'Build at least ' + n(Math.max(L, +v.D)) + ' m.'];
+      },
+      tips: 'Why does a longer plug also leak less?' }
   ];
 
   window.DESIGN = {};

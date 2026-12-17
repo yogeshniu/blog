@@ -74,3 +74,66 @@
     - /learn/design/flow-duration-curve-with-no-gauge-wecs-dhm/
     - /learn/design/monthly-flows-with-no-gauge-wecs-dhm/
     - /learn/design/monthly-flows-from-one-measurement-mip/
+- title: "Hydropower 1: power, river and reservoir"
+  blurb: "Head and flow to plant size, demand, storage and silt."
+  steps:
+    - /learn/design/power-and-energy-from-head-and-flow/
+    - /learn/design/installed-capacity-from-a-flow-duration-curve/
+    - /learn/design/load-curve-load-factor-and-plant-factor/
+    - /learn/design/daily-pondage-for-peaking/
+    - /learn/design/reservoir-size-by-the-sequent-peak-method/
+    - /learn/design/reservoir-operation-month-by-month/
+    - /learn/design/reservoir-sedimentation-and-useful-life/
+- title: "Hydropower 2: intakes, dams and spillways"
+  blurb: "Holding and taking the water safely."
+  steps:
+    - /learn/design/trench-bottom-intake/
+    - /learn/design/water-force-on-a-gate-and-the-hoist/
+    - /learn/design/gravity-dam-stability/
+    - /learn/design/rockfill-dam-section-and-volume/
+    - /learn/design/weir-flood-level-and-ogee-shape/
+    - /learn/design/stilling-basin-below-a-spillway/
+    - /learn/design/riprap-stone-size-to-resist-flowing-water/
+    - /learn/design/freeboard-of-a-dam-wind-waves/
+    - /learn/design/forces-on-a-radial-tainter-gate/
+- title: "Hydropower 3: tunnels and penstocks"
+  blurb: "Carrying water to the turbine with the least loss."
+  steps:
+    - /learn/design/economic-tunnel-diameter/
+    - /learn/design/head-loss-budget-and-net-head/
+    - /learn/design/stress-in-a-concrete-tunnel-lining/
+    - /learn/design/surge-tank-size-thoma/
+    - /learn/design/penstock-wall-thickness/
+    - /learn/design/economic-penstock-diameter/
+    - /learn/design/anchor-block-at-a-penstock-bend/
+    - /learn/design/tunnel-shape-and-size/
+    - /learn/design/friction-when-the-floor-and-walls-differ/
+    - /learn/design/rock-load-and-steel-rib-supports-terzaghi/
+    - /learn/design/rock-bolt-length-and-spacing/
+    - /learn/design/first-estimate-of-concrete-lining/
+    - /learn/design/lining-squeezed-by-outside-water/
+    - /learn/design/concrete-plug-in-a-tunnel/
+    - /learn/design/steel-liner-and-rock-sharing-the-pressure/
+    - /learn/design/buckling-of-a-steel-liner-under-outside-water/
+    - /learn/design/temperature-movement-and-expansion-joints/
+    - /learn/design/combined-stresses-in-a-penstock-shell/
+- title: "Hydropower 4: powerhouse and machines"
+  blurb: "Turbines, generators and the line to the grid."
+  steps:
+    - /learn/design/turbine-choice-by-specific-speed/
+    - /learn/design/sizing-a-pelton-wheel/
+    - /learn/design/francis-and-kaplan-runner-size-and-the-draft-tube/
+    - /learn/design/turbine-model-tests-and-affinity-laws/
+    - /learn/design/turbine-setting-and-cavitation/
+    - /learn/design/generator-speed-and-size/
+    - /learn/design/transmission-line-loss-and-voltage/
+- title: "Hydropower 5: money and building"
+  blurb: "Is it worth it, can it be paid for, and how long it takes."
+  steps:
+    - /learn/design/is-the-project-worth-it-npv-irr-and-benefit-cost/
+    - /learn/design/cost-of-each-unit-of-energy-levelised-cost/
+    - /learn/design/loan-repayment-and-debt-cover/
+    - /learn/design/pumped-storage-a-water-battery/
+    - /learn/design/flood-risk-over-a-projects-life/
+    - /learn/design/tunnel-construction-time/
+    - /learn/design/best-maintenance-interval/
