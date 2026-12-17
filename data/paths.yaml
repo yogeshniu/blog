@@ -55,3 +55,13 @@
     - /learn/design/turbine-setting-and-cavitation/
     - /learn/design/generator-speed-and-size/
     - /learn/design/transmission-line-loss-and-voltage/
+- title: Headworks for small hydro
+  blurb: "From the river to the pipe: weir, intake, rack, settling basin, forebay."
+  steps:
+    - /learn/design/weir-flood-level-and-ogee-shape/
+    - /learn/design/side-intake-orifice/
+    - /learn/design/trash-rack-and-its-head-loss/
+    - /learn/design/settling-basin-vetter/
+    - /learn/design/forebay-tank-and-submergence/
+    - /learn/design/anchor-block-at-a-penstock-bend/
+    - /learn/design/sizing-a-micro-hydro-scheme-for-a-village/

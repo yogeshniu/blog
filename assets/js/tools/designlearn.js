@@ -4,7 +4,7 @@
  * They are for learning and first estimates, not a substitute for a checked design.
  */
 (function () {
-  var g = 9.81, NL = window.NL, need = NL.need, span = NL.span, chartOf = NL.chartOf, nums = NL.nums, sum = NL.sum, gamma = NL.gamma;
+  var g = 9.81, HX = window.HX, NL = window.NL, need = NL.need, span = NL.span, chartOf = NL.chartOf, nums = NL.nums, sum = NL.sum, gamma = NL.gamma;
   function n(v, d) { return !isFinite(v) ? '–' : Number(v.toFixed(d === undefined ? (Math.abs(v) >= 100 ? 1 : Math.abs(v) >= 1 ? 2 : 4) : d)).toLocaleString('en-US', { maximumFractionDigits: 6 }); }
   function ok(c, a, b) { return c ? a : b; }
 
@@ -289,13 +289,187 @@
         var rqd = Math.max(v.rqd, 10);
         return ['RQD / J_n = ' + rqd + ' / ' + v.jn + ' = ' + n(rqd / v.jn) + '.', 'J_r / J_a = ' + v.jr + ' / ' + v.ja + ' = ' + n(v.jr / v.ja) + '.', 'J_w / SRF = ' + v.jw + ' / ' + v.srf + ' = ' + n(v.jw / v.srf) + '.', 'Multiply the three: Q = ' + n(rqd / v.jn * v.jr / v.ja * v.jw / v.srf) + '.'];
       },
-      tips: 'Change the joints from clean (1) to clay-coated (4). How far does the class drop?' }
+      tips: 'Change the joints from clean (1) to clay-coated (4). How far does the class drop?' },
+    { key: 'intake', name: '16. Side intake orifice',
+      theory: 'A <b>side intake</b> takes water from the bank of a river through a rectangular opening (an orifice) without a high dam. It is the cheapest headworks for small and micro hydro. The opening is sized so that the design flow passes with only a small drop in water level.</p><p><b>The catch:</b> in a flood the river stands much higher than usual, and the same opening lets in far more water than you want. That extra water must be spilled back to the river, or it will overtop the canal and wash the hillside away.',
+      formulas: ['Q = C A √(2g (h_r − h_h))', 'A = width × height of the opening', 'C ≈ 0.6 for rough sharp edges, about 0.8 for a smooth finish'],
+      inputs: [['Q', 'Flow to divert, including flushing water (m³/s)', 0.42], ['a', 'Height of the opening (m)', 0.25], ['C', 'Discharge coefficient C', 0.7], ['dh', 'Water level difference river to canal in normal flow (m)', 0.05], ['dhf', 'Water level difference in a flood (m)', 1]],
+      solve: function (v) {
+        need(v.Q > 0 && v.a > 0 && v.C > 0.3 && v.C <= 1 && v.dh > 0 && v.dhf >= v.dh, 'The flood difference cannot be smaller than the normal one.');
+        var V = v.C * Math.sqrt(2 * g * v.dh), B = v.Q / (V * v.a), Qf = v.C * B * v.a * Math.sqrt(2 * g * v.dhf), hs = span(v.dh, Math.max(v.dhf, v.dh * 2), 10);
+        return { out: [['Orifice width', B, 'm'], ['Water speed through the opening', V, 'm/s'], ['Flood flow entering', Qf, 'm³/s'], ['Water to spill back', Qf - v.Q, 'm³/s'], ['Flood flow is this many times the design', Qf / v.Q, '']],
+          note: ok(V > 1.2, '⚠ Fast entry drags sand and stones in: use a wider or taller opening.', 'Keep the entry speed modest to draw in less sediment.'),
+          plots: [chartOf('More water comes in as the river rises', hs, [{ name: 'Flow entering', values: hs.map(function (h) { return v.C * B * v.a * Math.sqrt(2 * g * h); }) }, { name: 'Design flow', values: hs.map(function () { return v.Q; }), color: 2 }], 'flow (m³/s)', 'level difference (m)')] };
+      },
+      steps: function (v) {
+        var V = v.C * Math.sqrt(2 * g * v.dh), B = v.Q / (V * v.a);
+        return ['Speed V = ' + v.C + ' × √(2 × 9.81 × ' + v.dh + ') = ' + n(V) + ' m/s.', 'Width = ' + v.Q + ' / (' + n(V) + ' × ' + v.a + ') = ' + n(B) + ' m.', 'In a flood: Q = ' + v.C + ' × ' + n(B) + ' × ' + v.a + ' × √(2 × 9.81 × ' + v.dhf + ') = ' + n(v.C * B * v.a * Math.sqrt(2 * g * v.dhf)) + ' m³/s.'];
+      },
+      tips: 'Put a lower, wider opening in place of a tall one. What happens to the flood inflow?' },
+    { key: 'trashrack', name: '17. Trash rack and its head loss',
+      theory: 'A <b>trash rack</b> is a grid of steel bars that stops logs, leaves and stones from entering the canal or the penstock. The water speed through it is kept low, so that rubbish does not stick hard and the loss of head stays small.</p><p>A clean rack loses very little head. A <b>blocked</b> rack can lose a great deal, so it needs to be raked regularly, especially in the monsoon.',
+      formulas: ['Kirschmer: h = β (t / b)^(4/3) sin θ · V² / 2g', 'Gross rack area = (Q / V) × (b + t) / b', 'β = 2.42 rectangular bars, 1.79 rounded, 1.67 round'],
+      inputs: [['Q', 'Flow through the rack (m³/s)', 0.45], ['V', 'Approach speed (m/s; about 0.6 for a coarse rack)', 0.6], ['t', 'Bar thickness (mm)', 8], ['b', 'Clear gap between bars (mm)', 75], ['th', 'Angle of the rack to the horizontal θ (degrees)', 70], ['beta', 'Bar shape', 2.42, [[2.42, 'Rectangular (2.42)'], [1.79, 'Rounded front (1.79)'], [1.67, 'Round (1.67)']]], ['D', 'Water depth at the rack (m)', 0.8]],
+      solve: function (v) {
+        need(v.Q > 0 && v.V > 0 && v.t > 0 && v.b > v.t && v.th > 20 && v.th <= 90 && v.D > 0, 'The gap must be larger than the bar; angle between 20 and 90 degrees.');
+        var beta = +v.beta, s = Math.sin(v.th * Math.PI / 180), h = beta * Math.pow(v.t / v.b, 4 / 3) * s * v.V * v.V / (2 * g), gross = v.Q / v.V * (v.b + v.t) / v.b, width = gross / (v.D / s), vs = span(0.3, 1.5, 12);
+        return { out: [['Head lost through a clean rack', h * 1000, 'mm'], ['Gross rack area', gross, 'm²'], ['Rack width needed', width, 'm'], ['Head lost if half blocked', h * 1000 * 4, 'mm']],
+          note: 'A half blocked rack has twice the speed through the gaps, so about four times the loss.',
+          plots: [chartOf('Loss rises with the square of the speed', vs, [{ name: 'Head loss', values: vs.map(function (x) { return beta * Math.pow(v.t / v.b, 4 / 3) * s * x * x / (2 * g) * 1000; }) }], 'head loss (mm)', 'approach speed (m/s)')] };
+      },
+      steps: function (v) {
+        var s = Math.sin(v.th * Math.PI / 180), h = v.beta * Math.pow(v.t / v.b, 4 / 3) * s * v.V * v.V / (2 * g), gross = v.Q / v.V * (v.b + +v.t) / v.b;
+        return ['h = ' + v.beta + ' × (' + v.t + '/' + v.b + ')^(4/3) × sin ' + v.th + '° × ' + v.V + '² / (2 × 9.81) = ' + n(h * 1000) + ' mm.', 'Gross area = (' + v.Q + ' / ' + v.V + ') × (' + v.b + ' + ' + v.t + ') / ' + v.b + ' = ' + n(gross) + ' m².', 'Width = area / sloping length ' + n(v.D / s) + ' m = ' + n(gross / (v.D / s)) + ' m.'];
+      },
+      tips: 'Use a fine rack with 20 mm gaps before the penstock. How does the loss change?' },
+    { key: 'settling', name: '18. Settling basin (Vetter)',
+      theory: 'Sand in the water wears out turbine runners quickly, especially in the Himalaya. A <b>settling basin</b> is a wide, slow pool: the water moves so slowly that the sand has time to sink before it leaves.</p><p>In a perfect still basin the area would be simply flow ÷ fall velocity. Real water is turbulent and keeps grains up, so <b>Vetter’s formula</b> asks for more area the higher the trapping you want.',
+      formulas: ['Ideal plan area A₀ = Q / w', 'Vetter: trapped share η = 1 − e^(−w A / Q), so A = −ln(1 − η) Q / w', 'Length / width usually 4 to 10'],
+      inputs: [['Q', 'Flow (m³/s)', 0.45], ['d', 'Smallest grain to trap (mm; 0.2 to 0.3 is usual)', 0.3], ['eta', 'Share of those grains to trap (%)', 90], ['ratio', 'Length divided by width', 6], ['h', 'Water depth in the settling zone (m)', 1], ['C', 'Sediment in the river in the monsoon (kg per m³)', 2], ['T', 'Hours between flushing', 12]],
+      solve: function (v) {
+        need(v.Q > 0 && v.d > 0.05 && v.d < 5 && v.eta > 10 && v.eta < 99.9 && v.ratio >= 2 && v.h > 0.2 && v.C >= 0 && v.T > 0, 'Check the inputs.');
+        var w = HX.fallVelocity(v.d / 1000, 2.65), A = -Math.log(1 - v.eta / 100) * v.Q / w, B = Math.sqrt(A / v.ratio), L = v.ratio * B, U = v.Q / (B * v.h), store = v.C * v.Q * v.eta / 100 * v.T * 3600 / 1500, ds = span(0.1, 1, 9);
+        return { out: [['Fall velocity of the grain', w.toFixed(3) + ' m/s', ''], ['Plan area needed', A, 'm²'], ['Length', L, 'm'], ['Width', B, 'm'], ['Flow speed in the basin', U, 'm/s'], ['Sediment to store between flushes', store, 'm³']],
+          note: ok(U > 0.3, '⚠ The water is fast enough to lift sand again: make the basin wider or deeper.', 'The flow speed is low enough for sand to stay down.'),
+          plots: [chartOf('Finer grains need much larger basins', ds, [{ name: 'Plan area', values: ds.map(function (d) { return -Math.log(1 - v.eta / 100) * v.Q / HX.fallVelocity(d / 1000, 2.65); }) }], 'area (m²)', 'grain size (mm)')] };
+      },
+      steps: function (v) {
+        var w = HX.fallVelocity(v.d / 1000, 2.65), A = -Math.log(1 - v.eta / 100) * v.Q / w;
+        return ['A grain of ' + v.d + ' mm falls at w = ' + n(w) + ' m/s.', 'A = −ln(1 − ' + v.eta / 100 + ') × ' + v.Q + ' / ' + n(w) + ' = ' + n(A) + ' m².', 'With length = ' + v.ratio + ' × width: width = √(A / ' + v.ratio + ') = ' + n(Math.sqrt(A / v.ratio)) + ' m.'];
+      },
+      tips: 'Ask for 99 % instead of 90 %. How much bigger must the basin be?' },
+    { key: 'forebay', name: '19. Forebay tank and submergence',
+      theory: 'The <b>forebay</b> is the last tank before the penstock. It settles the water, catches floating rubbish, holds a little storage for load changes, and keeps the pipe entrance well <b>under water</b>.</p><p>If the entrance is too shallow, a whirlpool drags air into the pipe. Air in a penstock shakes the pipe, cuts power and can damage the turbine.',
+      formulas: ['Simple rule: submergence ≥ 1.5 V² / 2g above the top of the pipe', 'Gordon: S = C V √D (C = 0.545 straight entry, 0.724 side entry)', 'Storage = flow × seconds of reserve'],
+      inputs: [['Q', 'Flow (m³/s)', 0.45], ['D', 'Pipe diameter (m)', 0.5], ['entry', 'Entry shape', 0.545, [[0.545, 'Straight approach (0.545)'], [0.724, 'Side approach (0.724)']]], ['sec', 'Storage held, seconds of full flow', 120]],
+      solve: function (v) {
+        need(v.Q > 0 && v.D > 0.05 && v.sec >= 0, 'Check the inputs.');
+        var V = v.Q / (Math.PI * v.D * v.D / 4), s1 = 1.5 * V * V / (2 * g), s2 = +v.entry * V * Math.sqrt(v.D), Ds = span(v.D * 0.7, v.D * 1.8, 11);
+        return { out: [['Pipe velocity', V, 'm/s'], ['Submergence by the simple rule', s1, 'm'], ['Submergence by Gordon', s2, 'm'], ['Submergence needed (the larger)', Math.max(s1, s2), 'm'], ['Storage volume', v.Q * v.sec, 'm³']],
+          plots: [chartOf('A wider pipe needs less water above it', Ds, [{ name: 'Submergence needed', values: Ds.map(function (D) { var U = v.Q / (Math.PI * D * D / 4); return Math.max(1.5 * U * U / (2 * g), +v.entry * U * Math.sqrt(D)); }) }], 'submergence (m)', 'pipe diameter (m)')] };
+      },
+      steps: function (v) {
+        var V = v.Q / (Math.PI * v.D * v.D / 4);
+        return ['V = ' + v.Q + ' / (π × ' + v.D + '² / 4) = ' + n(V) + ' m/s.', 'Simple rule: 1.5 × ' + n(V) + '² / 19.62 = ' + n(1.5 * V * V / (2 * g)) + ' m.', 'Gordon: ' + v.entry + ' × ' + n(V) + ' × √' + v.D + ' = ' + n(v.entry * V * Math.sqrt(v.D)) + ' m. Use the larger.'];
+      },
+      tips: 'Halve the pipe diameter. What happens to the submergence needed?' },
+    { key: 'weir', name: '20. Weir flood level and ogee shape',
+      theory: 'A <b>weir</b> raises the river a little so that water reaches the intake even in the dry season. In a flood, all the water passes over its crest, and the level rises by a head H above it. That level decides how high the walls, the intake and the village banks must be.</p><p>The <b>ogee</b> shape follows the path a free jet of water would take, so the water stays in contact with the concrete and does not suck it (cavitation) or bounce off.',
+      formulas: ['Q = C L H^(3/2), so H = (Q / (C L))^(2/3)', 'C ≈ 1.7 broad crested, ≈ 2.18 ogee at its design head', 'Ogee downstream face: y = x^1.85 / (2 H^0.85)'],
+      inputs: [['Q', 'Design flood (m³/s)', 120], ['L', 'Length of the crest (m)', 30], ['C', 'Crest type', 2.18, [[2.18, 'Ogee (2.18)'], [1.84, 'Sharp crested (1.84)'], [1.7, 'Broad crested (1.7)']]], ['P', 'Crest height above the river bed (m)', 1.5]],
+      solve: function (v) {
+        need(v.Q > 0 && v.L > 0 && v.P >= 0, 'Check the inputs.');
+        var C = +v.C, H = Math.pow(v.Q / (C * v.L), 2 / 3), xs = span(0, 2.5 * H, 12), Qs = span(v.Q * 0.2, v.Q * 1.6, 7);
+        return { out: [['Head over the crest', H, 'm'], ['Water depth above the river bed', v.P + H, 'm'], ['Flow per metre of crest', v.Q / v.L, 'm²/s'], ['Speed near the foot (no losses)', Math.sqrt(2 * g * (v.P + H)), 'm/s']],
+          plots: [chartOf('Shape of the ogee face (drop below the crest)', xs, [{ name: 'Drop y', values: xs.map(function (x) { return -Math.pow(x, 1.85) / (2 * Math.pow(H, 0.85)); }) }], 'height relative to crest (m)', 'distance downstream (m)'),
+            chartOf('Flood level rises with the flood', Qs, [{ name: 'Head over crest', values: Qs.map(function (q) { return Math.pow(q / (C * v.L), 2 / 3); }) }], 'head (m)', 'flood (m³/s)')] };
+      },
+      steps: function (v) {
+        var H = Math.pow(v.Q / (v.C * v.L), 2 / 3);
+        return ['H = (' + v.Q + ' / (' + v.C + ' × ' + v.L + '))^(2/3) = ' + n(H) + ' m.', 'Water depth above the bed = ' + v.P + ' + ' + n(H) + ' = ' + n(v.P + H) + ' m.', 'At x = 1 m downstream the ogee face is ' + n(Math.pow(1, 1.85) / (2 * Math.pow(H, 0.85))) + ' m below the crest.'];
+      },
+      tips: 'Make the crest twice as long. By how much does the head fall?' },
+    { key: 'stilling', name: '21. Stilling basin below a spillway',
+      theory: 'Water dropping over a spillway arrives at the foot fast and shallow. Left alone it digs a <b>scour hole</b> that can undermine the structure. A <b>stilling basin</b> is a concrete floor where a hydraulic jump is made to happen and burn off the energy.</p><p>The jump stays in the basin only if the river below is deep enough. If the tailwater is too shallow, the jump is swept away downstream.',
+      formulas: ['Speed at the foot V₁ = φ √(2g Z), depth y₁ = q / V₁', 'y₂ = (y₁ / 2)(√(1 + 8 F₁²) − 1)', 'Basin length for a free jump ≈ 6 y₂ (shorter with blocks and sills)'],
+      inputs: [['q', 'Flow per metre of width (m²/s)', 4], ['Z', 'Drop from upstream water level to the basin floor (m)', 3], ['phi', 'Velocity coefficient φ (losses on the face)', 0.95], ['tw', 'Depth of the river just downstream (m)', 2]],
+      solve: function (v) {
+        need(v.q > 0 && v.Z > 0 && v.phi > 0.5 && v.phi <= 1 && v.tw >= 0, 'Check the inputs.');
+        var V1 = v.phi * Math.sqrt(2 * g * v.Z), y1 = v.q / V1, F = V1 / Math.sqrt(g * y1);
+        need(F > 1.2, 'The water is not fast enough to make a useful jump.');
+        var y2 = y1 / 2 * (Math.sqrt(1 + 8 * F * F) - 1), qs = span(v.q * 0.3, v.q * 1.6, 10);
+        return { out: [['Jet depth at the foot', y1, 'm'], ['Froude number', F, ''], ['Conjugate depth needed', y2, 'm'], ['Basin length', 6 * y2, 'm'], ['Energy burnt', Math.pow(y2 - y1, 3) / (4 * y1 * y2), 'm']],
+          note: ok(v.tw >= y2 * 0.98, '✅ The river is deep enough to hold the jump in the basin.', '⚠ The jump will sweep downstream: lower the basin floor by about ' + n(y2 - v.tw, 2) + ' m, or add an end sill and blocks.'),
+          plots: [chartOf('Depth needed against the flow', qs, [{ name: 'Needed y₂', values: qs.map(function (q) { var a = q / V1, f = V1 / Math.sqrt(g * a); return a / 2 * (Math.sqrt(1 + 8 * f * f) - 1); }) }, { name: 'River depth', values: qs.map(function () { return v.tw; }), color: 2 }], 'depth (m)', 'flow per metre (m²/s)')] };
+      },
+      steps: function (v) {
+        var V1 = v.phi * Math.sqrt(2 * g * v.Z), y1 = v.q / V1, F = V1 / Math.sqrt(g * y1);
+        return ['V₁ = ' + v.phi + ' × √(2 × 9.81 × ' + v.Z + ') = ' + n(V1) + ' m/s, so y₁ = ' + v.q + ' / ' + n(V1) + ' = ' + n(y1) + ' m.', 'F₁ = ' + n(F) + '.', 'y₂ = ' + n(y1 / 2 * (Math.sqrt(1 + 8 * F * F) - 1)) + ' m. Compare with the river depth ' + v.tw + ' m.'];
+      },
+      tips: 'Double the drop Z. Does the basin need to be longer or deeper?' },
+    { key: 'creep', name: '22. Seepage under a weir (Lane)',
+      theory: 'A weir on sand or gravel does not stop water underneath it. If the path under the structure is too short, seeping water carries soil away from the downstream end. A hollow grows backwards under the floor (<b>piping</b>) until the weir drops into it.</p><p>The cure is a longer path: an upstream apron, a longer floor, and vertical <b>cutoff walls</b>. Lane found that a vertical step protects about three times as well as the same length laid flat.',
+      formulas: ['Weighted creep length L_w = L_horizontal / 3 + L_vertical', 'Safe if L_w / H ≥ C (Lane’s ratio for the soil)', 'C: fine sand 7, coarse sand 5, gravel 3 to 4, boulders 2.5'],
+      inputs: [['H', 'Water level difference across the weir (m)', 3], ['Lh', 'Flat length of floor and apron (m)', 15], ['Lv', 'Total vertical length down and up the cutoffs (m)', 8], ['C', 'Foundation soil', 5, [[8.5, 'Very fine sand or silt (8.5)'], [7, 'Fine sand (7)'], [6, 'Medium sand (6)'], [5, 'Coarse sand (5)'], [4, 'Fine gravel (4)'], [3.5, 'Medium gravel (3.5)'], [3, 'Coarse gravel (3)'], [2.5, 'Boulders and gravel (2.5)']]]],
+      solve: function (v) {
+        need(v.H > 0 && v.Lh >= 0 && v.Lv >= 0, 'Lengths and head cannot be negative.');
+        var Lw = v.Lh / 3 + v.Lv, C = +v.C, Hs = span(v.H * 0.5, v.H * 1.6, 11);
+        return { out: [['Weighted creep length', Lw, 'm'], ['Creep ratio', Lw / v.H, ''], ['Ratio required', C, ''], ['Extra cutoff depth needed', Math.max(0, (C * v.H - Lw) / 2), 'm each face pair']],
+          note: ok(Lw / v.H >= C, '✅ The path is long enough by Lane’s rule.', '⚠ Too short: add a cutoff (each metre deeper adds 2 m of path), lengthen the apron, or lower the head.'),
+          plots: [chartOf('Path needed against the head', Hs, [{ name: 'Needed', values: Hs.map(function (h) { return C * h; }) }, { name: 'Provided', values: Hs.map(function () { return Lw; }), color: 2 }], 'weighted length (m)', 'head (m)')] };
+      },
+      steps: function (v) {
+        var Lw = v.Lh / 3 + +v.Lv;
+        return ['L_w = ' + v.Lh + ' / 3 + ' + v.Lv + ' = ' + n(Lw) + ' m.', 'Ratio L_w / H = ' + n(Lw / v.H) + '.', 'Lane asks for at least ' + v.C + ' for this soil.'];
+      },
+      tips: 'Move 6 m of flat floor into a 3 m deep cutoff. Why does that help so much?' },
+    { key: 'anchor', name: '23. Anchor block at a penstock bend',
+      theory: 'Where a penstock changes direction, the water pressure pushes outward on the bend. The force can be many tonnes. An <b>anchor block</b> of concrete holds the pipe so that it cannot creep or burst.</p><p>This first estimate uses the pressure force alone. A full design also adds pipe weight, friction at supports, expansion joint forces and water momentum, and checks overturning and the ground pressure.',
+      formulas: ['Pressure thrust F = 2 ρ g H A sin(θ / 2)', 'Block weight needed W ≥ SF × F / μ (sliding)', 'Concrete volume = W / γ_c'],
+      inputs: [['H', 'Pressure head at the bend, with water hammer (m)', 120], ['D', 'Pipe diameter (m)', 0.6], ['th', 'Change of direction θ (degrees)', 20], ['mu', 'Friction between block and ground μ', 0.5], ['SF', 'Safety factor on sliding', 1.5], ['gc', 'Unit weight of the block (kN/m³)', 22]],
+      solve: function (v) {
+        need(v.H > 0 && v.D > 0 && v.th > 0 && v.th <= 120 && v.mu > 0 && v.SF >= 1 && v.gc > 15, 'Check the inputs.');
+        var A = Math.PI * v.D * v.D / 4, F = 2 * 9.81 * v.H * A * Math.sin(v.th * Math.PI / 360), W = v.SF * F / v.mu, vol = W / v.gc, ts = span(5, 60, 11);
+        return { out: [['Thrust at the bend', F, 'kN'], ['Block weight needed', W, 'kN'], ['Block volume', vol, 'm³'], ['Side of a cube of that volume', Math.pow(vol, 1 / 3), 'm']],
+          plots: [chartOf('Sharper bends need bigger blocks', ts, [{ name: 'Block volume', values: ts.map(function (t) { return v.SF * 2 * 9.81 * v.H * A * Math.sin(t * Math.PI / 360) / v.mu / v.gc; }) }], 'volume (m³)', 'bend angle (degrees)')] };
+      },
+      steps: function (v) {
+        var A = Math.PI * v.D * v.D / 4, F = 2 * 9.81 * v.H * A * Math.sin(v.th * Math.PI / 360);
+        return ['Pipe area A = ' + n(A) + ' m².', 'F = 2 × 9.81 × ' + v.H + ' × ' + n(A) + ' × sin(' + v.th + '°/2) = ' + n(F) + ' kN.', 'W = ' + v.SF + ' × ' + n(F) + ' / ' + v.mu + ' = ' + n(v.SF * F / v.mu) + ' kN, that is ' + n(v.SF * F / v.mu / v.gc) + ' m³ of concrete.'];
+      },
+      tips: 'Two bends of 10 degrees instead of one of 20: what happens to each block?' },
+    { key: 'freeboard', name: '24. Freeboard of a dam: wind waves',
+      theory: 'A dam crest must stand above the highest water level by a margin called <b>freeboard</b>, so that wind waves do not wash over it. Waves grow with the wind speed and with the <b>fetch</b>, the open length of lake the wind blows along.</p><p>The wind also pushes the water and tilts the lake slightly (wind setup). Settlement of an earth dam adds more margin.',
+      formulas: ['Molitor–Stevenson wave height H_w = 0.032 √(U F) + 0.763 − 0.271 F^(1/4)  (F ≤ 32 km)', 'Wind setup S = U² F / (62000 d)', 'Freeboard ≈ run-up factor × H_w + S + margin'],
+      inputs: [['U', 'Wind speed (km/h)', 120], ['F', 'Fetch (km)', 5], ['d', 'Average depth along the fetch (m)', 20], ['k', 'Run-up factor (about 1.33 to 1.5)', 1.5], ['m', 'Extra margin for settlement and flood surprises (m)', 0.5]],
+      solve: function (v) {
+        need(v.U > 0 && v.F > 0 && v.F <= 32 && v.d > 1 && v.k >= 1 && v.m >= 0, 'Fetch up to 32 km; other values positive.');
+        var Hw = 0.032 * Math.sqrt(v.U * v.F) + 0.763 - 0.271 * Math.pow(v.F, 0.25), S = v.U * v.U * v.F / (62000 * v.d), Fs = span(0.5, 30, 11);
+        return { out: [['Wave height', Hw, 'm'], ['Wind setup', S, 'm'], ['Freeboard needed', v.k * Hw + S + v.m, 'm']],
+          plots: [chartOf('Waves grow with the fetch', Fs, [{ name: 'Wave height', values: Fs.map(function (F) { return 0.032 * Math.sqrt(v.U * F) + 0.763 - 0.271 * Math.pow(F, 0.25); }) }], 'wave height (m)', 'fetch (km)')] };
+      },
+      steps: function (v) {
+        var Hw = 0.032 * Math.sqrt(v.U * v.F) + 0.763 - 0.271 * Math.pow(v.F, 0.25), S = v.U * v.U * v.F / (62000 * v.d);
+        return ['H_w = 0.032 × √(' + v.U + ' × ' + v.F + ') + 0.763 − 0.271 × ' + v.F + '^0.25 = ' + n(Hw) + ' m.', 'S = ' + v.U + '² × ' + v.F + ' / (62000 × ' + v.d + ') = ' + n(S) + ' m.', 'Freeboard = ' + v.k + ' × ' + n(Hw) + ' + ' + n(S) + ' + ' + v.m + ' = ' + n(v.k * Hw + S + +v.m) + ' m.'];
+      },
+      tips: 'A long narrow reservoir aligned with the wind: what happens to the freeboard?' },
+    { key: 'cowan', name: '25. Choosing Manning’s n (Cowan)',
+      theory: 'Manning’s formula is only as good as the roughness n you feed it, and n cannot be measured with a ruler. <b>Cowan’s method</b>, used in the US Geological Survey guide, builds n from parts you can see: the bed material, then corrections for irregular banks, changing shape, obstructions, plants and bends.</p><p>A common mistake is to copy a textbook value for a clean canal and use it for a boulder river: the computed flow can then be twice the real one.',
+      formulas: ['n = (n_b + n_1 + n_2 + n_3 + n_4) × m', 'n_b base value for the material; m for meandering', 'Flow check: Q = A R^(2/3) √S / n'],
+      inputs: [['nb', 'Bed material n_b', 0.03, [[0.013, 'Concrete (0.013)'], [0.025, 'Firm soil or rock cut (0.025)'], [0.024, 'Fine gravel (0.024)'], [0.03, 'Coarse gravel (0.030)'], [0.04, 'Cobbles (0.040)'], [0.05, 'Boulders (0.050)']]], ['n1', 'Irregular banks and bed n_1', 0.008, [[0, 'Smooth (0)'], [0.003, 'Minor (0.003)'], [0.008, 'Moderate (0.008)'], [0.015, 'Severe (0.015)']]], ['n2', 'Changing cross-section n_2', 0.003, [[0, 'Gradual (0)'], [0.003, 'Alternating sometimes (0.003)'], [0.012, 'Alternating often (0.012)']]], ['n3', 'Obstructions n_3', 0.01, [[0.002, 'Negligible (0.002)'], [0.01, 'Minor (0.010)'], [0.025, 'Appreciable (0.025)'], [0.045, 'Severe (0.045)']]], ['n4', 'Vegetation n_4', 0.005, [[0, 'None (0)'], [0.005, 'Small (0.005)'], [0.018, 'Medium (0.018)'], [0.035, 'Large (0.035)']]], ['m', 'Meandering m', 1, [[1, 'Nearly straight (1.00)'], [1.15, 'Winding (1.15)'], [1.3, 'Very winding (1.30)']]], ['b', 'Channel width (m)', 10], ['y', 'Water depth (m)', 1.5], ['S', 'Slope', 0.002]],
+      solve: function (v) {
+        need(v.b > 0 && v.y > 0 && v.S > 0, 'Width, depth and slope must be above zero.');
+        var nn = (+v.nb + +v.n1 + +v.n2 + +v.n3 + +v.n4) * +v.m, A = v.b * v.y, R = A / (v.b + 2 * v.y), Q = A * Math.pow(R, 2 / 3) * Math.sqrt(v.S) / nn, ns = span(nn * 0.5, nn * 1.6, 11);
+        return { out: [['Manning’s n', nn.toFixed(3), ''], ['Discharge', Q, 'm³/s'], ['Mean speed', Q / A, 'm/s'], ['Flow if only the bed material were counted', A * Math.pow(R, 2 / 3) * Math.sqrt(v.S) / +v.nb, 'm³/s']],
+          plots: [chartOf('The flow you compute depends strongly on n', ns, [{ name: 'Discharge', values: ns.map(function (x) { return A * Math.pow(R, 2 / 3) * Math.sqrt(v.S) / x; }) }], 'discharge (m³/s)', 'Manning n')] };
+      },
+      steps: function (v) {
+        var nn = (+v.nb + +v.n1 + +v.n2 + +v.n3 + +v.n4) * +v.m, A = v.b * v.y, R = A / (+v.b + 2 * v.y);
+        return ['n = (' + v.nb + ' + ' + v.n1 + ' + ' + v.n2 + ' + ' + v.n3 + ' + ' + v.n4 + ') × ' + v.m + ' = ' + n(nn) + '.', 'A = ' + n(A) + ' m², R = ' + n(R) + ' m.', 'Q = A R^(2/3) √S / n = ' + n(A * Math.pow(R, 2 / 3) * Math.sqrt(v.S) / nn) + ' m³/s.'];
+      },
+      tips: 'Clear the vegetation in your channel. How much more water can it carry?' },
+    { key: 'micro', name: '26. Sizing a micro-hydro scheme for a village',
+      theory: 'A <b>micro-hydro</b> plant (up to about 100 kW) can light a village far from the grid. It is sized on the water that is there <b>most of the year</b>, not on the monsoon flood, so that the lights stay on in the dry months. Some water must stay in the stream and for irrigation.</p><p>Small machines lose more than large ones: an overall efficiency of about 50 to 60 % is a sensible planning figure.',
+      formulas: ['Design flow = dependable flow − water left for others', 'P (kW) = 9.81 × η × Q × H_net', 'Households = P / power per household'],
+      inputs: [['Qd', 'Flow available most of the year (m³/s)', 0.25], ['Qo', 'Water left for irrigation and the stream (m³/s)', 0.05], ['H', 'Gross head (m)', 45], ['loss', 'Head lost in the pipe and canal (%)', 10], ['eta', 'Overall efficiency', 0.55], ['w', 'Power per household (W)', 100]],
+      solve: function (v) {
+        need(v.Qd > 0 && v.Qo >= 0 && v.Qd > v.Qo && v.H > 1 && v.loss >= 0 && v.loss < 50 && v.eta > 0.2 && v.eta <= 0.9 && v.w > 0, 'The available flow must exceed the water left for others.');
+        var Q = v.Qd - v.Qo, Hn = v.H * (1 - v.loss / 100), P = 9.81 * v.eta * Q * Hn, Hs = span(v.H * 0.5, v.H * 2, 10);
+        return { out: [['Design flow', Q, 'm³/s'], ['Net head', Hn, 'm'], ['Power', P, 'kW'], ['Households that can be served', Math.floor(P * 1000 / v.w), ''], ['Energy a year at half load', P * 8760 * 0.5 / 1000, 'MWh']],
+          plots: [chartOf('A higher drop serves more homes', Hs, [{ name: 'Households', values: Hs.map(function (H) { return 9.81 * v.eta * Q * H * (1 - v.loss / 100) * 1000 / v.w; }) }], 'households', 'gross head (m)')] };
+      },
+      steps: function (v) {
+        var Q = v.Qd - v.Qo, Hn = v.H * (1 - v.loss / 100), P = 9.81 * v.eta * Q * Hn;
+        return ['Design flow = ' + v.Qd + ' − ' + v.Qo + ' = ' + n(Q) + ' m³/s.', 'Net head = ' + v.H + ' × (1 − ' + v.loss + ' %) = ' + n(Hn) + ' m.', 'P = 9.81 × ' + v.eta + ' × ' + n(Q) + ' × ' + n(Hn) + ' = ' + n(P) + ' kW, enough for ' + Math.floor(P * 1000 / v.w) + ' households at ' + v.w + ' W.'];
+      },
+      tips: 'What happens if households want 300 W each instead of 100 W?' }
   ];
 
   window.DESIGN = {};
   PARTS.forEach(function (p) { window.DESIGN[p.key] = p; });
   window.HXTRA = { key: 'design-part', only: PARTS, extra: {}, more: [], references: [
     ['Books', ['NTNU “Hydropower Development”, Volumes 1 to 17 (Norwegian University of Science and Technology).', 'Gulliver, J. S. and Arndt, R. E. A., editors (1991). Hydropower Engineering Handbook. McGraw-Hill.', 'Mosonyi, E. Water Power Development. Akadémiai Kiadó.', 'Chow, V. T., Maidment, D. R. and Mays, L. W. (1988). Applied Hydrology. McGraw-Hill.']],
+    ['Headworks and small hydro', ['Civil Works Guidelines for Micro-Hydropower Projects in Nepal (BPC Hydroconsult and ITDG).', 'European Small Hydropower Association. Layman’s Guidebook on How to Develop a Small Hydro Site.', 'US Bureau of Reclamation. Design of Small Dams.', 'Arcement, G. J. and Schneider, V. R. Guide for Selecting Manning’s Roughness Coefficients. USGS Water-Supply Paper 2339.', 'Lane, E. W. (1935). Security from under-seepage of masonry dams on earth foundations. Transactions of ASCE, 100.', 'Gordon, J. L. (1970). Vortices at intakes. Water Power, 22.']],
     ['Methods and standards', ['Barton, N., Lien, R. and Lunde, J. (1974). Engineering classification of rock masses for the design of tunnel support. Rock Mechanics, 6, 189–236.', 'Broch, E. (1982). The development of unlined pressure shafts and tunnels in Norway. Rock Mechanics, Supplement 12.', 'Weibull, W. (1951). A statistical distribution function of wide applicability. Journal of Applied Mechanics, 18, 293–297.', 'Indian Standards IS 11639 (penstocks), IS 4880 (tunnels), IS 12837 (hydraulic turbines).']],
     ['Note', ['These calculators teach the method and give first estimates. A real project needs checked design, local standards and site data.']]
   ] };
