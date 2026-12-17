@@ -1229,6 +1229,885 @@
       tips: 'Why does a longer plug also leak less?' }
   ];
 
+  /* ---------- compact lessons: calc(v) returns [outputs, steps, plot, note] ---------- */
+  function A(key, title, theory, formulas, inputs, tips, calc) {
+    function run(v) {
+      inputs.forEach(function (i) { if (!i[3]) need(isFinite(v[i[0]]) && +v[i[0]] >= 0, 'Enter a value of zero or more for: ' + i[1] + '.'); });
+      var r = calc(v);
+      r[0].forEach(function (o) { need(typeof o[1] === 'string' ? !/NaN|Infinity|undefined/.test(o[1]) : isFinite(o[1]), 'These values do not give a sensible answer; check the inputs.'); });
+      return r;
+    }
+    PARTS.push({ key: key, name: (PARTS.length + 1) + '. ' + title, theory: theory, formulas: formulas, inputs: inputs, tips: tips,
+      solve: function (v) {
+        var r = run(v), p = r[2], xs = span(p[3], p[4], 12), ys = xs.map(function (x) { return p[6](x); });
+        var series = p[5].map(function (name, k) { return { name: name, values: ys.map(function (y) { var z = p[5].length > 1 ? y[k] : y; return isFinite(z) ? z : 0; }), color: k ? k + 1 : undefined }; });
+        return { out: r[0], note: r[3] || '', plots: [chartOf(p[0], xs, series, p[1], p[2])] };
+      },
+      steps: function (v) { return run(v)[1]; } });
+  }
+  var RW = 9.81, PI = Math.PI, rad = function (d) { return d * Math.PI / 180; };
+
+  /* ===== dams, spillways and weirs ===== */
+  A('uplift', 'Uplift pressure under a gravity dam',
+    'Water finds its way along the joint between a dam and its rock and pushes <b>upward</b> on the base. This uplift cancels part of the dam’s weight, the very thing that holds it in place.</p><p>A row of <b>drain holes</b> near the upstream face lets the water escape and lowers the pressure sharply. Keeping drains clean is one of the most important jobs in dam safety.',
+    ['No drains: pressure falls in a straight line from γH₁ at the heel to γH₂ at the toe', 'At the drain line: h_d = H₂ + (1 − E)(h_line − H₂)', 'E = drain efficiency (0 none, about 0.5 to 0.67 typical)'],
+    [['H1', 'Upstream water depth (m)', 60], ['H2', 'Tailwater depth (m)', 5], ['B', 'Base width (m)', 48], ['xd', 'Drain distance from the heel (m)', 6], ['E', 'Drain efficiency (0 to 1)', 0.5]],
+    'Block the drains (E = 0). How much extra uplift appears?',
+    function (v) {
+      need(v.B > 0 && v.xd < v.B && v.E <= 1 && v.H1 >= v.H2, 'The drain must be inside the base and efficiency between 0 and 1.');
+      function u(E) { var hl = v.H2 + (v.H1 - v.H2) * (1 - v.xd / v.B), hd = v.H2 + (1 - E) * (hl - v.H2); return { hd: hd, U: RW * ((+v.H1 + hd) / 2 * v.xd + (hd + +v.H2) / 2 * (v.B - v.xd)) }; }
+      var a = u(+v.E), b = u(0);
+      return [[['Pressure head at the drains', a.hd, 'm'], ['Uplift force per metre of dam', a.U, 'kN'], ['Uplift with no drains', b.U, 'kN'], ['Saved by the drains', b.U - a.U, 'kN']],
+        ['Head on the drain line without drains is interpolated between ' + v.H1 + ' and ' + v.H2 + ' m.', 'With drains h_d = ' + n(a.hd) + ' m.', 'Add the two trapezoids of pressure: U = ' + n(a.U) + ' kN per metre.'],
+        ['Uplift against drain efficiency', 'uplift (kN per m)', 'drain efficiency', 0, 1, ['Uplift'], function (E) { return u(E).U; }]];
+    });
+  A('basestress', 'Stresses at the base of a dam (middle third)',
+    'The weight of a dam and the push of the water combine into one force on the foundation. If it lands in the <b>middle third</b> of the base, the whole base stays pressed against the rock. Outside it, one edge lifts and cracks open.</p><p>Water then enters the crack, uplift grows, and the trouble feeds itself. Masons knew the middle third rule long before reinforced concrete.',
+    ['x = (M_resisting − M_overturning) / ΣV', 'Eccentricity e = B/2 − x', 'Stress = (ΣV / B)(1 ± 6e / B)', 'No tension if |e| ≤ B/6'],
+    [['V', 'Total downward force ΣV (kN per m)', 30000], ['Mr', 'Resisting moment about the toe (kN·m)', 1000000], ['Mo', 'Overturning moment about the toe (kN·m)', 420000], ['B', 'Base width (m)', 48]],
+    'Raise the overturning moment by 30 %. Does the heel go into tension?',
+    function (v) {
+      need(v.V > 0 && v.B > 0 && v.Mr >= v.Mo, 'The resisting moment must be at least the overturning moment.');
+      var x = (v.Mr - v.Mo) / v.V, e = v.B / 2 - x, s = v.V / v.B;
+      return [[['Position of the resultant from the toe', x, 'm'], ['Eccentricity', e, 'm'], ['Stress at the toe', s * (1 + 6 * e / v.B), 'kPa'], ['Stress at the heel', s * (1 - 6 * e / v.B), 'kPa'], ['Safety against overturning', v.Mo > 0 ? v.Mr / v.Mo : 0, '']],
+        ['x = (' + v.Mr + ' − ' + v.Mo + ') / ' + v.V + ' = ' + n(x) + ' m.', 'e = ' + v.B + '/2 − ' + n(x) + ' = ' + n(e) + ' m.', 'Stresses = ' + n(s) + ' × (1 ± 6 × ' + n(e) + ' / ' + v.B + ').'],
+        ['Edge stresses against overturning moment', 'stress (kPa)', 'overturning moment (kN·m)', v.Mo * 0.4, v.Mo * 1.6, ['Toe', 'Heel'], function (M) { var ee = v.B / 2 - (v.Mr - M) / v.V; return [s * (1 + 6 * ee / v.B), s * (1 - 6 * ee / v.B)]; }],
+        ok(Math.abs(e) <= v.B / 6, '✅ Resultant inside the middle third: no tension.', '⚠ Outside the middle third: part of the base is in tension.')];
+    });
+  A('silt', 'Silt pressure against a dam',
+    'Over the years a reservoir fills with silt against the dam face. Wet silt pushes harder than water alone, because its grains add their own sideways pressure to the water in the pores.</p><p>Designers add an <b>active earth pressure</b> from the submerged silt on top of the full water pressure.',
+    ['Kₐ = tan²(45° − φ/2)', 'P_silt = ½ Kₐ γ_sub h²', 'γ_sub = saturated unit weight − 9.81', 'Acts at h/3 above the base'],
+    [['h', 'Depth of silt (m)', 15], ['gs', 'Saturated unit weight of silt (kN/m³)', 18], ['phi', 'Friction angle of silt (degrees)', 30], ['H', 'Water depth (m)', 60]],
+    'How much larger is the total push when the silt is 30 m deep?',
+    function (v) {
+      need(v.gs > RW && v.phi < 45 && v.h <= v.H, 'Silt cannot be deeper than the water, and must be heavier than water.');
+      var K = Math.pow(Math.tan(rad(45 - v.phi / 2)), 2), P = function (h) { return 0.5 * K * (v.gs - RW) * h * h; }, W = 0.5 * RW * v.H * v.H;
+      return [[['Active pressure coefficient', K, ''], ['Extra push from the silt', P(+v.h), 'kN per m'], ['Water push', W, 'kN per m'], ['Silt adds', W > 0 ? P(+v.h) / W * 100 : 0, '%']],
+        ['Kₐ = tan²(45 − ' + v.phi + '/2) = ' + n(K) + '.', 'P = ½ × ' + n(K) + ' × (' + v.gs + ' − 9.81) × ' + v.h + '² = ' + n(P(+v.h)) + ' kN per metre.'],
+        ['Silt push against silt depth', 'force (kN per m)', 'silt depth (m)', 0, v.H, ['Silt push'], P]];
+    });
+  A('westergaard', 'Earthquake push of the reservoir (Westergaard)',
+    'When the ground shakes, the dam accelerates into the water and the water resists. This <b>hydrodynamic pressure</b> comes on top of the ordinary pressure and on top of the inertia of the dam itself.</p><p>H. M. Westergaard solved it in 1933. Nepal lies on one of the most active seismic belts in the world, so this is never a small detail here.',
+    ['Pressure at depth y: p = 0.875 k_h γ √(H y)', 'Force P = (7/12) k_h γ H²', 'Acts about 0.4 H above the base', 'k_h = horizontal seismic coefficient'],
+    [['H', 'Water depth (m)', 60], ['k', 'Horizontal seismic coefficient k_h', 0.15]],
+    'How does the force change if the dam is twice as high?',
+    function (v) {
+      var F = function (H) { return 7 / 12 * v.k * RW * H * H; };
+      return [[['Extra pressure at the base', 0.875 * v.k * RW * v.H, 'kPa'], ['Extra force per metre', F(+v.H), 'kN'], ['Height of the force above the base', 0.4 * v.H, 'm'], ['As a share of the still water push', v.H > 0 ? F(+v.H) / (0.5 * RW * v.H * v.H) * 100 : 0, '%']],
+        ['Base pressure = 0.875 × ' + v.k + ' × 9.81 × ' + v.H + ' = ' + n(0.875 * v.k * RW * v.H) + ' kPa.', 'P = 7/12 × ' + v.k + ' × 9.81 × ' + v.H + '² = ' + n(F(+v.H)) + ' kN.'],
+        ['Force against water depth', 'force (kN per m)', 'water depth (m)', 0, v.H * 1.5, ['Earthquake push'], F]];
+    });
+  A('khosla', 'Exit gradient below a weir (Khosla)',
+    'Water seeping under a weir comes up at the downstream end. If it rises too steeply it lifts the soil grains and carries them away, and piping begins.</p><p>A. N. Khosla and colleagues in India showed that the <b>exit gradient</b> depends mainly on the depth of the downstream cutoff wall. With no cutoff at all, the theory says the gradient is infinite.',
+    ['G_E = (H / d) × 1 / (π √λ)', 'λ = (1 + √(1 + α²)) / 2,  α = b / d', 'Safe G_E: shingle 1/4 to 1/5, coarse sand 1/5 to 1/6, fine sand 1/6 to 1/7'],
+    [['H', 'Seepage head (m)', 4], ['b', 'Length of floor b (m)', 30], ['d', 'Depth of downstream cutoff d (m)', 4], ['safe', 'Foundation', 0.1667, [[0.22, 'Shingle'], [0.18, 'Coarse sand'], [0.1667, 'Medium sand'], [0.15, 'Fine sand']]]],
+    'Which helps more: a longer floor or a deeper cutoff?',
+    function (v) {
+      need(v.d > 0 && v.b > 0 && v.H > 0, 'Head, floor length and cutoff depth must be above zero.');
+      var G = function (d) { var a = v.b / d, l = (1 + Math.sqrt(1 + a * a)) / 2; return v.H / d / (PI * Math.sqrt(l)); }, g0 = G(+v.d), a = v.b / v.d, l = (1 + Math.sqrt(1 + a * a)) / 2;
+      return [[['α = b / d', a, ''], ['λ', l, ''], ['Exit gradient', g0, ''], ['Safe value', +v.safe, ''], ['Factor of safety', v.safe / g0, '']],
+        ['α = ' + v.b + ' / ' + v.d + ' = ' + n(a) + ', λ = ' + n(l) + '.', 'G_E = (' + v.H + '/' + v.d + ') / (π × √' + n(l) + ') = ' + n(g0) + '.', 'Compare with the safe value ' + v.safe + '.'],
+        ['Exit gradient against cutoff depth', 'gradient', 'cutoff depth (m)', v.d * 0.4, v.d * 2.5, ['Exit gradient', 'Safe'], function (d) { return [G(d), +v.safe]; }],
+        ok(g0 <= v.safe, '✅ The exit gradient is safe.', '⚠ Too steep: deepen the downstream cutoff.')];
+    });
+  A('bligh', 'Floor length by Bligh’s creep theory',
+    'The oldest rule for weirs on sand is Bligh’s (1910): water creeping along the underside of the structure loses head evenly along the whole path, flat or vertical alike. The path must be at least <b>C times the head</b>.</p><p>It is simple and still used for small works, but it treats a vertical cutoff as no better than a flat floor. Lane and Khosla later improved on it.',
+    ['Creep length L = b + 2 (d₁ + d₂)', 'Safe if L ≥ C H', 'C: fine silt 18, fine sand 15, coarse sand 12, shingle 5 to 9'],
+    [['H', 'Seepage head (m)', 3], ['C', 'Creep coefficient C', 12], ['d1', 'Upstream cutoff depth (m)', 2], ['d2', 'Downstream cutoff depth (m)', 3]],
+    'How much floor does a 1 m deeper cutoff save?',
+    function (v) {
+      var L = v.C * v.H, cut = 2 * (+v.d1 + +v.d2), b = Math.max(0, L - cut);
+      return [[['Creep length required', L, 'm'], ['Given by the cutoffs', cut, 'm'], ['Flat floor still needed', b, 'm'], ['Hydraulic gradient', L > 0 ? v.H / L : 0, '']],
+        ['L = ' + v.C + ' × ' + v.H + ' = ' + n(L) + ' m.', 'Cutoffs give 2 × (' + v.d1 + ' + ' + v.d2 + ') = ' + n(cut) + ' m.', 'Floor b = ' + n(b) + ' m.'],
+        ['Floor needed against head', 'floor length (m)', 'head (m)', 0, v.H * 2, ['Flat floor'], function (H) { return Math.max(0, v.C * H - cut); }]];
+    });
+  A('floorthk', 'Thickness of an apron against uplift',
+    'Seepage water presses up under the downstream floor of a weir. Unless the floor is heavy enough, it cracks and lifts, often just when the gates are closed and the head is greatest.</p><p>A floor that is itself under water weighs less, so the buoyant weight is what counts.',
+    ['t = h_u / (G − 1) for a submerged floor', 'h_u = uplift head at the point', 'G = specific gravity of concrete (about 2.4)', 'Add a safety margin of about one third'],
+    [['hu', 'Uplift head at the point (m)', 1.8], ['G', 'Specific gravity of the floor', 2.4], ['SF', 'Safety factor', 1.33]],
+    'Would stone masonry (G = 2.2) need much more thickness?',
+    function (v) {
+      need(v.G > 1, 'The floor must be heavier than water.');
+      var t = v.hu / (v.G - 1);
+      return [[['Thickness for balance', t, 'm'], ['Thickness to build', t * v.SF, 'm'], ['Uplift pressure', RW * v.hu, 'kPa']],
+        ['t = ' + v.hu + ' / (' + v.G + ' − 1) = ' + n(t) + ' m.', 'With factor ' + v.SF + ': ' + n(t * v.SF) + ' m.'],
+        ['Thickness against uplift head', 'thickness (m)', 'uplift head (m)', 0, v.hu * 2, ['Thickness to build'], function (h) { return h / (v.G - 1) * v.SF; }]];
+    });
+  A('laceyscour', 'Scour depth at a structure (Lacey)',
+    'A river in flood digs into its own bed. Around weirs and bridge piers it digs deeper still. Cutoff walls and foundations must reach below that depth or they will be undermined.</p><p>Gerald Lacey’s formula, fitted to sandy rivers of the Indian plains, gives the <b>regime scour depth</b> below flood level. It does not apply to boulder rivers in the hills.',
+    ['Silt factor f = 1.76 √d (d in mm)', 'Regime depth R = 1.35 (q² / f)^(1/3)', 'Design scour = factor × R (1.25 upstream, 1.5 downstream of a weir)'],
+    [['q', 'Flood flow per metre width (m²/s)', 10], ['d', 'Mean bed grain size (mm)', 0.32], ['F', 'Location factor', 1.5]],
+    'Make the bed material coarse gravel. What happens to the scour?',
+    function (v) {
+      need(v.d > 0 && v.q > 0, 'Flow and grain size must be above zero.');
+      var f = 1.76 * Math.sqrt(v.d), R = function (q) { return 1.35 * Math.pow(q * q / f, 1 / 3); };
+      return [[['Silt factor', f, ''], ['Regime scour depth R', R(+v.q), 'm'], ['Design scour depth below flood level', R(+v.q) * v.F, 'm']],
+        ['f = 1.76 × √' + v.d + ' = ' + n(f) + '.', 'R = 1.35 × (' + v.q + '² / ' + n(f) + ')^(1/3) = ' + n(R(+v.q)) + ' m.', 'Design depth = ' + v.F + ' × ' + n(R(+v.q)) + '.'],
+        ['Scour against flow per metre', 'depth (m)', 'flow per metre (m²/s)', v.q * 0.2, v.q * 2, ['Design scour'], function (q) { return R(q) * v.F; }]];
+    });
+  A('laceyway', 'How wide should a weir be? (Lacey waterway)',
+    'A weir narrower than the river forces the flood into a smaller space: the water rises and scours. A much wider one invites silt banks in front of some bays.</p><p>Lacey found that stable alluvial rivers settle to a wetted perimeter proportional to the square root of the flow. Weirs are often sized near that width; the ratio used to the Lacey width is the <b>looseness factor</b>.',
+    ['Lacey waterway P = 4.75 √Q  (metres, Q in m³/s)', 'Looseness factor = actual waterway / P', 'Flow per metre q = Q / width'],
+    [['Q', 'Design flood (m³/s)', 3000], ['W', 'Proposed waterway (m)', 300]],
+    'What happens to the flow per metre if the weir is built 20 % narrower?',
+    function (v) {
+      need(v.Q > 0 && v.W > 0, 'Flood and width must be above zero.');
+      var P = 4.75 * Math.sqrt(v.Q);
+      return [[['Lacey waterway', P, 'm'], ['Looseness factor', v.W / P, ''], ['Flow per metre of the proposed weir', v.Q / v.W, 'm²/s']],
+        ['P = 4.75 × √' + v.Q + ' = ' + n(P) + ' m.', 'Looseness = ' + v.W + ' / ' + n(P) + ' = ' + n(v.W / P) + '.', 'q = ' + n(v.Q / v.W) + ' m²/s.'],
+        ['Lacey width against flood', 'width (m)', 'flood (m³/s)', v.Q * 0.2, v.Q * 2, ['Lacey waterway'], function (Q) { return 4.75 * Math.sqrt(Q); }]];
+    });
+  A('submweir', 'A drowned weir (Villemonte)',
+    'A weir passes its full flow only while the water downstream stays below the crest. When the tailwater rises above it, the weir is <b>submerged</b>, or drowned, and passes less for the same upstream level.</p><p>This matters in big floods, when the river downstream is high. Forgetting it can make the upstream flood level much higher than planned.',
+    ['Free flow Q_f = C L H₁^(3/2)', 'Submerged Q = Q_f [1 − (H₂/H₁)^(3/2)]^0.385', 'H₁, H₂ = upstream and downstream heads above the crest'],
+    [['C', 'Weir coefficient', 1.7], ['L', 'Crest length (m)', 20], ['H1', 'Upstream head over crest (m)', 2], ['H2', 'Downstream head over crest (m)', 1.2]],
+    'How high can the tailwater be before the weir loses 10 %?',
+    function (v) {
+      need(v.H1 > 0 && v.H2 <= v.H1, 'The downstream head cannot exceed the upstream head.');
+      var Qf = v.C * v.L * Math.pow(v.H1, 1.5), f = function (s) { return Math.pow(Math.max(0, 1 - Math.pow(s, 1.5)), 0.385); }, s = v.H2 / v.H1;
+      return [[['Flow if the weir were free', Qf, 'm³/s'], ['Submergence ratio', s, ''], ['Flow when drowned', Qf * f(s), 'm³/s'], ['Flow lost', (1 - f(s)) * 100, '%']],
+        ['Q_f = ' + v.C + ' × ' + v.L + ' × ' + v.H1 + '^1.5 = ' + n(Qf) + ' m³/s.', 'S = ' + v.H2 + ' / ' + v.H1 + ' = ' + n(s) + '.', 'Q = Q_f × (1 − S^1.5)^0.385 = ' + n(Qf * f(s)) + ' m³/s.'],
+        ['Flow against submergence', 'flow (m³/s)', 'H₂ / H₁', 0, 1, ['Flow'], function (x) { return Qf * f(x); }]];
+    });
+  A('cavindex', 'Cavitation index on a spillway chute',
+    'Water racing down a steep chute can reach such speeds that a small bump in the concrete drops the local pressure to vapour pressure. Bubbles form and collapse like tiny hammers, and can gouge holes metres deep.</p><p>Engineers watch the <b>cavitation index</b>. Where it falls below about 0.2, they cut aerator slots that mix air into the underside of the flow.',
+    ['σ = (p_a/γ − p_v/γ + h) / (V² / 2g)', 'p_a/γ ≈ 10.3 m at sea level (less at altitude), p_v/γ ≈ 0.25 m', 'Aeration usually needed if σ < 0.2'],
+    [['V', 'Flow speed (m/s)', 30], ['h', 'Water depth (m)', 1.5], ['z', 'Site elevation (m)', 800]],
+    'Does a high mountain site make cavitation more or less likely?',
+    function (v) {
+      need(v.V > 0, 'Speed must be above zero.');
+      var pa = 10.33 * Math.exp(-v.z / 8430), s = function (V) { return (pa - 0.25 + +v.h) / (V * V / (2 * RW)); };
+      return [[['Atmospheric pressure head', pa, 'm'], ['Velocity head', v.V * v.V / (2 * RW), 'm'], ['Cavitation index', s(+v.V), '']],
+        ['p_a/γ at ' + v.z + ' m = ' + n(pa) + ' m.', 'σ = (' + n(pa) + ' − 0.25 + ' + v.h + ') / (' + v.V + '² / 19.62) = ' + n(s(+v.V)) + '.'],
+        ['Cavitation index against speed', 'index σ', 'speed (m/s)', 10, 45, ['σ', 'Limit 0.2'], function (V) { return [s(V), 0.2]; }],
+        ok(s(+v.V) >= 0.2, 'Above 0.2: a smooth, well built surface should be safe.', '⚠ Below 0.2: provide aerators and a very smooth finish.')];
+    });
+  A('siphon', 'Siphon spillway',
+    'A siphon spillway is a closed hump-shaped duct. Once the reservoir rises high enough to fill it, the air is swept out and it runs full, drawing water over the hump with the whole drop to the outlet.</p><p>It passes much more than an open crest of the same size and starts by itself, but it can block with debris and it switches on and off abruptly.',
+    ['Q = C_d A √(2 g H)', 'H = reservoir level − outlet level', 'The pressure at the crown must stay above vapour pressure: keep the summit less than about 7 m above the outlet'],
+    [['Cd', 'Discharge coefficient', 0.65], ['b', 'Throat width (m)', 4], ['d', 'Throat height (m)', 1], ['H', 'Operating head (m)', 6]],
+    'Compare with an open crest of 4 m length under 0.5 m head.',
+    function (v) {
+      var Q = function (H) { return v.Cd * v.b * v.d * Math.sqrt(2 * RW * H); };
+      return [[['Discharge', Q(+v.H), 'm³/s'], ['Speed in the throat', v.Cd * Math.sqrt(2 * RW * v.H), 'm/s'], ['Open crest of same length at 0.5 m head', 1.7 * v.b * Math.pow(0.5, 1.5), 'm³/s']],
+        ['A = ' + v.b + ' × ' + v.d + ' = ' + n(v.b * v.d) + ' m².', 'Q = ' + v.Cd + ' × ' + n(v.b * v.d) + ' × √(19.62 × ' + v.H + ') = ' + n(Q(+v.H)) + ' m³/s.'],
+        ['Discharge against head', 'flow (m³/s)', 'head (m)', 0, v.H * 1.5, ['Siphon'], Q],
+        ok(v.H > 7, '⚠ A head above about 7 m risks vapour pressure at the crown.', '')];
+    });
+  A('glory', 'Morning glory (shaft) spillway',
+    'Where a narrow gorge leaves no room for a side spillway, a huge funnel can be built in the reservoir itself. Water pours in all round its rim, drops down a shaft and leaves through a tunnel.</p><p>While the rim controls the flow it behaves like a circular weir. In a very big flood the funnel drowns, the tunnel takes control, and extra head adds very little flow: a real danger.',
+    ['Crest control Q = C (2πR) H^(3/2)', 'C about 1.6 to 2.2, lower as H/R grows', 'Keep H/R small (below about 0.45) for free crest flow'],
+    [['R', 'Crest radius (m)', 10], ['H', 'Head over the rim (m)', 2], ['C', 'Coefficient', 1.9]],
+    'Why is this spillway risky for floods bigger than the design?',
+    function (v) {
+      need(v.R > 0, 'The radius must be above zero.');
+      var Q = function (H) { return v.C * 2 * PI * v.R * Math.pow(H, 1.5); };
+      return [[['Crest length', 2 * PI * v.R, 'm'], ['Discharge', Q(+v.H), 'm³/s'], ['H / R', v.H / v.R, '']],
+        ['Crest length = 2π × ' + v.R + ' = ' + n(2 * PI * v.R) + ' m.', 'Q = ' + v.C + ' × ' + n(2 * PI * v.R) + ' × ' + v.H + '^1.5 = ' + n(Q(+v.H)) + ' m³/s.'],
+        ['Discharge against head', 'flow (m³/s)', 'head (m)', 0, v.H * 2, ['Crest control'], Q],
+        ok(v.H / v.R > 0.45, '⚠ The funnel is likely to drown: the crest formula no longer holds.', 'The crest controls the flow.')];
+    });
+  A('flip', 'Flip bucket: jet throw and scour',
+    'Instead of building a long stilling basin, a high dam can throw its flood clear. A curved lip, the <b>flip bucket</b> or ski jump, launches the water into the air to land well away from the dam.</p><p>The jet digs a plunge pool where it lands. In good rock that is acceptable; near a weak bank or a powerhouse it is not.',
+    ['Throw X = (V² sin θ cos θ + V cos θ √(V² sin² θ + 2 g y)) / g', 'y = lip height above the tailwater', 'Scour depth below tailwater (Veronese) D = 1.9 H^0.225 q^0.54'],
+    [['V', 'Speed leaving the bucket (m/s)', 30], ['th', 'Lip angle (degrees)', 30], ['y', 'Lip height above tailwater (m)', 15], ['q', 'Flow per metre width (m²/s)', 40], ['H', 'Fall from reservoir to tailwater (m)', 70]],
+    'Which lip angle throws furthest from a raised lip?',
+    function (v) {
+      need(v.th < 90, 'The lip angle must be below 90 degrees.');
+      var X = function (th) { var s = Math.sin(rad(th)), c = Math.cos(rad(th)); return (v.V * v.V * s * c + v.V * c * Math.sqrt(v.V * v.V * s * s + 2 * RW * v.y)) / RW; }, D = 1.9 * Math.pow(v.H, 0.225) * Math.pow(v.q, 0.54);
+      return [[['Jet throw (no air resistance)', X(+v.th), 'm'], ['Highest point above the lip', Math.pow(v.V * Math.sin(rad(v.th)), 2) / (2 * RW), 'm'], ['Scour depth below tailwater', D, 'm']],
+        ['X = ' + n(X(+v.th)) + ' m from the trajectory equation.', 'D = 1.9 × ' + v.H + '^0.225 × ' + v.q + '^0.54 = ' + n(D) + ' m.'],
+        ['Throw against lip angle', 'distance (m)', 'lip angle (degrees)', 10, 50, ['Throw'], X],
+        'Air resistance shortens a real jet, often noticeably.'];
+    });
+  A('gatenum', 'Number of spillway gates (the N − 1 rule)',
+    'Gates let a reservoir be kept high and still pass great floods. But a gate can jam, lose power or be under repair exactly when the flood arrives.</p><p>Good practice is to check that the design flood still passes, even with a higher water level, when <b>one gate stays shut</b>.',
+    ['One gate: Q = C b H^(3/2)', 'Gates needed N = flood / Q (round up)', 'N − 1 check: H = (flood / ((N − 1) C b))^(2/3)'],
+    [['F', 'Design flood (m³/s)', 6000], ['b', 'Width of each gate (m)', 12], ['H', 'Head on the crest at design flood (m)', 10], ['C', 'Coefficient', 2.0]],
+    'Would fewer, wider gates be safer or less safe if one fails?',
+    function (v) {
+      need(v.F > 0 && v.b > 0 && v.H > 0 && v.C > 0, 'All values must be above zero.');
+      var q = v.C * v.b * Math.pow(v.H, 1.5), N = Math.ceil(v.F / q - 1e-9), H1 = N > 1 ? Math.pow(v.F / ((N - 1) * v.C * v.b), 2 / 3) : 0;
+      return [[['Flow through one gate', q, 'm³/s'], ['Gates needed', String(N), ''], ['Total flow with all open', N * q, 'm³/s'], ['Head needed with one gate shut', N > 1 ? n(H1) + ' m' : 'no second gate', ''], ['Water rises by', N > 1 ? n(H1 - v.H) + ' m' : 'cannot pass', '']],
+        ['q = ' + v.C + ' × ' + v.b + ' × ' + v.H + '^1.5 = ' + n(q) + ' m³/s.', 'N = ' + v.F + ' / ' + n(q) + ', rounded up = ' + N + '.', 'With one shut the other gates need H = ' + n(H1) + ' m.'],
+        ['Gates needed against flood', 'number of gates', 'flood (m³/s)', v.F * 0.3, v.F * 2, ['Gates'], function (F) { return Math.ceil(F / q - 1e-9); }]];
+    });
+  A('sluice', 'Under-sluice flushing flow',
+    'Low gates beside the intake, the <b>under-sluices</b>, are opened in floods to scour away the gravel and sand that would otherwise enter the canal. They work only if the water through them is fast enough to move the stones.</p><p>Flushing uses water, so it is done when the river has plenty to spare.',
+    ['Q = C_d b a √(2 g H)', 'Speed V = C_d √(2 g H)', 'Largest stone moved roughly d = V² / (2 g × 0.86² × (S_s − 1))'],
+    [['b', 'Sluice width (m)', 3], ['a', 'Gate opening (m)', 1], ['H', 'Head on the opening (m)', 3], ['Cd', 'Coefficient', 0.6]],
+    'Does opening the gate further move bigger stones?',
+    function (v) {
+      var V = v.Cd * Math.sqrt(2 * RW * v.H), d = V * V / (2 * RW * 0.86 * 0.86 * 1.65);
+      return [[['Discharge', v.b * v.a * V, 'm³/s'], ['Speed through the sluice', V, 'm/s'], ['Largest stone moved', d, 'm']],
+        ['V = ' + v.Cd + ' × √(19.62 × ' + v.H + ') = ' + n(V) + ' m/s.', 'Q = ' + v.b + ' × ' + v.a + ' × ' + n(V) + ' = ' + n(v.b * v.a * V) + ' m³/s.', 'Stone size from Isbash: ' + n(d) + ' m.'],
+        ['Stone size against head', 'diameter (m)', 'head (m)', 0, v.H * 2, ['Stone moved'], function (H) { return v.Cd * v.Cd * 2 * RW * H / (2 * RW * 0.86 * 0.86 * 1.65); }]];
+    });
+  A('fishpass', 'Pool-and-weir fish pass',
+    'A weir blocks fish that must swim upstream to breed, such as the Himalayan mahseer and snow trout. A <b>fish pass</b> breaks the drop into small steps with resting pools between them.</p><p>Two limits matter: the speed at each step must be within what the fish can swim, and the pools must be large enough that the water is not too churned to rest in.',
+    ['Number of drops = total head / drop per pool', 'Speed at a drop V = √(2 g Δh)', 'Turbulence P = ρ g Q Δh / pool volume, keep below about 150 W/m³'],
+    [['H', 'Height to climb (m)', 4], ['dh', 'Drop per pool (m)', 0.2], ['Q', 'Flow in the pass (m³/s)', 0.3], ['L', 'Pool length (m)', 2], ['W', 'Pool width (m)', 1.5], ['y', 'Pool depth (m)', 1]],
+    'Halve the drop per pool. What happens to speed, turbulence and length?',
+    function (v) {
+      need(v.dh > 0 && v.L > 0 && v.W > 0 && v.y > 0, 'Drop and pool sizes must be above zero.');
+      var N = Math.ceil(v.H / v.dh - 1e-9), V = Math.sqrt(2 * RW * v.dh), P = function (dh) { return 1000 * RW * v.Q * dh / (v.L * v.W * v.y); };
+      return [[['Number of drops', String(N), ''], ['Speed at each drop', V, 'm/s'], ['Turbulence in each pool', P(+v.dh), 'W/m³'], ['Length of the pass', N * v.L, 'm']],
+        ['N = ' + v.H + ' / ' + v.dh + ' = ' + N + '.', 'V = √(19.62 × ' + v.dh + ') = ' + n(V) + ' m/s.', 'P = 1000 × 9.81 × ' + v.Q + ' × ' + v.dh + ' / ' + n(v.L * v.W * v.y) + ' = ' + n(P(+v.dh)) + ' W/m³.'],
+        ['Turbulence against drop per pool', 'W per m³', 'drop (m)', 0.05, v.dh * 2, ['Turbulence', 'Limit'], function (d) { return [P(d), 150]; }],
+        ok(P(+v.dh) <= 150 && V <= 2.5, 'Within usual limits; check the swimming speed of your own species.', '⚠ Too fast or too turbulent: use smaller drops or larger pools.')];
+    });
+  A('drawdown', 'Time to empty a reservoir through the bottom outlet',
+    'In an emergency, or for repairs, a reservoir must be lowered. A <b>bottom outlet</b> does this. As the level falls the head falls too, so the flow slows and the last metres take longest.</p><p>Banks and earth dam faces can slide if the water is lowered too fast, so there is a speed limit as well.',
+    ['Q = C_d A √(2 g h)', 'For a reservoir with constant surface area S: t = 2 S (√h₁ − √h₂) / (C_d A √(2g))', 'Inflow is neglected here'],
+    [['S', 'Surface area (km²)', 0.5], ['h1', 'Starting head above the outlet (m)', 40], ['h2', 'Final head (m)', 10], ['D', 'Outlet diameter (m)', 2.5], ['Cd', 'Coefficient', 0.6]],
+    'How much faster is it with two outlets?',
+    function (v) {
+      need(v.S > 0 && v.D > 0 && v.Cd > 0 && v.h1 >= v.h2, 'The starting head must be above the final head.');
+      var a = v.Cd * PI * v.D * v.D / 4, t = function (h2) { return 2 * v.S * 1e6 * (Math.sqrt(v.h1) - Math.sqrt(h2)) / (a * Math.sqrt(2 * RW)) / 86400; };
+      return [[['Flow at the start', a * Math.sqrt(2 * RW * v.h1), 'm³/s'], ['Flow at the end', a * Math.sqrt(2 * RW * v.h2), 'm³/s'], ['Time to lower the water', t(+v.h2), 'days'], ['Average fall of level', t(+v.h2) > 0 ? (v.h1 - v.h2) / t(+v.h2) : 0, 'm per day']],
+        ['C_d A = ' + n(a) + ' m².', 't = 2 × ' + v.S + '×10⁶ × (√' + v.h1 + ' − √' + v.h2 + ') / (' + n(a) + ' × √19.62) = ' + n(t(+v.h2)) + ' days.'],
+        ['Head left as days pass', 'days needed', 'final head (m)', 0, v.h1, ['Time'], t]];
+    });
+  A('filter', 'Filter material for an earth dam (Terzaghi)',
+    'Water seeping through an earth core tries to carry fine particles into the coarser shell. A <b>filter</b> is a layer of graded sand that lets water through but holds the soil. It is what saves many embankment dams.</p><p>Terzaghi’s two rules: the filter must be fine enough to catch the soil, and coarse enough to drain it.',
+    ['Retention: D15 of filter ≤ 4 to 5 × D85 of soil', 'Drainage: D15 of filter ≥ 4 to 5 × D15 of soil', 'D15 = size that 15 % of the material is finer than'],
+    [['s15', 'Soil D15 (mm)', 0.01], ['s85', 'Soil D85 (mm)', 0.1], ['f15', 'Proposed filter D15 (mm)', 0.2]],
+    'Why can one filter layer be not enough between clay and rockfill?',
+    function (v) {
+      need(v.s85 >= v.s15 && v.s15 > 0, 'D85 must not be smaller than D15.');
+      var lo = 5 * v.s15, hi = 5 * v.s85, good = v.f15 >= lo && v.f15 <= hi;
+      return [[['Smallest D15 allowed', lo, 'mm'], ['Largest D15 allowed', hi, 'mm'], ['Retention ratio D15f / D85s', v.f15 / v.s85, ''], ['Drainage ratio D15f / D15s', v.f15 / v.s15, ''], ['Verdict', good ? 'suitable' : 'not suitable', '']],
+        ['Drainage: D15f ≥ 5 × ' + v.s15 + ' = ' + n(lo) + ' mm.', 'Retention: D15f ≤ 5 × ' + v.s85 + ' = ' + n(hi) + ' mm.', 'Proposed ' + v.f15 + ' mm is ' + (good ? 'inside' : 'outside') + ' the window.'],
+        ['Allowed window against soil D85', 'filter D15 (mm)', 'soil D85 (mm)', v.s85 * 0.5, v.s85 * 2, ['Largest', 'Smallest', 'Proposed'], function (x) { return [5 * x, lo, +v.f15]; }]];
+    });
+  A('breach', 'Flood from a dam break (Froehlich)',
+    'If an embankment dam fails, the breach grows within an hour or two and sends a flood far larger than any natural one. Villages downstream need to know how large, to plan warnings and escape routes.</p><p>D. C. Froehlich fitted a formula to real failures for the <b>peak outflow</b>. It is a rough estimate, useful for first screening of dams and glacial lakes alike.',
+    ['Q_p = 0.607 V_w^0.295 h_w^1.24', 'V_w = water volume above the breach bottom (m³)', 'h_w = water depth above the breach bottom (m)'],
+    [['V', 'Stored water (million m³)', 5], ['h', 'Water depth at failure (m)', 30]],
+    'Which matters more, the depth or the volume?',
+    function (v) {
+      need(v.V > 0 && v.h > 0, 'Volume and depth must be above zero.');
+      var Q = function (h) { return 0.607 * Math.pow(v.V * 1e6, 0.295) * Math.pow(h, 1.24); };
+      return [[['Estimated peak outflow', Q(+v.h), 'm³/s'], ['Time to empty at half that rate', v.V * 1e6 / (Q(+v.h) / 2) / 60, 'minutes']],
+        ['Q_p = 0.607 × (' + v.V + '×10⁶)^0.295 × ' + v.h + '^1.24 = ' + n(Q(+v.h)) + ' m³/s.'],
+        ['Peak outflow against depth', 'flow (m³/s)', 'depth (m)', v.h * 0.3, v.h * 1.7, ['Peak'], Q],
+        'Real peaks can differ from this by a factor of two or more.'];
+    });
+
+  /* ===== tunnels ===== */
+  A('rmr', 'Rock Mass Rating (RMR)',
+    'Before supporting a tunnel you must describe the rock in numbers. Z. T. Bieniawski’s <b>Rock Mass Rating</b> adds marks for five things an engineer can observe: strength, how often it is jointed, joint spacing, joint surfaces and water.</p><p>The total out of 100 places the rock in one of five classes, from very good to very poor, and suggests the support.',
+    ['RMR = strength + RQD + spacing + condition + water + orientation correction', 'Ranges: strength 0–15, RQD 3–20, spacing 5–20, condition 0–30, water 0–15', 'Class I > 80, II 61–80, III 41–60, IV 21–40, V ≤ 20'],
+    [['r1', 'Rating: intact strength (0 to 15)', 7], ['r2', 'Rating: RQD (3 to 20)', 13], ['r3', 'Rating: joint spacing (5 to 20)', 10], ['r4', 'Rating: joint condition (0 to 30)', 20], ['r5', 'Rating: groundwater (0 to 15)', 7], ['adj', 'Orientation penalty (0 to 12)', 5]],
+    'Drain the rock (water rating 15). Does the class improve?',
+    function (v) {
+      need(v.r1 <= 15 && v.r2 <= 20 && v.r3 <= 20 && v.r4 <= 30 && v.r5 <= 15 && v.adj <= 12, 'A rating is above its maximum.');
+      var R = Math.max(0, +v.r1 + +v.r2 + +v.r3 + +v.r4 + +v.r5 - v.adj), c = R > 80 ? 0 : R > 60 ? 1 : R > 40 ? 2 : R > 20 ? 3 : 4;
+      var sup = ['Occasional spot bolts', 'Local bolts, thin shotcrete in the crown', 'Systematic bolts and 50–100 mm shotcrete', 'Bolts, 100–150 mm shotcrete and light ribs', 'Heavy ribs, forepoling and thick shotcrete'];
+      return [[['RMR', R, ''], ['Rock class', ['I very good', 'II good', 'III fair', 'IV poor', 'V very poor'][c], ''], ['Typical support', sup[c], ''], ['Estimated friction angle of the mass', ['over 45', '35–45', '25–35', '15–25', 'under 15'][c] + ' degrees', '']],
+        ['Add the five ratings and subtract the orientation penalty: RMR = ' + n(R) + '.', 'That falls in class ' + ['I', 'II', 'III', 'IV', 'V'][c] + '.'],
+        ['RMR as joint condition improves', 'RMR', 'joint condition rating', 0, 30, ['RMR'], function (x) { return Math.max(0, +v.r1 + +v.r2 + +v.r3 + x + +v.r5 - v.adj); }]];
+    });
+  A('hoekbrown', 'Rock mass strength (Hoek–Brown)',
+    'A drill core is strong. The mountain it came from is far weaker, because it is cut by joints. Evert Hoek and E. T. Brown gave a way to step down from the laboratory sample to the <b>rock mass</b> using the Geological Strength Index, GSI.</p><p>GSI is judged by eye from how blocky the rock is and how rough its joints are.',
+    ['m_b = m_i e^((GSI − 100)/(28 − 14D))', 's = e^((GSI − 100)/(9 − 3D))', 'a = ½ + (e^(−GSI/15) − e^(−20/3))/6', 'Mass compressive strength = σ_ci s^a'],
+    [['sci', 'Intact strength σ_ci (MPa)', 60], ['mi', 'Intact constant m_i', 10], ['gsi', 'GSI (10 to 90)', 45], ['D', 'Blast damage D (0 careful, 1 heavy)', 0]],
+    'Careless blasting gives D = 0.8. How much strength is lost?',
+    function (v) {
+      need(v.gsi <= 100 && v.D <= 1 && v.sci > 0 && v.mi > 0, 'GSI up to 100 and D between 0 and 1.');
+      var f = function (g) { var mb = v.mi * Math.exp((g - 100) / (28 - 14 * v.D)), s = Math.exp((g - 100) / (9 - 3 * v.D)), a = 0.5 + (Math.exp(-g / 15) - Math.exp(-20 / 3)) / 6; return { mb: mb, s: s, a: a, sc: v.sci * Math.pow(s, a) }; }, r = f(+v.gsi);
+      return [[['m_b', r.mb, ''], ['s', r.s.toFixed(5), ''], ['a', r.a, ''], ['Rock mass compressive strength', r.sc, 'MPa'], ['Share of the core strength', r.sc / v.sci * 100, '%']],
+        ['m_b = ' + n(r.mb) + ', s = ' + r.s.toFixed(5) + ', a = ' + n(r.a) + '.', 'σ_c,mass = ' + v.sci + ' × s^a = ' + n(r.sc) + ' MPa.'],
+        ['Mass strength against GSI', 'strength (MPa)', 'GSI', 10, 90, ['Strength'], function (g) { return f(g).sc; }]];
+    });
+  A('rockmod', 'Deformation modulus of a rock mass',
+    'How much will the tunnel walls move? That depends on the stiffness of the rock mass, which is very hard to test directly. Hoek and Diederichs fitted a curve to many field measurements linking it to GSI and blast damage.</p><p>This modulus also decides how much of the water pressure the rock can take from a steel or concrete lining.',
+    ['E_rm = 100 000 (1 − D/2) / (1 + e^((75 + 25D − GSI)/11))  MPa', 'GSI = Geological Strength Index', 'D = disturbance from blasting'],
+    [['gsi', 'GSI', 45], ['D', 'Disturbance D (0 to 1)', 0]],
+    'Compare GSI 30 with GSI 70.',
+    function (v) {
+      need(v.gsi <= 100 && v.D <= 1, 'GSI up to 100 and D up to 1.');
+      var E = function (g) { return 100 * (1 - v.D / 2) / (1 + Math.exp((75 + 25 * v.D - g) / 11)); };
+      return [[['Rock mass modulus', E(+v.gsi), 'GPa'], ['With careful blasting (D = 0)', 100 / (1 + Math.exp((75 - v.gsi) / 11)), 'GPa']],
+        ['E = 100 × (1 − ' + v.D + '/2) / (1 + e^((75 + 25×' + v.D + ' − ' + v.gsi + ')/11)) = ' + n(E(+v.gsi)) + ' GPa.'],
+        ['Modulus against GSI', 'modulus (GPa)', 'GSI', 10, 90, ['E'], E]];
+    });
+  A('insitu', 'Stress already in the mountain',
+    'Before any tunnel is cut, the rock is squeezed by the weight above it and by the slow push of the plates. In the Himalaya the sideways push can exceed the weight.</p><p>This <b>in-situ stress</b> controls rock bursts, squeezing, and whether an unlined tunnel can hold water pressure without splitting the rock.',
+    ['Vertical σ_v = γ z', 'Horizontal σ_h = k σ_v', 'Terzaghi’s elastic estimate k = ν / (1 − ν), tectonic stress adds to it'],
+    [['z', 'Depth of cover (m)', 400], ['g', 'Unit weight of rock (kN/m³)', 27], ['nu', 'Poisson ratio', 0.25], ['st', 'Tectonic horizontal stress (MPa)', 3]],
+    'At what depth does vertical stress exceed the tectonic part?',
+    function (v) {
+      need(v.nu < 0.5, 'Poisson ratio must be below 0.5.');
+      var sv = v.g * v.z / 1000, k0 = v.nu / (1 - v.nu), sh = k0 * sv + +v.st;
+      return [[['Vertical stress', sv, 'MPa'], ['Horizontal stress', sh, 'MPa'], ['Stress ratio k', sv > 0 ? sh / sv : 0, '']],
+        ['σ_v = ' + v.g + ' × ' + v.z + ' / 1000 = ' + n(sv) + ' MPa.', 'σ_h = ' + n(k0) + ' × ' + n(sv) + ' + ' + v.st + ' = ' + n(sh) + ' MPa.'],
+        ['Stresses with depth', 'stress (MPa)', 'depth (m)', 0, v.z * 2, ['Vertical', 'Horizontal'], function (z) { var a = v.g * z / 1000; return [a, k0 * a + +v.st]; }]];
+    });
+  A('kirsch', 'Stress around a round tunnel (Kirsch)',
+    'Cutting a hole forces the stress to flow around it, like water around a bridge pier. It crowds at two points of the wall and can even turn into tension at the other two.</p><p>Ernst Kirsch solved this for a circular hole in 1898. The result explains why the roof may spall in one tunnel and the walls in another.',
+    ['Greatest hoop stress σ_max = 3σ₁ − σ₃ (where the wall is parallel to σ₁)', 'Least σ_min = 3σ₃ − σ₁', 'Compare σ_max with the rock strength'],
+    [['s1', 'Larger stress σ₁ (MPa)', 15], ['s3', 'Smaller stress σ₃ (MPa)', 9], ['sc', 'Rock compressive strength (MPa)', 60]],
+    'What ratio σ₁/σ₃ first puts part of the wall into tension?',
+    function (v) {
+      need(v.s1 >= v.s3, 'σ₁ is the larger of the two.');
+      var mx = 3 * v.s1 - v.s3, mn = 3 * v.s3 - v.s1;
+      return [[['Greatest hoop stress', mx, 'MPa'], ['Least hoop stress', mn, 'MPa'], ['Stress to strength ratio', v.sc > 0 ? mx / v.sc : 0, '']],
+        ['σ_max = 3 × ' + v.s1 + ' − ' + v.s3 + ' = ' + n(mx) + ' MPa.', 'σ_min = 3 × ' + v.s3 + ' − ' + v.s1 + ' = ' + n(mn) + ' MPa.'],
+        ['Hoop stress around the wall', 'stress (MPa)', 'angle from σ₁ direction (degrees)', 0, 180, ['Hoop stress'], function (t) { return +v.s1 + +v.s3 - 2 * (v.s1 - v.s3) * Math.cos(rad(2 * t)); }],
+        ok(mn < 0, '⚠ Part of the wall is in tension.', 'The whole wall is in compression.')];
+    });
+  A('squeeze', 'Squeezing ground (Hoek and Marinos)',
+    'In weak rock under high cover the tunnel slowly closes, sometimes by a metre or more, crushing steel ribs. This is <b>squeezing</b>, and it has stopped work on several Himalayan tunnels.</p><p>A useful first warning is the ratio of rock mass strength to the overburden stress. As it falls below about one third, closure grows very fast.',
+    ['Strain ε (%) ≈ 0.2 (σ_cm / p₀)^−2', 'ε = tunnel closure / diameter × 100', 'Below 1 % few problems; above 2.5 % serious; above 10 % extreme'],
+    [['scm', 'Rock mass strength σ_cm (MPa)', 3], ['z', 'Cover (m)', 500], ['g', 'Unit weight (kN/m³)', 27], ['D', 'Tunnel diameter (m)', 5]],
+    'How deep can this tunnel go before closure passes 2.5 %?',
+    function (v) {
+      need(v.scm > 0 && v.z > 0 && v.g > 0, 'Strength and cover must be above zero.');
+      var f = function (z) { var p = v.g * z / 1000; return 0.2 * Math.pow(v.scm / p, -2); }, p = v.g * v.z / 1000, e = f(+v.z);
+      return [[['Overburden stress', p, 'MPa'], ['Strength to stress ratio', v.scm / p, ''], ['Expected strain', e, '%'], ['Wall closure on the diameter', e / 100 * v.D * 1000, 'mm']],
+        ['p₀ = ' + n(p) + ' MPa.', 'ε = 0.2 × (' + v.scm + '/' + n(p) + ')^−2 = ' + n(e) + ' %.'],
+        ['Strain against cover', 'strain (%)', 'cover (m)', 100, v.z * 1.6, ['Strain', 'Serious'], function (z) { return [f(z), 2.5]; }],
+        ok(e > 2.5, '⚠ Serious squeezing: plan yielding support.', 'Squeezing should be manageable.')];
+    });
+  A('burst', 'Rock burst risk',
+    'In hard, brittle rock under great stress, slabs can fly off the wall with a bang. This <b>rock burst</b> is the opposite problem to squeezing, and it is dangerous to the crew at the face.</p><p>Comparing the greatest stress at the wall with the compressive strength of the intact rock gives an early warning.',
+    ['σ_θ = 3σ₁ − σ₃', 'σ_θ / σ_c < 0.3 none; 0.3–0.5 slight; 0.5–0.7 moderate; > 0.7 strong'],
+    [['s1', 'σ₁ (MPa)', 30], ['s3', 'σ₃ (MPa)', 15], ['sc', 'Intact rock strength (MPa)', 130]],
+    'Does a stronger rock always mean a lower risk?',
+    function (v) {
+      need(v.sc > 0 && v.s1 >= v.s3, 'σ₁ is the larger stress.');
+      var st = 3 * v.s1 - v.s3, r = st / v.sc, lv = r < 0.3 ? 'none expected' : r < 0.5 ? 'slight spalling' : r < 0.7 ? 'moderate bursting' : 'strong bursting';
+      return [[['Wall stress', st, 'MPa'], ['σ_θ / σ_c', r, ''], ['Risk', lv, '']],
+        ['σ_θ = 3 × ' + v.s1 + ' − ' + v.s3 + ' = ' + n(st) + ' MPa.', 'Ratio = ' + n(r) + ': ' + lv + '.'],
+        ['Ratio against major stress', 'σ_θ / σ_c', 'σ₁ (MPa)', v.s3, v.s1 * 2, ['Ratio', 'Strong burst'], function (s) { return [(3 * s - v.s3) / v.sc, 0.7]; }]];
+    });
+  A('plastic', 'Plastic zone around a tunnel',
+    'If the wall stress exceeds what the rock can bear, a ring of broken rock forms around the opening. The ring still helps, but it swells and moves inward.</p><p>Support pressing outward on the wall makes the ring smaller. This interaction between ground and support is the heart of modern tunnelling.',
+    ['k = (1 + sin φ)/(1 − sin φ), σ_cm = 2c cos φ/(1 − sin φ)', 'Critical pressure p_cr = (2p₀ − σ_cm)/(1 + k)', 'R_p = a [2(p₀(k − 1) + σ_cm) / ((1 + k)((k − 1)p_i + σ_cm))]^(1/(k − 1))'],
+    [['p0', 'In-situ stress p₀ (MPa)', 8], ['c', 'Cohesion of the mass (MPa)', 0.8], ['phi', 'Friction angle (degrees)', 30], ['a', 'Tunnel radius (m)', 3], ['pi', 'Support pressure (MPa)', 0.3]],
+    'How much support stops any plastic zone forming?',
+    function (v) {
+      need(v.phi > 0 && v.phi < 60 && v.c > 0 && v.a > 0, 'Friction angle, cohesion and radius must be above zero.');
+      var s = Math.sin(rad(v.phi)), k = (1 + s) / (1 - s), sc = 2 * v.c * Math.cos(rad(v.phi)) / (1 - s), pc = (2 * v.p0 - sc) / (1 + k);
+      var R = function (pi) { return pi >= pc ? +v.a : v.a * Math.pow(2 * (v.p0 * (k - 1) + sc) / ((1 + k) * ((k - 1) * pi + sc)), 1 / (k - 1)); };
+      return [[['Rock mass strength', sc, 'MPa'], ['Support pressure that keeps it elastic', Math.max(0, pc), 'MPa'], ['Plastic zone radius', R(+v.pi), 'm'], ['Broken ring thickness', R(+v.pi) - v.a, 'm']],
+        ['k = ' + n(k) + ', σ_cm = ' + n(sc) + ' MPa.', 'p_cr = (2 × ' + v.p0 + ' − ' + n(sc) + ')/(1 + ' + n(k) + ') = ' + n(pc) + ' MPa.', 'With p_i = ' + v.pi + ' MPa, R_p = ' + n(R(+v.pi)) + ' m.'],
+        ['Plastic radius against support pressure', 'radius (m)', 'support pressure (MPa)', 0, Math.max(pc, 0.5), ['Plastic radius'], R]];
+    });
+  A('shotcrete', 'What can a shotcrete ring carry?',
+    '<b>Shotcrete</b> is concrete sprayed at high speed onto the rock. It goes on within hours, fills cracks and locks blocks in place, usually with steel fibres for toughness.</p><p>A closed ring of it can resist a surprising pressure, as long as it is continuous and well bonded.',
+    ['p_max = (σ_c / 2) [1 − (r − t)² / r²]', 'r = tunnel radius, t = shotcrete thickness', 'Early strength is much lower than 28 day strength'],
+    [['sc', 'Shotcrete strength (MPa)', 30], ['t', 'Thickness (mm)', 100], ['r', 'Tunnel radius (m)', 3], ['SF', 'Safety factor', 1.5]],
+    'Young shotcrete has only 8 MPa. What can it carry?',
+    function (v) {
+      need(v.r > 0 && v.t / 1000 < v.r && v.SF >= 1, 'Thickness must be smaller than the radius.');
+      var p = function (t) { var ti = t / 1000; return v.sc / 2 * (1 - Math.pow(v.r - ti, 2) / (v.r * v.r)); };
+      return [[['Ultimate support pressure', p(+v.t) * 1000, 'kPa'], ['Working support pressure', p(+v.t) * 1000 / v.SF, 'kPa']],
+        ['p = ' + v.sc + '/2 × (1 − (' + v.r + ' − ' + v.t / 1000 + ')²/' + v.r + '²) = ' + n(p(+v.t)) + ' MPa.', 'Divide by ' + v.SF + ' for the working value.'],
+        ['Capacity against thickness', 'pressure (kPa)', 'thickness (mm)', 25, v.t * 3, ['Ultimate'], function (t) { return p(t) * 1000; }]];
+    });
+  A('bond', 'Anchorage length of a grouted bolt',
+    'A rock bolt holds only as well as its end is gripped. For a bolt grouted into the hole, the grip comes from <b>bond</b> between grout and rock along the hole wall.</p><p>The bolt fails by whichever is weakest: the steel, the grout on the bar, or the grout on the rock. Pull-out tests on site settle the real values.',
+    ['Anchorage length L = T × SF / (π d τ)', 'd = hole diameter, τ = bond strength', 'Steel capacity = area × yield stress'],
+    [['T', 'Working load (kN)', 150], ['d', 'Hole diameter (mm)', 45], ['tau', 'Bond strength grout to rock (MPa)', 1], ['SF', 'Safety factor', 2], ['bar', 'Bar diameter (mm)', 25], ['fy', 'Yield stress of the bar (MPa)', 500]],
+    'Weak mudstone has a bond of only 0.3 MPa. How long must the anchorage be?',
+    function (v) {
+      need(v.d > 0 && v.tau > 0 && v.bar > 0 && v.T > 0, 'Sizes, bond and load must be above zero.');
+      var L = function (tau) { return v.T * 1000 * v.SF / (PI * v.d * tau) / 1000; }, y = PI * v.bar * v.bar / 4 * v.fy / 1000;
+      return [[['Anchorage length needed', L(+v.tau), 'm'], ['Yield load of the bar', y, 'kN'], ['Steel safety factor', y / v.T, '']],
+        ['L = ' + v.T + ' kN × ' + v.SF + ' / (π × ' + v.d + ' mm × ' + v.tau + ' MPa) = ' + n(L(+v.tau)) + ' m.', 'Bar yields at ' + n(y) + ' kN.'],
+        ['Length against bond strength', 'length (m)', 'bond (MPa)', 0.2, v.tau * 3, ['Anchorage'], L]];
+    });
+  A('wedge', 'A falling wedge in the roof',
+    'Three sets of joints can cut a pyramid of rock that simply drops out of the roof under its own weight. No great stress is needed: gravity is enough.</p><p>The remedy is to weigh the wedge and pin it with enough bolts, each reaching well beyond it into sound rock.',
+    ['Weight of a pyramid wedge W = γ A h / 3', 'Bolts needed N = W × SF / T', 'Bolt length = wedge height + anchorage'],
+    [['A', 'Area of the wedge face in the roof (m²)', 8], ['h', 'Height of the wedge (m)', 2], ['g', 'Unit weight (kN/m³)', 27], ['T', 'Bolt capacity (kN)', 150], ['SF', 'Safety factor', 2], ['La', 'Anchorage beyond the wedge (m)', 1]],
+    'Why should you never stand under unbolted roof after a blast?',
+    function (v) {
+      need(v.T > 0, 'Bolt capacity must be above zero.');
+      var W = v.g * v.A * v.h / 3, N = Math.ceil(W * v.SF / v.T - 1e-9);
+      return [[['Weight of the wedge', W, 'kN'], ['Number of bolts', String(N), ''], ['Bolt length at the highest point', +v.h + +v.La, 'm']],
+        ['W = ' + v.g + ' × ' + v.A + ' × ' + v.h + ' / 3 = ' + n(W) + ' kN.', 'N = ' + n(W) + ' × ' + v.SF + ' / ' + v.T + ', rounded up = ' + N + '.', 'Length = ' + v.h + ' + ' + v.La + ' m.'],
+        ['Bolts against wedge height', 'number of bolts', 'wedge height (m)', 0.5, v.h * 2.5, ['Bolts'], function (h) { return Math.ceil(v.g * v.A * h / 3 * v.SF / v.T - 1e-9); }]];
+    });
+  A('pregrout', 'Grout quantity for pre-injection',
+    'Norwegian tunnellers grout the rock <b>ahead</b> of the face, through a fan of long holes, before blasting into water-bearing ground. It is far cheaper than trying to stop a flood afterwards.</p><p>The grout fills the joints in a ring around the future tunnel. A first quantity estimate uses the volume of that ring and the share of it that is open.',
+    ['Ring volume per metre = π [(R + t)² − R²]', 'Grout volume = ring volume × open joint share × length × loss factor', 'Real take varies enormously; record every hole'],
+    [['R', 'Tunnel radius (m)', 2.5], ['t', 'Thickness of grouted ring (m)', 5], ['p', 'Open joint share (%)', 1], ['L', 'Length to be treated (m)', 100], ['f', 'Loss and spread factor', 1.5]],
+    'A crushed zone has 5 % open space. How much grout then?',
+    function (v) {
+      var ring = PI * (Math.pow(+v.R + +v.t, 2) - v.R * v.R), V = function (p) { return ring * p / 100 * v.L * v.f; };
+      return [[['Ring volume per metre', ring, 'm³'], ['Grout needed', V(+v.p), 'm³'], ['Cement at about 0.75 t per m³ of grout', V(+v.p) * 0.75, 'tonnes']],
+        ['Ring = π × ((' + v.R + '+' + v.t + ')² − ' + v.R + '²) = ' + n(ring) + ' m³ per metre.', 'Grout = ' + n(ring) + ' × ' + v.p + '% × ' + v.L + ' × ' + v.f + ' = ' + n(V(+v.p)) + ' m³.'],
+        ['Grout against open joint share', 'volume (m³)', 'open share (%)', 0, v.p * 5, ['Grout'], V]];
+    });
+  A('inflow', 'Water flowing into a tunnel (Goodman)',
+    'A tunnel below the water table behaves like a long drain. Sudden inflows can flood the face, soften the rock and dry up village springs above.</p><p>A simple formula gives the steady inflow per metre from the rock permeability and the height of water above the tunnel. Reality is patchy: most water arrives from a few fracture zones.',
+    ['q = 2π k H / ln(2H / r)', 'k = permeability, H = water table height above the tunnel, r = radius', 'Grouting lowers k and so lowers the inflow'],
+    [['k', 'Permeability k (m/s)', 0.0000001], ['H', 'Water head above tunnel (m)', 100], ['r', 'Tunnel radius (m)', 2.5], ['L', 'Length in wet rock (m)', 1000]],
+    'Grouting cuts k by ten. What happens to the pumping?',
+    function (v) {
+      need(v.r > 0 && 2 * v.H > v.r && v.k > 0, 'The water table must be well above the tunnel.');
+      var q = function (H) { return 2 * PI * v.k * H / Math.log(2 * H / v.r); }, Q = q(+v.H) * v.L * 1000;
+      return [[['Inflow per 100 m', q(+v.H) * 100 * 1000, 'litres per second'], ['Total inflow', Q, 'litres per second'], ['Water in a day', Q * 86.4, 'm³']],
+        ['q = 2π × ' + v.k + ' × ' + v.H + ' / ln(2×' + v.H + '/' + v.r + ') = ' + q(+v.H).toExponential(2) + ' m³/s per metre.', 'Over ' + v.L + ' m: ' + n(Q) + ' litres per second.'],
+        ['Inflow against water head', 'litres per second', 'head (m)', v.r, v.H * 2, ['Total inflow'], function (H) { return q(H) * v.L * 1000; }]];
+    });
+  A('confine', 'Can an unlined tunnel hold the pressure?',
+    'An unlined pressure tunnel relies on the rock’s own stress to keep joints shut. If the water pressure exceeds the <b>smallest</b> stress in the rock, the joints open and water escapes, sometimes catastrophically.</p><p>Norway builds unlined shafts under very high heads, but only after the minimum stress is measured in boreholes.',
+    ['Safety factor = σ₃ / water pressure ≥ 1.2 to 1.3', 'Water pressure = ρ g H', 'σ₃ must be measured, not guessed, for a final design'],
+    [['H', 'Water head in the tunnel (m)', 250], ['s3', 'Smallest rock stress σ₃ (MPa)', 3.5], ['SF', 'Required safety factor', 1.3]],
+    'How much head could this rock safely hold?',
+    function (v) {
+      need(v.H > 0 && v.SF >= 1, 'Head must be above zero.');
+      var p = RW * v.H / 1000;
+      return [[['Water pressure', p, 'MPa'], ['Safety factor', v.s3 / p, ''], ['Highest safe head', v.s3 / v.SF / RW * 1000, 'm'], ['Lining needed?', v.s3 / p >= v.SF ? 'unlined may work' : 'line this length', '']],
+        ['p = 9.81 × ' + v.H + ' / 1000 = ' + n(p) + ' MPa.', 'Factor = ' + v.s3 + ' / ' + n(p) + ' = ' + n(v.s3 / p) + '.'],
+        ['Safety factor against head', 'safety factor', 'head (m)', v.H * 0.4, v.H * 1.8, ['Factor', 'Required'], function (H) { return [v.s3 / (RW * H / 1000), +v.SF]; }]];
+    });
+  A('rocktrap', 'Rock trap in an unlined tunnel',
+    'Unlined tunnels shed small stones, and construction leaves debris on the floor. A <b>rock trap</b>, a widened and deepened length just before the steel lining, lets them settle before they reach the turbine.</p><p>The idea is the same as a settling basin, on coarser material.',
+    ['Water speed in the trap below about 0.3 to 0.5 m/s is often aimed for', 'Area = Q / V', 'Length ≥ depth × V / fall velocity, with a margin'],
+    [['Q', 'Flow (m³/s)', 20], ['V', 'Speed wanted in the trap (m/s)', 0.5], ['B', 'Trap width (m)', 8], ['w', 'Fall velocity of the smallest stone to catch (m/s)', 0.3], ['F', 'Length factor', 2]],
+    'What if the trap is made half as deep and twice as wide?',
+    function (v) {
+      need(v.V > 0 && v.B > 0 && v.w > 0, 'Speed, width and fall velocity must be above zero.');
+      var A = v.Q / v.V, h = A / v.B, L = h * v.V / v.w * v.F;
+      return [[['Flow area', A, 'm²'], ['Water depth', h, 'm'], ['Trap length', L, 'm'], ['Time water stays', v.V > 0 ? L / v.V : 0, 's']],
+        ['A = ' + v.Q + ' / ' + v.V + ' = ' + n(A) + ' m².', 'h = ' + n(A) + ' / ' + v.B + ' = ' + n(h) + ' m.', 'L = ' + n(h) + ' × ' + v.V + ' / ' + v.w + ' × ' + v.F + ' = ' + n(L) + ' m.'],
+        ['Length against trap width', 'length (m)', 'width (m)', v.B * 0.5, v.B * 2, ['Length'], function (B) { return A / B * v.V / v.w * v.F; }]];
+    });
+  A('airvent', 'Air vent behind a tunnel gate',
+    'When a gate is partly open in a tunnel, the fast jet drags air away with it. If air cannot get in, a partial vacuum forms that shakes the gate and can collapse a steel liner.</p><p>An <b>air vent</b> just downstream supplies the air. The demand grows with the Froude number of the jet.',
+    ['Air demand β = Q_air / Q_water = 0.03 (F − 1)^1.06', 'F = V / √(g y)', 'Vent area = Q_air / allowed air speed (about 30 to 45 m/s)'],
+    [['V', 'Jet speed under the gate (m/s)', 25], ['y', 'Jet depth (m)', 1], ['b', 'Jet width (m)', 3], ['va', 'Air speed allowed in the vent (m/s)', 40]],
+    'Which gate opening needs the most air: small or half?',
+    function (v) {
+      need(v.y > 0 && v.va > 0, 'Depth and air speed must be above zero.');
+      var F = v.V / Math.sqrt(RW * v.y), beta = function (F) { return F > 1 ? 0.03 * Math.pow(F - 1, 1.06) : 0; }, Qw = v.V * v.y * v.b, Qa = beta(F) * Qw, A = Qa / v.va;
+      return [[['Froude number', F, ''], ['Water flow', Qw, 'm³/s'], ['Air demand', Qa, 'm³/s'], ['Vent area', A, 'm²'], ['Vent diameter', Math.sqrt(4 * A / PI), 'm']],
+        ['F = ' + v.V + ' / √(9.81 × ' + v.y + ') = ' + n(F) + '.', 'β = 0.03 × (F − 1)^1.06 = ' + n(beta(F)) + '.', 'Q_air = β × ' + n(Qw) + ' = ' + n(Qa) + ' m³/s.'],
+        ['Air demand against jet speed', 'air (m³/s)', 'speed (m/s)', 5, v.V * 1.5, ['Air'], function (V) { return beta(V / Math.sqrt(RW * v.y)) * V * v.y * v.b; }]];
+    });
+  A('tailtunnel', 'Capacity of a free-flow tailrace tunnel',
+    'Water leaving the turbines often returns to the river through a tunnel that runs <b>partly full</b>, like a covered canal. The air space above must be kept, or surges slam against the roof.</p><p>Designers usually limit the depth to about three quarters of the height at the greatest flow.',
+    ['Manning Q = A R^(2/3) √S / n', 'For a D section below the springing line: A = B y, P = B + 2y', 'Keep y within the straight walls in this simple form'],
+    [['B', 'Width (m)', 5], ['y', 'Water depth (m)', 2.5], ['S', 'Slope (m per m)', 0.001], ['n', 'Manning n', 0.016]],
+    'Double the slope. By what factor does the flow grow?',
+    function (v) {
+      need(v.B > 0 && v.n > 0, 'Width and n must be above zero.');
+      var Q = function (y) { var A = v.B * y, P = +v.B + 2 * y; return A * Math.pow(A / P, 2 / 3) * Math.sqrt(v.S) / v.n; }, A = v.B * v.y;
+      return [[['Flow area', A, 'm²'], ['Hydraulic radius', A / (+v.B + 2 * v.y), 'm'], ['Discharge', Q(+v.y), 'm³/s'], ['Speed', A > 0 ? Q(+v.y) / A : 0, 'm/s'], ['Froude number', A > 0 ? Q(+v.y) / A / Math.sqrt(RW * v.y) : 0, '']],
+        ['A = ' + n(A) + ' m², P = ' + n(+v.B + 2 * v.y) + ' m.', 'Q = A R^(2/3) √S / n = ' + n(Q(+v.y)) + ' m³/s.'],
+        ['Discharge against depth', 'flow (m³/s)', 'depth (m)', 0, v.y * 1.5, ['Discharge'], Q]];
+    });
+  A('moveblock', 'Loose rock moved along a tunnel floor',
+    'Water drags on the floor of a tunnel with a <b>shear stress</b>. If it is strong enough, stones left after construction begin to roll towards the turbine.</p><p>This is why unlined tunnels are cleaned before filling, and why the floor is often concreted where speeds are high.',
+    ['τ = γ R S_f, with S_f = V² n² / R^(4/3)', 'Largest stone just moved d = τ / (0.047 (γ_s − γ))', 'Shields value 0.047 for coarse material'],
+    [['V', 'Water speed (m/s)', 2], ['R', 'Hydraulic radius (m)', 1.2], ['n', 'Manning n', 0.033], ['Ss', 'Rock specific gravity', 2.7]],
+    'How much larger a stone moves at 3 m/s?',
+    function (v) {
+      need(v.R > 0 && v.Ss > 1, 'Radius must be above zero and rock heavier than water.');
+      var d = function (V) { var tau = 1000 * RW * V * V * v.n * v.n / Math.pow(v.R, 1 / 3); return tau / (0.047 * (v.Ss - 1) * 1000 * RW) * 1000; }, tau = 1000 * RW * v.V * v.V * v.n * v.n / Math.pow(v.R, 1 / 3);
+      return [[['Shear stress on the floor', tau, 'Pa'], ['Largest stone that moves', d(+v.V), 'mm']],
+        ['τ = 1000 × 9.81 × ' + v.V + '² × ' + v.n + '² / ' + v.R + '^(1/3) = ' + n(tau) + ' Pa.', 'd = τ / (0.047 × (' + v.Ss + ' − 1) × 9810) = ' + n(d(+v.V)) + ' mm.'],
+        ['Stone size against speed', 'size (mm)', 'speed (m/s)', 0.5, v.V * 2, ['Stone'], d]];
+    });
+  A('filling', 'Filling a pressure tunnel safely',
+    'The first filling is the most dangerous day in a tunnel’s life. Water soaks into the rock and behind linings. Fill or empty too fast and the pressure outside cannot keep pace, and linings burst or collapse.</p><p>Filling is done in steps, with holds to watch leakage and springs.',
+    ['Volume V = π D² L / 4', 'Time to fill = V / Q', 'Time set by the pressure limit = pressure head / allowed rise per hour'],
+    [['D', 'Diameter (m)', 4], ['L', 'Length (m)', 3000], ['Q', 'Filling flow (m³/s)', 0.5], ['H', 'Final head (m)', 200], ['rate', 'Allowed head rise (m per hour)', 30], ['hold', 'Hours of holding for checks', 48]],
+    'Which limit governs for a short, high head tunnel?',
+    function (v) {
+      need(v.Q > 0 && v.rate > 0, 'Flow and rise rate must be above zero.');
+      var t1 = PI * v.D * v.D / 4 * v.L / v.Q / 3600, t2 = v.H / v.rate;
+      return [[['Water volume', PI * v.D * v.D / 4 * v.L, 'm³'], ['Time needed by the flow', t1, 'hours'], ['Time needed by the pressure limit', t2, 'hours'], ['Total with holds', Math.max(t1, t2) + +v.hold, 'hours']],
+        ['V = π × ' + v.D + '²/4 × ' + v.L + ' = ' + n(PI * v.D * v.D / 4 * v.L) + ' m³.', 'By flow: ' + n(t1) + ' h; by pressure rise: ' + n(t2) + ' h.', 'Take the longer and add ' + v.hold + ' h.'],
+        ['Total time against filling flow', 'hours', 'flow (m³/s)', v.Q * 0.4, v.Q * 3, ['Total'], function (Q) { return Math.max(PI * v.D * v.D / 4 * v.L / Q / 3600, t2) + +v.hold; }]];
+    });
+  A('cycle', 'Drill and blast cycle and advance rate',
+    'A drill and blast tunnel moves forward in <b>rounds</b>: drill the holes, charge and blast, ventilate, scale loose rock, muck out, support, then start again. Each metre of progress is earned by this loop.</p><p>Bad rock lengthens the support step, and that usually decides the programme.',
+    ['Cycle time = drilling + charging + ventilation + mucking + support + other', 'Advance per round = hole depth × pull efficiency', 'Monthly advance = rounds a day × advance × working days'],
+    [['dr', 'Drilling (h)', 2.5], ['ch', 'Charging and blasting (h)', 1.5], ['ven', 'Ventilation and scaling (h)', 1], ['mu', 'Mucking (h)', 3], ['su', 'Support (h)', 3], ['hd', 'Hole depth (m)', 3], ['pe', 'Pull efficiency (%)', 90], ['wh', 'Working hours a day', 22], ['days', 'Working days a month', 26]],
+    'Support time triples in a weak zone. What is the advance then?',
+    function (v) {
+      var T = +v.dr + +v.ch + +v.ven + +v.mu + +v.su; need(T > 0 && v.pe <= 100 && v.wh <= 24, 'Check the times and hours.');
+      var adv = v.hd * v.pe / 100, M = function (su) { return v.wh / (T - v.su + su) * adv * v.days; };
+      return [[['Cycle time', T, 'hours'], ['Advance per round', adv, 'm'], ['Advance per day', v.wh / T * adv, 'm'], ['Advance per month', M(+v.su), 'm']],
+        ['Cycle = ' + n(T) + ' h.', 'Advance per round = ' + v.hd + ' × ' + v.pe + '% = ' + n(adv) + ' m.', 'Per month = ' + v.wh + ' / ' + n(T) + ' × ' + n(adv) + ' × ' + v.days + ' = ' + n(M(+v.su)) + ' m.'],
+        ['Monthly advance against support time', 'metres a month', 'support hours', 0.5, v.su * 4 + 2, ['Advance'], M]];
+    });
+  A('charge', 'Explosive for one blast round',
+    'Tunnel blasting needs far more explosive per cubic metre than a quarry, because there is only one free face to break towards. Small tunnels need the most.</p><p>The <b>powder factor</b>, kilograms per cubic metre of solid rock, is the usual planning figure. Only licensed blasters design and handle the real charges.',
+    ['Volume per round = face area × advance', 'Explosive = volume × powder factor', 'Holes are often estimated from face area and hole spacing'],
+    [['A', 'Face area (m²)', 20], ['adv', 'Advance per round (m)', 2.7], ['pf', 'Powder factor (kg/m³)', 1.8], ['L', 'Tunnel length (m)', 2000]],
+    'Why does the powder factor fall as tunnels get bigger?',
+    function (v) {
+      need(v.adv > 0, 'Advance must be above zero.');
+      var V = v.A * v.adv, W = V * v.pf, rounds = v.L / v.adv;
+      return [[['Rock per round (solid)', V, 'm³'], ['Explosive per round', W, 'kg'], ['Number of rounds', rounds, ''], ['Explosive for the tunnel', W * rounds / 1000, 'tonnes']],
+        ['V = ' + v.A + ' × ' + v.adv + ' = ' + n(V) + ' m³.', 'Explosive = ' + n(V) + ' × ' + v.pf + ' = ' + n(W) + ' kg.', 'Rounds = ' + v.L + ' / ' + v.adv + ' = ' + n(rounds) + '.'],
+        ['Explosive against face area', 'tonnes', 'face area (m²)', v.A * 0.5, v.A * 2, ['Total'], function (a) { return a * v.pf * v.L / 1000; }]];
+    });
+  A('ppv', 'Blast vibration near houses',
+    'Each blast shakes the ground, and nearby homes feel it. The usual measure is <b>peak particle velocity</b>, the greatest speed at which the ground moves.</p><p>It rises with the charge fired at one instant and falls with distance. Delay detonators split a large blast into many small ones.',
+    ['PPV = K (D / √W)^(−β)  in mm/s', 'D = distance (m), W = largest charge per delay (kg)', 'K and β come from trial blasts on site'],
+    [['D', 'Distance to the house (m)', 100], ['W', 'Charge per delay (kg)', 12], ['K', 'Site constant K', 1100], ['b', 'Site exponent β', 1.6], ['lim', 'Limit at the house (mm/s)', 10]],
+    'What charge per delay is safe at 50 m?',
+    function (v) {
+      need(v.D > 0 && v.W > 0 && v.K > 0 && v.b > 0 && v.lim > 0, 'All values must be above zero.');
+      var P = function (D) { return v.K * Math.pow(D / Math.sqrt(v.W), -v.b); }, Wmax = Math.pow(v.D / Math.pow(v.K / v.lim, 1 / v.b), 2);
+      return [[['Peak particle velocity', P(+v.D), 'mm/s'], ['Largest safe charge per delay', Wmax, 'kg'], ['Within limit?', P(+v.D) <= v.lim ? 'yes' : 'no', '']],
+        ['PPV = ' + v.K + ' × (' + v.D + '/√' + v.W + ')^(−' + v.b + ') = ' + n(P(+v.D)) + ' mm/s.', 'For ' + v.lim + ' mm/s the charge may be ' + n(Wmax) + ' kg.'],
+        ['Vibration against distance', 'mm/s', 'distance (m)', v.D * 0.4, v.D * 2.5, ['PPV', 'Limit'], function (D) { return [P(D), +v.lim]; }]];
+    });
+  A('ventil', 'Fresh air at the tunnel face',
+    'Inside a tunnel people breathe, diesel engines smoke and every blast leaves poisonous fumes. Fans push fresh air to the face through a large duct.</p><p>The supply is set by whichever need is largest, then increased for leaks along the duct. Never enter after a blast until the air has been tested.',
+    ['People: persons × air per person', 'Diesel: engine kW × air per kW', 'Minimum air speed: area × speed', 'Fan = largest need × leakage factor'],
+    [['N', 'People underground', 25], ['qp', 'Air per person (m³/min)', 6], ['kW', 'Diesel power working (kW)', 250], ['qd', 'Air per diesel kW (m³/min)', 4], ['A', 'Tunnel area (m²)', 20], ['u', 'Minimum air speed (m/s)', 0.3], ['lk', 'Leakage factor', 1.3]],
+    'What changes if mucking is done with electric machines?',
+    function (v) {
+      var a = v.N * v.qp, b = v.kW * v.qd, c = v.A * v.u * 60, m = Math.max(a, b, c);
+      return [[['For people', a, 'm³/min'], ['For diesel engines', b, 'm³/min'], ['For minimum air speed', c, 'm³/min'], ['Fan capacity', m * v.lk, 'm³/min']],
+        ['People ' + n(a) + ', diesel ' + n(b) + ', air speed ' + n(c) + ' m³/min.', 'Take the largest, ' + n(m) + ', and multiply by ' + v.lk + '.'],
+        ['Fan capacity against diesel power', 'm³/min', 'diesel power (kW)', 0, v.kW * 2, ['Fan'], function (k) { return Math.max(a, k * v.qd, c) * v.lk; }]];
+    });
+  A('dewater', 'Pumping water out of a tunnel',
+    'A tunnel driven downhill collects its own water at the face. Pumps must lift it out, around the clock, and a power cut can flood the works.</p><p>For that reason tunnels are driven uphill wherever possible, so that water drains away by gravity.',
+    ['Power P = ρ g Q H / η', 'H = static lift + friction in the pipe', 'Provide standby pumps and power'],
+    [['Q', 'Inflow (litres per second)', 40], ['z', 'Height to lift (m)', 60], ['hf', 'Pipe friction (m)', 8], ['eta', 'Pump efficiency', 0.6], ['tar', 'Power cost (US$ per kWh)', 0.12], ['m', 'Months of pumping', 24]],
+    'What does driving uphill save over two years?',
+    function (v) {
+      need(v.eta > 0 && v.eta <= 1, 'Efficiency between 0 and 1.');
+      var P = function (Q) { return RW * Q / 1000 * (+v.z + +v.hf) / v.eta; }, E = P(+v.Q) * 730 * v.m;
+      return [[['Pump power', P(+v.Q), 'kW'], ['Energy used', E / 1000, 'MWh'], ['Cost of power', E * v.tar, 'US$']],
+        ['P = 9.81 × ' + v.Q / 1000 + ' × ' + n(+v.z + +v.hf) + ' / ' + v.eta + ' = ' + n(P(+v.Q)) + ' kW.', 'Energy = P × 730 h × ' + v.m + ' months = ' + n(E / 1000) + ' MWh.'],
+        ['Power against inflow', 'kW', 'inflow (litres per second)', 0, v.Q * 3, ['Power'], P]];
+    });
+  A('faces', 'Adits and the number of faces',
+    'A long tunnel driven from its two ends alone can take years. An extra side tunnel, an <b>adit</b>, opens two more working faces in the middle.</p><p>Each adit costs money and time of its own, so planners compare the months saved with the price.',
+    ['Time = adit length / rate + (tunnel length / number of faces) / rate', 'Each adit adds two faces', 'Real layouts depend on where the ground allows access'],
+    [['L', 'Tunnel length (m)', 8000], ['r', 'Advance per face per month (m)', 100], ['a', 'Number of adits', 2], ['La', 'Length of each adit (m)', 300]],
+    'At how many adits does the time stop falling much?',
+    function (v) {
+      need(v.r > 0 && v.L > 0, 'Length and rate must be above zero.');
+      var T = function (a) { return (a > 0 ? v.La / v.r : 0) + v.L / (2 + 2 * a) / v.r; }, a = Math.round(v.a);
+      return [[['Working faces', String(2 + 2 * a), ''], ['Time with these adits', T(a), 'months'], ['Time from the two portals only', T(0), 'months'], ['Extra tunnelling for adits', a * v.La, 'm']],
+        ['Faces = 2 + 2 × ' + a + ' = ' + (2 + 2 * a) + '.', 'Time = ' + v.La + '/' + v.r + ' + ' + v.L + '/' + (2 + 2 * a) + '/' + v.r + ' = ' + n(T(a)) + ' months.'],
+        ['Months against number of adits', 'months', 'adits', 0, 6, ['Time'], function (x) { return T(Math.round(x)); }]];
+    });
+  A('tbm', 'Tunnel boring machine or drill and blast?',
+    'A <b>tunnel boring machine</b> can advance several times faster than blasting and leaves a smooth round bore. But it costs a great deal, takes many months to arrive and assemble, and dislikes sudden changes in geology.</p><p>So it wins on long tunnels and loses on short ones. Nepal’s Bheri Babai diversion tunnel was a well known success for a machine.',
+    ['Time = mobilisation + length / monthly advance', 'Crossover length where the two times are equal', 'Cost and geological risk must be weighed as well as time'],
+    [['L', 'Tunnel length (m)', 8000], ['m1', 'Drill and blast mobilisation (months)', 3], ['r1', 'Drill and blast advance (m per month)', 100], ['m2', 'TBM delivery and assembly (months)', 14], ['r2', 'TBM advance (m per month)', 450]],
+    'What happens to the crossover if the TBM meets a fault and averages 200 m?',
+    function (v) {
+      need(v.r1 > 0 && v.r2 > 0, 'Advance rates must be above zero.');
+      var a = function (L) { return +v.m1 + L / v.r1; }, b = function (L) { return +v.m2 + L / v.r2; }, x = v.r2 > v.r1 ? (v.m2 - v.m1) / (1 / v.r1 - 1 / v.r2) : 0;
+      return [[['Drill and blast time', a(+v.L), 'months'], ['TBM time', b(+v.L), 'months'], ['Crossover length', v.r2 > v.r1 ? n(Math.max(0, x)) + ' m' : 'TBM never faster', ''], ['Faster here', a(+v.L) <= b(+v.L) ? 'drill and blast' : 'TBM', '']],
+        ['Blasting: ' + v.m1 + ' + ' + v.L + '/' + v.r1 + ' = ' + n(a(+v.L)) + ' months.', 'TBM: ' + v.m2 + ' + ' + v.L + '/' + v.r2 + ' = ' + n(b(+v.L)) + ' months.'],
+        ['Time against length', 'months', 'length (m)', 500, v.L * 2, ['Drill and blast', 'TBM'], function (L) { return [a(L), b(L)]; }]];
+    });
+  A('trucks', 'Trucks needed to clear one round',
+    'After each blast the broken rock, the <b>muck</b>, must be cleared before anything else can happen. Too few trucks and the loader waits; too many and they queue in a narrow tunnel.</p><p>Broken rock takes much more space than solid rock, which is the swell factor.',
+    ['Loose volume = face area × advance × swell', 'Truck loads = loose volume / truck capacity', 'Trucks = cycle time / loading time (round up)'],
+    [['A', 'Face area (m²)', 20], ['adv', 'Advance (m)', 2.7], ['sw', 'Swell factor', 1.6], ['cap', 'Truck capacity (m³)', 8], ['tl', 'Loading time per truck (min)', 6], ['d', 'Haul distance one way (km)', 1.5], ['sp', 'Truck speed (km/h)', 10], ['tip', 'Tipping and turning (min)', 4]],
+    'How does the mucking time change when the face is 3 km from the dump?',
+    function (v) {
+      need(v.cap > 0 && v.tl > 0 && v.sp > 0, 'Capacity, loading time and speed must be above zero.');
+      var vol = v.A * v.adv * v.sw, loads = Math.ceil(vol / v.cap - 1e-9), cyc = function (d) { return +v.tl + 2 * d / v.sp * 60 + +v.tip; }, N = Math.ceil(cyc(+v.d) / v.tl - 1e-9);
+      return [[['Loose volume', vol, 'm³'], ['Truck loads', String(loads), ''], ['Truck cycle', cyc(+v.d), 'minutes'], ['Trucks needed', String(N), ''], ['Mucking time', (loads * v.tl) / 60, 'hours']],
+        ['Volume = ' + n(vol) + ' m³ = ' + loads + ' loads.', 'Cycle = ' + v.tl + ' + 2 × ' + v.d + '/' + v.sp + ' h + ' + v.tip + ' = ' + n(cyc(+v.d)) + ' min.', 'Trucks = cycle / loading = ' + N + '.'],
+        ['Trucks against haul distance', 'trucks', 'distance (km)', 0.2, v.d * 3, ['Trucks'], function (d) { return Math.ceil(cyc(d) / v.tl - 1e-9); }]];
+    });
+  A('risk', 'Tunnel cost and time with uncertain rock',
+    'Nobody knows exactly what a tunnel will meet. A good estimate does not give one number; it says how much of each rock class is expected and what each costs.</p><p>Comparing the expected case with a bad case shows the money that should be held in reserve. This is the idea behind a <b>geotechnical baseline report</b>.',
+    ['Expected cost = Σ length share × cost per metre × length', 'Expected time = Σ length share × length / advance rate', 'Bad case: shift length into the worst class'],
+    [['L', 'Length (m)', 5000], ['p1', 'Good rock share (%)', 50], ['p2', 'Fair rock share (%)', 35], ['c1', 'Cost per m, good (US$)', 2500], ['c2', 'Cost per m, fair (US$)', 4000], ['c3', 'Cost per m, poor (US$)', 8000], ['r1', 'Advance good (m/month)', 130], ['r2', 'Advance fair (m/month)', 80], ['r3', 'Advance poor (m/month)', 30]],
+    'What if poor rock is 30 % instead of 15 %?',
+    function (v) {
+      need(+v.p1 + +v.p2 <= 100 && v.r1 > 0 && v.r2 > 0 && v.r3 > 0, 'Shares must not exceed 100 % and rates must be above zero.');
+      var p3 = 100 - v.p1 - v.p2, est = function (w) { var s = (100 - w) / (+v.p1 + +v.p2 || 1), a = v.p1 * s / 100, b = v.p2 * s / 100, c = w / 100; return { c: v.L * (a * v.c1 + b * v.c2 + c * v.c3) / 1e6, t: v.L * (a / v.r1 + b / v.r2 + c / v.r3) }; };
+      var base = { c: v.L * (v.p1 * v.c1 + v.p2 * v.c2 + p3 * v.c3) / 1e8, t: v.L * (v.p1 / v.r1 + v.p2 / v.r2 + p3 / v.r3) / 100 }, bad = est(Math.min(100, p3 * 2));
+      return [[['Poor rock share', p3, '%'], ['Expected cost', base.c, 'million US$'], ['Expected time', base.t, 'months'], ['Cost if poor rock doubles', bad.c, 'million US$'], ['Time if poor rock doubles', bad.t, 'months']],
+        ['Poor share = 100 − ' + v.p1 + ' − ' + v.p2 + ' = ' + n(p3) + ' %.', 'Expected cost = ' + n(base.c) + ' million US$, time = ' + n(base.t) + ' months.', 'Doubling the poor share gives ' + n(bad.c) + ' million and ' + n(bad.t) + ' months.'],
+        ['Months against poor rock share', 'months', 'poor rock (%)', 0, 60, ['Time'], function (w) { return est(w).t; }]];
+    });
+  A('converge', 'Reading tunnel convergence measurements',
+    'Pins are fixed in the tunnel wall and the distance between them is measured again and again. This <b>convergence monitoring</b> tells whether the rock is settling down or still on the move.</p><p>Movement that slows day by day is reassuring. Movement that keeps a steady rate, or speeds up, means act now.',
+    ['A settling curve: u(t) = u_final (1 − e^(−t/T))', 'From readings at t and 2t: u_final = u₁² / (2u₁ − u₂)', 'Strain = movement / tunnel diameter'],
+    [['t', 'Time of first reading (days)', 10], ['u1', 'Convergence at that time (mm)', 20], ['u2', 'Convergence at twice the time (mm)', 30], ['D', 'Tunnel diameter (m)', 5]],
+    'What does it mean if the second reading is twice the first?',
+    function (v) {
+      need(v.t > 0 && v.u1 > 0 && v.u2 > v.u1 && v.D > 0, 'The second reading must be larger than the first.');
+      need(v.u2 < 2 * v.u1, 'The movement is not slowing down: this curve cannot be fitted, and the tunnel needs attention.');
+      var uf = v.u1 * v.u1 / (2 * v.u1 - v.u2), T = -v.t / Math.log(1 - v.u1 / uf);
+      return [[['Expected final convergence', uf, 'mm'], ['Time constant', T, 'days'], ['Movement still to come after 2t', uf - v.u2, 'mm'], ['Final strain', uf / (v.D * 1000) * 100, '%']],
+        ['u_final = ' + v.u1 + '² / (2×' + v.u1 + ' − ' + v.u2 + ') = ' + n(uf) + ' mm.', 'T = −t / ln(1 − u₁/u_final) = ' + n(T) + ' days.'],
+        ['Fitted movement with time', 'convergence (mm)', 'days', 0, v.t * 6, ['Fitted', 'Final'], function (x) { return [uf * (1 - Math.exp(-x / T)), uf]; }]];
+    });
+  A('grouthole', 'Contact and consolidation grouting',
+    'After concreting, a gap remains at the crown and the rock around is loosened by blasting. <b>Contact grouting</b> fills the gap at low pressure; <b>consolidation grouting</b> then seals and stiffens the rock at higher pressure.</p><p>Holes are drilled in rings along the tunnel. The pressure must never be high enough to damage the lining.',
+    ['Rings = length / ring spacing', 'Total drilling = rings × holes per ring × hole depth', 'Consolidation pressure is often about 1.5 to 2 times the water pressure, within lining limits'],
+    [['L', 'Length (m)', 1000], ['s', 'Ring spacing (m)', 3], ['N', 'Holes per ring', 6], ['d', 'Hole depth into rock (m)', 4], ['H', 'Water head in tunnel (m)', 60], ['cem', 'Cement take (kg per metre drilled)', 40]],
+    'How much drilling is saved by 4 m ring spacing?',
+    function (v) {
+      need(v.s > 0, 'Ring spacing must be above zero.');
+      var rings = Math.floor(v.L / v.s) + 1, drill = rings * v.N * v.d, p = RW * v.H / 1000;
+      return [[['Number of rings', String(rings), ''], ['Total drilling', drill, 'm'], ['Cement', drill * v.cem / 1000, 'tonnes'], ['Indicative grouting pressure', (1.5 * p).toFixed(2) + ' to ' + (2 * p).toFixed(2) + ' MPa', '']],
+        ['Rings = ' + v.L + ' / ' + v.s + ' + 1 = ' + rings + '.', 'Drilling = ' + rings + ' × ' + v.N + ' × ' + v.d + ' = ' + n(drill) + ' m.', 'Water pressure = ' + n(p) + ' MPa.'],
+        ['Drilling against ring spacing', 'metres', 'ring spacing (m)', 1.5, 6, ['Drilling'], function (s) { return (Math.floor(v.L / s) + 1) * v.N * v.d; }]];
+    });
+
+  /* ===== penstocks and gates ===== */
+  A('allowable', 'Choosing the allowable steel stress',
+    'Steel has two numbers on its certificate: the <b>yield</b> stress, where it starts to stretch for good, and the <b>tensile</b> strength, where it breaks. The design stress sits well below both.</p><p>Codes set the divisors, and allow a higher stress for rare events than for daily service. Use the factors of the code your project follows.',
+    ['Basic stress S = smaller of yield / f_y and tensile / f_u', 'Condition stress = S × factor for that load case', 'Then multiply by the weld joint efficiency'],
+    [['fy', 'Yield strength (MPa)', 355], ['fu', 'Tensile strength (MPa)', 490], ['ny', 'Divisor on yield', 1.5], ['nu', 'Divisor on tensile', 2.4], ['k', 'Load case', 1, [[1, 'Normal operation (×1.0)'], [1.5, 'Emergency (×1.5)'], [1.33, 'Test pressure (×1.33)']]], ['E', 'Weld joint efficiency', 0.9]],
+    'A stronger steel raises the tensile strength. Does the design stress always rise?',
+    function (v) {
+      need(v.ny > 0 && v.nu > 0 && v.E <= 1, 'Divisors above zero and efficiency up to 1.');
+      var S = Math.min(v.fy / v.ny, v.fu / v.nu);
+      return [[['From yield', v.fy / v.ny, 'MPa'], ['From tensile', v.fu / v.nu, 'MPa'], ['Basic allowable stress', S, 'MPa'], ['Design stress for this case', S * v.k * v.E, 'MPa']],
+        ['Yield: ' + v.fy + '/' + v.ny + ' = ' + n(v.fy / v.ny) + '; tensile: ' + v.fu + '/' + v.nu + ' = ' + n(v.fu / v.nu) + '.', 'S = ' + n(S) + ' MPa.', 'Design = S × ' + v.k + ' × ' + v.E + ' = ' + n(S * v.k * v.E) + ' MPa.'],
+        ['Design stress against yield strength', 'stress (MPa)', 'yield (MPa)', 235, 700, ['Design stress'], function (f) { return Math.min(f / v.ny, v.fu / v.nu) * v.k * v.E; }]];
+    });
+  A('thrustblock', 'Thrust block bearing on soil',
+    'A buried pipe under pressure tries to push apart at every bend. A <b>thrust block</b> of concrete spreads that push onto the undisturbed soil behind it.</p><p>The block works only if it bears against firm, natural ground. Backfill behind it will simply give way.',
+    ['Thrust T = 2 P A sin(θ/2)', 'Bearing area = T × SF / soil bearing capacity', 'A = pipe cross-section'],
+    [['P', 'Design pressure (kPa)', 1200], ['D', 'Outside diameter (m)', 0.6], ['th', 'Bend angle (degrees)', 45], ['q', 'Safe horizontal soil bearing (kPa)', 150], ['SF', 'Safety factor', 1.5]],
+    'Which is worse, a 90° bend or a dead end?',
+    function (v) {
+      need(v.q > 0 && v.th <= 180, 'Bearing must be above zero and angle up to 180.');
+      var A0 = PI * v.D * v.D / 4, T = function (th) { return 2 * v.P * A0 * Math.sin(rad(th) / 2); }, a = T(+v.th) * v.SF / v.q;
+      return [[['Thrust at the bend', T(+v.th), 'kN'], ['Thrust at a dead end', v.P * A0, 'kN'], ['Bearing area needed', a, 'm²'], ['Block face if twice as wide as high', Math.sqrt(a / 2).toFixed(2) + ' m high × ' + Math.sqrt(2 * a).toFixed(2) + ' m wide', '']],
+        ['A = ' + n(A0) + ' m².', 'T = 2 × ' + v.P + ' × ' + n(A0) + ' × sin(' + v.th + '/2) = ' + n(T(+v.th)) + ' kN.', 'Area = ' + n(T(+v.th)) + ' × ' + v.SF + ' / ' + v.q + ' = ' + n(a) + ' m².'],
+        ['Thrust against bend angle', 'thrust (kN)', 'angle (degrees)', 0, 90, ['Thrust'], T]];
+    });
+  A('reducer', 'Thrust at a reducer',
+    'Where a pipe narrows, the pressure acts on the sloping wall with no matching force on the other side. The pipe is pushed towards the small end.</p><p>Reducers are placed beside anchor blocks or bifurcations so that this force has somewhere to go.',
+    ['T = P (A₁ − A₂) (static pressure)', 'Momentum adds a small part: ρ Q (V₂ − V₁)', 'A₁ is the larger area'],
+    [['P', 'Pressure (kPa)', 2000], ['D1', 'Large diameter (m)', 2], ['D2', 'Small diameter (m)', 1.4], ['Q', 'Flow (m³/s)', 8]],
+    'Why is the momentum part so small compared with the pressure part?',
+    function (v) {
+      need(v.D1 >= v.D2 && v.D2 > 0, 'The first diameter is the larger one.');
+      var A1 = PI * v.D1 * v.D1 / 4, A2 = PI * v.D2 * v.D2 / 4, Tp = v.P * (A1 - A2), Tm = v.Q * (v.Q / A2 - v.Q / A1);
+      return [[['Pressure thrust', Tp, 'kN'], ['Momentum part', Tm, 'kN'], ['Speed before and after', (v.Q / A1).toFixed(2) + ' and ' + (v.Q / A2).toFixed(2) + ' m/s', '']],
+        ['T = ' + v.P + ' × (' + n(A1) + ' − ' + n(A2) + ') = ' + n(Tp) + ' kN.', 'Momentum ρQΔV = ' + n(Tm) + ' kN.'],
+        ['Thrust against small diameter', 'thrust (kN)', 'small diameter (m)', v.D1 * 0.4, v.D1, ['Pressure thrust'], function (d) { return v.P * (A1 - PI * d * d / 4); }]];
+    });
+  A('restrain', 'Length of restrained joints at a bend',
+    'Instead of a concrete block, the joints near a bend can be locked so that a length of pipe works together. Friction between that buried pipe and the soil resists the thrust.</p><p>The method needs well compacted backfill, and the locked length must be marked so that nobody later cuts into it without care.',
+    ['Required restrained length each side L = SF × P A tan(θ/2) / F', 'F = friction resistance of soil per metre of pipe', 'For small pipes, add soil bearing as well'],
+    [['P', 'Pressure (kPa)', 1200], ['D', 'Diameter (m)', 0.6], ['th', 'Bend angle (degrees)', 45], ['F', 'Friction resistance per metre of pipe (kN/m)', 15], ['SF', 'Safety factor', 1.5]],
+    'What happens to the length if the trench floods and friction halves?',
+    function (v) {
+      need(v.F > 0 && v.th < 180, 'Friction must be above zero and angle below 180.');
+      var A0 = PI * v.D * v.D / 4, L = function (th) { return v.SF * v.P * A0 * Math.tan(rad(th) / 2) / v.F; };
+      return [[['Restrained length each side', L(+v.th), 'm'], ['Pressure force along the pipe', v.P * A0, 'kN']],
+        ['PA = ' + n(v.P * A0) + ' kN.', 'L = ' + v.SF + ' × ' + n(v.P * A0) + ' × tan(' + v.th + '/2) / ' + v.F + ' = ' + n(L(+v.th)) + ' m.'],
+        ['Length against bend angle', 'length (m)', 'angle (degrees)', 0, 90, ['Restrained length'], L]];
+    });
+  A('wye', 'Head loss at a Y branch (bifurcation)',
+    'One penstock often splits to feed two turbines. The splitting piece, a <b>bifurcation</b> or wye, is a difficult shape: it must be strong, and it disturbs the flow.</p><p>Its loss coefficient depends on angle and shape and comes from charts or model tests. A smooth, narrow angle loses least.',
+    ['Loss h = K V² / 2g (V in the main pipe)', 'Branch flow = total / 2 for equal units', 'Power lost = ρ g Q h'],
+    [['Q', 'Total flow (m³/s)', 20], ['D', 'Main diameter (m)', 2.4], ['d', 'Branch diameter (m)', 1.7], ['K', 'Loss coefficient', 0.25], ['h', 'Hours a year', 5000], ['t', 'Value of energy (US$/kWh)', 0.07]],
+    'Is it worth paying more for a better shape with K = 0.15?',
+    function (v) {
+      need(v.D > 0 && v.d > 0, 'Diameters must be above zero.');
+      var V = v.Q / (PI * v.D * v.D / 4), hl = function (K) { return K * V * V / (2 * RW); }, E = function (K) { return RW * v.Q * hl(K) * 0.88 * v.h; };
+      return [[['Speed in main pipe', V, 'm/s'], ['Speed in each branch', v.Q / 2 / (PI * v.d * v.d / 4), 'm/s'], ['Head lost', hl(+v.K), 'm'], ['Energy lost a year', E(+v.K) / 1000, 'MWh'], ['Money lost a year', E(+v.K) * v.t, 'US$']],
+        ['V = ' + n(V) + ' m/s.', 'h = ' + v.K + ' × ' + n(V) + '² / 19.62 = ' + n(hl(+v.K)) + ' m.', 'Energy = 9.81 Q h × 0.88 × ' + v.h + ' h.'],
+        ['Yearly loss against coefficient', 'US$ a year', 'K', 0.05, 0.8, ['Money lost'], function (K) { return E(K) * v.t; }]];
+    });
+  A('manhole', 'Reinforcing an opening in a penstock',
+    'Cutting a manhole or branch into a pipe removes steel that was carrying hoop tension. That steel must be put back beside the hole, as a thicker collar or plate.</p><p>The simple <b>area replacement</b> rule: add at least as much cross-section as was taken away.',
+    ['Required area A = d × t_required', 'Spare wall thickness also counts: (t − t_required) × d', 'Collar width about half the hole diameter each side'],
+    [['d', 'Opening diameter (mm)', 600], ['tr', 'Thickness required by pressure (mm)', 14], ['t', 'Actual wall thickness (mm)', 16], ['tc', 'Collar plate thickness (mm)', 16]],
+    'Make the shell 20 mm thick. Is a collar still needed?',
+    function (v) {
+      need(v.d > 0 && v.tc > 0 && v.t >= v.tr, 'The wall must be at least the required thickness.');
+      var need_ = v.d * v.tr, spare = (v.t - v.tr) * v.d, rest = Math.max(0, need_ - spare);
+      return [[['Area removed', need_ / 100, 'cm²'], ['Spare in the shell', spare / 100, 'cm²'], ['Collar area needed', rest / 100, 'cm²'], ['Collar width each side of the hole', rest / v.tc / 2, 'mm']],
+        ['Removed = ' + v.d + ' × ' + v.tr + ' = ' + n(need_) + ' mm².', 'Spare = (' + v.t + ' − ' + v.tr + ') × ' + v.d + ' = ' + n(spare) + ' mm².', 'Collar width = ' + n(rest) + ' / ' + v.tc + ' / 2.'],
+        ['Collar width against shell thickness', 'width each side (mm)', 'shell thickness (mm)', v.tr, v.tr * 2, ['Width'], function (t) { return Math.max(0, need_ - (t - v.tr) * v.d) / v.tc / 2; }]];
+    });
+  A('bolts2', 'Bolts for a penstock flange or manhole cover',
+    'A manhole cover or flanged valve is held by a circle of bolts that must resist the whole pressure force and still keep the seal tight.</p><p>Bolts are pre-tightened, evenly and in a cross pattern. A leak often comes from uneven tightening, not from weak bolts.',
+    ['Force F = p π d² / 4', 'Bolts N = F × factor / (bolt area × allowable stress), round up to a multiple of 4', 'd = seal diameter'],
+    [['p', 'Pressure (MPa)', 2], ['d', 'Seal diameter (mm)', 650], ['M', 'Bolt stress area (mm²; M24 = 353, M30 = 561)', 353], ['s', 'Allowable bolt stress (MPa)', 160], ['f', 'Factor for gasket seating', 1.3]],
+    'How many M30 bolts would replace the M24 ones?',
+    function (v) {
+      need(v.M > 0 && v.s > 0, 'Bolt area and stress must be above zero.');
+      var F = v.p * PI * v.d * v.d / 4 / 1000, N = function (p) { return 4 * Math.ceil(p * PI * v.d * v.d / 4 * v.f / (v.M * v.s) / 4 - 1e-9); };
+      return [[['Pressure force on the cover', F, 'kN'], ['Capacity of one bolt', v.M * v.s / 1000, 'kN'], ['Bolts to use', String(N(+v.p)), '']],
+        ['F = ' + v.p + ' × π × ' + v.d + '² / 4 = ' + n(F) + ' kN.', 'One bolt = ' + n(v.M * v.s / 1000) + ' kN.', 'N = F × ' + v.f + ' / bolt, rounded up to a multiple of 4 = ' + N(+v.p) + '.'],
+        ['Bolts against pressure', 'number of bolts', 'pressure (MPa)', 0.2, v.p * 2, ['Bolts'], N]];
+    });
+  A('pierfric', 'Friction forces on piers and the anchor',
+    'As an exposed penstock warms and cools, it slides over its support piers. Each sliding point resists, and these friction forces add up along the pipe and arrive at the anchor block.</p><p>Low friction bearings, such as steel on a greased plate or rubber, cut the load sharply.',
+    ['Force per pier = μ × W × L_s cos θ', 'W = weight of pipe and water per metre, L_s = pier spacing', 'Anchor receives the sum of all piers in that length'],
+    [['w', 'Weight of pipe and water (kN/m)', 10], ['Ls', 'Pier spacing (m)', 6], ['n', 'Number of piers', 15], ['mu', 'Friction coefficient', 0.25], ['th', 'Pipe slope (degrees)', 30]],
+    'What if the piers have bearings with μ = 0.1?',
+    function (v) {
+      need(v.th < 90, 'Slope below 90 degrees.');
+      var f = function (mu) { return mu * v.w * v.Ls * Math.cos(rad(v.th)); };
+      return [[['Vertical-plane load on each pier', v.w * v.Ls * Math.cos(rad(v.th)), 'kN'], ['Friction at each pier', f(+v.mu), 'kN'], ['Total on the anchor', f(+v.mu) * v.n, 'kN'], ['Weight component down the slope', v.w * v.Ls * v.n * Math.sin(rad(v.th)), 'kN']],
+        ['Load per pier = ' + v.w + ' × ' + v.Ls + ' × cos ' + v.th + '° = ' + n(v.w * v.Ls * Math.cos(rad(v.th))) + ' kN.', 'Friction = μ × that = ' + n(f(+v.mu)) + ' kN.', 'Times ' + v.n + ' piers = ' + n(f(+v.mu) * v.n) + ' kN.'],
+        ['Anchor load against friction', 'force (kN)', 'friction coefficient', 0.05, 0.5, ['Total friction'], function (mu) { return f(mu) * v.n; }]];
+    });
+  A('stiffring', 'Stiffener rings against outside pressure',
+    'A thin liner can be made far stronger against buckling by welding <b>rings</b> around it. The rings break the long tube into short drums that are much harder to crumple.</p><p>Closer rings mean a thinner shell but more welding, so there is a best spacing to find.',
+    ['Windenburg–Trilling: p_cr = 2.42 E (t/D)^2.5 / [(1 − ν²)^0.75 (L/D − 0.45 √(t/D))]', 'L = ring spacing', 'The rings themselves must also be checked'],
+    [['D', 'Diameter (m)', 2.5], ['t', 'Shell thickness (mm)', 16], ['L', 'Ring spacing (m)', 2], ['p', 'Outside pressure (MPa)', 0.5], ['SF', 'Safety factor', 1.5]],
+    'Halve the ring spacing. Does the strength double?',
+    function (v) {
+      need(v.D > 0 && v.t > 0 && v.L > 0 && v.SF >= 1, 'Sizes must be above zero.');
+      var td = v.t / 1000 / v.D, f = function (L) { var den = L / v.D - 0.45 * Math.sqrt(td); return den > 0 ? 2.42 * 200000 * Math.pow(td, 2.5) / (Math.pow(0.91, 0.75) * den) : 0; };
+      need(f(+v.L) > 0, 'The ring spacing is too small for this formula.');
+      return [[['Buckling pressure with rings', f(+v.L), 'MPa'], ['Safety factor', v.p > 0 ? f(+v.L) / v.p : 0, ''], ['Buckling pressure without rings', 2 * 200000 / 0.91 * Math.pow(td, 3), 'MPa']],
+        ['t/D = ' + td.toFixed(5) + '.', 'p_cr = ' + n(f(+v.L)) + ' MPa with rings every ' + v.L + ' m.', 'Compare with ' + v.SF + ' × ' + v.p + ' MPa.'],
+        ['Strength against ring spacing', 'pressure (MPa)', 'spacing (m)', v.L * 0.4, v.L * 3, ['Buckling', 'Needed'], function (L) { return [f(L), v.SF * v.p]; }],
+        ok(f(+v.L) >= v.SF * v.p, '✅ Safe with these rings.', '⚠ Bring the rings closer or thicken the shell.')];
+    });
+  A('airvalve', 'Air valve size for draining a penstock',
+    'When a penstock is drained, or bursts, water leaves and air must take its place. If it cannot, the pressure inside drops and the pipe can be crushed by the atmosphere.</p><p>An <b>air valve</b> or vent pipe at the top lets air in. It must be sized for the fastest draining that can happen.',
+    ['Air flow needed = water outflow', 'Orifice: Q = C A √(2 Δp / ρ_air)', 'Keep Δp small (for example 10 to 30 kPa) within the pipe’s buckling strength'],
+    [['Q', 'Water outflow (m³/s)', 5], ['dp', 'Allowed pressure drop (kPa)', 15], ['C', 'Orifice coefficient', 0.6], ['rho', 'Air density (kg/m³)', 1.1]],
+    'Why must vents be protected from freezing?',
+    function (v) {
+      need(v.dp > 0 && v.C > 0 && v.rho > 0, 'Pressure drop, coefficient and density must be above zero.');
+      var d = function (Q) { return Math.sqrt(4 * Q / (v.C * Math.sqrt(2 * v.dp * 1000 / v.rho)) / PI); }, V = v.C * Math.sqrt(2 * v.dp * 1000 / v.rho);
+      return [[['Air speed through the valve', V, 'm/s'], ['Opening area', v.Q / V, 'm²'], ['Opening diameter', d(+v.Q) * 1000, 'mm']],
+        ['Effective speed = ' + v.C + ' × √(2 × ' + v.dp * 1000 + ' / ' + v.rho + ') = ' + n(V) + ' m/s.', 'A = ' + v.Q + ' / ' + n(V) + ' = ' + n(v.Q / V) + ' m².', 'd = ' + n(d(+v.Q) * 1000) + ' mm.'],
+        ['Vent size against outflow', 'diameter (mm)', 'outflow (m³/s)', v.Q * 0.2, v.Q * 3, ['Diameter'], function (Q) { return d(Q) * 1000; }],
+        'At higher pressure drops air becomes compressible and this simple formula overstates the flow.'];
+    });
+  A('fillpipe', 'Filling a penstock through the bypass',
+    'An empty penstock must be filled slowly through a small <b>bypass valve</b>. A rush of water traps air, and the air can burst out violently or cause a sharp water hammer when the column meets a closed valve.</p><p>Operators follow a written filling time and watch the joints.',
+    ['Volume = π D² L / 4', 'Time = volume / filling flow', 'Keep the filling speed in the pipe low, often below about 0.3 m/s'],
+    [['D', 'Diameter (m)', 1.8], ['L', 'Length (m)', 900], ['Vf', 'Filling speed allowed (m/s)', 0.2]],
+    'How long would filling take at half the speed?',
+    function (v) {
+      need(v.D > 0 && v.Vf > 0, 'Diameter and speed must be above zero.');
+      var A0 = PI * v.D * v.D / 4;
+      return [[['Water volume', A0 * v.L, 'm³'], ['Filling flow', A0 * v.Vf, 'm³/s'], ['Filling time', v.L / v.Vf / 60, 'minutes']],
+        ['V = π × ' + v.D + '²/4 × ' + v.L + ' = ' + n(A0 * v.L) + ' m³.', 'Q = area × speed = ' + n(A0 * v.Vf) + ' m³/s.', 'Time = ' + v.L + ' / ' + v.Vf + ' s = ' + n(v.L / v.Vf / 60) + ' minutes.'],
+        ['Filling time against speed', 'minutes', 'speed (m/s)', 0.05, v.Vf * 3, ['Time'], function (s) { return v.L / s / 60; }]];
+    });
+  A('closetime', 'Safe valve closing time',
+    'Close a valve suddenly and the moving water column slams into it: <b>water hammer</b>. Close it slowly and the pressure rise is modest.</p><p>A simple estimate, good when the closure is much slower than the time for a pressure wave to go and return, treats the water as a rigid column.',
+    ['Rigid column rise ΔH = L V / (g T) (uniform slowing)', 'Michaud’s upper value for linear valve closure ΔH = 2 L V / (g T)', 'Valid when T is well above 2L/a'],
+    [['L', 'Penstock length (m)', 800], ['V', 'Water speed (m/s)', 4], ['T', 'Closing time (s)', 20], ['H', 'Static head (m)', 250], ['a', 'Wave speed (m/s)', 1000]],
+    'How long must closure be to keep the rise under 20 % of the static head?',
+    function (v) {
+      need(v.T > 0 && v.H > 0 && v.a > 0, 'Time, head and wave speed must be above zero.');
+      var f = function (T) { return 2 * v.L * v.V / (RW * T); };
+      return [[['Wave return time 2L/a', 2 * v.L / v.a, 's'], ['Pressure rise (Michaud)', f(+v.T), 'm'], ['As a share of static head', f(+v.T) / v.H * 100, '%'], ['Closing time for a 20 % rise', 2 * v.L * v.V / (RW * 0.2 * v.H), 's']],
+        ['2L/a = ' + n(2 * v.L / v.a) + ' s.', 'ΔH = 2 × ' + v.L + ' × ' + v.V + ' / (9.81 × ' + v.T + ') = ' + n(f(+v.T)) + ' m.'],
+        ['Rise against closing time', 'head rise (m)', 'closing time (s)', Math.max(2 * v.L / v.a, v.T * 0.3), v.T * 2.5, ['Rise'], f],
+        ok(v.T <= 2 * v.L / v.a, '⚠ This is a rapid closure: the estimate does not apply; use Joukowsky.', 'Slow closure: the estimate applies.')];
+    });
+  A('wavespeed', 'Pressure wave speed and Joukowsky rise',
+    'A pressure wave in a pipe travels more slowly than sound in open water, because the pipe wall stretches. A thin or plastic pipe is “soft” and slows the wave a great deal.</p><p>Joukowsky showed in 1898 that a sudden stop raises the head by the wave speed times the lost velocity, divided by g.',
+    ['a = √( (K/ρ) / (1 + K D / (E t)) )', 'ΔH = a ΔV / g', 'K water ≈ 2.1 GPa; E steel 200, ductile iron 170, GRP 20, HDPE about 1 GPa'],
+    [['D', 'Diameter (m)', 1], ['t', 'Wall thickness (mm)', 12], ['E', 'Pipe material', 200, [[200, 'Steel'], [170, 'Ductile iron'], [20, 'GRP'], [1, 'HDPE']]], ['dV', 'Velocity suddenly stopped (m/s)', 3]],
+    'Why can a plastic pipe suffer less water hammer than steel?',
+    function (v) {
+      need(v.D > 0 && v.t > 0, 'Sizes must be above zero.');
+      var a = function (t) { return Math.sqrt(2.1e9 / 1000 / (1 + 2.1 * v.D / (v.E * t / 1000))); };
+      return [[['Wave speed', a(+v.t), 'm/s'], ['Head rise if stopped suddenly', a(+v.t) * v.dV / RW, 'm'], ['Pressure rise', a(+v.t) * v.dV / 1000, 'MPa']],
+        ['K D / (E t) = ' + n(2.1 * v.D / (v.E * v.t / 1000)) + '.', 'a = √(2.1×10⁶ / (1 + that)) = ' + n(a(+v.t)) + ' m/s.', 'ΔH = a × ' + v.dV + ' / 9.81 = ' + n(a(+v.t) * v.dV / RW) + ' m.'],
+        ['Wave speed against thickness', 'm/s', 'thickness (mm)', v.t * 0.4, v.t * 3, ['Wave speed'], a]];
+    });
+  A('corrosion', 'Corrosion and remaining life of a penstock',
+    'Old penstocks thin from rust outside and sand wear inside. Inspectors measure the wall with ultrasound and compare it with what the pressure needs.</p><p>From two readings years apart comes the rate of loss, and from that the years left. Repainting and relining slow the clock.',
+    ['Rate = (old thickness − new thickness) / years', 'Required t = p D / (2 σ η)', 'Remaining life = (present − required) / rate'],
+    [['t0', 'Earlier thickness (mm)', 16], ['t1', 'Present thickness (mm)', 14.5], ['yr', 'Years between readings', 15], ['p', 'Design pressure (MPa)', 2], ['D', 'Diameter (m)', 1.5], ['s', 'Allowable stress (MPa)', 140], ['E', 'Weld efficiency', 0.9]],
+    'What does a new coating that halves the rate do to the life?',
+    function (v) {
+      need(v.yr > 0 && v.t0 >= v.t1 && v.s > 0 && v.E > 0, 'The earlier reading must be the thicker one.');
+      var rate = (v.t0 - v.t1) / v.yr, tr = v.p * v.D * 1000 / (2 * v.s * v.E), left = rate > 0 ? Math.max(0, (v.t1 - tr) / rate) : null;
+      return [[['Rate of loss', rate, 'mm a year'], ['Thickness required', tr, 'mm'], ['Margin left', v.t1 - tr, 'mm'], ['Years remaining', left === null ? 'no loss measured' : n(left), '']],
+        ['Rate = (' + v.t0 + ' − ' + v.t1 + ') / ' + v.yr + ' = ' + n(rate) + ' mm/year.', 'Required t = ' + n(tr) + ' mm.', 'Life = (' + v.t1 + ' − ' + n(tr) + ') / rate.'],
+        ['Thickness in years to come', 'mm', 'years from now', 0, 40, ['Wall', 'Required'], function (y) { return [Math.max(0, v.t1 - rate * y), tr]; }],
+        ok(v.t1 < tr, '⚠ Already thinner than required: reduce pressure and repair.', '')];
+    });
+  A('hdpe', 'Pressure rating of HDPE pipe',
+    'Small hydro in the hills often uses black <b>HDPE</b> pipe: light, flexible, welded by heat and carried up slopes by hand. Its wall is described by the SDR, diameter divided by thickness.</p><p>Plastic weakens with temperature and time, so the rating includes a design factor.',
+    ['PN (bar) = 20 × MRS / (C × (SDR − 1))', 'MRS = long-term strength (PE80: 8 MPa, PE100: 10 MPa)', 'C ≥ 1.25 design factor; SDR = D / t'],
+    [['mrs', 'Material', 10, [[8, 'PE80'], [10, 'PE100']]], ['sdr', 'SDR', 17], ['C', 'Design factor', 1.25], ['D', 'Outside diameter (mm)', 315], ['H', 'Static head on the pipe (m)', 60], ['s', 'Surge allowance (%)', 20]],
+    'Which SDR do you need for 100 m of head?',
+    function (v) {
+      need(v.sdr > 2 && v.C >= 1, 'SDR above 2 and factor at least 1.');
+      var PN = function (s) { return 20 * v.mrs / (v.C * (s - 1)); }, req = v.H * (1 + v.s / 100) * 0.0981;
+      return [[['Wall thickness', v.D / v.sdr, 'mm'], ['Pressure rating', PN(+v.sdr), 'bar'], ['Pressure with surge', req, 'bar'], ['Verdict', PN(+v.sdr) >= req ? 'suitable' : 'too weak', '']],
+        ['PN = 20 × ' + v.mrs + ' / (' + v.C + ' × (' + v.sdr + ' − 1)) = ' + n(PN(+v.sdr)) + ' bar.', 'Demand = ' + v.H + ' m × ' + n(1 + v.s / 100) + ' = ' + n(req) + ' bar.'],
+        ['Rating against SDR', 'bar', 'SDR', 7, 33, ['Rating', 'Demand'], function (s) { return [PN(s), req]; }]];
+    });
+  A('stoplog', 'Stoplog beam for maintenance closure',
+    '<b>Stoplogs</b> are beams dropped into slots to close an opening so that a gate can be repaired. The lowest one carries the most water pressure and sets the size.</p><p>Each is a simple beam spanning the opening, checked for bending and for sag, since a bent log leaks.',
+    ['Load per metre w = ρ g H × h', 'Moment M = w L² / 8', 'Section modulus needed Z = M / σ'],
+    [['H', 'Water depth to the middle of the log (m)', 6], ['h', 'Height of one log (m)', 0.5], ['L', 'Span (m)', 4], ['s', 'Allowable bending stress (MPa)', 120]],
+    'Why are logs near the surface made the same size anyway?',
+    function (v) {
+      need(v.s > 0, 'Stress must be above zero.');
+      var w = RW * v.H * v.h, M = w * v.L * v.L / 8;
+      return [[['Load on the log', w, 'kN per m'], ['Bending moment', M, 'kN·m'], ['Section modulus needed', M / v.s * 1000, 'cm³'], ['Load on each end', w * v.L / 2, 'kN']],
+        ['w = 9.81 × ' + v.H + ' × ' + v.h + ' = ' + n(w) + ' kN/m.', 'M = ' + n(w) + ' × ' + v.L + '² / 8 = ' + n(M) + ' kN·m.', 'Z = M / σ = ' + n(M / v.s * 1000) + ' cm³.'],
+        ['Section needed against span', 'cm³', 'span (m)', 1, v.L * 2, ['Z'], function (L) { return w * L * L / 8 / v.s * 1000; }]];
+    });
+  A('girders', 'Spacing the girders of a vertical gate',
+    'Water pressure grows with depth, so horizontal girders spread evenly would leave the bottom one overloaded. Instead they are placed <b>closer near the bottom</b>, so that each carries the same share.</p><p>Then all girders can be made from the same section, which is cheaper to build.',
+    ['Divide the pressure triangle into n equal areas: depth of division k = H √(k/n)', 'Girder depth (centroid of part k) y_k = (2H / (3√n)) [k^1.5 − (k−1)^1.5]', 'Load on each = ρ g H² b / (2n)'],
+    [['H', 'Water depth on the gate (m)', 6], ['b', 'Gate width (m)', 5], ['nn', 'Number of girders', 4]],
+    'How does the load on each girder change with five girders?',
+    function (v) {
+      var N = Math.round(v.nn); need(N >= 2 && N <= 8 && v.H > 0 && v.b > 0, 'Choose 2 to 8 girders.');
+      var y = function (k) { return 2 * v.H / (3 * Math.sqrt(N)) * (Math.pow(k, 1.5) - Math.pow(k - 1, 1.5)); }, out = [], i;
+      for (i = 1; i <= N; i++) out.push(['Depth of girder ' + i, y(i), 'm']);
+      out.push(['Load on each girder', RW * v.H * v.H * v.b / (2 * N), 'kN']);
+      return [out, ['Total force = ½ × 9.81 × ' + v.H + '² × ' + v.b + ' = ' + n(0.5 * RW * v.H * v.H * v.b) + ' kN.', 'Share per girder = total / ' + N + '.', 'Depths from the formula for y_k; the top girder is at ' + n(y(1)) + ' m.'],
+        ['Girder depths', 'depth (m)', 'girder number', 1, N, ['Depth'], function (k) { return y(k); }]];
+    });
+  A('skinplate', 'Skin plate thickness of a gate',
+    'The <b>skin plate</b> is the steel face of a gate that touches the water. It spans between stiffeners in small rectangular panels, each bending like a little floor slab.</p><p>Halving the stiffener spacing lets the plate be half as thick, at the price of more welding.',
+    ['Panel stress σ = k p a² / t², so t = a √(k p / σ)', 'a = shorter side of the panel, k ≈ 0.5 for edges held', 'Add a corrosion allowance'],
+    [['H', 'Water head at the panel (m)', 8], ['a', 'Shorter panel side (mm)', 500], ['k', 'Panel coefficient k', 0.5], ['s', 'Allowable stress (MPa)', 120], ['c', 'Corrosion allowance (mm)', 1.5]],
+    'What spacing lets a 10 mm plate work?',
+    function (v) {
+      need(v.s > 0 && v.k > 0, 'Stress and coefficient must be above zero.');
+      var p = RW * v.H / 1000, t = function (a) { return a * Math.sqrt(v.k * p / v.s); };
+      return [[['Water pressure', p * 1000, 'kPa'], ['Thickness for stress', t(+v.a), 'mm'], ['Thickness to use', Math.ceil(t(+v.a) + +v.c), 'mm']],
+        ['p = ' + n(p * 1000) + ' kPa.', 't = ' + v.a + ' × √(' + v.k + ' × ' + n(p) + ' / ' + v.s + ') = ' + n(t(+v.a)) + ' mm.', 'Add ' + v.c + ' mm and round up.'],
+        ['Thickness against panel size', 'mm', 'panel side (mm)', v.a * 0.5, v.a * 2, ['Thickness'], function (a) { return t(a) + +v.c; }]];
+    });
+  A('wheel', 'Wheel loads on a fixed wheel gate',
+    'A large vertical gate rides on <b>wheels</b> in slots, so that it can be moved under full water pressure with little friction. The water force is shared among the wheels and then passed into the concrete through steel tracks.</p><p>Wheels are placed at depths chosen so that each takes a similar load.',
+    ['Total force F = ½ ρ g b (h₂² − h₁²)', 'Load per wheel = F / number of wheels × unevenness factor', 'Rolling resistance ≈ F × 2(f + μ r) / D'],
+    [['b', 'Gate width (m)', 6], ['h1', 'Water depth at gate top (m)', 4], ['h2', 'Water depth at gate bottom (m)', 10], ['N', 'Number of wheels', 8], ['u', 'Unevenness factor', 1.2], ['D', 'Wheel diameter (mm)', 600], ['f', 'Rolling friction arm f (mm)', 1], ['mu', 'Bearing friction', 0.015], ['r', 'Bearing radius (mm)', 75]],
+    'What is the advantage over sliding pads?',
+    function (v) {
+      need(v.N >= 2 && v.h2 > v.h1 && v.D > 0, 'At least two wheels, and the bottom deeper than the top.');
+      var F = 0.5 * RW * v.b * (v.h2 * v.h2 - v.h1 * v.h1), Fr = F * 2 * (+v.f + v.mu * v.r) / v.D;
+      return [[['Water force on the gate', F, 'kN'], ['Design load per wheel', F / v.N * v.u, 'kN'], ['Rolling resistance while moving', Fr, 'kN'], ['Friction if it slid on bronze (0.3)', 0.3 * F, 'kN']],
+        ['F = ½ × 9.81 × ' + v.b + ' × (' + v.h2 + '² − ' + v.h1 + '²) = ' + n(F) + ' kN.', 'Per wheel = F/' + v.N + ' × ' + v.u + ' = ' + n(F / v.N * v.u) + ' kN.', 'Rolling = F × 2(' + v.f + ' + ' + v.mu + ' × ' + v.r + ')/' + v.D + ' = ' + n(Fr) + ' kN.'],
+        ['Load per wheel against number', 'kN', 'wheels', 4, 16, ['Load'], function (N) { return F / N * v.u; }]];
+    });
+  A('hoistpower', 'Hoist motor power for a gate',
+    'The hoist must overcome the gate’s weight, friction and sometimes the <b>downpull</b> of water rushing under its lip. Motor size then follows from how fast the gate should move.</p><p>Spillway gates need a second source of power, a diesel set or hand drive, because floods and power cuts arrive together.',
+    ['Lifting force F = weight + friction + downpull + seal drag', 'Power = F × speed / efficiency', 'Gate travel time = lift height / speed'],
+    [['W', 'Gate weight (tonnes)', 25], ['fr', 'Friction (kN)', 180], ['dp', 'Downpull and seals (kN)', 90], ['v', 'Lifting speed (m per minute)', 0.3], ['eta', 'Mechanical efficiency', 0.6], ['h', 'Lift height (m)', 6]],
+    'What motor would be needed to open twice as fast?',
+    function (v) {
+      need(v.eta > 0 && v.eta <= 1 && v.v > 0, 'Efficiency between 0 and 1 and speed above zero.');
+      var F = v.W * 9.81 + +v.fr + +v.dp, P = function (s) { return F * s / 60 / v.eta; };
+      return [[['Lifting force', F, 'kN'], ['Motor power', P(+v.v), 'kW'], ['Time to open fully', v.h / v.v, 'minutes']],
+        ['F = ' + v.W + ' × 9.81 + ' + v.fr + ' + ' + v.dp + ' = ' + n(F) + ' kN.', 'P = F × ' + v.v + '/60 / ' + v.eta + ' = ' + n(P(+v.v)) + ' kW.', 'Time = ' + v.h + ' / ' + v.v + ' minutes.'],
+        ['Power against speed', 'kW', 'speed (m/min)', 0.05, v.v * 3, ['Power'], P]];
+    });
+
   window.DESIGN = {};
   PARTS.forEach(function (p) { window.DESIGN[p.key] = p; });
   window.HXTRA = { key: 'design-part', only: PARTS, extra: {}, more: [], references: [

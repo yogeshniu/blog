@@ -137,3 +137,85 @@
     - /learn/design/flood-risk-over-a-projects-life/
     - /learn/design/tunnel-construction-time/
     - /learn/design/best-maintenance-interval/
+- title: "Dams, spillways and weirs"
+  blurb: "Stability, seepage, scour, spillways and safety."
+  steps:
+    - /learn/design/uplift-pressure-under-a-gravity-dam/
+    - /learn/design/stresses-at-the-base-of-a-dam-middle-third/
+    - /learn/design/silt-pressure-against-a-dam/
+    - /learn/design/earthquake-push-of-the-reservoir-westergaard/
+    - /learn/design/exit-gradient-below-a-weir-khosla/
+    - /learn/design/floor-length-by-blighs-creep-theory/
+    - /learn/design/thickness-of-an-apron-against-uplift/
+    - /learn/design/scour-depth-at-a-structure-lacey/
+    - /learn/design/how-wide-should-a-weir-be-lacey-waterway/
+    - /learn/design/a-drowned-weir-villemonte/
+    - /learn/design/cavitation-index-on-a-spillway-chute/
+    - /learn/design/siphon-spillway/
+    - /learn/design/morning-glory-shaft-spillway/
+    - /learn/design/flip-bucket-jet-throw-and-scour/
+    - /learn/design/number-of-spillway-gates-the-n-1-rule/
+    - /learn/design/under-sluice-flushing-flow/
+    - /learn/design/pool-and-weir-fish-pass/
+    - /learn/design/time-to-empty-a-reservoir-through-the-bottom-outlet/
+    - /learn/design/filter-material-for-an-earth-dam-terzaghi/
+    - /learn/design/flood-from-a-dam-break-froehlich/
+- title: "Tunnelling 1: rock and support"
+  blurb: "Describe the rock, then hold it up."
+  steps:
+    - /learn/design/rock-mass-rating-rmr/
+    - /learn/design/rock-mass-strength-hoek-brown/
+    - /learn/design/deformation-modulus-of-a-rock-mass/
+    - /learn/design/stress-already-in-the-mountain/
+    - /learn/design/stress-around-a-round-tunnel-kirsch/
+    - /learn/design/squeezing-ground-hoek-and-marinos/
+    - /learn/design/rock-burst-risk/
+    - /learn/design/plastic-zone-around-a-tunnel/
+    - /learn/design/what-can-a-shotcrete-ring-carry/
+    - /learn/design/anchorage-length-of-a-grouted-bolt/
+    - /learn/design/a-falling-wedge-in-the-roof/
+    - /learn/design/grout-quantity-for-pre-injection/
+    - /learn/design/water-flowing-into-a-tunnel-goodman/
+    - /learn/design/can-an-unlined-tunnel-hold-the-pressure/
+    - /learn/design/rock-trap-in-an-unlined-tunnel/
+- title: "Tunnelling 2: water and construction"
+  blurb: "Hydraulics, blasting, ventilation, programme and monitoring."
+  steps:
+    - /learn/design/air-vent-behind-a-tunnel-gate/
+    - /learn/design/capacity-of-a-free-flow-tailrace-tunnel/
+    - /learn/design/loose-rock-moved-along-a-tunnel-floor/
+    - /learn/design/filling-a-pressure-tunnel-safely/
+    - /learn/design/drill-and-blast-cycle-and-advance-rate/
+    - /learn/design/explosive-for-one-blast-round/
+    - /learn/design/blast-vibration-near-houses/
+    - /learn/design/fresh-air-at-the-tunnel-face/
+    - /learn/design/pumping-water-out-of-a-tunnel/
+    - /learn/design/adits-and-the-number-of-faces/
+    - /learn/design/tunnel-boring-machine-or-drill-and-blast/
+    - /learn/design/trucks-needed-to-clear-one-round/
+    - /learn/design/tunnel-cost-and-time-with-uncertain-rock/
+    - /learn/design/reading-tunnel-convergence-measurements/
+    - /learn/design/contact-and-consolidation-grouting/
+- title: "Penstocks and gates"
+  blurb: "Stresses, thrust, fittings, operation and gate design."
+  steps:
+    - /learn/design/choosing-the-allowable-steel-stress/
+    - /learn/design/thrust-block-bearing-on-soil/
+    - /learn/design/thrust-at-a-reducer/
+    - /learn/design/length-of-restrained-joints-at-a-bend/
+    - /learn/design/head-loss-at-a-y-branch-bifurcation/
+    - /learn/design/reinforcing-an-opening-in-a-penstock/
+    - /learn/design/bolts-for-a-penstock-flange-or-manhole-cover/
+    - /learn/design/friction-forces-on-piers-and-the-anchor/
+    - /learn/design/stiffener-rings-against-outside-pressure/
+    - /learn/design/air-valve-size-for-draining-a-penstock/
+    - /learn/design/filling-a-penstock-through-the-bypass/
+    - /learn/design/safe-valve-closing-time/
+    - /learn/design/pressure-wave-speed-and-joukowsky-rise/
+    - /learn/design/corrosion-and-remaining-life-of-a-penstock/
+    - /learn/design/pressure-rating-of-hdpe-pipe/
+    - /learn/design/stoplog-beam-for-maintenance-closure/
+    - /learn/design/spacing-the-girders-of-a-vertical-gate/
+    - /learn/design/skin-plate-thickness-of-a-gate/
+    - /learn/design/wheel-loads-on-a-fixed-wheel-gate/
+    - /learn/design/hoist-motor-power-for-a-gate/
