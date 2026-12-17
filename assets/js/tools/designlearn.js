@@ -593,7 +593,92 @@
         var q = v.k * (v.h1 * v.h1 - v.h2 * v.h2) / (2 * v.L);
         return ['q = ' + v.k + ' × (' + v.h1 + '² − ' + v.h2 + '²) / (2 × ' + v.L + ') = ' + q.toExponential(2) + ' m³/s per metre.', 'For ' + v.W + ' m of dam: ' + n(q * v.W * 1000) + ' litres per second.'];
       },
-      tips: 'Change the soil from silty sand to silt. How does the seepage change?' }
+      tips: 'Change the soil from silty sand to silt. How does the seepage change?' },
+    { key: 'wecsflood', name: '35. Floods in a Nepal river with no gauge (WECS/DHM)',
+      theory: 'Most small rivers in Nepal have never been measured. The Water and Energy Commission Secretariat and the Department of Hydrology and Meteorology (<b>WECS/DHM</b>) studied the gauged rivers and found that the flood peak depends mainly on the catchment area <b>below 3000 m</b>, where the heavy monsoon rain falls.</p><p>Two equations give the 2 year and the 100 year floods; a normal-variate factor S gives any other return period. These are regional estimates: check them against flood marks on the banks and what villagers remember. <b>Use with caution:</b> hydrologists have reported serious weaknesses in this method, especially for low flows, so never rely on it without a measurement at the site.',
+      formulas: ['Q₂ = 1.8767 (A₃₀₀₀ + 1)^0.8783', 'Q₁₀₀ = 14.630 (A₃₀₀₀ + 1)^0.7342', 'Q_T = e^(ln Q₂ + S σ),  σ = ln(Q₁₀₀ / Q₂) / 2.326'],
+      inputs: [['A', 'Catchment area below 3000 m (km²)', 97.7], ['S', 'Return period', 1.645, [[0, '2 years'], [0.842, '5 years'], [1.282, '10 years'], [1.645, '20 years'], [2.054, '50 years'], [2.326, '100 years'], [2.576, '200 years'], [2.878, '500 years'], [3.09, '1000 years']]]],
+      solve: function (v) {
+        need(v.A > 0, 'The area must be above zero.');
+        var q2 = 1.8767 * Math.pow(v.A + 1, 0.8783), q100 = 14.63 * Math.pow(v.A + 1, 0.7342), s = Math.log(q100 / q2) / 2.326, S = [0, 0.842, 1.282, 1.645, 2.054, 2.326, 2.576, 2.878, 3.09], T = [2, 5, 10, 20, 50, 100, 200, 500, 1000], i = S.indexOf(+v.S);
+        return { out: [['Flood for the chosen return period', Math.exp(Math.log(q2) + v.S * s), 'm³/s'], ['2 year flood', q2, 'm³/s'], ['100 year flood', q100, 'm³/s'], ['Chance of being exceeded in any year', 100 / T[i < 0 ? 0 : i], '%']],
+          note: ok(v.A > 3000, '⚠ This is a large catchment; gauged records and a full study are needed.', 'A 100 year flood can happen next monsoon: it has a 1 % chance every year.'),
+          plots: [chartOf('Flood against return period', S, [{ name: 'Flood peak', values: S.map(function (x) { return Math.exp(Math.log(q2) + x * s); }) }], 'flood (m³/s)', 'normal variate S (0 = 2 yr, 2.33 = 100 yr)')] };
+      },
+      steps: function (v) {
+        var q2 = 1.8767 * Math.pow(+v.A + 1, 0.8783), q100 = 14.63 * Math.pow(+v.A + 1, 0.7342), s = Math.log(q100 / q2) / 2.326;
+        return ['Q₂ = 1.8767 × (' + v.A + ' + 1)^0.8783 = ' + n(q2) + ' m³/s.', 'Q₁₀₀ = 14.630 × (' + v.A + ' + 1)^0.7342 = ' + n(q100) + ' m³/s.', 'σ = ln(' + n(q100) + ' / ' + n(q2) + ') / 2.326 = ' + n(s) + '.', 'Q_T = e^(ln ' + n(q2) + ' + ' + v.S + ' × ' + n(s) + ') = ' + n(Math.exp(Math.log(q2) + v.S * s)) + ' m³/s.'];
+      },
+      tips: 'Double the area. Does the flood double?' },
+    { key: 'wecsfdc', name: '36. Flow duration curve with no gauge (WECS/DHM)',
+      theory: 'A <b>flow duration curve</b> says for what share of the year a river carries at least a given flow. A plant designer reads it to choose the design flow: a high flow is there only in the monsoon, a low flow almost all year.</p><p>Where there is no gauge, the WECS/DHM equations estimate points of the curve from the catchment area and the <b>monsoon wetness index</b>, roughly the June to September rainfall of the basin in millimetres, read from a map in the method report. <b>Use with caution:</b> hydrologists have reported serious weaknesses in this method, especially for low flows, so never rely on it without a measurement at the site.',
+      formulas: ['ln Q = a + b ln(area) + c ln(wetness index)', 'Q₄₀ means the flow equalled or exceeded 40 % of the time', 'Small plants often design near Q₄₀ to Q₆₅'],
+      inputs: [['A', 'Whole catchment area (km²)', 330], ['A5', 'Area below 5000 m (km²)', 308.5], ['M', 'Monsoon wetness index (mm)', 1500]],
+      solve: function (v) {
+        need(v.A > 0 && v.A5 > 0 && v.A5 <= v.A && v.M > 50, 'The area below 5000 m cannot exceed the whole area.');
+        var a = Math.log(v.A), a5 = Math.log(v.A5 + 1), m = Math.log(v.M), p = [0, 5, 20, 40, 60, 80, 95, 100];
+        var q = [Math.exp(-3.5346 + 0.9398 * a5 + 0.3739 * m), Math.exp(-3.4978 + 0.9814 * a5 + 0.267 * m), Math.exp(-5.4357 + 0.9824 * a + 0.4408 * m), Math.exp(-5.9543 + 1.007 * a + 0.3231 * m), Math.exp(-6.4846 + 1.0004 * a + 0.3016 * m), Math.exp(-4.8508 + 1.0375 * a5), Math.exp(-5.4716 + 1.0776 * a5), Math.pow(-0.09892 + 0.08149 * Math.sqrt(v.A5 + 1), 2)];
+        return { out: p.map(function (x, i) { return ['Q' + x + ' (exceeded ' + x + ' % of the time)', q[i], 'm³/s']; }),
+          plots: [chartOf('Flow duration curve', p, [{ name: 'Flow', values: q }], 'flow (m³/s)', 'share of time exceeded (%)')] };
+      },
+      steps: function (v) {
+        return ['ln(area) = ' + n(Math.log(v.A)) + ', ln(area below 5000 m + 1) = ' + n(Math.log(+v.A5 + 1)) + ', ln(wetness) = ' + n(Math.log(v.M)) + '.', 'Q40: ln Q = −5.9543 + 1.0070 × ' + n(Math.log(v.A)) + ' + 0.3231 × ' + n(Math.log(v.M)) + ', so Q40 = ' + n(Math.exp(-5.9543 + 1.007 * Math.log(v.A) + 0.3231 * Math.log(v.M))) + ' m³/s.', 'Q95: ln Q = −5.4716 + 1.0776 × ' + n(Math.log(+v.A5 + 1)) + ', so Q95 = ' + n(Math.exp(-5.4716 + 1.0776 * Math.log(+v.A5 + 1))) + ' m³/s.'];
+      },
+      tips: 'Which changes more with a wetter monsoon: the high flows or the low flows?' },
+    { key: 'wecsmonth', name: '37. Monthly flows with no gauge (WECS/DHM)',
+      theory: 'To plan a year of power or irrigation you need the flow month by month. The WECS/DHM method gives each month its own equation. In the dry months the flow follows the <b>area</b> almost alone; from June the <b>monsoon wetness index</b> matters too.</p><p>Nepal’s rivers are extreme: August can carry fifteen times the water of March. <b>Use with caution:</b> hydrologists have reported serious weaknesses in this method, especially for low flows, so never rely on it without a measurement at the site.',
+      formulas: ['Q_month = C × A^a₁ × (A₅₀₀₀ + 1)^a₂ × (wetness index)^a₃', 'C, a₁, a₂, a₃ differ for each month', 'A power of 0 means that term drops out'],
+      inputs: [['A', 'Whole catchment area (km²)', 330], ['A5', 'Area below 5000 m (km²)', 308.5], ['M', 'Monsoon wetness index (mm)', 1500]],
+      solve: function (v) {
+        need(v.A > 0 && v.A5 > 0 && v.A5 <= v.A && v.M > 50, 'The area below 5000 m cannot exceed the whole area.');
+        var k = [[0.01423, 0, 0.9777, 0], [0.01219, 0, 0.9766, 0], [0.009988, 0, 0.9948, 0], [0.007974, 0, 1.0435, 0], [0.008434, 0, 1.0898, 0], [0.006943, 0.9968, 0, 0.261], [0.02123, 0, 1.0093, 0.2523], [0.02548, 0, 0.9963, 0.262], [0.01677, 0, 0.9894, 0.2878], [0.009724, 0, 0.988, 0.2508], [0.00176, 0.9605, 0, 0.391], [0.001485, 0.9536, 0, 0.3607]];
+        var names = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        var q = k.map(function (c) { return c[0] * Math.pow(v.A, c[1]) * Math.pow(v.A5 + 1, c[2]) * Math.pow(v.M, c[3]); });
+        var mean = q.reduce(function (s, x) { return s + x; }, 0) / 12, low = Math.min.apply(null, q), high = Math.max.apply(null, q);
+        return { out: names.map(function (m, i) { return [m, q[i], 'm³/s']; }).concat([['Mean of the year', mean, 'm³/s'], ['Wettest month divided by driest', high / low, '']]),
+          plots: [chartOf('A year of flow', span(1, 12, 12), [{ name: 'Monthly flow', values: q }], 'flow (m³/s)', 'month (1 = January)')] };
+      },
+      steps: function (v) {
+        var jul = 0.02123 * Math.pow(+v.A5 + 1, 1.0093) * Math.pow(v.M, 0.2523), mar = 0.009988 * Math.pow(+v.A5 + 1, 0.9948);
+        return ['March: Q = 0.009988 × (' + v.A5 + ' + 1)^0.9948 = ' + n(mar) + ' m³/s.', 'July: Q = 0.02123 × (' + v.A5 + ' + 1)^1.0093 × ' + v.M + '^0.2523 = ' + n(jul) + ' m³/s.', 'July carries ' + n(jul / mar) + ' times the March flow.'];
+      },
+      tips: 'Compare your dry month with the low flows on the duration curve lesson.' },
+    { key: 'mip', name: '38. Monthly flows from one measurement (MIP)',
+      theory: 'One careful flow measurement in the <b>dry season</b> can be stretched into a whole year. The Medium Irrigation Project (<b>MIP</b>) method gives, for seven regions of Nepal, how large each month usually is compared with April.</p><p>Measure between November and May, after several days without heavy rain, and add back any water that farmers take out upstream. A measurement in an unusual year carries its error into every month. <b>Use with caution:</b> hydrologists have reported serious weaknesses in this method, especially for low flows, so never rely on it without a measurement at the site.',
+      formulas: ['April flow = measured flow / ratio of the month measured', 'Month flow = April flow × ratio of that month', 'The region (1 to 7) is read from the method’s map of Nepal'],
+      inputs: [['Q', 'Measured flow (m³/s)', 2.8], ['mo', 'Month of measurement', 3, [[10, 'November'], [11, 'December'], [0, 'January'], [1, 'February'], [2, 'March'], [3, 'April'], [4, 'May']]], ['r', 'Hydrological region', 3, [[1, 'Region 1'], [2, 'Region 2'], [3, 'Region 3'], [4, 'Region 4'], [5, 'Region 5'], [6, 'Region 6'], [7, 'Region 7']]]],
+      solve: function (v) {
+        need(v.Q > 0, 'The measured flow must be above zero.');
+        var t = [[2.4, 2.24, 2.71, 2.59, 2.42, 2.03, 3.3], [1.8, 1.7, 1.88, 1.88, 1.82, 1.62, 2.2], [1.3, 1.33, 1.38, 1.38, 1.36, 1.27, 1.4], [1, 1, 1, 1, 1, 1, 1], [2.3, 1.21, 1.88, 2.19, 0.91, 2.57, 3.5], [6, 7.27, 3.13, 3.75, 2.73, 6.08, 6], [14.5, 18.18, 13.54, 6.89, 11.21, 24.32, 14], [25, 27.27, 25, 27.27, 13.94, 33.78, 35], [16.5, 20.91, 20.83, 20.91, 10, 27.03, 24], [8, 9.09, 10.42, 6.89, 6.52, 6.08, 12], [4.1, 3.94, 5, 5, 4.55, 3.38, 7.5], [3.1, 3.03, 3.75, 3.44, 3.33, 2.57, 5]];
+        var names = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], r = v.r - 1, ap = v.Q / t[+v.mo][r], q = t.map(function (row) { return ap * row[r]; });
+        return { out: [['April flow', ap, 'm³/s']].concat(names.map(function (m, i) { return [m, q[i], 'm³/s']; })).concat([['Mean of the year', q.reduce(function (s, x) { return s + x; }, 0) / 12, 'm³/s']]),
+          plots: [chartOf('Predicted year of flow', span(1, 12, 12), [{ name: 'Monthly flow', values: q }], 'flow (m³/s)', 'month (1 = January)')] };
+      },
+      steps: function (v) {
+        return ['Find the ratio of the measured month in region ' + v.r + ' and divide: April flow = measured / ratio.', 'Multiply the April flow by each month’s ratio. Region 3, for example, has August = 25 times April.', 'Compare the dry months with the WECS/DHM estimate and, when in doubt, use the lower value for design.'];
+      },
+      tips: 'Change the region and watch the monsoon peak. Why is picking the right region important?' },
+    { key: 'headrace', name: '39. Headrace canal and its seepage',
+      theory: 'The <b>headrace</b> carries water from the intake to the forebay along the hillside, on a very gentle slope. It must be fast enough not to fill with silt and slow enough not to scour its own walls.</p><p>An earth canal leaks all along the way. Lost water is lost power, and on a steep hillside leaking water can start a landslide, so doubtful stretches are lined or replaced with pipe.',
+      formulas: ['Manning: Q = A R^(2/3) √S / n', 'Trapezoid: A = y (b + z y), wetted perimeter P = b + 2y √(1 + z²)', 'Seepage = rate × wetted area'],
+      inputs: [['Q', 'Design flow (m³/s)', 0.1], ['b', 'Bottom width (m)', 0.6], ['z', 'Side slope z (horizontal for 1 up)', 0.5], ['S', 'Canal slope (m per m)', 0.002], ['n', 'Manning n (0.015 concrete, 0.02 stone masonry, 0.03 earth)', 0.03], ['L', 'Canal length (m)', 500], ['sr', 'Soil (seepage, litres per second per 1000 m²)', 3.1, [[0.5, 'Rock (0.5)'], [1, 'Impervious clay loam (1.0)'], [2.2, 'Clay loam or silty soil (2.2)'], [3.1, 'Sandy clay or gravelly loam (3.1)'], [4.35, 'Sandy loam (4.35)'], [5.8, 'Sandy soil (5.8)'], [9.5, 'Pervious gravelly soil (9.5)']]]],
+      solve: function (v) {
+        need(v.Q > 0 && v.b > 0 && v.z >= 0 && v.S > 0 && v.n > 0.005 && v.L > 0, 'Check the inputs.');
+        function flow(y) { var A = y * (v.b + v.z * y), P = v.b + 2 * y * Math.sqrt(1 + v.z * v.z); return A * Math.pow(A / P, 2 / 3) * Math.sqrt(v.S) / v.n; }
+        var lo = 0, hi = 20; need(flow(hi) > v.Q, 'This canal cannot carry that flow: widen it or steepen it.');
+        for (var i = 0; i < 60; i++) { var m = (lo + hi) / 2; if (flow(m) < v.Q) lo = m; else hi = m; }
+        var y = (lo + hi) / 2, A = y * (v.b + v.z * y), P = v.b + 2 * y * Math.sqrt(1 + v.z * v.z), V = v.Q / A, loss = v.sr * P * v.L / 1000, Ss = span(0.0005, 0.01, 10);
+        return { out: [['Water depth', y, 'm'], ['Water speed', V, 'm/s'], ['Seepage loss', loss, 'litres per second'], ['Share of the flow lost', loss / (v.Q * 1000) * 100, '%']],
+          note: ok(V < 0.3, '⚠ Slow enough for silt to settle in the canal: steepen it a little.', ok((v.n >= 0.028 && V > 0.8), '⚠ Fast enough to scour an earth canal: flatten it or line it.', 'The speed suits this kind of canal.')),
+          plots: [chartOf('A steeper canal is faster and shallower', Ss, [{ name: 'Speed', values: Ss.map(function (s) { var a = 0, b = 20; for (var i = 0; i < 50; i++) { var m = (a + b) / 2, Am = m * (v.b + v.z * m), Pm = v.b + 2 * m * Math.sqrt(1 + v.z * v.z); if (Am * Math.pow(Am / Pm, 2 / 3) * Math.sqrt(s) / v.n < v.Q) a = m; else b = m; } return v.Q / (a * (v.b + v.z * a)); }) }], 'speed (m/s)', 'canal slope')] };
+      },
+      steps: function (v) {
+        var lo = 0, hi = 20;
+        for (var i = 0; i < 60; i++) { var m = (lo + hi) / 2, A = m * (+v.b + v.z * m), P = +v.b + 2 * m * Math.sqrt(1 + v.z * v.z); if (A * Math.pow(A / P, 2 / 3) * Math.sqrt(v.S) / v.n < v.Q) lo = m; else hi = m; }
+        var P2 = +v.b + 2 * lo * Math.sqrt(1 + v.z * v.z);
+        return ['Try depths until Manning’s formula gives ' + v.Q + ' m³/s: y = ' + n(lo) + ' m.', 'Wetted perimeter P = ' + n(P2) + ' m, so wetted area over ' + v.L + ' m is ' + n(P2 * v.L) + ' m².', 'Seepage = ' + v.sr + ' × ' + n(P2 * v.L) + ' / 1000 = ' + n(v.sr * P2 * v.L / 1000) + ' litres per second.'];
+      },
+      tips: 'Line the canal with concrete (n = 0.015). What happens to depth and speed?' }
   ];
 
   window.DESIGN = {};

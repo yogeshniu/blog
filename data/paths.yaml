@@ -67,3 +67,10 @@
     - /learn/design/forebay-tank-and-submergence/
     - /learn/design/anchor-block-at-a-penstock-bend/
     - /learn/design/sizing-a-micro-hydro-scheme-for-a-village/
+- title: Rivers without gauges in Nepal
+  blurb: "Estimate floods and monthly flows from the catchment or one measurement."
+  steps:
+    - /learn/design/floods-in-a-nepal-river-with-no-gauge-wecs-dhm/
+    - /learn/design/flow-duration-curve-with-no-gauge-wecs-dhm/
+    - /learn/design/monthly-flows-with-no-gauge-wecs-dhm/
+    - /learn/design/monthly-flows-from-one-measurement-mip/

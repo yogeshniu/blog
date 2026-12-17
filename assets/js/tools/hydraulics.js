@@ -476,6 +476,11 @@
     'Retaining wall stability': ['Earth push', 'Sliding safety', 'Overturning safety'],
     'Slope stability: the infinite slope': ['Safety factor now', 'Safety factor if dry'],
     'Seepage through an earth dam': ['Seepage for the whole', 'Average hydraulic'],
+    'Floods in a Nepal river with no gauge (WECS/DHM)': ['Flood for the chosen', '2 year flood', '100 year flood'],
+    'Flow duration curve with no gauge (WECS/DHM)': ['Q40', 'Q95'],
+    'Monthly flows with no gauge (WECS/DHM)': ['March', 'July', 'Mean of the year'],
+    'Monthly flows from one measurement (MIP)': ['April flow', 'August', 'Mean of the year'],
+    'Headrace canal and its seepage': ['Water depth', 'Water speed', 'Seepage loss'],
     'Flood frequency with your own data': ['Gumbel', 'Normal', 'Log-normal'],
     'Finite differences and order of accuracy': ['Forward', 'Central', 'Second derivative'],
     'Grid convergence: how far can you trust the answer?': ['Observed order', 'Extrapolated', 'GCI, fine']
