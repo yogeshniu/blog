@@ -219,3 +219,24 @@
     - /learn/design/skin-plate-thickness-of-a-gate/
     - /learn/design/wheel-loads-on-a-fixed-wheel-gate/
     - /learn/design/hoist-motor-power-for-a-gate/
+
+- title: "The powerhouse"
+  blurb: Crane, floor level, governor, speed rise, cooling and drainage.
+  steps:
+    - /learn/design/powerhouse-crane-capacity-and-hoist-motor/
+    - /learn/design/powerhouse-floor-level-above-the-flood/
+    - /learn/design/water-starting-time-and-governor-stability/
+    - /learn/design/flywheel-effect-and-speed-rise-on-load-rejection/
+    - /learn/design/powerhouse-ventilation-and-cooling-air/
+    - /learn/design/drainage-sump-and-pumps-for-an-underground-powerhouse/
+    - /learn/design/transformer-size-and-losses/
+- title: "Canals, rivers and sediment"
+  blurb: Sizing a canal, crossing a gully, and what a river carries.
+  steps:
+    - /learn/design/lined-canal-best-section-speed-and-freeboard/
+    - /learn/design/inverted-siphon-head-lost-under-a-stream/
+    - /learn/design/sluice-gate-discharge-free-and-submerged/
+    - /learn/design/flushing-a-settling-basin/
+    - /learn/design/peak-flood-from-a-small-catchment-rational-method/
+    - /learn/design/bed-load-in-a-river-meyer-peter-and-m-ller/
+    - /learn/design/net-head-when-the-tailwater-rises-in-a-flood/

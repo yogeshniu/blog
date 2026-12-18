@@ -2108,6 +2108,317 @@
         ['Power against speed', 'kW', 'speed (m/min)', 0.05, v.v * 3, ['Power'], P]];
     });
 
+  /* ===== powerhouse, canals, rivers and the environment (lessons 143 to 162) ===== */
+  function manningDepth(Q, b, z, S, nn) {
+    var lo = 0, hi = 60, i, y, A, P, q;
+    for (i = 0; i < 80; i++) {
+      y = (lo + hi) / 2; A = (b + z * y) * y; P = b + 2 * y * Math.sqrt(1 + z * z); q = A * Math.pow(A / P, 2 / 3) * Math.sqrt(S) / nn;
+      if (q > Q) hi = y; else lo = y;
+    }
+    return (lo + hi) / 2;
+  }
+  function trapProps(y, b, z) { var A = (b + z * y) * y; return { A: A, T: b + 2 * z * y }; }
+
+  A('crane', 'Powerhouse crane: capacity and hoist motor',
+    'One overhead crane lifts every heavy part of the machines, once during erection and again at every overhaul. Its size is set by the <b>heaviest single lift</b>, usually the generator rotor with its shaft, or sometimes the main transformer or the turbine runner.</p><p>The hook, the lifting beam and a margin go on top of that weight. Then the next standard crane size is chosen, and the hoist motor is sized from the weight and the hoisting speed.',
+    ['Lifted load = heaviest part + lifting beam and hook', 'Rating = load × (1 + margin), then the next standard size', 'Hoist power P = F v / η, with F = rating × g'],
+    [['m', 'Heaviest part to lift (tonnes)', 110], ['beam', 'Lifting beam and hook (tonnes)', 8], ['mar', 'Margin on the load (%)', 10], ['v', 'Hoisting speed (m per minute)', 1.5], ['eff', 'Hoist efficiency (%)', 85], ['h', 'Lifting height (m)', 22]],
+    'Use a rotor that is 30 tonnes heavier. Does the crane move up one standard size?',
+    function (v) {
+      need(v.eff > 0 && v.eff <= 100 && v.v > 0, 'Efficiency must be above 0 and at most 100, and the speed above 0.');
+      var load = +v.m + +v.beam, rating = load * (1 + v.mar / 100), std = [10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320, 400, 500], pick = std[std.length - 1], i;
+      for (i = 0; i < std.length; i++) if (std[i] >= rating) { pick = std[i]; break; }
+      var F = rating * RW, P = function (sp) { return F * (sp / 60) / (v.eff / 100); };
+      return [[['Lifted load', load, 't'], ['Rating with margin', rating, 't'], ['Standard crane to choose', pick, 't'], ['Hoist motor power', P(+v.v), 'kW'], ['Time for one lift', v.h / v.v, 'min']],
+        ['Load = ' + v.m + ' + ' + v.beam + ' = ' + n(load) + ' t.', 'With margin: ' + n(load) + ' × ' + n(1 + v.mar / 100) + ' = ' + n(rating) + ' t.', 'Force = ' + n(rating) + ' × 9.81 = ' + n(F) + ' kN.', 'P = ' + n(F) + ' × ' + n(v.v / 60) + ' / ' + n(v.eff / 100) + ' = ' + n(P(+v.v)) + ' kW.'],
+        ['Hoist power against speed', 'power (kW)', 'speed (m per minute)', 0.5, 5, ['Power'], P],
+        rating > 500 ? '⚠ Above 500 t: use two cranes working together, or lighter shipping pieces.' : ''];
+    });
+
+  A('floorlevel', 'Powerhouse floor level above the flood',
+    'A powerhouse floor must stay dry in the worst flood. The tailwater at the powerhouse is simply the <b>river level</b> for that flood, so the first job is to find the depth of the river in the design flood.</p><p>For a prepared channel, <b>Manning’s equation</b> gives the depth. The floor goes above the flood level by a safety margin, because debris, waves and an uncertain flood estimate can all push the water higher.',
+    ['Q = (1/n) A R^(2/3) S^(1/2), solved for the depth y', 'Flood level = river bed + y', 'Floor level = flood level + safety margin'],
+    [['Q', 'Design flood at the powerhouse (m³/s)', 900], ['b', 'River bottom width (m)', 25], ['z', 'Side slope (horizontal per 1 vertical)', 2], ['S', 'River slope (m per m)', 0.004], ['n', 'Manning n', 0.04], ['bed', 'River bed level at the powerhouse (m)', 1000], ['fb', 'Safety margin (m)', 1.5]],
+    'Raise the flood by 20 %. How far does the floor have to rise?',
+    function (v) {
+      need(v.Q > 0 && v.b > 0 && v.S > 0 && v.n > 0, 'Flood, width, slope and n must all be above zero.');
+      var y = manningDepth(v.Q, v.b, +v.z, v.S, v.n), t = trapProps(y, +v.b, +v.z), V = v.Q / t.A, Fr = V / Math.sqrt(RW * t.A / t.T);
+      return [[['Flood depth', y, 'm'], ['Flood water level', +v.bed + y, 'm'], ['Water speed', V, 'm/s'], ['Froude number', Fr, ''], ['Powerhouse floor level', +v.bed + y + +v.fb, 'm']],
+        ['Solve Q = (1/n) A R^(2/3) √S for y by trial: y = ' + n(y) + ' m.', 'A = ' + n(t.A) + ' m², V = ' + n(V) + ' m/s.', 'Flood level = ' + v.bed + ' + ' + n(y) + ' = ' + n(+v.bed + y) + ' m.', 'Floor = flood level + ' + v.fb + ' m = ' + n(+v.bed + y + +v.fb) + ' m.'],
+        ['Flood level against flood size', 'flood level (m)', 'flood (m³/s)', v.Q * 0.2, v.Q * 1.6, ['Level'], function (q) { return +v.bed + manningDepth(q, +v.b, +v.z, v.S, v.n); }],
+        Fr > 1 ? '⚠ The flow is supercritical here. Use a river-model level instead of this simple estimate.' : 'Rivers bring boulders and logs: keep the margin generous.'];
+    });
+
+  A('tw', 'Water starting time and governor stability',
+    'When the gate opens, the water in the tunnel and penstock must be <b>speeded up</b>, and that takes time. The <b>water starting time</b> T_w is the time a head H would take to accelerate the water to its normal speed. A long waterway has a large T_w.</p><p>The turbine governor must work against this delay, and against the <b>mechanical starting time</b> T_m of the spinning machine. A governor is hard to keep stable if T_w is large compared with T_m. A surge tank cuts the water column that matters.',
+    ['T_w = Σ (L V) / (g H)', 'With a surge tank only the penstock below it counts', 'Rule of thumb: T_w below about 3 s, and T_m at least 3 × T_w'],
+    [['Q', 'Flow (m³/s)', 30], ['H', 'Net head (m)', 250], ['L1', 'Tunnel length (m)', 3000], ['A1', 'Tunnel area (m²)', 15.9], ['L2', 'Penstock length (m)', 800], ['A2', 'Penstock area (m²)', 8], ['st', 'Surge tank between them (1 = yes, 0 = no)', 1], ['Tm', 'Mechanical starting time T_m (s)', 7]],
+    'Remove the surge tank (0). What happens to T_w and to the governor?',
+    function (v) {
+      need(v.H > 0 && v.A1 > 0 && v.A2 > 0 && v.Tm > 0, 'Head, areas and T_m must be above zero.');
+      var V1 = v.Q / v.A1, V2 = v.Q / v.A2, Tw = function (L1) { return ((+v.st === 1 ? 0 : L1 * V1) + v.L2 * V2) / (RW * v.H); }, tw = Tw(+v.L1);
+      return [[['Speed in the tunnel', V1, 'm/s'], ['Speed in the penstock', V2, 'm/s'], ['Water starting time T_w', tw, 's'], ['Ratio T_m / T_w', v.Tm / tw, '']],
+        ['V₁ = ' + n(+v.Q) + ' / ' + n(+v.A1) + ' = ' + n(V1) + ' m/s; V₂ = ' + n(V2) + ' m/s.', 'T_w = ' + (+v.st === 1 ? '' : n(v.L1 * V1) + ' + ') + n(v.L2 * V2) + ' / (9.81 × ' + v.H + ') = ' + n(tw) + ' s.', 'T_m / T_w = ' + n(v.Tm / tw) + '.'],
+        ['Water starting time against tunnel length', 'T_w (s)', 'tunnel length (m)', 0, v.L1 * 2 || 1000, ['T_w'], function (L) { return Tw(L); }],
+        ok(tw <= 3 && v.Tm >= 3 * tw, '✅ Within the usual rule of thumb: the governor should be stable.', '⚠ T_w is large or T_m is small: add a surge tank, a heavier flywheel or a slower governor setting.')];
+    });
+
+  A('speedrise', 'Flywheel effect and speed rise on load rejection',
+    'If the grid trips, the generator suddenly loses its load while the water is still pushing the runner. The machine <b>speeds up</b> until the gates close. The heavier the rotating parts, the less the speed rises.</p><p>The rotating mass is described by its inertia, or by the flywheel effect GD². Designers keep the speed rise below a limit, often about 40 to 45 %, to protect the generator.',
+    ['Inertia J = GD² / 4 and ω = 2πN / 60', 'Inertia constant H = J ω² / (2 P)', '(n_max / n)² = 1 + T_c / (2H)  for a straight-line gate closing'],
+    [['P', 'Rated output (MW)', 50], ['N', 'Speed (rpm)', 300], ['GD2', 'Flywheel effect GD² of generator and turbine (t·m²)', 1300], ['Tc', 'Gate closing time (s)', 8], ['lim', 'Speed rise allowed (%)', 40]],
+    'Close the gates twice as fast. How much does the speed rise fall, and what gets worse?',
+    function (v) {
+      need(v.P > 0 && v.N > 0 && v.GD2 > 0 && v.Tc > 0, 'Output, speed, GD² and the closing time must be above zero.');
+      var w = 2 * PI * v.N / 60, J = v.GD2 * 1000 / 4, Hc = J * w * w / (2 * v.P * 1e6), rise = function (Tc) { return (Math.sqrt(1 + Tc / (2 * Hc)) - 1) * 100; },
+          need_ = 2 * v.P * 1e6 / (w * w) * (v.Tc / (2 * (Math.pow(1 + v.lim / 100, 2) - 1))) * 4 / 1000;
+      return [[['Inertia constant H', Hc, 's'], ['Speed rise', rise(+v.Tc), '%'], ['Highest speed', v.N * (1 + rise(+v.Tc) / 100), 'rpm'], ['GD² needed for the limit', need_, 't·m²']],
+        ['J = ' + v.GD2 + ' × 1000 / 4 = ' + n(J) + ' kg·m², ω = ' + n(w) + ' rad/s.', 'H = J ω² / (2P) = ' + n(Hc) + ' s.', 'n_max / n = √(1 + ' + v.Tc + ' / (2 × ' + n(Hc) + ')) = ' + n(1 + rise(+v.Tc) / 100) + '.'],
+        ['Speed rise against closing time', 'speed rise (%)', 'closing time (s)', 1, 20, ['Speed rise'], rise],
+        ok(rise(+v.Tc) <= v.lim, '✅ The speed rise is within the limit.', '⚠ Too high: add flywheel mass, close the gates faster, or use a deflector (Pelton). Faster closing raises the water-hammer pressure.')];
+    });
+
+  A('vent', 'Powerhouse ventilation and cooling air',
+    'Generators, transformers and pumps turn some of their power into heat, and an underground or closed powerhouse has nowhere to put it. <b>Moving air</b> carries the heat away. The more heat, and the smaller the temperature rise you allow, the more air is needed.</p><p>Air changes per hour tell you whether the hall is being refreshed enough for the people working in it.',
+    ['Air flow Q = heat / (ρ c_p ΔT)', 'ρ = 1.2 kg/m³ and c_p = 1.005 kJ/(kg·K)', 'Fan power = Q Δp / η'],
+    [['G', 'Generator and exciter losses (kW)', 600], ['O', 'Other heat: transformers, pumps, lights (kW)', 150], ['dT', 'Allowed air temperature rise (°C)', 8], ['Vol', 'Volume of the hall (m³)', 12000], ['dp', 'Fan pressure (Pa)', 400], ['eff', 'Fan efficiency (%)', 60]],
+    'Allow a 4 °C rise instead of 8 °C. What happens to the air flow and the fan power?',
+    function (v) {
+      need(v.dT > 0 && v.eff > 0 && v.Vol > 0, 'The temperature rise, efficiency and volume must be above zero.');
+      var Q = function (dT) { return (+v.G + +v.O) / (1.2 * 1.005 * dT); }, q = Q(+v.dT);
+      return [[['Total heat to remove', +v.G + +v.O, 'kW'], ['Air flow needed', q, 'm³/s'], ['Air changes per hour', q * 3600 / v.Vol, '1/h'], ['Fan power', q * v.dp / (v.eff / 100) / 1000, 'kW']],
+        ['Heat = ' + v.G + ' + ' + v.O + ' = ' + n(+v.G + +v.O) + ' kW.', 'Q = ' + n(+v.G + +v.O) + ' / (1.2 × 1.005 × ' + v.dT + ') = ' + n(q) + ' m³/s.', 'Changes per hour = ' + n(q) + ' × 3600 / ' + v.Vol + ' = ' + n(q * 3600 / v.Vol) + '.'],
+        ['Air flow against the allowed temperature rise', 'air flow (m³/s)', 'temperature rise (°C)', 3, 15, ['Air flow'], Q],
+        'Add fresh air for the people working underground, and ducts to carry smoke out in a fire.'];
+    });
+
+  A('sump', 'Drainage sump and pumps for an underground powerhouse',
+    'An underground powerhouse always has water seeping in through the rock and leaking from seals. A <b>sump</b> collects it and pumps lift it out. The sump must be big enough that a pump does not start and stop too often, and the pump must be bigger than the inflow.</p><p>A pump cycles: it rests while the sump fills, then runs while it empties.',
+    ['Fill time = V / Q_in', 'Empty time = V / (Q_pump − Q_in)', 'Starts per hour = 3600 / (fill + empty)', 'Pump power = ρ g Q H / η'],
+    [['Qin', 'Water coming in (L/s)', 35], ['V', 'Sump volume between start and stop levels (m³)', 50], ['Qp', 'One pump (L/s)', 60], ['lift', 'Height to lift (m)', 28], ['hf', 'Friction loss in the pipe (m)', 4], ['eff', 'Pump efficiency (%)', 65]],
+    'Halve the sump volume. What happens to the number of pump starts per hour?',
+    function (v) {
+      need(v.Qin > 0 && v.V > 0 && v.eff > 0, 'The inflow, the volume and the efficiency must be above zero.');
+      need(v.Qp > v.Qin, 'The pump (' + v.Qp + ' L/s) must be bigger than the inflow (' + v.Qin + ' L/s).');
+      var cyc = function (V) { var f = V * 1000 / v.Qin, e = V * 1000 / (v.Qp - v.Qin); return { f: f, e: e, s: 3600 / (f + e) }; }, c = cyc(+v.V);
+      return [[['Time to fill', c.f / 60, 'min'], ['Time to empty', c.e / 60, 'min'], ['Pump starts per hour', c.s, '1/h'], ['Share of time pumping', c.e / (c.f + c.e) * 100, '%'], ['Pump power', RW * (v.Qp / 1000) * (+v.lift + +v.hf) / (v.eff / 100), 'kW']],
+        ['Fill = ' + v.V + ' × 1000 / ' + v.Qin + ' = ' + n(c.f) + ' s.', 'Empty = ' + v.V + ' × 1000 / (' + v.Qp + ' − ' + v.Qin + ') = ' + n(c.e) + ' s.', 'Starts per hour = 3600 / ' + n(c.f + c.e) + ' = ' + n(c.s) + '.'],
+        ['Starts per hour against sump volume', 'starts per hour', 'sump volume (m³)', 10, 200, ['Starts'], function (V) { return cyc(V).s; }],
+        ok(c.s <= 8, '✅ Not too many starts (motors usually allow 6 to 10 per hour).', '⚠ Too many starts: enlarge the sump or choose a pump closer to the inflow. Always add a standby pump.')];
+    });
+
+  A('trafo', 'Transformer size and losses',
+    'A step-up transformer raises the generator voltage to the line voltage. It is chosen from the plant output and power factor, then rounded <b>up to a standard size</b>. Every transformer wastes a little energy all the time (the core, or no-load loss) and more when it is loaded (the winding, or load loss).</p><p>Over a long life those losses cost real money, so a slightly larger, more efficient unit can pay back.',
+    ['S = P / power factor, plus a margin', 'Losses = P₀ + P_k x², with x = load / rating', 'Efficiency = output / (output + losses)'],
+    [['P', 'Plant output (MW)', 50], ['pf', 'Power factor', 0.9], ['mar', 'Margin on the size (%)', 5], ['P0', 'No-load loss (kW)', 35], ['Pk', 'Load loss at full rating (kW)', 170], ['hr', 'Hours per year at this output', 6500], ['price', 'Value of one kWh', 8]],
+    'Choose a transformer one size larger with the same losses. Is the annual loss smaller or larger?',
+    function (v) {
+      need(v.pf > 0 && v.pf <= 1, 'The power factor must be above 0 and at most 1.');
+      var S = v.P / v.pf * (1 + v.mar / 100), std = [5, 6.3, 8, 10, 12.5, 16, 20, 25, 31.5, 40, 50, 63, 80, 100, 125, 160, 200], pick = std[std.length - 1], i;
+      for (i = 0; i < std.length; i++) if (std[i] >= S) { pick = std[i]; break; }
+      function lossAt(x) { return +v.P0 + v.Pk * x * x; }
+      var x = (v.P / v.pf) / pick, L = lossAt(x), eff = v.P * 1000 / (v.P * 1000 + L) * 100, E = (v.P0 * 8760 + v.Pk * x * x * v.hr) / 1000;
+      return [[['MVA needed', S, 'MVA'], ['Standard size', pick, 'MVA'], ['Loading at full output', x * 100, '%'], ['Losses at full output', L, 'kW'], ['Efficiency', eff, '%'], ['Energy lost in a year', E, 'MWh'], ['Value of the lost energy', E * 1000 * v.price, '']],
+        ['S = ' + v.P + ' / ' + v.pf + ' × ' + n(1 + v.mar / 100) + ' = ' + n(S) + ' MVA, so choose ' + pick + ' MVA.', 'x = ' + n(v.P / v.pf) + ' / ' + pick + ' = ' + n(x) + '.', 'Losses = ' + v.P0 + ' + ' + v.Pk + ' × ' + n(x * x) + ' = ' + n(L) + ' kW.', 'Annual energy = (' + v.P0 + ' × 8760 + ' + v.Pk + ' × ' + n(x * x) + ' × ' + v.hr + ') / 1000 = ' + n(E) + ' MWh.'],
+        ['Losses against loading', 'losses (kW)', 'loading (fraction of rating)', 0.2, 1.1, ['Losses'], lossAt]];
+    });
+
+  A('canal', 'Lined canal: best section, speed and freeboard',
+    'A headrace canal carries the water along the hillside. A trapezoid section has a <b>best hydraulic shape</b>: for a given slope and roughness it carries the most water for the least digging and lining. In that shape the hydraulic radius is half the depth.</p><p>The water speed must stay below what the lining can bear, and a freeboard above the water keeps waves and a flood surge inside.',
+    ['Best section: b = 2y(√(1+m²) − m), R = y/2', 'A = y²(2√(1+m²) − m)', 'y = [ Q n 2^(2/3) / ((2√(1+m²) − m) √S) ]^(3/8)', 'Freeboard from the discharge table of the Nepal design guideline'],
+    [['Q', 'Flow (m³/s)', 6], ['m', 'Side slope (horizontal per 1 vertical)', 1], ['n', 'Manning n of the lining', 0.015], ['S', 'Bed slope (m per m)', 0.0005], ['fc', 'Concrete cube strength (kg/cm²)', 210]],
+    'Double the bed slope. Does the canal become shallower or deeper, and is the speed still allowed?',
+    function (v) {
+      need(v.Q > 0 && v.n > 0 && v.S > 0, 'The flow, n and the slope must be above zero.');
+      var k = 2 * Math.sqrt(1 + v.m * v.m) - v.m, y = function (S) { return Math.pow(v.Q * v.n * Math.pow(2, 2 / 3) / (k * Math.sqrt(S)), 3 / 8); }, yy = y(+v.S), b = 2 * yy * (Math.sqrt(1 + v.m * v.m) - v.m), A_ = k * yy * yy, V = v.Q / A_,
+          lim = v.fc >= 210 ? 7.4 : v.fc >= 170 ? 6.6 : v.fc >= 130 ? 5.8 : v.fc >= 110 ? 4.4 : 3.8, bins = [0.1, 0.5, 1.0, 1.5, 2.0, 3.0, 5.0, 10.0, 30.0], fbt = [0.10, 0.15, 0.15, 0.20, 0.20, 0.25, 0.30, 0.35, 0.45, 0.50], j = 0;
+      while (j < bins.length && v.Q > bins[j]) j++;
+      var Fr = V / Math.sqrt(RW * A_ / (b + 2 * v.m * yy));
+      return [[['Water depth', yy, 'm'], ['Bottom width', b, 'm'], ['Water speed', V, 'm/s'], ['Speed allowed by the lining', lim, 'm/s'], ['Froude number', Fr, ''], ['Freeboard (guideline table)', fbt[j], 'm'], ['Lined depth', yy + fbt[j], 'm']],
+        ['k = 2√(1 + ' + v.m + '²) − ' + v.m + ' = ' + n(k) + '.', 'y = [' + v.Q + ' × ' + v.n + ' × 1.587 / (' + n(k) + ' × √' + v.S + ')]^(3/8) = ' + n(yy) + ' m.', 'b = ' + n(b) + ' m, A = ' + n(A_) + ' m², V = ' + n(V) + ' m/s.'],
+        ['Depth against bed slope', 'depth (m)', 'bed slope (m per m)', 0.0002, 0.003, ['Depth'], y],
+        ok(V <= lim && Fr < 0.8, '✅ The speed is allowed and the flow is calm.', '⚠ The speed is above what the lining allows, or the flow is too fast. Flatten the slope or use a stronger lining.')];
+    });
+
+  A('siphon', 'Inverted siphon: head lost under a stream',
+    'Where a canal meets a gully, it can dip under it through a <b>pressure pipe</b> and come up on the other side. The pipe is an inverted siphon. It is cheaper than a bridge, but water must be lost to push through it.</p><p>The loss is the friction along the pipe plus small losses at the entrance, the bends and the exit. The canal level on the far side must be lower by that amount.',
+    ['D = √(4Q / (π V))', 'Head loss h = (K_in + K_bends + K_out + f L / D) V² / 2g', 'Keep V about 1.5 to 3 m/s so that silt does not settle'],
+    [['Q', 'Flow (m³/s)', 4], ['V', 'Chosen water speed (m/s)', 2.2], ['L', 'Pipe length (m)', 120], ['f', 'Friction factor f', 0.02], ['Kin', 'Entrance loss coefficient', 0.5], ['Kb', 'Bend loss coefficients, total', 0.4], ['Ko', 'Exit loss coefficient', 1]],
+    'Pick a higher speed of 3 m/s. How much smaller is the pipe and how much more head is lost?',
+    function (v) {
+      need(v.Q > 0 && v.V > 0 && v.L >= 0, 'The flow, the speed and the length must be valid.');
+      function d(V) { return Math.sqrt(4 * v.Q / (PI * V)); }
+      function h(V) { var D = d(V); return (+v.Kin + +v.Kb + +v.Ko + v.f * v.L / D) * V * V / (2 * RW); }
+      var D = d(+v.V);
+      return [[['Pipe diameter', D, 'm'], ['Velocity head', v.V * v.V / (2 * RW), 'm'], ['Friction loss', v.f * v.L / D * v.V * v.V / (2 * RW), 'm'], ['Total head loss', h(+v.V), 'm']],
+        ['D = √(4 × ' + v.Q + ' / (π × ' + v.V + ')) = ' + n(D) + ' m.', 'Velocity head = ' + n(v.V * v.V / (2 * RW)) + ' m.', 'Loss = (' + n(+v.Kin + +v.Kb + +v.Ko) + ' + ' + n(v.f * v.L / D) + ') × ' + n(v.V * v.V / (2 * RW)) + ' = ' + n(h(+v.V)) + ' m.'],
+        ['Head loss against chosen speed', 'head loss (m)', 'speed (m/s)', 1, 4, ['Head loss'], h]];
+    });
+
+  A('sluice', 'Sluice gate discharge: free and submerged',
+    'A sluice gate lets water pass under a raised leaf. Just beyond the gate the jet <b>contracts</b> to about 0.6 of the opening. If the water downstream is low, the jet shoots out freely. If the tailwater is deep, it drowns the jet and the flow drops.</p><p>The same simple formula, with the correct head, covers both cases and gives the discharge for any opening.',
+    ['Free: Q = C_d b a √(2 g y₁),  C_d = C_c / √(1 + C_c a / y₁),  C_c = 0.61', 'Contracted depth y_c = C_c a; the jump needs y₂ = (y_c/2)(√(1+8F²) − 1)', 'Submerged when the tailwater y₃ is above y₂: use head (y₁ − y₃)'],
+    [['y1', 'Water depth upstream (m)', 3], ['a', 'Gate opening (m)', 0.5], ['b', 'Gate width (m)', 2], ['y3', 'Water depth downstream (m, 0 if free)', 0.8]],
+    'Raise the tailwater to 2.2 m. By how much does the discharge fall?',
+    function (v) {
+      need(v.y1 > 0 && v.a > 0 && v.b > 0 && v.a < v.y1, 'The opening must be smaller than the upstream depth.');
+      var Cc = 0.61, Cd = function (a) { return Cc / Math.sqrt(1 + Cc * a / v.y1); }, free = function (a) { return Cd(a) * v.b * a * Math.sqrt(2 * RW * v.y1); }, Qf = free(+v.a),
+          yc = Cc * v.a, Vc = Qf / (v.b * yc), F = Vc / Math.sqrt(RW * yc), y2 = yc / 2 * (Math.sqrt(1 + 8 * F * F) - 1), sub = v.y3 > y2 && v.y3 < v.y1, Qs = Cd(+v.a) * v.b * v.a * Math.sqrt(2 * RW * Math.max(v.y1 - v.y3, 0));
+      return [[['Free-flow discharge', Qf, 'm³/s'], ['Contracted depth', yc, 'm'], ['Froude number at the contraction', F, ''], ['Depth needed to drown the jet', y2, 'm'], ['Discharge to use', sub ? Qs : Qf, 'm³/s']],
+        ['C_d = 0.61 / √(1 + 0.61 × ' + v.a + ' / ' + v.y1 + ') = ' + n(Cd(+v.a)) + '.', 'Q free = ' + n(Cd(+v.a)) + ' × ' + v.b + ' × ' + v.a + ' × √(2 × 9.81 × ' + v.y1 + ') = ' + n(Qf) + ' m³/s.', 'Jump depth y₂ = ' + n(y2) + ' m; tailwater ' + v.y3 + ' m is ' + (sub ? 'above it, so the gate is submerged: Q = ' + n(Qs) + ' m³/s.' : 'not above it, so the flow is free.')],
+        ['Free discharge against gate opening', 'discharge (m³/s)', 'opening (m)', 0.05, Math.max(v.y1 * 0.8, 0.1), ['Discharge'], free],
+        'The submerged formula is approximate. For a design, use model tests or the gate maker’s discharge curves.'];
+    });
+
+  A('flushbasin', 'Flushing a settling basin',
+    'A settling basin fills with sand, and it must be flushed. Flushing opens a gate at the bottom, and the fast water scours the sand out through a <b>flushing channel</b>. The sand leaves as a thick slurry.</p><p>If the flushing water carries a small share of sand by volume, the sand and the water used can be counted from just that share. Flushing is quick, but it uses water, and that water is not available for power.',
+    ['Time to flush T = V_s / (c Q_f)', 'Water used = Q_f T', 'Speed in the channel from Manning’s equation'],
+    [['Vs', 'Sand to flush (m³)', 30], ['Qf', 'Flushing discharge (m³/s)', 0.8], ['c', 'Sand share in the flushing water (% by volume)', 8], ['b', 'Flushing channel width (m)', 0.6], ['S', 'Channel slope (m per m)', 0.03], ['n', 'Manning n', 0.015], ['Q', 'Plant flow (m³/s)', 0.45]],
+    'Double the flushing discharge. Is the flush shorter, and how much more water does it use?',
+    function (v) {
+      need(v.Vs > 0 && v.Qf > 0 && v.c > 0 && v.c <= 50 && v.b > 0 && v.S > 0 && v.n > 0, 'Check the inputs; the sand share must be between 0 and 50 %.');
+      function yN(Q) { var lo = 0, hi = 10, y, i; for (i = 0; i < 80; i++) { y = (lo + hi) / 2; var q = v.b * y * Math.pow(v.b * y / (v.b + 2 * y), 2 / 3) * Math.sqrt(v.S) / v.n; if (q > Q) hi = y; else lo = y; } return (lo + hi) / 2; }
+      var T = v.Vs / (v.c / 100 * v.Qf), y = yN(+v.Qf), V = v.Qf / (v.b * y), W = v.Qf * T;
+      return [[['Flushing time', T / 60, 'min'], ['Water used', W, 'm³'], ['Water per m³ of sand', W / v.Vs, 'm³/m³'], ['Depth in the flushing channel', y, 'm'], ['Speed in the flushing channel', V, 'm/s'], ['Flushing flow compared with plant flow', v.Qf / v.Q * 100, '%']],
+        ['T = ' + v.Vs + ' / (' + v.c / 100 + ' × ' + v.Qf + ') = ' + n(T) + ' s = ' + n(T / 60) + ' min.', 'Water = ' + v.Qf + ' × ' + n(T) + ' = ' + n(W) + ' m³.', 'Manning in the channel: y = ' + n(y) + ' m, V = ' + n(V) + ' m/s.'],
+        ['Flushing time against flushing discharge', 'time (min)', 'discharge (m³/s)', v.Qf * 0.3, v.Qf * 3, ['Time'], function (q) { return v.Vs / (v.c / 100 * q) / 60; }],
+        ok(V >= 2.5, '✅ The channel is fast enough to carry coarse sand and gravel out.', '⚠ The speed is low. A steeper channel or a larger discharge scours better.')];
+    });
+
+  A('diversion', 'River diversion tunnel and cofferdam',
+    'To build a dam in the river bed, the river must be sent around. A <b>diversion tunnel</b> carries it past the site, and a <b>cofferdam</b> holds back the water so the dam foundation stays dry. The cofferdam must be high enough for the flood you choose to design for, often the 10-year or 20-year flood.</p><p>For a short, full tunnel the water behaves like flow in a pipe: the head is spent on the entrance, the friction and the exit speed.',
+    ['V = (Q / N) / A', 'Head above the outlet axis H = (1 + K_e + f L / D) V² / 2g', 'Cofferdam crest = outlet invert + D/2 + H + freeboard'],
+    [['Q', 'Diversion flood (m³/s)', 450], ['D', 'Tunnel diameter (m)', 7], ['L', 'Tunnel length (m)', 450], ['f', 'Friction factor f', 0.02], ['Ke', 'Entrance loss coefficient', 0.5], ['N', 'Number of tunnels', 1], ['zo', 'Outlet invert level (m)', 1000], ['fb', 'Freeboard on the cofferdam (m)', 2]],
+    'Use a tunnel 1 m wider. How much lower can the cofferdam be?',
+    function (v) {
+      need(v.Q > 0 && v.D > 0 && v.L > 0 && v.N >= 1, 'Check the inputs; at least one tunnel.');
+      function H(Q) { var V = Q / v.N / (PI * v.D * v.D / 4); return (1 + +v.Ke + v.f * v.L / v.D) * V * V / (2 * RW); }
+      var V = v.Q / v.N / (PI * v.D * v.D / 4), h = H(+v.Q), up = +v.zo + v.D / 2 + h;
+      return [[['Speed in the tunnel', V, 'm/s'], ['Head needed above the outlet axis', h, 'm'], ['Upstream flood level', up, 'm'], ['Cofferdam crest level', up + +v.fb, 'm'], ['Cofferdam height above the outlet invert', up + +v.fb - v.zo, 'm']],
+        ['A = π × ' + v.D + '² / 4 = ' + n(PI * v.D * v.D / 4) + ' m², V = ' + n(V) + ' m/s.', 'H = (1 + ' + v.Ke + ' + ' + v.f + ' × ' + v.L + ' / ' + v.D + ') × ' + n(V * V / (2 * RW)) + ' = ' + n(h) + ' m.', 'Crest = ' + v.zo + ' + ' + n(v.D / 2) + ' + ' + n(h) + ' + ' + v.fb + ' = ' + n(up + +v.fb) + ' m.'],
+        ['Head needed against diversion flood', 'head (m)', 'flood (m³/s)', v.Q * 0.2, v.Q * 1.5, ['Head'], H],
+        h < v.D ? '⚠ The head is small, so the tunnel may not run full. Check it as open-channel flow.' : 'The tunnel flows full. A larger tunnel costs more, but a lower cofferdam saves money. Compare both.'];
+    });
+
+  A('earthdam', 'Earth dam: crest width, slopes and volume',
+    'An earth dam is a big heap of soil with gentle slopes. Its crest must be wide enough for a road and for safe working, and its slopes must be flat enough for the soil to stand. A rule of thumb gives the crest width from the height.</p><p>The volume of fill sets the cost, and it grows <b>roughly with the square of the height</b>: a dam twice as high needs about four times the soil.',
+    ['Crest width W = H / 5 + 3 m (rule of thumb)', 'Base width = W + (z_u + z_d) H', 'Section area = H (W + (z_u + z_d) H / 2)', 'Volume ≈ section area × crest length × valley factor'],
+    [['H', 'Dam height (m)', 35], ['zu', 'Upstream slope (horizontal per 1 vertical)', 3], ['zd', 'Downstream slope (horizontal per 1 vertical)', 2.5], ['L', 'Crest length (m)', 400], ['vf', 'Valley shape factor (0.3 to 0.6)', 0.45]],
+    'Raise the dam by 10 m. By what factor does the volume grow?',
+    function (v) {
+      need(v.H > 0 && v.L > 0 && v.vf > 0 && v.vf <= 1, 'The height, the length and a valley factor between 0 and 1 are needed.');
+      function area(H) { var W = H / 5 + 3; return H * (W + (+v.zu + +v.zd) * H / 2); }
+      var W = v.H / 5 + 3, a = area(+v.H), vol = a * v.L * v.vf;
+      return [[['Crest width', W, 'm'], ['Base width', W + (+v.zu + +v.zd) * v.H, 'm'], ['Section area', a, 'm²'], ['Volume of fill', vol / 1e6, 'million m³'], ['Volume if 10 m higher', area(+v.H + 10) * v.L * v.vf / 1e6, 'million m³']],
+        ['W = ' + v.H + ' / 5 + 3 = ' + n(W) + ' m.', 'Area = ' + v.H + ' × (' + n(W) + ' + ' + n(+v.zu + +v.zd) + ' × ' + v.H + ' / 2) = ' + n(a) + ' m².', 'Volume = ' + n(a) + ' × ' + v.L + ' × ' + v.vf + ' = ' + n(vol) + ' m³.'],
+        ['Volume against dam height', 'volume (million m³)', 'dam height (m)', 10, 60, ['Volume'], function (H) { return area(H) * v.L * v.vf / 1e6; }],
+        'This is a first estimate. Real slopes come from the soil tests and a stability analysis.'];
+    });
+
+  A('evap', 'Evaporation loss from a reservoir',
+    'A reservoir spreads water out in the sun, and some of it <b>evaporates</b>. In a hot dry place this can be a large share of the inflow. It is estimated from the evaporation measured in an open pan, multiplied by a pan coefficient of about 0.7, because a lake loses less than a small pan.</p><p>Rain on the lake adds water back, so the real loss is evaporation minus rain.',
+    ['Lake evaporation = K_p × pan evaporation', 'Volume lost = area × depth lost', 'Net loss = evaporation − rain on the lake'],
+    [['A', 'Lake area at the normal level (ha)', 250], ['Ep', 'Pan evaporation in a year (mm)', 1500], ['Kp', 'Pan coefficient', 0.7], ['R', 'Rain on the lake in a year (mm)', 1800], ['Q', 'Mean inflow (m³/s)', 25], ['H', 'Mean head at the plant (m)', 150], ['eff', 'Plant efficiency (%)', 88]],
+    'In a dry area, rain is 400 mm. How much bigger is the net loss?',
+    function (v) {
+      need(v.A > 0 && v.Q > 0 && v.eff > 0, 'The area, the inflow and the efficiency must be above zero.');
+      function net(A) { return A * 1e4 * (v.Ep * v.Kp - v.R) / 1000 / 1e6; }
+      var ev = v.Ep * v.Kp, vol = v.A * 1e4 * ev / 1000 / 1e6, nt = net(+v.A), q = Math.max(nt, 0) * 1e6 / (365 * 86400), E = RW * q * v.H * v.eff / 100 * 8760 / 1000;
+      return [[['Evaporation from the lake', ev, 'mm'], ['Volume evaporated', vol, 'million m³'], ['Net loss after the rain', nt, 'million m³'], ['Equal to a flow of', q, 'm³/s'], ['Share of the inflow', q / v.Q * 100, '%'], ['Energy lost', E, 'GWh']],
+        ['Lake evaporation = ' + v.Kp + ' × ' + v.Ep + ' = ' + n(ev) + ' mm.', 'Volume = ' + v.A + ' × 10⁴ × ' + n(ev) + ' / 1000 = ' + n(vol * 1e6) + ' m³.', 'Net loss = ' + n(nt) + ' million m³, which is ' + n(q) + ' m³/s.'],
+        ['Net loss against lake area', 'net loss (million m³)', 'lake area (ha)', 0, v.A * 2, ['Net loss'], net],
+        nt < 0 ? 'Rain is more than evaporation here, so the lake does not lose water in a normal year. A dry year still can.' : ''];
+    });
+
+  A('tennant', 'Environmental flow: the Tennant method',
+    'A river below a dam or intake still needs water for its fish and plants. The <b>Tennant method</b> is a quick first rule: it asks for a share of the <b>mean annual flow</b>, a larger share in the wet half of the year than in the dry half. A small share keeps the river alive; a larger share gives a healthy river.</p><p>It is a rough screening tool made for rivers in the USA. Check what your project’s environmental rules require, and use a fuller study for a licence.',
+    ['Dry half (Oct–Mar): 10 % fair, 20 % good, 30 % excellent, 40 % outstanding', 'Wet half (Apr–Sep): 30 % fair, 40 % good, 50 % excellent, 60 % outstanding', 'Energy lost = ρ g Q_env H η × time'],
+    [['maf', 'Mean annual flow (m³/s)', 30], ['fd', 'Share released in the dry months (% of mean annual flow)', 20], ['fw', 'Share released in the wet months (%)', 40], ['md', 'Dry months in a year', 6], ['H', 'Head of the plant (m)', 250], ['eff', 'Plant efficiency (%)', 90]],
+    'Move from the “good” release to the “outstanding” one (40 % dry, 60 % wet). How much more energy is lost?',
+    function (v) {
+      need(v.maf > 0 && v.md >= 0 && v.md <= 12 && v.fd <= 200 && v.fw <= 200 && v.eff > 0, 'Check the inputs; months between 0 and 12.');
+      var qd = v.maf * v.fd / 100, qw = v.maf * v.fw / 100, dsec = v.md / 12 * 365 * 86400, wsec = (12 - v.md) / 12 * 365 * 86400, vol = (qd * dsec + qw * wsec) / 1e6,
+          en = function (a, b) { return RW * v.H * v.eff / 100 * (a * dsec + b * wsec) / 3.6e9; };
+      var cd = v.fd >= 40 ? 'outstanding' : v.fd >= 30 ? 'excellent' : v.fd >= 20 ? 'good' : v.fd >= 10 ? 'fair or poor' : 'severely degraded',
+          cw = v.fw >= 60 ? 'outstanding' : v.fw >= 50 ? 'excellent' : v.fw >= 40 ? 'good' : v.fw >= 30 ? 'fair' : v.fw >= 10 ? 'poor' : 'severely degraded';
+      return [[['Release in the dry months', qd, 'm³/s'], ['Release in the wet months', qw, 'm³/s'], ['Dry-month class', cd, ''], ['Wet-month class', cw, ''], ['Water released in a year', vol, 'million m³'], ['Energy lost in a year', en(qd, qw), 'GWh']],
+        ['Dry release = ' + v.maf + ' × ' + v.fd + ' % = ' + n(qd) + ' m³/s; wet release = ' + n(qw) + ' m³/s.', 'Volume = (' + n(qd) + ' × dry seconds + ' + n(qw) + ' × wet seconds) = ' + n(vol) + ' million m³.', 'Energy = 9.81 × ' + v.H + ' × ' + n(v.eff / 100) + ' × volume = ' + n(en(qd, qw)) + ' GWh.'],
+        ['Energy lost against the wet-month share', 'energy lost (GWh)', 'wet-month share (%)', 10, 60, ['Energy'], function (f) { return en(qd, v.maf * f / 100); }]];
+    });
+
+  A('rational', 'Peak flood from a small catchment (rational method)',
+    'For a small catchment the <b>rational method</b> gives a quick peak flood: the peak flow is a share of the rain that falls on the catchment, at the rate it falls in the time the water needs to run from the farthest point to the outlet. That time is the <b>time of concentration</b>.</p><p>It suits catchments up to a few tens of square kilometres, such as the gullies that cross a canal or the slopes above a powerhouse.',
+    ['Q = C i A / 3.6  (i in mm/h, A in km², Q in m³/s)', 'Kirpich: t_c = 0.0195 L^0.77 S^(−0.385) minutes (L in m, S in m/m)', 'Rain rate for t_c hours: i = (P₂₄ / 24)(24 / t_c)^(2/3)'],
+    [['A', 'Catchment area (km²)', 4], ['C', 'Runoff coefficient (0.2 to 0.9)', 0.5], ['L', 'Longest flow path (km)', 3.5], ['dh', 'Fall along the path (m)', 600], ['P', 'Design rain in 24 hours (mm)', 150]],
+    'Clear the forest so that C rises from 0.5 to 0.7. How much does the peak flood grow?',
+    function (v) {
+      need(v.A > 0 && v.C > 0 && v.C <= 1 && v.L > 0 && v.dh > 0 && v.P > 0, 'Check the inputs; C must be between 0 and 1.');
+      var S = v.dh / (v.L * 1000), tc = 0.0195 * Math.pow(v.L * 1000, 0.77) * Math.pow(S, -0.385), i = v.P / 24 * Math.pow(24 / (tc / 60), 2 / 3), Q = function (C) { return C * i * v.A / 3.6; };
+      return [[['Slope of the path', S, 'm/m'], ['Time of concentration', tc, 'min'], ['Rain rate', i, 'mm/h'], ['Peak flood', Q(+v.C), 'm³/s']],
+        ['S = ' + v.dh + ' / ' + v.L * 1000 + ' = ' + n(S) + '.', 't_c = 0.0195 × ' + v.L * 1000 + '^0.77 × ' + n(S) + '^(−0.385) = ' + n(tc) + ' min.', 'i = (' + v.P + ' / 24) × (24 / ' + n(tc / 60) + ')^(2/3) = ' + n(i) + ' mm/h.', 'Q = ' + v.C + ' × ' + n(i) + ' × ' + v.A + ' / 3.6 = ' + n(Q(+v.C)) + ' m³/s.'],
+        ['Peak flood against runoff coefficient', 'peak flood (m³/s)', 'runoff coefficient C', 0.2, 0.9, ['Peak'], Q],
+        v.A > 25 ? '⚠ The catchment is large for the rational method. Use a unit hydrograph.' : 'Check the answer against any gauged data or a regional flood formula.'];
+    });
+
+  A('mpm', 'Bed load in a river (Meyer-Peter and Müller)',
+    'A steep river rolls stones along its bed in floods. This <b>bed load</b> fills settling basins, raises the river bed at the intake and wears the weir. Meyer-Peter and Müller found that stones move only when the bed shear stress passes a threshold, and then the rate grows quickly.</p><p>In steep Himalayan rivers the formula is best used as a guide to the order of magnitude, and a field measurement should be used where possible.',
+    ['Shear stress τ = ρ g y S', 'Shields number θ = τ / ((ρ_s − ρ) g d)', 'Transport q* = 8 (θ − 0.047)^1.5 (zero below 0.047)', 'q_b = q* √((s − 1) g d³) per metre of width, s = 2.65'],
+    [['S', 'River slope (m per m)', 0.005], ['y', 'Flow depth (m)', 1.5], ['d', 'Median stone size (mm)', 60], ['W', 'Width of the flow (m)', 30], ['days', 'Days a year at this flow', 40]],
+    'Make the flood 50 % deeper. How much faster do the stones move?',
+    function (v) {
+      need(v.S > 0 && v.y > 0 && v.d > 0 && v.W > 0 && v.days >= 0, 'Check the inputs.');
+      var s = 2.65, d = v.d / 1000;
+      function qb(y) { var th = 9810 * y * v.S / ((s - 1) * 9810 * d); return th > 0.047 ? 8 * Math.pow(th - 0.047, 1.5) * Math.sqrt((s - 1) * RW * d * d * d) : 0; }
+      var tau = 9810 * v.y * v.S, th = tau / ((s - 1) * 9810 * d), q = qb(+v.y), Q = q * v.W;
+      return [[['Bed shear stress', tau, 'Pa'], ['Shields number', th, ''], ['Bed load per metre of width', q * 1000, 'L/s per m'], ['Bed load, whole width', Q, 'm³/s'], ['Bed load per year', Q * 86400 * v.days, 'm³']],
+        ['τ = 9810 × ' + v.y + ' × ' + v.S + ' = ' + n(tau) + ' Pa.', 'θ = ' + n(tau) + ' / (1.65 × 9810 × ' + n(d) + ') = ' + n(th) + '.', 'q* = 8 × (' + n(th) + ' − 0.047)^1.5, q_b = q* × √(1.65 × 9.81 × ' + n(d) + '³) = ' + n(q) + ' m³/s per m.'],
+        ['Bed load against flow depth', 'bed load per metre (L/s)', 'flow depth (m)', 0.3, v.y * 2.5, ['Bed load'], function (y) { return qb(y) * 1000; }],
+        th <= 0.047 ? 'The stones do not move at this depth and slope.' : 'These are solid volumes, with no gaps. The stone in the bed takes about 1.5 times more space.'];
+    });
+
+  A('hgl', 'Penstock over a ridge: is the pressure still positive?',
+    'The pressure in a pipe depends on how its line sits against the <b>hydraulic grade line</b>, the level the water would rise to in a standpipe. That line falls steadily as the water loses head to friction. If the pipe rises above that line the pressure there is negative, a vacuum.</p><p>A steel pipe can collapse under vacuum and the water can boil. A pipe over a ridge needs a check, and often an air valve at the crest.',
+    ['Velocity V = Q / A, velocity head V² / 2g', 'Grade line at distance L = reservoir − K_in V²/2g − f L V²/(2g D) − V²/2g', 'Pressure head at the crest = grade line − pipe level'],
+    [['zr', 'Reservoir level (m)', 1300], ['zc', 'Pipe level at the crest (m)', 1296], ['L', 'Distance from the intake to the crest (m)', 600], ['D', 'Pipe diameter (m)', 2], ['Q', 'Flow (m³/s)', 8], ['f', 'Friction factor f', 0.015], ['Kin', 'Entrance loss coefficient', 0.2], ['vac', 'Lowest pressure allowed (m of water below atmosphere)', 5]],
+    'Increase the flow to 14 m³/s. Does the crest go into vacuum?',
+    function (v) {
+      need(v.D > 0 && v.Q > 0 && v.L >= 0, 'The diameter, the flow and the length must be valid.');
+      function p(Q) { var V = Q / (PI * v.D * v.D / 4), vh = V * V / (2 * RW); return v.zr - v.Kin * vh - v.f * v.L / v.D * vh - vh - v.zc; }
+      var V = v.Q / (PI * v.D * v.D / 4), vh = V * V / (2 * RW), pc = p(+v.Q);
+      return [[['Water speed', V, 'm/s'], ['Friction loss to the crest', v.f * v.L / v.D * vh, 'm'], ['Pressure head at the crest', pc, 'm'], ['Margin above the lowest allowed', pc + +v.vac, 'm']],
+        ['V = ' + n(V) + ' m/s, velocity head = ' + n(vh) + ' m.', 'Grade line = ' + v.zr + ' − ' + n(v.Kin * vh) + ' − ' + n(v.f * v.L / v.D * vh) + ' − ' + n(vh) + ' = ' + n(v.zr - v.Kin * vh - v.f * v.L / v.D * vh - vh) + ' m.', 'Pressure head = ' + n(pc) + ' m.'],
+        ['Pressure head at the crest against flow', 'pressure head (m)', 'flow (m³/s)', v.Q * 0.2, v.Q * 2, ['Pressure head'], p],
+        ok(pc >= -v.vac, '✅ The crest stays above the lowest allowed pressure.', '⚠ The pressure is too low. Lower the pipe at the crest, enlarge it, or add an air valve.')];
+    });
+
+  A('areacap', 'Reservoir level–volume curve from two points',
+    'The water stored in a reservoir changes with its level in a smooth, curved way. In a V-shaped valley the volume grows roughly as a <b>power of the depth</b>: V = a d^b, with b between 2 and 4. Two surveyed points are enough to fit the curve.</p><p>The curve gives the volume at any level, the lake area at that level, and the level for any wanted volume.',
+    ['V = a d^b', 'b = ln(V₂ / V₁) / ln(d₂ / d₁), a = V₁ / d₁^b', 'Area = dV / dd = a b d^(b−1)'],
+    [['d1', 'First depth above the river bed (m)', 20], ['V1', 'Volume at the first depth (million m³)', 5], ['d2', 'Second depth (m)', 50], ['V2', 'Volume at the second depth (million m³)', 40], ['d0', 'Minimum operating depth (m)', 30], ['dF', 'Full supply depth (m)', 50]],
+    'Set the full supply depth to 45 m. How much live storage is lost?',
+    function (v) {
+      need(v.d1 > 0 && v.d2 > v.d1 && v.V1 > 0 && v.V2 > v.V1 && v.dF > v.d0, 'The second point must be deeper and bigger than the first, and the full level above the minimum.');
+      var b = Math.log(v.V2 / v.V1) / Math.log(v.d2 / v.d1), a = v.V1 / Math.pow(v.d1, b), V = function (d) { return a * Math.pow(d, b); }, live = V(+v.dF) - V(+v.d0);
+      return [[['Shape exponent b', b, ''], ['Volume at full supply', V(+v.dF), 'million m³'], ['Lake area at full supply', a * b * Math.pow(v.dF, b - 1) * 100, 'ha'], ['Live storage', live, 'million m³'], ['Dead storage', V(+v.d0), 'million m³']],
+        ['b = ln(' + v.V2 + ' / ' + v.V1 + ') / ln(' + v.d2 + ' / ' + v.d1 + ') = ' + n(b) + '.', 'a = ' + v.V1 + ' / ' + v.d1 + '^' + n(b) + ' = ' + n(a) + '.', 'Live storage = V(' + v.dF + ') − V(' + v.d0 + ') = ' + n(V(+v.dF)) + ' − ' + n(V(+v.d0)) + ' = ' + n(live) + ' million m³.'],
+        ['Volume against depth', 'volume (million m³)', 'depth (m)', 5, v.dF * 1.2, ['Volume'], V],
+        b < 1.5 || b > 5 ? '⚠ The exponent is unusual. Check the survey values.' : 'Use the real survey curve for design. This fit is good between and near the two points.'];
+    });
+
+  A('tailnet', 'Net head when the tailwater rises in a flood',
+    'In the monsoon the river below the powerhouse rises. The <b>tailwater</b> goes up and the head across the turbine goes down, so the plant makes less power just when there is more water. In a low-head plant this effect can be large.</p><p>The tailwater level comes from the river itself. The net head is the reservoir level, minus the tailwater level, minus the head lost in the waterway.',
+    ['Tailwater depth from Manning’s equation for the river flow', 'Net head = reservoir level − tailwater level − waterway loss', 'Power is proportional to net head at a fixed flow'],
+    [['zr', 'Reservoir level (m)', 1250], ['bed', 'River bed level at the powerhouse (m)', 1000], ['b', 'River bottom width (m)', 25], ['z', 'Side slope (horizontal per 1 vertical)', 2], ['S', 'River slope (m per m)', 0.004], ['n', 'Manning n', 0.04], ['hl', 'Head lost in the waterway (m)', 8], ['ql', 'River flow in the dry season (m³/s)', 20], ['qh', 'River flow in the flood (m³/s)', 600]],
+    'Raise the flood to 1200 m³/s. What happens to the net head and the power?',
+    function (v) {
+      need(v.b > 0 && v.S > 0 && v.n > 0 && v.ql > 0 && v.qh > v.ql && v.zr > v.bed, 'Check the inputs; the flood flow must exceed the dry flow.');
+      function head(Q) { return v.zr - (+v.bed + manningDepth(Q, +v.b, +v.z, v.S, v.n)) - v.hl; }
+      var hl = head(+v.ql), hh = head(+v.qh);
+      return [[['Net head in the dry season', hl, 'm'], ['Net head in the flood', hh, 'm'], ['Tailwater rise', manningDepth(+v.qh, +v.b, +v.z, v.S, v.n) - manningDepth(+v.ql, +v.b, +v.z, v.S, v.n), 'm'], ['Power lost in the flood', (1 - hh / hl) * 100, '%']],
+        ['Dry: depth = ' + n(manningDepth(+v.ql, +v.b, +v.z, v.S, v.n)) + ' m, net head = ' + v.zr + ' − ' + n(+v.bed + manningDepth(+v.ql, +v.b, +v.z, v.S, v.n)) + ' − ' + v.hl + ' = ' + n(hl) + ' m.', 'Flood: depth = ' + n(manningDepth(+v.qh, +v.b, +v.z, v.S, v.n)) + ' m, net head = ' + n(hh) + ' m.', 'Power falls by 1 − ' + n(hh) + ' / ' + n(hl) + ' = ' + n((1 - hh / hl) * 100) + ' %.'],
+        ['Net head against river flow', 'net head (m)', 'river flow (m³/s)', v.ql * 0.5, v.qh * 1.3, ['Net head'], head]];
+    });
+
   window.DESIGN = {};
   PARTS.forEach(function (p) { window.DESIGN[p.key] = p; });
   window.HXTRA = { key: 'design-part', only: PARTS, extra: {}, more: [], references: [
