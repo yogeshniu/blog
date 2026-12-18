@@ -66,7 +66,7 @@
   }
   function build() {
     var ll = v.sys === 'll';
-    quick.innerHTML = '<div class="tcard"><div class="tgrid">' +
+    quick.innerHTML = '<div class="tcard"><div class="tgrid tgrid--wide">' +
       '<label class="tfield">Your point is in<select data-q="sys">' + SYS.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === v.sys ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="tfield">' + (ll ? 'First value (latitude)' : 'First value (easting)') + '<input class="tinput" data-q="a" inputmode="text" value="' + esc(v.a) + '" autocomplete="off"></label>' +
       '<label class="tfield">' + (ll ? 'Second value (longitude)' : 'Second value (northing)') + '<input class="tinput" data-q="b" inputmode="text" value="' + esc(v.b) + '" autocomplete="off"></label>' +

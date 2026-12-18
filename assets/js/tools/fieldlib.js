@@ -59,7 +59,7 @@ window.F = (function () {
       return '<label class="tfield">' + esc(f[1]) + '<input class="tinput" data-k="' + f[0] + '" inputmode="decimal" value="' + esc(v[f[0]]) + '"></label>';
     }
     function build() {
-      root.innerHTML = '<div class="tcard"><div class="tgrid">' + o.fields.map(field).join('') + '</div>' +
+      root.innerHTML = '<div class="tcard"><div class="tgrid tgrid--wide">' + o.fields.map(field).join('') + '</div>' +
         (o.table ? '<label class="tfield" style="display:block;margin-top:14px">' + esc(o.table.label) + '<textarea class="tinput" data-k="data" rows="9" spellcheck="false" style="width:100%;font-family:monospace;white-space:pre">' + esc(v.data) + '</textarea></label><p class="thint">' + esc(o.table.help) + ' Paste straight from a spreadsheet.</p>' : '') +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="tbtn" id="ex">Show the example</button>' + (o.table ? '<button type="button" class="tbtn" id="clr">Clear the table</button>' : '') + '</div></div><div id="out" aria-live="polite"></div>';
       $('#ex').addEventListener('click', function () { Object.keys(defaults).forEach(function (k) { v[k] = defaults[k]; }); T.store.set('field-' + o.id, v); build(); });

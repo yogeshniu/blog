@@ -1,6 +1,6 @@
 +++
-title = "Hydropower Design"
-description = "A short lecture and a worked design demo for each part of a hydropower scheme, with plots and sensitivity analysis."
+title = "Hydropower Design: Lectures and Demo"
+description = "A short lecture and a worked design demo for each part of a hydropower scheme: how the parts fit together, with plots and sensitivity analysis."
 url = "/hydropower/"
 layout = "tool"
 tool = "hydrodesign"

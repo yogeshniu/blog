@@ -3,14 +3,14 @@
   var root = T.root, $ = T.$;
   var FT = 0.3048, FT3 = 0.028316846592, GAL = 0.003785411784;
   var CATS = {
-    'Flow': { base: 'm³/s', u: [['m³/s', 1], ['L/s', 0.001], ['m³/h', 1 / 3600], ['m³/day', 1 / 86400], ['MCM/day', 1e6 / 86400], ['ft³/s (cfs)', FT3], ['US gal/min', GAL / 60]] },
-    'Length': { base: 'm', u: [['m', 1], ['km', 1000], ['cm', 0.01], ['mm', 0.001], ['ft', FT], ['in', 0.0254], ['mile', 1609.344]] },
+    'Flow': { base: 'm³/s', u: [['m³/s', 1], ['L/s', 0.001], ['m³/h', 1 / 3600], ['m³/day', 1 / 86400], ['MCM/day', 1e6 / 86400], ['ft³/s (cfs)', FT3], ['US gal/min', GAL / 60], ['ML/day (million litres a day)', 1000 / 86400]] },
+    'Length': { base: 'm', u: [['m', 1], ['km', 1000], ['cm', 0.01], ['mm', 0.001], ['ft', FT], ['in', 0.0254], ['yard', 0.9144], ['mile', 1609.344]] },
     'Area': { base: 'm²', u: [['m²', 1], ['hectare', 10000], ['km²', 1e6], ['ft²', FT * FT], ['acre', 4046.8564224]] },
-    'Volume': { base: 'm³', u: [['m³', 1], ['litre', 0.001], ['MCM (million m³)', 1e6], ['ft³', FT3], ['acre-ft', 1233.48183754752], ['US gallon', GAL]] },
-    'Pressure': { base: 'Pa', u: [['Pa', 1], ['kPa', 1000], ['MPa', 1e6], ['bar', 1e5], ['atm', 101325], ['psi', 6894.757293168], ['m of water', 9806.65]] },
-    'Power': { base: 'W', u: [['W', 1], ['kW', 1000], ['MW', 1e6], ['GW', 1e9], ['horsepower', 745.69987158227]] },
-    'Energy': { base: 'J', u: [['J', 1], ['kJ', 1000], ['MJ', 1e6], ['kWh', 3.6e6], ['MWh', 3.6e9], ['GWh', 3.6e12]] },
-    'Speed': { base: 'm/s', u: [['m/s', 1], ['km/h', 1 / 3.6], ['mph', 0.44704], ['ft/s', FT]] },
+    'Volume': { base: 'm³', u: [['m³', 1], ['litre', 0.001], ['MCM (million m³)', 1e6], ['ft³', FT3], ['acre-ft', 1233.48183754752], ['US gallon', GAL], ['cubic yard', 0.764554857984]] },
+    'Pressure': { base: 'Pa', u: [['Pa', 1], ['kPa', 1000], ['MPa', 1e6], ['bar', 1e5], ['atm', 101325], ['psi', 6894.757293168], ['m of water', 9806.65], ['ft of water', 2989.0669], ['kgf/cm²', 98066.5]] },
+    'Power': { base: 'W', u: [['W', 1], ['kW', 1000], ['MW', 1e6], ['GW', 1e9], ['horsepower', 745.69987158227], ['metric horsepower (PS)', 735.49875]] },
+    'Energy': { base: 'J', u: [['J', 1], ['kJ', 1000], ['MJ', 1e6], ['kWh', 3.6e6], ['MWh', 3.6e9], ['GWh', 3.6e12], ['kcal', 4184], ['BTU', 1055.05585262]] },
+    'Speed': { base: 'm/s', u: [['m/s', 1], ['km/h', 1 / 3.6], ['mph', 0.44704], ['ft/s', FT], ['knot', 1852 / 3600]] },
     'Temperature': { temp: true, u: [['°C'], ['°F'], ['K']] }
   };
   var names = Object.keys(CATS), cat = 'Flow';

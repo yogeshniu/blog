@@ -46,13 +46,13 @@
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="tbtn tbtn--small" data-z="in">Zoom in</button><button type="button" class="tbtn tbtn--small" data-z="out">Zoom out</button><button type="button" class="tbtn tbtn--small" data-z="fit">Fit to the curves</button><button type="button" class="tbtn tbtn--small" data-z="reset">Reset view</button><button type="button" class="tbtn tbtn--small" data-z="png">Save as picture</button></div><p class="thint" id="gr-read" style="margin:8px 0 0" aria-live="polite">Move the pointer over the graph to read values.</p></div>' +
     '<div class="tcard"><h2>Look closely at the first function</h2><div class="tgrid"><label class="tfield">From x<input class="tinput" data-s="a" inputmode="decimal"></label><label class="tfield">To x<input class="tinput" data-s="b" inputmode="decimal"></label><label class="tfield">Slope at x<input class="tinput" data-s="p" inputmode="decimal"></label></div><div id="gr-an" aria-live="polite" style="margin-top:12px"></div></div>';
   var box = root.querySelector('#gr-inputs'), cv = root.querySelector('#gr-cv'), cx = cv.getContext('2d'), fns = [];
-  box.innerHTML = st.f.map(function (v, i) { return '<label class="tfield" style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="width:14px;height:14px;border-radius:3px;background:' + COL[i] + ';flex:none"></span><span style="flex:none">y<sub>' + (i + 1) + '</sub> =</span><input class="tinput" data-f="' + i + '" value="' + esc(v) + '" placeholder="' + (i ? 'another function (optional)' : 'for example x^2 - 4') + '" spellcheck="false" autocomplete="off"><small data-e="' + i + '" style="flex:none;color:var(--secondary)"></small></label>'; }).join('');
+  box.innerHTML = st.f.map(function (v, i) { return '<div style="display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:8px"><span style="width:14px;height:14px;border-radius:3px;background:' + COL[i] + ';flex:none" aria-hidden="true"></span><span style="flex:none;min-width:2.2em" aria-hidden="true">y<sub>' + (i + 1) + '</sub> =</span><input class="tinput" style="flex:1 1 150px;min-width:0" aria-label="Function y' + (i + 1) + '" data-f="' + i + '" value="' + esc(v) + '" placeholder="' + (i ? 'another function (optional)' : 'for example x^2 - 4') + '" spellcheck="false" autocomplete="off"><small data-e="' + i + '" style="flex:1 0 100%;color:var(--secondary);margin-left:22px"></small></div>'; }).join('');
   ['a', 'b', 'p'].forEach(function (k) { root.querySelector('[data-s="' + k + '"]').value = st[k]; });
 
   function size() { var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); return { w: r.width, h: r.height, d: d }; }
   function nice(lo, hi) { var span = hi - lo, step = Math.pow(10, Math.floor(Math.log10(span / 6))), out = [], k; [1, 2, 5, 10].some(function (m) { if (span / (step * m) <= 9) { step *= m; return true; } return false; }); for (k = Math.ceil(lo / step - 1e-9); k * step <= hi + step * 1e-9; k++) out.push(Math.round(k * step / step) * step); return { step: step, ticks: out }; }
   function fmt(v) { if (!isFinite(v)) return '–'; var a = Math.abs(v); return a !== 0 && (a < 1e-3 || a >= 1e6) ? v.toExponential(1) : String(Number(v.toPrecision(6))); }
-  function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#888'; }
+  function css(n) { return getComputedStyle(document.body).getPropertyValue(n).trim() || getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#888'; }
   function draw(hover) {
     var z = size(), W = z.w, H = z.h; cx.setTransform(z.d, 0, 0, z.d, 0, 0); cx.clearRect(0, 0, W, H);
     function X(x) { return (x - st.x0) / (st.x1 - st.x0) * W; } function Y(y) { return H - (y - st.y0) / (st.y1 - st.y0) * H; }
@@ -144,5 +144,6 @@
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('wheel', function (e) { e.preventDefault(); var r = cv.getBoundingClientRect(); zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15, (e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height); draw(); }, { passive: false });
   window.addEventListener('resize', function () { draw(); });
+  new MutationObserver(function () { draw(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   parse(); fit(); update();
 })();
