@@ -105,7 +105,7 @@ enableRobotsTXT = true
     apple_touch_icon = "apple-touch-icon.png"
 
   [params.footer]
-    text = "Dream, Discipline, and Dedication · Lalitpur, Nepal"
+    text = "Dream, Discipline, and Dedication · Nepal"
 
   # Home page: photo, short intro and buttons.
   # The image comes from assets/photos/portrait.webp

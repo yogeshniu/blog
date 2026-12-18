@@ -3,7 +3,7 @@
 
 name: Yogesh Sharma Neupane
 headline: Civil and Hydropower Engineer
-location: Lalitpur, Nepal
+location: Nepal
 email: yogeshsn1012@gmail.com
 linkedin: "https://www.linkedin.com/in/yogesh-sn🇳🇵-1926b8184"
 status: Working for clean energy and a sustainable future
@@ -108,6 +108,8 @@ posters:
     authors: Rupesh Baniya, Sanjib Sharma, Yogesh Sharma Neupane, Ram Krishna Regmi, Prithvi Dhwoj Khadka
 
 skills:
+  - group: Hydropower & Hydraulics
+    items: [Reservoir operation optimisation, Peaking plant operation, Hydraulic transient (surge) analysis, Method of characteristics, Environmental flow trade-offs, Sensitivity analysis, Hydropower cost estimation]
   - group: Modelling & Analysis
     items: [Ansys, HEC-HMS, HEC-RAS, HEC-ResSim, SWAT, RESCON 2, SAP]
   - group: Design & Mapping
