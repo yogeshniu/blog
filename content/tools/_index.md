@@ -1,6 +1,6 @@
 +++
 title = "Tools"
-description = "Small, free tools for learning, focus and engineering work, plus a couple of games for a break."
+description = "Free tools for engineering and maths, surveying, photos and documents, Nepali text and dates, study, and money. They run in your browser and keep your files on your device."
 layout = "toolgrid"
 aliases = ["/tools/flashcards/"]
 +++
