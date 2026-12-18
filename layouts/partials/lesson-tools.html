@@ -47,7 +47,7 @@
   save.hidden = false;
   save.onclick = function () {
     var pages = [location.pathname, '/hydraulics/', '/learn-hydrology/', '/numerical-modelling/'];
-    document.querySelectorAll('.lesson-list a, .lesson-card').forEach(function (a) { pages.push(a.getAttribute('href')); });
+    document.querySelectorAll('.lesson-list a, .lesson-card, .ll-item a').forEach(function (a) { pages.push(a.getAttribute('href')); });
     save.disabled = true;
     caches.open('ysn-learn').then(function (store) {
       var files = {}, done = 0;

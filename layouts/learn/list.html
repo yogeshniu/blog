@@ -4,53 +4,66 @@
 {{- $lessons := slice }}
 {{- range slice "hydraulics" "hydrology" "numerical" "design" }}{{ $lessons = $lessons | append (where $.RegularPages "Params.subject" .).ByWeight }}{{ end }}
 {{- $names := dict "hydraulics" "Hydraulics" "hydrology" "Hydrology" "numerical" "Numerical modelling" "design" "Hydropower design" }}
-<header class="page-header">
+{{- $blurbs := dict "hydraulics" "Open channels, pipes, water hammer and surge tanks." "hydrology" "Rain, runoff, floods and how floods travel." "numerical" "How the computer solves the equations." "design" "Dams, intakes, tunnels, penstocks, turbines and money." }}
+<header class="lh-head">
   <h1>Free engineering lessons</h1>
-  <div class="post-description">{{ .Description }}</div>
-  <p class="post-description" lang="ne">सिभिल, हाइड्रोपावर र जलस्रोतका विद्यार्थीका लागि निःशुल्क पाठहरू। हरेक पाठमा क्याल्कुलेटर, ग्राफ र हल गरिएको उदाहरण छ। दर्ता गर्नु पर्दैन।</p>
+  <p class="lh-sub">Hydropower, hydraulics and hydrology, each with a calculator, graphs and a worked example. No sign-up.</p>
+  <p class="lh-ne" lang="ne">सिभिल, हाइड्रोपावर र जलस्रोतका विद्यार्थीका लागि निःशुल्क पाठहरू। हरेक पाठमा क्याल्कुलेटर, ग्राफ र हल गरिएको उदाहरण छ। दर्ता गर्नु पर्दैन।</p>
+  <div class="lh-search">
+    <input class="tinput" type="search" id="lq" placeholder="Search {{ len $lessons }} lessons, e.g. surge tank" aria-label="Search lessons" autocomplete="off">
+    <label class="lh-check"><input type="checkbox" id="lprac"> ✏️ Only lessons with practice questions</label>
+  </div>
+  <p class="lh-live"><span id="lcount"></span> <span id="lprogress"></span></p>
+  <p class="lh-actions"><span id="continue" hidden></span><button type="button" class="lh-link" id="revise">🔁 Revise: give me a question</button><span id="revise-why"></span><a href="{{ "learn/formulas/" | relURL }}">Formula sheet</a><a href="{{ "learn/hydropower-revision-notes/" | relURL }}">Hydropower revision notes</a></p>
 </header>
 
-<section class="paths" aria-labelledby="paths-h">
-  <h2 id="paths-h">Start here: pick a path</h2>
-  <div class="path-grid">
+<div class="lh-tiles" id="lt" role="tablist" aria-label="Choose what to learn">
+  <button type="button" class="lh-tile" role="tab" data-v="courses" aria-selected="true"><b>{{ len site.Data.paths }}</b><span class="lh-tn">Guided courses</span><span class="lh-tb">Step by step. The best place to start.</span></button>
+  {{- range slice "design" "hydraulics" "hydrology" "numerical" }}
+  <button type="button" class="lh-tile" role="tab" data-v="{{ . }}" aria-selected="false"><b>{{ len (where $lessons "Params.subject" .) }}</b><span class="lh-tn">{{ index $names . }}</span><span class="lh-tb">{{ index $blurbs . }}</span></button>
+  {{- end }}
+</div>
+
+<section class="lh-panel" id="p-courses" data-p="courses">
+  <div class="lh-courses">
     {{- range site.Data.paths }}
-    <div class="path-card" data-steps="{{ len .steps }}">
-      <span class="card__tag"><span class="path-done">0</span> of {{ len .steps }} opened</span>
+    {{- $steps := slice }}
+    {{- range .steps }}{{ $step := . }}{{ with where $lessons "RelPermalink" $step }}{{ $steps = $steps | append (index . 0).RelPermalink }}{{ else }}{{ errorf "path step not found: %s" $step }}{{ end }}{{ end }}
+    <div class="lh-course" data-steps="{{ delimit $steps " " }}">
       <h3>{{ .title }}</h3>
       <p>{{ .blurb }}</p>
-      <ol class="path-steps">
-        {{- range .steps }}{{ $step := . }}{{ with where $lessons "RelPermalink" $step }}{{ with index . 0 }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ else }}{{ errorf "path step not found: %s" $step }}{{ end }}{{ end }}
-      </ol>
-      <a class="path-go btn-small" href="{{ index .steps 0 }}">Start →</a>
+      <div class="lh-bar"><i></i></div>
+      <div class="lh-cfoot"><span><span class="path-done">0</span> of {{ len .steps }} opened</span><a class="path-go" href="{{ index .steps 0 }}">Start →</a></div>
     </div>
     {{- end }}
   </div>
 </section>
 
-<div class="finder-bar">
-  <input class="tinput" type="search" id="lq" placeholder="Search {{ len $lessons }} lessons, e.g. infiltration" aria-label="Search lessons" autocomplete="off">
-  <div class="chips" role="group" aria-label="Filter lessons" id="lchips">
-    <button type="button" class="tbtn tbtn--small" data-s="" aria-pressed="true">All {{ len $lessons }}</button>
-    {{- range slice "hydraulics" "hydrology" "numerical" "design" }}
-    <button type="button" class="tbtn tbtn--small" data-s="{{ . }}" aria-pressed="false">{{ index $names . }} ({{ len (where $lessons "Params.subject" .) }})</button>
-    {{- end }}
-    <button type="button" class="tbtn tbtn--small" data-s="practice" aria-pressed="false">✏️ With practice ({{ len (where $lessons "Params.practice" true) }})</button>
-  </div>
-  <p class="finder-status" aria-live="polite"><span id="lcount"></span> <span id="lprogress"></span></p>
-  <p class="finder-continue" id="continue" hidden></p>
-  <p class="finder-continue"><button type="button" class="tbtn tbtn--small" id="revise">🔁 Revise: give me a question</button> <span id="revise-why"></span> &nbsp; <a href="{{ "learn/formulas/" | relURL }}">Formula sheet →</a> &nbsp; <a href="{{ "learn/hydropower-revision-notes/" | relURL }}">Hydropower revision notes →</a> &nbsp; <a href="{{ "stories/" | relURL }}">Hydropower stories →</a></p>
-</div>
-
-<div class="lesson-grid" id="lgrid">
-  {{- range $lessons }}
-  <a class="topic-card lesson-card" href="{{ .RelPermalink }}" data-s="{{ .Params.subject }}" data-practice="{{ .Params.practice }}" data-text="{{ printf "%s %s" .Title .Description | lower }}">
-    <span class="card__tag">{{ index $names .Params.subject }}</span>
-    <span class="topic-card__title">{{ .Title }}<i class="seen" aria-label="opened" hidden>✓</i></span>
-    <span class="topic-card__desc">{{ .Description | strings.TrimSuffix " Free online calculator with graphs and a worked example." }}</span>
-    <span class="topic-card__meta">{{ if .Params.practice }}✏️ Practice · {{ end }}Open <i aria-hidden="true">&rarr;</i></span>
-  </a>
+{{- range slice "design" "hydraulics" "hydrology" "numerical" }}
+{{- $subj := . }}
+{{- $pool := where $lessons "Params.subject" $subj }}
+<section class="lh-panel" id="p-{{ $subj }}" data-p="{{ $subj }}" hidden>
+  <h2 class="lh-h2">{{ index $names $subj }} <small>{{ len $pool }} lessons</small></h2>
+  {{- if eq $subj "design" }}
+  {{- range site.Data.learn_chapters }}
+  <details class="lh-chap">
+    <summary><span class="lc-t">{{ .title }}</span><span class="lc-n">{{ len .parts }} lessons</span></summary>
+    <ul class="ll">
+      {{- range .parts }}{{ with where $pool "Params.part" . }}{{ with index . 0 }}
+      <li class="ll-item" data-practice="{{ .Params.practice }}" data-text="{{ printf "%s %s" .Title .Description | lower }}"><a href="{{ .RelPermalink }}"><span class="ll-t">{{ .Title }}</span>{{ if .Params.practice }}<i class="ll-p" title="has practice questions">✏️</i>{{ end }}<i class="seen" hidden>✓</i></a><span class="ld">{{ .Description | strings.TrimSuffix " Free online calculator with graphs and a worked example." }}</span></li>
+      {{- end }}{{ end }}{{ end }}
+    </ul>
+  </details>
   {{- end }}
-</div>
+  {{- else }}
+  <ul class="ll ll--flat">
+    {{- range $pool }}
+    <li class="ll-item" data-practice="{{ .Params.practice }}" data-text="{{ printf "%s %s" .Title .Description | lower }}"><a href="{{ .RelPermalink }}"><span class="ll-t">{{ .Title }}</span>{{ if .Params.practice }}<i class="ll-p" title="has practice questions">✏️</i>{{ end }}<i class="seen" hidden>✓</i></a><span class="ld">{{ .Description | strings.TrimSuffix " Free online calculator with graphs and a worked example." }}</span></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</section>
+{{- end }}
 <p class="finder-empty" id="lempty" hidden>No lesson matches. Try fewer or different words, or <a href="{{ "search/" | relURL }}">search the whole site</a>.</p>
 
 {{ partial "lesson-tools.html" . }}
@@ -58,61 +71,73 @@
 <p class="tool-back"><a href="{{ "games/" | relURL }}">Play a game &rarr;</a> &nbsp; <a href="{{ "tools/" | relURL }}">All tools &rarr;</a></p>
 <script>
 (function () {
-  var q = document.getElementById('lq'), chips = document.querySelectorAll('#lchips button'), cards = Array.prototype.slice.call(document.querySelectorAll('.lesson-card'));
-  var count = document.getElementById('lcount'), prog = document.getElementById('lprogress'), empty = document.getElementById('lempty'), mode = '';
-  var seen = {};
+  var $ = function (s) { return document.querySelector(s); }, all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var q = $('#lq'), prac = $('#lprac'), tiles = all('.lh-tile'), panels = all('.lh-panel'), items = all('.ll-item'), chaps = all('.lh-chap'), empty = $('#lempty');
+  var view = 'courses', seen = {}, practice = {};
   try { seen = JSON.parse(localStorage.getItem('ysn:seen') || '{}') || {}; } catch (e) { seen = {}; }
+  try { practice = JSON.parse(localStorage.getItem('ysn:prac') || '{}') || {}; } catch (e) { practice = {}; }
   var done = 0;
-  cards.forEach(function (c) { if (seen[c.getAttribute('href')]) { done++; c.querySelector('.seen').hidden = false; c.classList.add('is-seen'); } });
-  if (done) prog.textContent = '· You have opened ' + done + ' of ' + cards.length + '.';
+  items.forEach(function (li) {
+    var a = li.querySelector('a'), href = a.getAttribute('href');
+    if (seen[href]) { done++; li.querySelector('.seen').hidden = false; li.classList.add('is-seen'); }
+    var r = practice[href]; if (r) a.insertAdjacentHTML('beforeend', '<span class="prac-score">' + r.ok + '/' + r.n + '</span>');
+  });
+  $('#lprogress').textContent = done ? '· You have opened ' + done + ' of ' + items.length + '.' : '';
   try {
-    var last = JSON.parse(localStorage.getItem('ysn:last-lesson') || 'null'), box = document.getElementById('continue');
-    if (last && last.url && box) { var a = document.createElement('a'); a.href = last.url; a.textContent = last.title + ' →'; box.append('Continue where you left off: '); box.appendChild(a); box.hidden = false; }
+    var last = JSON.parse(localStorage.getItem('ysn:last-lesson') || 'null'), box = $('#continue');
+    if (last && last.url && box) { var a = document.createElement('a'); a.href = last.url; a.textContent = 'Continue: ' + last.title + ' →'; box.appendChild(a); box.hidden = false; }
   } catch (e) { /* nothing saved */ }
-  function apply() {
-    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
-    cards.forEach(function (c) {
-      var ok = words.every(function (w) { return c.dataset.text.indexOf(w) !== -1; }) &&
-        (!mode || (mode === 'practice' ? c.dataset.practice === 'true' : c.dataset.s === mode));
-      c.hidden = !ok; if (ok) shown++;
-    });
-    count.textContent = shown === cards.length ? cards.length + ' lessons' : shown + ' of ' + cards.length + ' lessons';
-    empty.hidden = shown !== 0;
+
+  function setView(v, keepHash) {
+    view = v;
+    tiles.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.v === v)); });
+    if (!keepHash) { try { history.replaceState(null, '', v === 'courses' ? location.pathname + location.search : '#' + v); } catch (e) { /* ignore */ } }
+    apply();
   }
-  chips.forEach(function (b) { b.addEventListener('click', function () { mode = b.dataset.s; chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); apply(); }); });
-  q.addEventListener('input', apply);
-  var params = new URLSearchParams(location.search);
+  function apply() {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), searching = words.length > 0 || prac.checked, shown = 0;
+    document.body.classList.toggle('lh-searching', searching);
+    items.forEach(function (li) {
+      var ok = words.every(function (w) { return li.dataset.text.indexOf(w) !== -1; }) && (!prac.checked || li.dataset.practice === 'true');
+      li.hidden = !ok; if (ok) shown++;
+    });
+    chaps.forEach(function (d) { var n = d.querySelectorAll('.ll-item:not([hidden])').length; d.hidden = n === 0; d.querySelector('.lc-n').textContent = n + (n === 1 ? ' lesson' : ' lessons'); if (searching) d.open = n > 0; });
+    panels.forEach(function (p) {
+      var show = searching ? p.dataset.p !== 'courses' && p.querySelector('.ll-item:not([hidden])') !== null : p.dataset.p === view;
+      p.hidden = !show;
+    });
+    tiles.forEach(function (t) { t.classList.toggle('is-dim', searching); });
+    $('#lcount').textContent = searching ? shown + ' of ' + items.length + ' lessons match' : items.length + ' lessons and ' + $('.lh-courses').children.length + ' guided courses';
+    empty.hidden = !(searching && shown === 0);
+  }
+  tiles.forEach(function (t) { t.addEventListener('click', function () { q.value = ''; prac.checked = false; setView(t.dataset.v); }); });
+  q.addEventListener('input', apply); prac.addEventListener('change', apply);
+  var params = new URLSearchParams(location.search), s = params.get('s') || location.hash.slice(1);
   if (params.get('q')) q.value = params.get('q').slice(0, 80);
-  var s = params.get('s');
-  chips.forEach(function (b) { if (s && b.dataset.s === s) b.click(); });
-  apply();
-  /* paths: how many steps are opened, and where to go next */
-  document.querySelectorAll('.path-card').forEach(function (card) {
-    var links = card.querySelectorAll('.path-steps a'), open = 0, next = null;
-    links.forEach(function (a) { if (seen[a.getAttribute('href')]) { open++; a.parentNode.classList.add('is-seen'); } else if (!next) next = a; });
+  if (s === 'practice') prac.checked = true;
+  if (['design', 'hydraulics', 'hydrology', 'numerical'].indexOf(s) !== -1) view = s;
+  setView(view, true);
+
+  /* courses: progress bar, and where to go next */
+  all('.lh-course').forEach(function (card) {
+    var urls = card.dataset.steps.split(' '), open = 0, next = null;
+    urls.forEach(function (u) { if (seen[u]) open++; else if (!next) next = u; });
     card.querySelector('.path-done').textContent = open;
+    card.querySelector('.lh-bar i').style.width = Math.round(100 * open / urls.length) + '%';
     var go = card.querySelector('.path-go');
-    if (next) { go.setAttribute('href', next.getAttribute('href')); go.textContent = open ? 'Continue →' : 'Start →'; } else go.textContent = 'Done: revise ↺';
+    if (next) { go.setAttribute('href', next); go.textContent = open ? 'Continue →' : 'Start →'; } else go.textContent = 'Done: revise ↺';
   });
   /* revise: spaced practice. Weak or long-unpractised lessons come first, then lessons opened but never practised. */
-  var prac = {};
-  try { prac = JSON.parse(localStorage.getItem('ysn:prac') || '{}') || {}; } catch (e) { prac = {}; }
-  cards.forEach(function (c) {
-    var r = prac[c.getAttribute('href')];
-    if (r) { var m = c.querySelector('.topic-card__meta'); m.insertAdjacentHTML('afterbegin', '<span class="prac-score">' + r.ok + '/' + r.n + ' right · </span>'); }
-  });
-  document.getElementById('revise').addEventListener('click', function () {
+  $('#revise').addEventListener('click', function () {
     var day = 864e5, now = Date.now(), best = null, bestScore = -1, why = '';
-    cards.filter(function (c) { return c.dataset.practice === 'true'; }).forEach(function (c) {
-      var href = c.getAttribute('href'), r = prac[href], score, reason;
-      if (r) {
-        var acc = r.ok / r.n, days = (now - r.t) / day;
-        score = (1 - acc) * 3 + Math.min(days, 14) / 4; reason = acc < 0.7 ? 'you found it hard' : 'it is time to revisit it';
-      } else if (seen[href]) { score = 2; reason = 'you opened it but have not practised'; }
+    items.filter(function (li) { return li.dataset.practice === 'true'; }).forEach(function (li) {
+      var href = li.querySelector('a').getAttribute('href'), r = practice[href], score, reason;
+      if (r) { var acc = r.ok / r.n, days = (now - r.t) / day; score = (1 - acc) * 3 + Math.min(days, 14) / 4; reason = acc < 0.7 ? 'you found it hard' : 'it is time to revisit it'; }
+      else if (seen[href]) { score = 2; reason = 'you opened it but have not practised'; }
       else { score = 0.5 + Math.random() * 0.4; reason = 'a new one to try'; }
       if (score > bestScore) { bestScore = score; best = href; why = reason; }
     });
-    if (best) { document.getElementById('revise-why').textContent = 'Opening a lesson: ' + why + '…'; location.href = best + '?practice=1'; }
+    if (best) { $('#revise-why').textContent = 'Opening a lesson: ' + why + '…'; location.href = best + '?practice=1'; }
   });
 })();
 </script>

@@ -5,4 +5,3 @@ layout: "apps"
 hidemeta: true
 ShowToc: false
 ---
-Downloads are paused for now while I update how these apps are signed.
