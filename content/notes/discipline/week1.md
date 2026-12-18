@@ -4,7 +4,7 @@ date = 2024-01-06T08:43:28+05:45
 draft = false
 aliases = ["/references/discipline/week1/"]
 +++
-# Monthly Plan for January 2024
+## Monthly Plan for January 2024
 
 This week is about to end. Today is January 6, 2024. I posted a message on January 1st highlighting the need for good planning, dedication, and hard work. In the final lines, I made a commitment to follow up with posts that would underscore my plans and activity lists, focusing on my dreams.
 

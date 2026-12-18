@@ -1,6 +1,6 @@
 +++
 title = "Grout quantity for pre-injection"
-description = "Norwegian tunnellers grout the rock ahead of the face, through a fan of long holes, before blasting into water-bearing ground. Free design calculator with graphs."
+description = "Norwegian tunnellers grout the rock ahead of the face, through a fan of long holes, before blasting into water-bearing… Free design calculator with graphs."
 url = "/learn/design/grout-quantity-for-pre-injection/"
 layout = "tool"
 tool = "hydraulics"

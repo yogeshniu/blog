@@ -1,6 +1,6 @@
 +++
 title = "Building a power station inside a mountain"
-description = "How much rock must lie between a high-pressure tunnel and the open air before the water pressure could split the mountain? The Norwegian rule of thumb, step by step."
+description = "How much rock must lie between a high-pressure tunnel and the open air before the water pressure could split the mountain? The Norwegian rule of thumb, step…"
 url = "/stories/power-station-in-a-mountain/"
 layout = "story"
 series = "Hydropower from river to grid"

@@ -50,7 +50,7 @@
     <summary><span class="lc-t">{{ .title }}</span><span class="lc-n">{{ len .parts }} lessons</span></summary>
     <ul class="ll">
       {{- range .parts }}{{ with where $pool "Params.part" . }}{{ with index . 0 }}
-      <li class="ll-item" data-practice="{{ .Params.practice }}" data-text="{{ printf "%s %s" .Title .Description | lower }}"><a href="{{ .RelPermalink }}"><span class="ll-t">{{ .Title }}</span>{{ if .Params.practice }}<i class="ll-p" title="has practice questions">✏️</i>{{ end }}<i class="seen" hidden>✓</i></a><span class="ld">{{ .Description | strings.TrimSuffix " Free online calculator with graphs and a worked example." }}</span></li>
+      <li class="ll-item" data-practice="{{ .Params.practice }}"><a href="{{ .RelPermalink }}"><span class="ll-t">{{ .Title }}</span>{{ if .Params.practice }}<i class="ll-p" title="has practice questions">✏️</i>{{ end }}<i class="seen" hidden>✓</i></a><span class="ld">{{ .Description | strings.TrimSuffix " Free online calculator with graphs and a worked example." }}</span></li>
       {{- end }}{{ end }}{{ end }}
     </ul>
   </details>
@@ -58,7 +58,7 @@
   {{- else }}
   <ul class="ll ll--flat">
     {{- range $pool }}
-    <li class="ll-item" data-practice="{{ .Params.practice }}" data-text="{{ printf "%s %s" .Title .Description | lower }}"><a href="{{ .RelPermalink }}"><span class="ll-t">{{ .Title }}</span>{{ if .Params.practice }}<i class="ll-p" title="has practice questions">✏️</i>{{ end }}<i class="seen" hidden>✓</i></a><span class="ld">{{ .Description | strings.TrimSuffix " Free online calculator with graphs and a worked example." }}</span></li>
+    <li class="ll-item" data-practice="{{ .Params.practice }}"><a href="{{ .RelPermalink }}"><span class="ll-t">{{ .Title }}</span>{{ if .Params.practice }}<i class="ll-p" title="has practice questions">✏️</i>{{ end }}<i class="seen" hidden>✓</i></a><span class="ld">{{ .Description | strings.TrimSuffix " Free online calculator with graphs and a worked example." }}</span></li>
     {{- end }}
   </ul>
   {{- end }}
@@ -78,6 +78,7 @@
   try { practice = JSON.parse(localStorage.getItem('ysn:prac') || '{}') || {}; } catch (e) { practice = {}; }
   var done = 0;
   items.forEach(function (li) {
+    li.dataset.t = li.textContent.toLowerCase();
     var a = li.querySelector('a'), href = a.getAttribute('href');
     if (seen[href]) { done++; li.querySelector('.seen').hidden = false; li.classList.add('is-seen'); }
     var r = practice[href]; if (r) a.insertAdjacentHTML('beforeend', '<span class="prac-score">' + r.ok + '/' + r.n + '</span>');
@@ -98,7 +99,7 @@
     var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), searching = words.length > 0 || prac.checked, shown = 0;
     document.body.classList.toggle('lh-searching', searching);
     items.forEach(function (li) {
-      var ok = words.every(function (w) { return li.dataset.text.indexOf(w) !== -1; }) && (!prac.checked || li.dataset.practice === 'true');
+      var ok = words.every(function (w) { return li.dataset.t.indexOf(w) !== -1; }) && (!prac.checked || li.dataset.practice === 'true');
       li.hidden = !ok; if (ok) shown++;
     });
     chaps.forEach(function (d) { var n = d.querySelectorAll('.ll-item:not([hidden])').length; d.hidden = n === 0; d.querySelector('.lc-n').textContent = n + (n === 1 ? ' lesson' : ' lessons'); if (searching) d.open = n > 0; });

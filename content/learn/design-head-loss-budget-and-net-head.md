@@ -1,6 +1,6 @@
 +++
 title = "Head loss budget and net head"
-description = "Between the reservoir and the turbine, water loses head at the entrance, the trash rack, every bend and valve, and by friction along the whole length. Free design calculator with graphs."
+description = "Between the reservoir and the turbine, water loses head at the entrance, the trash rack, every bend and valve, and by… Free design calculator with graphs."
 url = "/learn/design/head-loss-budget-and-net-head/"
 layout = "tool"
 tool = "hydraulics"

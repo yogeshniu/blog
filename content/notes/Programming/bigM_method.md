@@ -267,7 +267,7 @@ else:
 
 ---
 
-# Full Code
+## Full Code
 ```
 import numpy as np #for defining array
 np.set_printoptions(precision=2, floatmode="fixed") 

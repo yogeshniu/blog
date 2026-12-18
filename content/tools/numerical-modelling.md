@@ -1,6 +1,6 @@
 +++
 title = "Numerical Modelling"
-description = "Learn numerical modelling and CFD with working solvers: finite differences, iteration, convection and diffusion, false diffusion, time schemes, grid convergence and soil water flow."
+description = "Learn numerical modelling and CFD with working solvers: finite differences, iteration, convection and diffusion, false diffusion, time schemes, grid…"
 url = "/numerical-modelling/"
 layout = "tool"
 subject = "numerical"

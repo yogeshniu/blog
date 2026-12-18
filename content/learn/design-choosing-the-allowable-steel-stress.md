@@ -1,6 +1,6 @@
 +++
 title = "Choosing the allowable steel stress"
-description = "Steel has two numbers on its certificate: the yield stress, where it starts to stretch for good, and the tensile strength, where it breaks. Free design calculator with graphs."
+description = "Steel has two numbers on its certificate: the yield stress, where it starts to stretch for good, and the tensile strength… Free design calculator with graphs."
 url = "/learn/design/choosing-the-allowable-steel-stress/"
 layout = "tool"
 tool = "hydraulics"

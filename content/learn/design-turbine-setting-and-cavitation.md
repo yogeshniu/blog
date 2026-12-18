@@ -1,6 +1,6 @@
 +++
 title = "Turbine setting and cavitation"
-description = "Water pressure at the turbine outlet can drop so low that the water boils in the cold, forming bubbles that collapse on the metal and pit it:… Free design calculator with graphs."
+description = "Water pressure at the turbine outlet can drop so low that the water boils in the cold, forming bubbles that collapse on… Free design calculator with graphs."
 url = "/learn/design/turbine-setting-and-cavitation/"
 layout = "tool"
 tool = "hydraulics"

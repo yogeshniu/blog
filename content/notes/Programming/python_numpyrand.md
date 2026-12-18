@@ -5,7 +5,6 @@ categories = ["Engineering","Python"]
 draft = false
 aliases = ["/references/programming/python_numpyrand/", "/posts/python_numpyrand/"]
 +++
-# Python Tutorial: Using `random` and `numpy` Libraries
 
 In this tutorial, we'll learn how to use the `random` and `numpy` libraries in Python. These libraries are powerful tools for generating random numbers and performing numerical operations. We'll cover everything step-by-step so it's easy to understand.
 

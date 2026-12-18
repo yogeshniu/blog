@@ -1,6 +1,6 @@
 +++
 title = "Drill and blast cycle and advance rate"
-description = "A drill and blast tunnel moves forward in rounds: drill the holes, charge and blast, ventilate, scale loose rock, muck out, support, then start again. Free design calculator with graphs."
+description = "A drill and blast tunnel moves forward in rounds: drill the holes, charge and blast, ventilate, scale loose rock, muck… Free design calculator with graphs."
 url = "/learn/design/drill-and-blast-cycle-and-advance-rate/"
 layout = "tool"
 tool = "hydraulics"

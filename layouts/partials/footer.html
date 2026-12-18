@@ -13,6 +13,7 @@
     {{- with site.Params.footer.text }}
         {{ . | markdownify }}
     {{- end }}
+    <span class="fs-ctl" id="fs-ctl" role="group" aria-label="Text size"><button type="button" id="fs-smaller" aria-label="Smaller text">A−</button><button type="button" id="fs-larger" aria-label="Larger text">A+</button><span id="fs-state" aria-live="polite"></span></span>
 </footer>
 {{- end }}
 

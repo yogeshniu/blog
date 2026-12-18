@@ -6,7 +6,7 @@ draft = false
 aliases = ["/references/chinese_speaking/chinese_speaking6/"]
 +++
 
-# Chinese Language Tutorial - Part 6
+## Chinese Language Tutorial - Part 6
 
 ## Word Order in a Chinese Sentence
 

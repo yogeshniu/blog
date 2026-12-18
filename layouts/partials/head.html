@@ -10,7 +10,12 @@
 {{- /* Title */}}
 {{- /* Home and lesson titles say what the page offers, for search results. */ -}}
 {{- $subjects := dict "hydraulics" "hydraulics" "hydrology" "hydrology" "numerical" "numerical modelling" "design" "hydropower" }}
-<title>{{ if .IsHome }}Free hydropower and hydraulics lessons | {{ else if .Params.lesson }}{{ .Title }}: free {{ index $subjects .Params.subject }} lesson | {{ else if .Title }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
+{{- $t := .Title }}
+{{- if .IsHome }}{{ $t = "Free hydropower and hydraulics lessons" }}{{ else if .Params.lesson }}{{ $t = printf "%s: free %s lesson" .Title (index $subjects .Params.subject) }}{{ end }}
+{{- /* only the lists that really paginate (blog, notes, categories); asking any other list for a paginator would create extra copies of it */ -}}
+{{- if and .IsNode (in (slice "section" "term") .Kind) (or (eq .Kind "term") (eq .Section "notes") (eq .Section "blog")) }}{{ with .Paginator }}{{ if gt .PageNumber 1 }}{{ $t = printf "%s (page %d)" $t .PageNumber }}{{ end }}{{ end }}{{ end }}
+{{- $full := $t }}{{ if $t }}{{ $full = printf "%s | %s" $t site.Title }}{{ else }}{{ $full = site.Title }}{{ end }}
+<title>{{ if gt (len $full) 66 }}{{ $t }}{{ else }}{{ $full }}{{ end }}</title>
 
 {{- /* Meta */}}
 {{- if .IsHome }}
@@ -20,8 +25,8 @@
     {{- range $i, $e := .Params.keywords }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- else }}
     {{- range $i, $e := .Params.tags }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- end -}}">
 {{- end }}
-<meta name="description" content="{{- with .Description }}{{ . }}{{- else }}{{- if or .IsPage .IsSection}}
-    {{- .Summary | default (printf "%s - %s" .Title  site.Title) }}{{- else }}
+<meta name="description" content="{{- if .Description }}{{ .Description }}{{- else if eq .Kind "term" }}Posts and notes about {{ .Title }} by {{ site.Title }}.{{- else }}{{- if or .IsPage .IsSection}}
+    {{- (.Summary | plainify | truncate 155) | default (printf "%s - %s" .Title  site.Title) }}{{- else }}
     {{- with site.Params.description }}{{ . }}{{- end }}{{- end }}{{- end -}}">
 <meta name="author" content="{{ (partial "author.html" . ) }}">
 <link rel="canonical" href="{{ if .Params.canonicalURL -}} {{ trim .Params.canonicalURL " " }} {{- else -}} {{ .Permalink }} {{- end }}">

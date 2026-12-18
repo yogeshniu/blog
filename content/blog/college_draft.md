@@ -76,7 +76,6 @@ categories = ["Engineering"]
 * **अपडेट रहनुहोस्:** नेपालमा इन्जिनियरिङ क्षेत्रमा भएका विकासहरू बारेमा जानकारी राख्नुहोस्।
 
 
-# Engineering Colleges in Nepal
 
 ## Sarkari College
 

@@ -1,6 +1,6 @@
 +++
 title = "Coordinate Converter"
-description = "Give two values and see the point in latitude and longitude, UTM and Nepal MUTM. Or move whole files between Civil 3D, QGIS and Google Earth (KML, GeoJSON, DXF, GPX, CSV)."
+description = "Give two values and see the point in latitude and longitude, UTM and Nepal MUTM. Or move whole files between Civil 3D, QGIS and Google Earth (KML, GeoJSON…"
 url = "/coordinate-converter/"
 layout = "tool"
 tool = "coordconv"

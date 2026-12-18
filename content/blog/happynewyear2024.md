@@ -5,7 +5,7 @@ draft = false
 categories = ["Personal"]
 aliases = ["/posts/happynewyear2024/"]
 +++
-# Reflecting on 2023: A Year of Growth and Resilience
+## Reflecting on 2023: A Year of Growth and Resilience
 
 2023 emerged as a pivotal year in my life, marked by a myriad of choices, trade-offs, and compromises. It became a defining moment, propelling me to face challenges, prove my worth, and put in considerable effort.
 

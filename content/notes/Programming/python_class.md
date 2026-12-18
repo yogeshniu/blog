@@ -5,7 +5,6 @@ categories = ["Engineering","Python"]
 draft = false
 aliases = ["/references/programming/python_class/", "/posts/python_class/"]
 +++
-# Exploring the Use of `self` in Python with Reservoir Planning
 
 In this blog, we will explore how to use the `self` function in Python by taking an example from reservoir planning. By the end of this post, we will learn to  create a class, define its behavior, and operate it using simple Python code.
 

@@ -114,8 +114,8 @@ Citations:
 [5] https://link.springer.com/chapter/10.1007/978-3-319-58821-6_7
 [6] https://stackoverflow.com/questions/55435302/pyscipopt-nonlinear-system-of-equations-code-is-working-but-slow-doesnt-scale
 [7] https://www.youtube.com/watch?v=JRWfph5PD7E
-[8] https://pyomo.readthedocs.io/en/stable/contributed_packages/mindtpy.html
-[9] https://github.com/SCIP-Interfaces/PySCIPOpt/issues/168
+[8] 
+[9] 
 [10] https://www.mathworks.com/discovery/nonlinear-programming.html
 [11] https://link.springer.com/content/pdf/10.1007/978-3-030-68928-5_7.pdf
 [12] https://opus4.kobv.de/opus4-zib/frontdoor/deliver/index/docId/6134/file/PySCIPOpt.pdf

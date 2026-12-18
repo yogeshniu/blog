@@ -234,7 +234,7 @@ body:has(.home) { --main-width: 992px; --nav-width: 992px; }
 .home-head a { font-size: .9rem; font-weight: 600; color: var(--accent); }
 .home-head span a + a { margin-left: 18px; }
 
-.research-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.research-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
 .card { display: block; padding: 20px 22px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--entry); transition: border-color .15s, transform .15s; }
 .card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .card__tag { display: block; font-size: .76rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent2); }
@@ -336,7 +336,7 @@ body:has(.home) { --main-width: 992px; --nav-width: 992px; }
 .section-links a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 /* smaller video tiles: three or four in a row */
-.video-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 220px)); gap: 14px; }
+.video-grid { grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 220px)); gap: 14px; }
 .video-grid .yt-lite__play { width: 44px; height: 32px; border-radius: 9px; }
 .video-grid .yt-lite__play::before { left: 17px; top: 9px; border-width: 7px 0 7px 12px; }
 .video h3 { margin-top: 6px; font-size: .86rem; line-height: 1.4; }
@@ -364,7 +364,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .finder__input { flex: 1 1 auto; min-width: 0; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--entry); color: var(--primary); font: inherit; }
 .finder-continue { margin: 8px 0 16px; font-size: .92rem; color: var(--secondary); }
 .finder-continue a { color: var(--accent); font-weight: 600; }
-.research-grid--4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.research-grid--4 { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
 
 /* reader's text size (set with A− and A+ on lesson pages) */
 main.main { zoom: var(--fs, 1); }
@@ -408,3 +408,16 @@ button, input, select, textarea { font-family: inherit; }
 @media (max-width: 640px) { #menu { gap: 6px 18px; } }
 @media (max-width: 420px) { #menu { gap: 6px 11px; } #menu a { font-size: .8rem; } }
 @media (max-width: 380px) { #menu { gap: 6px 8px; } #menu a { font-size: .76rem; } }
+
+/* form fields: a border strong enough to see (3:1 against the page) */
+.tfield input, .tfield select, input.tinput, select.tinput, textarea.tinput, .lh-search input.tinput { border-color: #8190a6; }
+.dark .tfield input, .dark .tfield select, .dark input.tinput, .dark select.tinput, .dark textarea.tinput { border-color: #66758c; }
+
+/* text size buttons in the footer (every page) */
+.fs-ctl { display: inline-flex; align-items: center; gap: 6px; margin-inline-start: 12px; vertical-align: middle; }
+.fs-ctl[hidden] { display: none; }
+.fs-ctl button { min-width: 34px; height: 28px; padding: 0 8px; border: 1.5px solid #8190a6; border-radius: 999px; background: var(--entry); color: var(--primary); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; line-height: 1; }
+.fs-ctl button:hover { border-color: var(--accent); color: var(--accent); }
+.fs-ctl button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#fs-state { font-size: .78rem; color: var(--secondary); min-width: 2.2em; }
+.footer { line-height: 2.2; }

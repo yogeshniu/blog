@@ -4,7 +4,7 @@ date = 2024-01-29T20:11:51+05:45
 draft = false
 aliases = ["/references/ielts/grammar1/"]
 +++
-# **📘 Ultimate Grammar Guide for IELTS Writing: Word Forms, Articles, Prepositions, and Subject-Verb Agreement**  
+## **📘 Ultimate Grammar Guide for IELTS Writing: Word Forms, Articles, Prepositions, and Subject-Verb Agreement**  
 
 
 ---
@@ -123,7 +123,7 @@ In English, the **verb must match** the subject in number (singular/plural).
 3️⃣ **Use the right prepositions** (in, on, at, for, to).  
 4️⃣ **Follow subject-verb agreement rules** (Singular subjects take singular verbs).  
 
-# **📘 Ultimate Guide to Using Articles ("A," "An," "The") in English**  
+## **📘 Ultimate Guide to Using Articles ("A," "An," "The") in English**  
 
 Articles are **small but important words** in English grammar. They help determine whether we are talking about something **specific** or **general**. Misusing articles can lower your IELTS Writing score, so it's crucial to understand their correct usage.  
 
@@ -237,7 +237,7 @@ We use **"the"** when talking about something **specific** or **already known** 
 ✔️ **Memorize article rules for common nouns** (countries, places, superlatives).  
 ✔️ **Practice with real IELTS essay samples** to see how articles are used correctly.  
 
-# 📘 **Complete Guide to Prepositions in English**  
+## 📘 **Complete Guide to Prepositions in English**  
 
 Prepositions are **small but powerful words** that show relationships between nouns, pronouns, and other words in a sentence. They indicate **time, place, direction, cause, manner, and possession**. Misusing prepositions is a common mistake in IELTS Writing, so mastering them will **significantly improve your grammar and score**.  
 
@@ -368,7 +368,7 @@ Using **advanced prepositional phrases** makes your writing more fluent and acad
 ✔ **Read IELTS model essays** and highlight prepositions in use.  
 
 ---
-# 📘 **Complete Guide to Phrasal Verbs: List & Common Uses**  
+## 📘 **Complete Guide to Phrasal Verbs: List & Common Uses**  
 
 **Phrasal verbs** are **verbs combined with prepositions or adverbs** that create a meaning different from the original verb. They are commonly used in **spoken and written English**, including **IELTS Writing and Speaking**.  
 
@@ -472,7 +472,7 @@ A **phrasal verb** consists of:
 ✅ **Practice writing sentences with phrasal verbs** → The more you use them, the easier they become!  
 
 ---
-# 📘 **Complete Guide to Complex Sentences: How to Make Them & Examples**  
+## 📘 **Complete Guide to Complex Sentences: How to Make Them & Examples**  
 
 A **complex sentence** is essential for **IELTS Writing and Speaking**, especially for **band 7+**. Using complex sentences **correctly** shows your ability to connect ideas and **improves coherence and cohesion** in writing.  
 

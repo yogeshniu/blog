@@ -371,7 +371,7 @@ In our matrix code, lists are used to represent matrices. Here’s how:
 3. **Returning Lists from Functions**
    - Functions like `matrix_addition` return lists representing the resulting matrix after an operation.
 
-# Full code
+## Full code
 ```python
 R=int(input("Enter number of rows: "))
 C=int(input("Enter number f columns"))

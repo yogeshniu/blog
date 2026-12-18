@@ -493,7 +493,7 @@ These built-in modules are essential for efficient and reliable Python developme
 [6] https://www.upgrad.com/blog/python-built-in-modules/  
 [7] https://catswhocode.com/python-modules-list/  
 [8] https://docs.python.org/3/py-modindex.html  
-[9] https://bilginc.com/en/blog/top-python-modules-in-6-key-categories-5927/  
+[9]   
 [10] https://www.knowledgehut.com/tutorials/python-tutorial/python-built-in-modules  
 [11] https://www.w3schools.com/python/gloss_python_module_built-in.asp  
 [12] https://www.tutorialsteacher.com/python/python-builtin-modules  

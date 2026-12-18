@@ -1,6 +1,6 @@
 +++
 title = "Penstock over a ridge: is the pressure still positive?"
-description = "The pressure in a pipe depends on how its line sits against the hydraulic grade line, the level the water would rise to in a standpipe. Free design calculator with graphs."
+description = "The pressure in a pipe depends on how its line sits against the hydraulic grade line, the level the water would rise to in… Free design calculator with graphs."
 url = "/learn/design/penstock-over-a-ridge-is-the-pressure-still-positive/"
 layout = "tool"
 tool = "hydraulics"

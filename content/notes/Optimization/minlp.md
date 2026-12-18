@@ -164,8 +164,8 @@ Remember to install both PySCIPOpt and the SCIP optimization suite to ensure tha
 
 Citations:
 [1] https://www.coin-or.org/downloading/
-[2] https://www.coin-or.org/Couenne/
-[3] https://ampl.com/products/solvers/all-solvers-for-ampl/
+[2] 
+[3] 
 [4] https://en.wikipedia.org/wiki/Couenne
 [5] https://github.com/coin-or/Couenne
 [6] https://github.com/coin-or/Couenne/blob/master/src/couenne.opt
@@ -174,6 +174,6 @@ Citations:
 [9] https://discourse.julialang.org/t/couenne-with-julia/43216
 [10] https://coin-or.github.io/user_introduction.html
 [11] https://www.youtube.com/watch?v=f0uwyRaXmcw
-[12] https://www.coin-or.org/Couenne/couenne-user-manual.pdf
+[12] couenne-user-manual.pdf
 [13] https://groups.google.com/g/pyomo-forum/c/X84xr2RXMuc
-[14] http://www.jdhp.org/docs/notebook/python_pyomo_getting_started_0_installation_instructions_pyomo_and_solvers.html
+[14] 

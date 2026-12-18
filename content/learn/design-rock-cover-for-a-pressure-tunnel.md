@@ -1,6 +1,6 @@
 +++
 title = "Rock cover for a pressure tunnel"
-description = "A tunnel left unlined, or lined only with concrete, works only if the rock around it is heavy enough to stop the water pressure from splitting the… Free design calculator with graphs."
+description = "A tunnel left unlined, or lined only with concrete, works only if the rock around it is heavy enough to stop the water… Free design calculator with graphs."
 url = "/learn/design/rock-cover-for-a-pressure-tunnel/"
 layout = "tool"
 tool = "hydraulics"

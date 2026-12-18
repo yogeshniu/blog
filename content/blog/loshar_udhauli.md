@@ -6,7 +6,7 @@ aliases = ["/posts/loshar_udhauli/"]
 categories = ["Personal"]
 +++
 
-# Embracing Nepalese Diversity: A Glimpse into Local Cultures and Celebrations
+## Embracing Nepalese Diversity: A Glimpse into Local Cultures and Celebrations
 
 In the span of a week, I had the incredible opportunity to immerse myself in the rich history, diverse cultures, and enchanting rituals of the Gurung and Rai/Limbu communities in Nepal. On December 26, 2023, a friend and I embarked on a journey to the pilgrimage site of Kirats at Hattiban, Lalitpur, Nepal, to witness the festivals of Chasok Tangnam and Udhauli.
 

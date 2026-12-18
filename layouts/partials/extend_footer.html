@@ -1,3 +1,22 @@
+{{- /* Text size on every page. Lesson and tool pages already have their own A- / A+ buttons, so this one hides there. Same saved setting. */ -}}
+<script>
+(function () {
+  var box = document.getElementById('fs-ctl'); if (!box) return;
+  if (document.getElementById('lt-smaller')) { box.hidden = true; return; }
+  var state = document.getElementById('fs-state');
+  function cur() { return +getComputedStyle(document.documentElement).getPropertyValue('--fs') || 1; }
+  function show() { var c = Math.round(cur() * 100); state.textContent = c === 100 ? '' : c + '%'; }
+  function size(step) {
+    var next = Math.max(0.85, Math.min(1.5, Math.round((cur() + step) * 100) / 100));
+    document.documentElement.style.setProperty('--fs', next);
+    try { localStorage.setItem('ysn:fs', next); } catch (e) { /* not kept */ }
+    show();
+  }
+  document.getElementById('fs-smaller').onclick = function () { size(-0.1); };
+  document.getElementById('fs-larger').onclick = function () { size(0.1); };
+  show();
+})();
+</script>
 {{- /* Reading progress bar on articles */ -}}
 {{- if and .IsPage (not .IsHome) }}
 <div class="read-progress" id="read-progress" aria-hidden="true"></div>

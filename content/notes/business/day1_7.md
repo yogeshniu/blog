@@ -5,7 +5,7 @@ draft = false
 categories = ["AI-assisted","Business"]
 aliases = ["/posts/day1_7/"]
 +++
-# 8. Customer Acquisition: Strategies for Success
+## 8. Customer Acquisition: Strategies for Success
 
 Acquiring customers is a crucial aspect of business growth, and it requires strategic planning and effective networking. Here are key insights and strategies to ensure successful customer acquisition:
 

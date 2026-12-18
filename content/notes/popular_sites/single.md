@@ -4,10 +4,10 @@ date: 2022-10-30T08:07:35+05:45
 layout: "single"
 url: "/single/"
 summary: single
+description: "A walkthrough of Swayam, India’s free online learning platform: what you can study and how to start."
 draft: False
 ---
 
-# Swayam: Your Gateway to Free Online Learning
 Hey, everyone! Welcome back to the channel. Today, I want to share an incredible resource with you that's going to revolutionize the way you learn. Whether you're a student looking to supplement your classroom education or someone eager to dive into a new skill, [Swayam](https://swayam.gov.in/) is the answer.
 
 ## What is Swayam?
@@ -45,7 +45,7 @@ Now, let me share my personal experience with Swayam. I've taken a few courses m
 4. **Engage Actively:** Take notes, participate in discussions, and ask questions.
 5. **Consider Certification:** Showcase your mastery by opting for the certification exam.
 
-Now, I know many of you are interested in coding, especially Python. Great news! Swayam has a fantastic Python course that you can find [here](https://swayam.gov.in/explorer?searchText=python). Python is a versatile and powerful programming language, and this course is an excellent opportunity to dive into the world of coding.
+Now, I know many of you are interested in coding, especially Python. Great news! Swayam has a fantastic Python course that you can find here. Python is a versatile and powerful programming language, and this course is an excellent opportunity to dive into the world of coding.
 
 So, what are you waiting for? Check out Swayam today at [swayam.gov.in](https://swayam.gov.in/) and start your journey of limitless learning.
 

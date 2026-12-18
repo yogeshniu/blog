@@ -1,6 +1,6 @@
 +++
 title = "Powerhouse ventilation and cooling air"
-description = "Generators, transformers and pumps turn some of their power into heat, and an underground or closed powerhouse has nowhere to put it. Free design calculator with graphs."
+description = "Generators, transformers and pumps turn some of their power into heat, and an underground or closed powerhouse has nowhere… Free design calculator with graphs."
 url = "/learn/design/powerhouse-ventilation-and-cooling-air/"
 layout = "tool"
 tool = "hydraulics"

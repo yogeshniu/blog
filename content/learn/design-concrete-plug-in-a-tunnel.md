@@ -1,6 +1,6 @@
 +++
 title = "Concrete plug in a tunnel"
-description = "After construction, side tunnels used to get in and out (adits) and river diversion tunnels are closed with a thick concrete plug. Free design calculator with graphs."
+description = "After construction, side tunnels used to get in and out (adits) and river diversion tunnels are closed with a thick… Free design calculator with graphs."
 url = "/learn/design/concrete-plug-in-a-tunnel/"
 layout = "tool"
 tool = "hydraulics"

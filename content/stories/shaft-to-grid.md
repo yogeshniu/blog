@@ -1,6 +1,6 @@
 +++
 title = "From a spinning shaft to the grid"
-description = "A generator turns water's spin into electricity, but it must turn at exactly the right speed. See how the number of poles fixes the speed and the machine's size."
+description = "A generator turns water's spin into electricity, but it must turn at exactly the right speed. See how the number of poles fixes the speed and the machine's…"
 url = "/stories/shaft-to-grid/"
 layout = "story"
 series = "Hydropower from river to grid"

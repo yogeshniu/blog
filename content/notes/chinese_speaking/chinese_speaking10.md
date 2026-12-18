@@ -6,7 +6,7 @@ draft = false
 aliases = ["/references/chinese_speaking/chinese_speaking10/"]
 +++
 
-# Chinese Language Tutorial - Part 10:
+## Chinese Language Tutorial - Part 10:
 
 ## Vocabulary
 

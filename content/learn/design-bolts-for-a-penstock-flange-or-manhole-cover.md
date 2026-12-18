@@ -1,6 +1,6 @@
 +++
 title = "Bolts for a penstock flange or manhole cover"
-description = "A manhole cover or flanged valve is held by a circle of bolts that must resist the whole pressure force and still keep the seal tight.Bolts are… Free design calculator with graphs."
+description = "A manhole cover or flanged valve is held by a circle of bolts that must resist the whole pressure force and still keep the… Free design calculator with graphs."
 url = "/learn/design/bolts-for-a-penstock-flange-or-manhole-cover/"
 layout = "tool"
 tool = "hydraulics"

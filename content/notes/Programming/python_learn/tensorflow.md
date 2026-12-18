@@ -216,6 +216,6 @@ These examples cover a wide range of TensorFlow operations, from basic tensor ma
 ## Citations:
 [1] https://pypi.org/project/tensorflow/  
 [2] https://en.wikipedia.org/wiki/TensorFlow  
-[3] https://github.com/tensorflow/tensorflow/actions/runs/9290975646/workflow  
+[3]   
 [4] https://www.tensorflow.org  
 [5] https://github.com/tensorflow

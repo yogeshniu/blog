@@ -1,6 +1,6 @@
 +++
 title = "Hydropower Design: Calculators and Lessons"
-description = "Over 140 design calculators, each with a lesson and a worked example: headworks, settling basins, spillways, tunnels, rock support, penstocks, gates, dams, machines, power lines and finance."
+description = "Over 140 design calculators, each with a lesson and a worked example: headworks, settling basins, spillways, tunnels, rock support, penstocks, gates, dams…"
 url = "/hydropower-design/"
 layout = "tool"
 tool = "hydraulics"

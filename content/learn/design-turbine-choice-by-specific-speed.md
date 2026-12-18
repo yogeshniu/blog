@@ -1,6 +1,6 @@
 +++
 title = "Turbine choice by specific speed"
-description = "The specific speed is a single number that describes the shape of turbine a site needs, from its power, head and rotating speed. Free design calculator with graphs."
+description = "The specific speed is a single number that describes the shape of turbine a site needs, from its power, head and rotating… Free design calculator with graphs."
 url = "/learn/design/turbine-choice-by-specific-speed/"
 layout = "tool"
 tool = "hydraulics"

@@ -1,6 +1,6 @@
 +++
 title = "Floor length by Bligh’s creep theory"
-description = "The oldest rule for weirs on sand is Bligh’s (1910): water creeping along the underside of the structure loses head evenly along the whole path,… Free design calculator with graphs."
+description = "The oldest rule for weirs on sand is Bligh’s (1910): water creeping along the underside of the structure loses head evenly… Free design calculator with graphs."
 url = "/learn/design/floor-length-by-blighs-creep-theory/"
 layout = "tool"
 tool = "hydraulics"

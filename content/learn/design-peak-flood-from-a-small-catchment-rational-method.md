@@ -1,6 +1,6 @@
 +++
 title = "Peak flood from a small catchment (rational method)"
-description = "For a small catchment the rational method gives a quick peak flood: the peak flow is a share of the rain that falls on the catchment, at the rate… Free design calculator with graphs."
+description = "For a small catchment the rational method gives a quick peak flood: the peak flow is a share of the rain that falls on the… Free design calculator with graphs."
 url = "/learn/design/peak-flood-from-a-small-catchment-rational-method/"
 layout = "tool"
 tool = "hydraulics"

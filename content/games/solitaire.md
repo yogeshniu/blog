@@ -1,6 +1,6 @@
 +++
 title = "Solitaire"
-description = "The classic card patience, with undo."
+description = "Play classic solitaire free in your browser, with undo. No sign-up needed."
 url = "/games/solitaire/"
 layout = "tool"
 tool = "gsolitaire"

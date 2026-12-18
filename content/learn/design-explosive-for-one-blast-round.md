@@ -1,6 +1,6 @@
 +++
 title = "Explosive for one blast round"
-description = "Tunnel blasting needs far more explosive per cubic metre than a quarry, because there is only one free face to break towards. Free design calculator with graphs."
+description = "Tunnel blasting needs far more explosive per cubic metre than a quarry, because there is only one free face to break… Free design calculator with graphs."
 url = "/learn/design/explosive-for-one-blast-round/"
 layout = "tool"
 tool = "hydraulics"

@@ -305,7 +305,7 @@ Imagine you have a dataset of handwritten digits (images) labeled with their cor
 
 
 ## Citations:
-[1] https://www.linkedin.com/pulse/introduction-scikit-learn-library-python-machine-learning-aritra-pain  
+[1] introduction-scikit-learn-library-python-machine-learning-aritra-pain  
 [2] https://zerotomastery.io/blog/how-to-use-scikit-learn/    
 [3] https://www.geeksforgeeks.org/learning-model-building-scikit-learn-python-machine-learning-library/  
 [4] https://machinelearningmastery.com/a-gentle-introduction-to-scikit-learn-a-python-machine-learning-library/  

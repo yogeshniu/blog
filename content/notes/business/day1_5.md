@@ -5,7 +5,7 @@ draft = false
 categories = ["AI-assisted","Business"]
 aliases = ["/posts/day1_5/"]
 +++
-# 6. Decision Making Unit: Understanding the Dynamics
+## 6. Decision Making Unit: Understanding the Dynamics
 
 In the business landscape, understanding the decision-making unit (DMU) is crucial. The DMU comprises individuals and entities that influence the purchase decision. Let's explore this concept and its significance, along with insights into product development and customer engagement.
 

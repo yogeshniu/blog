@@ -6,7 +6,6 @@ draft = false
 aliases = ["/references/chinese_speaking/chinese_vocabulary/"]
 +++
 
-# Chinese Vocabulary
 
 | Pinyin     | Character | Meaning                           |
 | ---------- | --------- | --------------------------------- |

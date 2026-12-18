@@ -291,5 +291,5 @@ import numpy as np
 [1] https://machinelearningmastery.com/  a-gentle-introduction-to-scikit-learn-a-python-machine-learning-library/  
 [2] https://www.w3schools.com/python/  
 [3] https://en.wikipedia.org/wiki/  Python_%28programming_language%29  
-[4] https://www.linkedin.com/pulse/  introduction-scikit-learn-library-python-machine-learning-aritra-pain  
+[4]   introduction-scikit-learn-library-python-machine-learning-aritra-pain  
 [5] https://zerotomastery.io/blog/how-to-use-scikit-learn/  

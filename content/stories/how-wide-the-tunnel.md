@@ -1,6 +1,6 @@
 +++
 title = "How wide should the tunnel be?"
-description = "A wide tunnel costs a fortune to dig, a narrow one wastes energy as friction. Find the tunnel size that costs least, and see what the penstock wall must withstand."
+description = "A wide tunnel costs a fortune to dig, a narrow one wastes energy as friction. Find the tunnel size that costs least, and see what the penstock wall must…"
 url = "/stories/how-wide-the-tunnel/"
 layout = "story"
 series = "Hydropower from river to grid"

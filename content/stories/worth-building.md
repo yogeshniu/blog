@@ -1,6 +1,6 @@
 +++
 title = "Will it pay for itself?"
-description = "A hydropower plant costs a fortune up front and earns slowly for decades. Learn how engineers compare the two with discounting, and find out whether a plant is worth building."
+description = "A hydropower plant costs a fortune up front and earns slowly for decades. Learn how engineers compare the two with discounting, and find out whether a plant…"
 url = "/stories/worth-building/"
 layout = "story"
 series = "Hydropower from river to grid"

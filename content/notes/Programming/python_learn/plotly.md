@@ -289,5 +289,5 @@ import numpy as np
 [1] https://www.geeksforgeeks.org/python-plotly-tutorial/  
 [2] https://github.com/plotly/plotly.py  
 [3] Open AI  
-[4] https://www.geeksforgeeks.org/getting-started-with-plotly-python/  
+[4]   
 [5] https://plotly.com/python/plotly-express/  

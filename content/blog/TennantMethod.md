@@ -13,7 +13,7 @@ The government of Nepal plans to harness 10,000 MW by 2026 through various proje
 
 !["Environmental Flow"](https://development.asia/sites/default/files/explainer/how_environmental_flow_practices_keep_rivers_and_communities_healthy_0.png)
 
-# Tennant Method for Environmental Flow Assessment
+## Tennant Method for Environmental Flow Assessment
 
 The Tennant Method, also known as the Environment Flow Assessment (EFA), plays a crucial role in preserving aquatic species, protecting fish biology, maintaining habitat diversity, and safeguarding socio-economic aspects. Originating in 1975, Donald Tennant conducted a comprehensive study across 11 streams in Wyoming, Montana, and Nebraska. Based on 58 cross-sections and 38 different flows, Tennant suggested that maintaining a certain proportion of mean annual flow is essential for a healthy stream environment.
 

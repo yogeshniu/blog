@@ -5,7 +5,7 @@ date = 2024-01-06T20:00:37+05:45
 draft = false
 aliases = ["/references/chinese_speaking/chinese_speaking1/"]
 +++
-# Chinese Language Tutorial - Part 1
+## Chinese Language Tutorial - Part 1
 
 ## Tones
 Chinese is a tonal language, and tones play a crucial role in distinguishing meanings. There are four basic tones:
@@ -74,7 +74,7 @@ Tones change the meaning of a word, emphasizing the importance of proper pronunc
 - **méiguānxi** (没关系) - It’s ok
 
 
-# Disclaimer
+## Disclaimer
 
 These teachings are derived from the Chinese Speaking Class conducted during the academic year 2023-2024 by the Chinese Cultural Centre in Nepal. For more information about the Chinese Cultural Centre in Nepal, please visit their official Facebook page: [Chinese Cultural Centre Nepal](https://www.facebook.com/cccnepal2015).
 

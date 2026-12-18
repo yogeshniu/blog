@@ -1,6 +1,6 @@
 +++
 title = "Combined stresses in a penstock shell"
-description = "The wall of a penstock is stretched in two directions at once: around the pipe by water pressure and along it by temperature and by being held. Free design calculator with graphs."
+description = "The wall of a penstock is stretched in two directions at once: around the pipe by water pressure and along it by… Free design calculator with graphs."
 url = "/learn/design/combined-stresses-in-a-penstock-shell/"
 layout = "tool"
 tool = "hydraulics"

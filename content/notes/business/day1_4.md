@@ -5,7 +5,7 @@ draft = false
 categories = ["AI-assisted","Business"]
 aliases = ["/posts/day1_4/"]
 +++
-# 5. Focused Pilot Market: Case Studies and Key Questions
+## 5. Focused Pilot Market: Case Studies and Key Questions
 
 Let's delve into case studies that highlight the importance of a focused pilot market strategy and explore the key questions to identify the suitability of your chosen market segment.
 

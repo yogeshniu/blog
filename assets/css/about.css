@@ -1,6 +1,6 @@
 /* About page only. Uses the site colours, so light and dark mode both work. */
 .about {
-  --aw: min(980px, calc(100vw - 2rem));
+  --aw: min(980px, calc((100vw - 2rem) / var(--fs, 1)));
   width: var(--aw);
   margin-left: calc((100% - var(--aw)) / 2);
   padding-bottom: 2rem;

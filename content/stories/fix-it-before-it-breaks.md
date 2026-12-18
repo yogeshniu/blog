@@ -1,6 +1,6 @@
 +++
 title = "Fix it before it breaks"
-description = "Should you replace a machine part early, late, or only when it fails? A simple calculation finds the best age, and shows why waiting for failure is often the costliest choice."
+description = "Should you replace a machine part early, late, or only when it fails? A simple calculation finds the best age, and shows why waiting for failure is often the…"
 url = "/stories/fix-it-before-it-breaks/"
 layout = "story"
 series = "Hydropower from river to grid"

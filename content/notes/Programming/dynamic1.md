@@ -125,7 +125,7 @@ print("Respective allocation:\n", xmat)
 - Print the optimized tables (`fmat` and `xmat`).
 
 ---
-# Full Code
+## Full Code
 ```python 
 import numpy as np
 def print_table_row(s, x, f, y=None, total_return=None):

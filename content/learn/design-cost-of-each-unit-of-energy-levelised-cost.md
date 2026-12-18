@@ -1,6 +1,6 @@
 +++
 title = "Cost of each unit of energy (levelised cost)"
-description = "To compare a hydro plant with solar, wind or diesel, work out what each kilowatt-hour really costs over the plant’s whole life. Free design calculator with graphs."
+description = "To compare a hydro plant with solar, wind or diesel, work out what each kilowatt-hour really costs over the plant’s whole… Free design calculator with graphs."
 url = "/learn/design/cost-of-each-unit-of-energy-levelised-cost/"
 layout = "tool"
 tool = "hydraulics"

@@ -1,6 +1,6 @@
 +++
 title = "Francis and Kaplan runner size and the draft tube"
-description = "At medium and low heads the runner sits full of water and works with both pressure and speed: the Francis turbine and, for low heads, the Kaplan… Free design calculator with graphs."
+description = "At medium and low heads the runner sits full of water and works with both pressure and speed: the Francis turbine and, for… Free design calculator with graphs."
 url = "/learn/design/francis-and-kaplan-runner-size-and-the-draft-tube/"
 layout = "tool"
 tool = "hydraulics"

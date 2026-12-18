@@ -8,7 +8,7 @@ categories = ["Engineering"]
 +++
 
 
-# Unlocking Nepal's Hydropower Potential: A Gateway to Cross-Border Energy Trade
+## Unlocking Nepal's Hydropower Potential: A Gateway to Cross-Border Energy Trade
 
 In a recent webinar hosted by the Nepal Hydropower Association, **Sushil Aryal** took center stage, shedding light on Nepal's thriving hydropower sector and the exciting possibilities of cross-border energy trade. As a participant in this enlightening session, here's an in-depth exploration of the key insights shared and the ensuing discussions that unfolded.
 

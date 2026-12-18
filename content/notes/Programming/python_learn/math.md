@@ -206,6 +206,6 @@ The `math` module provides a wide range of functions for performing mathematical
 ## Citations:
 [1] https://en.wikipedia.org/wiki/Math_library  
 [2] https://www.geeksforgeeks.org/c-library-math_h/  
-[3] https://www.lehigh.edu/~ineng2/clipper/notes/mathlibrary.html  
+[3]   
 [4] https://www.dataquest.io/blog/  python-math-module-and-functions/  
 [5] https://www.programiz.com/c-programming/library-function/math.h

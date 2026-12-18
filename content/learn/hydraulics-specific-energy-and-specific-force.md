@@ -1,6 +1,6 @@
 +++
 title = "Specific energy and specific force"
-description = "Specific energy E (depth plus velocity head) shows the two possible depths for one energy: alternate depths. Free online calculator with graphs and a worked example."
+description = "Specific energy E (depth plus velocity head) shows the two possible depths for one energy: alternate… Free online calculator with graphs and a worked example."
 url = "/learn/hydraulics/specific-energy-and-specific-force/"
 layout = "tool"
 tool = "hydraulics"

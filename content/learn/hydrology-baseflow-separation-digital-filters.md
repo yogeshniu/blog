@@ -1,6 +1,6 @@
 +++
 title = "Baseflow separation (digital filters)"
-description = "Split a daily river record into quickflow and baseflow with the Lyne–Hollick and Eckhardt filters, and find the baseflow index. Free calculator with graphs and a worked example."
+description = "Split a daily river record into quickflow and baseflow with the Lyne–Hollick and Eckhardt filters, and find the baseflow index. Free calculator with graphs…"
 url = "/learn/hydrology/baseflow-separation-digital-filters/"
 layout = "tool"
 tool = "hydraulics"

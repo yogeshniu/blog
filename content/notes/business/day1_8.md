@@ -5,7 +5,7 @@ draft = false
 categories = ["AI-assisted","Business"]
 aliases = ["/posts/day1_8/"]
 +++
-# **Sales Cycle: Navigating the Path to Revenue**
+## **Sales Cycle: Navigating the Path to Revenue**
 
 Understanding the sales cycle is essential for businesses aiming to convert leads into customers and generate revenue. Let's map out the process of earning money from a customer's pocket, explore the time frame, and discuss strategies for managing expenses until there is payback.
 

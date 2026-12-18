@@ -1,6 +1,6 @@
 +++
 title = "Under-sluice flushing flow"
-description = "Low gates beside the intake, the under-sluices, are opened in floods to scour away the gravel and sand that would otherwise enter the canal. Free design calculator with graphs."
+description = "Low gates beside the intake, the under-sluices, are opened in floods to scour away the gravel and sand that would… Free design calculator with graphs."
 url = "/learn/design/under-sluice-flushing-flow/"
 layout = "tool"
 tool = "hydraulics"

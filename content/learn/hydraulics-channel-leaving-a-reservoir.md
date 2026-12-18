@@ -1,6 +1,6 @@
 +++
 title = "Channel leaving a reservoir"
-description = "The discharge into a channel from a lake is set by both the energy at the entrance and the channel’s slope. Free online calculator with graphs and a worked example."
+description = "The discharge into a channel from a lake is set by both the energy at the entrance and the channel’s… Free online calculator with graphs and a worked example."
 url = "/learn/hydraulics/channel-leaving-a-reservoir/"
 layout = "tool"
 tool = "hydraulics"

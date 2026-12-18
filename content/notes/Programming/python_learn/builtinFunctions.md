@@ -137,6 +137,6 @@ These built-in functions cover a wide range of functionality, from basic data ma
 [3] https://sunscrapers.com/blog/30-built-in-python-modules-you-should-be-using-now/      
 [4] https://realpython.com/python-built-in-functions/    
 [5] https://www.simplilearn.com/tutorials/python-tutorial/python-functions  
-[6] https://www.linkedin.com/pulse/introduction-python-data-types-built-in-functions-suraj-kumar-soni  
+[6] introduction-python-data-types-built-in-functions-suraj-kumar-soni  
 [7] https://www.geeksforgeeks.org/python-functions/  
 [8] https://www.digitalocean.com/community/tutorials/built-in-python-3-functions-for-working-with-numbers  

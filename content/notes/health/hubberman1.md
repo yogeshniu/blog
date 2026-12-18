@@ -6,7 +6,7 @@ aliases = ["/posts/hubberman1/"]
 categories = ["Health"]
 +++
 
-# Unveiling the Depths: A Comprehensive Exploration of Huberman Lab's AMA #14
+## Unveiling the Depths: A Comprehensive Exploration of Huberman Lab's AMA #14
 Note: _Important points are taken from following video, later processed by AI to make a comprehensive summary of Hubberman Podcast AMA #14: 2023 Philanthropy, Evening Routine, Light Therapy, Health Metrics & More_
 {{<youtube zbpb1wd-wvs>}}
 

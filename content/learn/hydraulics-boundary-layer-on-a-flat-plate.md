@@ -1,6 +1,6 @@
 +++
 title = "Boundary layer on a flat plate"
-description = "Water touching a surface does not move; the thin region where the velocity recovers is the boundary layer. Free online calculator with graphs and a worked example."
+description = "Water touching a surface does not move; the thin region where the velocity recovers is the boundary… Free online calculator with graphs and a worked example."
 url = "/learn/hydraulics/boundary-layer-on-a-flat-plate/"
 layout = "tool"
 tool = "hydraulics"

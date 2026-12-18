@@ -5,7 +5,7 @@ draft = false
 categories = ["AI-assisted","Business"]
 aliases = ["/posts/day1_3/"]
 +++
-# 4. Market Segmentation: Crafting Success Through Customer-Centric Strategies
+## 4. Market Segmentation: Crafting Success Through Customer-Centric Strategies
 
 Understanding your target market is fundamental to any successful business venture. Market segmentation involves breaking down a broad market into smaller, more manageable segments based on various criteria. Let's explore the key components of effective market segmentation and how you can leverage it to benefit both your customers and your business.
 

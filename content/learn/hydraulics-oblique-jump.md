@@ -1,6 +1,6 @@
 +++
 title = "Oblique jump"
-description = "When a wall turns inward in supercritical flow, a standing wave forms at an angle β to the incoming flow. Free online calculator with graphs and a worked example."
+description = "When a wall turns inward in supercritical flow, a standing wave forms at an angle β to the incoming… Free online calculator with graphs and a worked example."
 url = "/learn/hydraulics/oblique-jump/"
 layout = "tool"
 tool = "hydraulics"

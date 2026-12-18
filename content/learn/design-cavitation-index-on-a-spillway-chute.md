@@ -1,6 +1,6 @@
 +++
 title = "Cavitation index on a spillway chute"
-description = "Water racing down a steep chute can reach such speeds that a small bump in the concrete drops the local pressure to vapour pressure. Free design calculator with graphs."
+description = "Water racing down a steep chute can reach such speeds that a small bump in the concrete drops the local pressure to vapour… Free design calculator with graphs."
 url = "/learn/design/cavitation-index-on-a-spillway-chute/"
 layout = "tool"
 tool = "hydraulics"
