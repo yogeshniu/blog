@@ -72,7 +72,7 @@
                 <span class="brand-word">Yogesh <b>SN</b></span>
             </a>
             {{- end }}
-            {{- if eq .Params.tool "livetv" }}<span class="lt-brand" aria-hidden="true"><i></i>LIVE TV</span>{{ end }}
+            {{- with .Params.brand }}<span class="lt-brand" aria-hidden="true"><i></i>{{ . }}</span>{{ end }}
             <div class="logo-switches">
                 {{- if (not site.Params.disableThemeToggle) }}
                 <button id="theme-toggle" accesskey="t" title="Day or night (Alt + T)" aria-label="Switch between day and night mode">

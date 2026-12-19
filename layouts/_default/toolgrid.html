@@ -8,16 +8,26 @@
 <p class="section-links"><a href="{{ "learn/" | relURL }}">Free lessons &rarr;</a> <a href="{{ "games/" | relURL }}">Games &rarr;</a> <a href="{{ "apps/" | relURL }}">Android apps &rarr;</a></p>
 {{- $pages := where .RegularPages "Params.hidden" "!=" true }}
 {{- $groups := site.Data.tool_groups }}
-{{- if gt (len $pages) 8 }}
-<div class="tool-find"><input type="search" id="tool-q" class="tinput" placeholder="Search {{ len $pages }} tools…" aria-label="Search tools" autocomplete="off"><span id="tool-n" class="thint" aria-live="polite"></span></div>
-{{- end }}
 {{- $known := slice }}
 {{- range $groups }}{{ $known = $known | append .key }}{{ end }}
+<div class="tool-find"><input type="search" id="tool-q" class="tinput" placeholder="Search {{ len $pages }} tools, e.g. pdf, coordinates, loan" aria-label="Search tools" autocomplete="off"><span id="tool-n" class="thint" aria-live="polite"></span></div>
+<div class="tg-chips" id="tg-chips" role="group" aria-label="Choose a category">
+  <button type="button" class="tg-chip" data-g="" aria-pressed="true">All <i>{{ len $pages }}</i></button>
+  <button type="button" class="tg-chip" data-g="mine" aria-pressed="false" id="tg-mine" hidden>★ Yours <i id="tg-mine-n">0</i></button>
+  {{- range $groups }}{{ $k := .key }}{{ $n := len (where $pages "Params.group" $k) }}{{ if gt $n 0 }}
+  <button type="button" class="tg-chip" data-g="{{ $k }}" aria-pressed="false"><span aria-hidden="true">{{ .icon }}</span> {{ .label }} <i>{{ $n }}</i></button>
+  {{- end }}{{ end }}
+</div>
+<section class="tool-group tg-yours" id="tg-yours" data-g="mine" hidden>
+  <h2>★ Your tools</h2><p class="tg-blurb">Tools you opened lately and the ones you starred. Tap the star on any card to keep it here.</p>
+  <div class="topic-grid" id="tg-yours-grid"></div>
+</section>
 {{- range $groups }}
-  {{- $label := .label }}
+  {{- $label := .label }}{{ $blurb := .blurb }}{{ $icon := .icon }}{{ $key := .key }}
   {{- with (where $pages "Params.group" .key).ByWeight }}
-  <section class="tool-group">
-    <h2>{{ $label }}</h2>
+  <section class="tool-group" data-g="{{ $key }}">
+    <h2><span aria-hidden="true">{{ $icon }}</span> {{ $label }}</h2>
+    {{- with $blurb }}<p class="tg-blurb">{{ . }}</p>{{ end }}
     <div class="topic-grid">{{ partial "tool-card.html" . }}</div>
   </section>
   {{- end }}
@@ -25,18 +35,48 @@
 {{- $other := slice }}
 {{- range $pages }}{{ if not (in $known .Params.group) }}{{ $other = $other | append . }}{{ end }}{{ end }}
 {{- with $other }}
-<section class="tool-group"><h2>More tools</h2><div class="topic-grid">{{ partial "tool-card.html" . }}</div></section>
+<section class="tool-group" data-g="other"><h2>More tools</h2><div class="topic-grid">{{ partial "tool-card.html" . }}</div></section>
 {{- end }}
+<p class="finder-empty" id="tg-empty" hidden>No tool matches. Try fewer words, or <a href="{{ "search/" | relURL }}">search the whole site</a>.</p>
 <script>
 (function () {
-  var q = document.getElementById('tool-q'); if (!q) return;
-  var cards = document.querySelectorAll('.tool-card'), groups = document.querySelectorAll('.tool-group'), n = document.getElementById('tool-n');
-  q.addEventListener('input', function () {
-    var s = q.value.trim().toLowerCase(), shown = 0;
-    cards.forEach(function (c) { var ok = !s || c.textContent.toLowerCase().indexOf(s) !== -1; c.style.display = ok ? '' : 'none'; if (ok) shown++; });
-    groups.forEach(function (g) { g.style.display = g.querySelector('.tool-card:not([style*="none"])') ? '' : 'none'; });
-    n.textContent = s ? shown + ' found' : '';
+  var q = document.getElementById('tool-q'), n = document.getElementById('tool-n'), chips = [].slice.call(document.querySelectorAll('.tg-chip')), sections = [].slice.call(document.querySelectorAll('.tool-group:not(.tg-yours)'));
+  var yours = document.getElementById('tg-yours'), ygrid = document.getElementById('tg-yours-grid'), cards = [].slice.call(document.querySelectorAll('.tool-group:not(.tg-yours) .tool-card'));
+  var cat = '', favs = [], recent = [];
+  try { favs = JSON.parse(localStorage.getItem('ysn:tool-favs') || '[]') || []; recent = JSON.parse(localStorage.getItem('ysn:tool-recent') || '[]') || []; } catch (e) { favs = []; recent = []; }
+  function href(c) { return c.getAttribute('href'); }
+  function byHref(h) { for (var i = 0; i < cards.length; i++) if (href(cards[i]) === h) return cards[i]; return null; }
+  cards.forEach(function (c) {                       /* a star on each card */
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'tool-star'; b.setAttribute('aria-label', 'Star ' + (c.querySelector('.topic-card__title') || {}).textContent);
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); var h = href(c), i = favs.indexOf(h); if (i >= 0) favs.splice(i, 1); else favs.push(h); try { localStorage.setItem('ysn:tool-favs', JSON.stringify(favs)); } catch (x) { /* ignore */ } paint(); });
+    c.appendChild(b);
   });
+  function paint() {
+    cards.forEach(function (c) { var on = favs.indexOf(href(c)) >= 0, b = c.querySelector('.tool-star'); b.textContent = on ? '★' : '☆'; b.setAttribute('aria-pressed', String(on)); });
+    var list = []; favs.concat(recent).forEach(function (h) { if (list.indexOf(h) < 0 && byHref(h)) list.push(h); });
+    list = list.slice(0, 12); ygrid.innerHTML = '';
+    list.forEach(function (h) { var cl = byHref(h).cloneNode(true); var st = cl.querySelector('.tool-star'); if (st) st.remove(); ygrid.appendChild(cl); });
+    document.getElementById('tg-mine').hidden = !list.length; document.getElementById('tg-mine-n').textContent = list.length;
+    apply();
+  }
+  function apply() {
+    var s = q.value.trim().toLowerCase(), shown = 0, any = false;
+    yours.hidden = !(cat === 'mine' || (!cat && !s && ygrid.children.length));
+    sections.forEach(function (sec) {
+      var inCat = !cat || sec.dataset.g === cat, count = 0;
+      if (cat === 'mine') inCat = false;
+      [].forEach.call(sec.querySelectorAll('.tool-card'), function (c) { var ok = inCat && (!s || c.textContent.toLowerCase().indexOf(s) !== -1); c.style.display = ok ? '' : 'none'; if (ok) { count++; shown++; } });
+      sec.hidden = !count; if (count) any = true;
+    });
+    if (cat === 'mine') shown = ygrid.children.length;
+    n.textContent = s || cat ? shown + ' shown' : '';
+    document.getElementById('tg-empty').hidden = !(!any && cat !== 'mine' && (s || cat));
+    if (s) yours.hidden = true;
+  }
+  chips.forEach(function (b) { b.addEventListener('click', function () { cat = b.dataset.g; chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); try { history.replaceState(null, '', cat ? '#' + cat : location.pathname); } catch (e) { /* ignore */ } apply(); }); });
+  q.addEventListener('input', apply);
+  var h0 = location.hash.slice(1); if (h0) chips.forEach(function (b) { if (b.dataset.g === h0) b.click(); });
+  paint();
 })();
 </script>
 {{- end }}

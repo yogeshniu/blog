@@ -11,6 +11,7 @@ group = "Media"
 icon = "📺"
 hideMeta = true
 hideDesc = true
+brand = "LIVE TV"
 ShowToc = false
 comments = false
 +++

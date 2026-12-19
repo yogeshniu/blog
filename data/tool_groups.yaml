@@ -1,19 +1,43 @@
 # Categories shown on the Tools page, in this order.
 # To add a category, add a block here, then give your tool page  group = "<key>".
 # (A tool whose group is not listed here still shows up, under "More tools".)
-- key: Engineering
-  label: Engineering and math
+- key: Water
+  label: Hydropower and water
+  icon: "💧"
+  blurb: Design calculators, hydraulics, hydrology and river tools.
+- key: Maths
+  label: Maths and data
+  icon: "📐"
+  blurb: Graphs, equations, statistics, optimisation and unit conversion.
 - key: Survey
-  label: Survey tools
+  label: Survey and maps
+  icon: "🧭"
+  blurb: Coordinates, levels, traverses, maps and land areas.
 - key: Documents
-  label: Photos and documents
+  label: Photos, PDFs and files
+  icon: "🗂️"
+  blurb: Prepare photos, PDFs and images for forms and applications.
+- key: Text
+  label: Text and code
+  icon: "🔤"
+  blurb: Count, clean and convert text, JSON and CSV.
 - key: Nepali
   label: Nepali tools
+  icon: "🇳🇵"
+  blurb: Patro, Preeti converter, amounts in words, Nepali letters, sun and moon.
 - key: Study
   label: Study and productivity
+  icon: "🎓"
+  blurb: GPA, timers, to-do lists, citations and typing practice.
 - key: Money
   label: Money and everyday
+  icon: "🧮"
+  blurb: Loans, ages and dates, QR codes.
 - key: Media
   label: Watch and listen
+  icon: "📺"
+  blurb: Live TV in your browser.
 - key: Games
   label: Games for a break
+  icon: "🎮"
+  blurb: Puzzles, arcade and board games.

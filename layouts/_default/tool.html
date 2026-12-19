@@ -45,4 +45,7 @@
 {{- if and .Params.showText (not .Params.lesson) }}{{ with .Content }}<div class="post-content tool-text">{{ . }}</div>{{ end }}{{ end }}
 <p class="tool-back">{{ if .Params.lesson }}<a href="{{ "learn/" | relURL }}">&larr; All lessons</a>{{ else if eq .Params.group "Games" }}<a href="{{ "games/" | relURL }}">&larr; All games</a>{{ else }}<a href="{{ "tools/" | relURL }}">&larr; All tools</a>{{ end }}</p>
 <script src="{{ $js.RelPermalink }}" defer></script>
+{{- if and (eq .Section "tools") (not .Params.lesson) }}
+<script>try{var k="ysn:tool-recent",a=JSON.parse(localStorage.getItem(k)||"[]").filter(function(x){return x!==location.pathname});a.unshift(location.pathname);localStorage.setItem(k,JSON.stringify(a.slice(0,12)))}catch(e){}</script>
+{{- end }}
 {{- end }}
