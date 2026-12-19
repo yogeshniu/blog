@@ -15,7 +15,7 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ "learn/" | relURL }}">Learn</a> <span aria-hidden="true">&rsaquo;</span> <a href="{{ "learn/" | relURL }}?s={{ .Params.subject }}">{{ index $names .Params.subject }}</a></nav>
   {{- end }}
   <h1>{{ .Title }}</h1>
-  {{- with .Description }}{{ if not $.Params.lesson }}<div class="post-description">{{ . }}</div>{{ end }}{{ end }}
+  {{- with .Description }}{{ if and (not $.Params.lesson) (not $.Params.hideDesc) }}<div class="post-description">{{ . }}</div>{{ end }}{{ end }}
 </header>
 <div id="tool-root" class="tool" data-tool="{{ $name }}"{{ if .Params.lesson }} data-part="{{ .Params.part }}"{{ end }}>
   <noscript><p>The calculator and graphs need JavaScript. Please turn it on in your browser.</p></noscript>
