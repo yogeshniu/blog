@@ -5,6 +5,10 @@
   label: Hydropower and water
   icon: "💧"
   blurb: Design calculators, hydraulics, hydrology and river tools.
+- key: Structures
+  label: Structures and mechanics
+  icon: "🏗️"
+  blurb: Beams, trusses, moment distribution and section properties, with diagrams.
 - key: Maths
   label: Maths and data
   icon: "📐"

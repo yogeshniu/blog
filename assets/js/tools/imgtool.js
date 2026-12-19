@@ -17,10 +17,10 @@
   function save(name, blob) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); }
   var seq = 0;
   function redo() {
-    var my = ++seq;
+    var my = ++seq, mine = items;
     if (!items.length) { $('#out').innerHTML = ''; $('#all').hidden = true; return; }
-    Promise.all(items.map(function (it) { return convert(it).then(function (r) { it.res = r; }); })).then(function () {
-      if (my !== seq) return;   // a newer change replaced this one
+    Promise.all(mine.map(function (it) { return convert(it).then(function (r) { it.res = r; }); })).then(function () {
+      if (my !== seq || mine !== items) return;   // a newer change replaced this one
       $('#out').innerHTML = items.map(function (it, i) {
         var r = it.res, saved = Math.round((1 - r.blob.size / it.file.size) * 100);
         return '<div class="tcard" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><img src="' + it.url + '" alt="" style="width:90px;height:70px;object-fit:cover;border-radius:8px"><div style="flex:1;min-width:180px"><b>' + esc(it.file.name) + '</b><br><span class="thint">' + it.img.naturalWidth + '×' + it.img.naturalHeight + ' → ' + r.w + '×' + r.h + ' · ' + fmtSize(it.file.size) + ' → <b>' + fmtSize(r.blob.size) + '</b> (' + (saved >= 0 ? saved + ' % smaller' : Math.abs(saved) + ' % bigger') + ')</span></div><button type="button" class="tbtn" data-d="' + i + '">Download</button></div>';
@@ -29,7 +29,7 @@
   }
   $('#files').addEventListener('change', function () {
     var fs = [].slice.call(this.files).filter(function (f) { return /^image\//.test(f.type); }).slice(0, 30);
-    items.forEach(function (it) { URL.revokeObjectURL(it.url); }); items = [];
+    seq++; items.forEach(function (it) { URL.revokeObjectURL(it.url); }); items = [];
     Promise.all(fs.map(function (f) { return load(f).then(function (r) { return { file: f, img: r.img, url: r.url }; }, function () { return null; }); })).then(function (list) { items = list.filter(Boolean); if (!items.length && fs.length) $('#out').innerHTML = '<div class="tcard"><p>⚠ Those files could not be opened as pictures.</p></div>'; else redo(); });
   });
   ['#fmt', '#max'].forEach(function (s) { $(s).addEventListener('change', redo); }); $('#q').addEventListener('input', function () { $('#qv').textContent = this.value; clearTimeout(this._t); this._t = setTimeout(redo, 200); });

@@ -9,7 +9,7 @@
 
 {{- /* Title */}}
 {{- /* Home and lesson titles say what the page offers, for search results. */ -}}
-{{- $subjects := dict "hydraulics" "hydraulics" "hydrology" "hydrology" "numerical" "numerical modelling" "design" "hydropower" }}
+{{- $subjects := dict "hydraulics" "hydraulics" "hydrology" "hydrology" "numerical" "numerical modelling" "design" "hydropower" "structures" "structural analysis" }}
 {{- $t := .Title }}
 {{- if .IsHome }}{{ $t = "Free hydropower and hydraulics lessons" }}{{ else if .Params.lesson }}{{ $t = printf "%s: free %s lesson" .Title (index $subjects .Params.subject) }}{{ end }}
 {{- /* only the lists that really paginate (blog, notes, categories); asking any other list for a paginator would create extra copies of it */ -}}

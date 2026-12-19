@@ -240,3 +240,22 @@
     - /learn/design/peak-flood-from-a-small-catchment-rational-method/
     - /learn/design/bed-load-in-a-river-meyer-peter-and-m-ller/
     - /learn/design/net-head-when-the-tailwater-rises-in-a-flood/
+- title: Structural analysis, from beams to frames
+  blurb: Reactions, shear and moment diagrams, stresses and deflections, then the force, slope-deflection, stiffness and moment distribution methods, trusses and frames.
+  steps:
+    - /learn/structures/loads-supports-and-equilibrium/
+    - /learn/structures/shear-force-and-bending-moment-diagrams/
+    - /learn/structures/load-shear-moment-relationships/
+    - /learn/structures/cantilever-beams/
+    - /learn/structures/overhanging-beams-and-contraflexure/
+    - /learn/structures/section-properties/
+    - /learn/structures/bending-and-shear-stress/
+    - /learn/structures/beam-deflection/
+    - /learn/structures/statically-indeterminate-beams/
+    - /learn/structures/force-method-flexibility/
+    - /learn/structures/slope-deflection-method/
+    - /learn/structures/displacement-stiffness-method/
+    - /learn/structures/moment-distribution-method/
+    - /learn/structures/continuous-beams-and-load-patterns/
+    - /learn/structures/trusses-method-of-joints-and-sections/
+    - /learn/structures/frames-sway-and-the-box-culvert/

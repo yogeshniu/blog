@@ -1,5 +1,5 @@
 +++
 title = "Free hydropower, hydraulics and hydrology lessons"
-description = "Free hydropower engineering lessons on dams, tunnels, penstocks, turbines, hydraulics and hydrology, each with a calculator, graphs and a worked example, many…"
+description = "Free lessons on hydropower design, hydraulics, hydrology, numerical modelling and structural analysis, each with a calculator, graphs and a worked example."
 url = "/learn/"
 +++

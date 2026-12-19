@@ -13,6 +13,8 @@ window.T = (function () {
   /* make any text safe to put in HTML, including inside quoted attributes */
   function esc(t) { return String(t === null || t === undefined ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function num(v) { var x = parseFloat(String(v).replace(',', '.')); return isFinite(x) ? x : NaN; }
-  return { $: $, $$: $$, store: store, pad: pad, key: key, today: function () { return key(); }, uid: uid, rnd: rnd, num: num, esc: esc,
+  /* on a lesson page the written lesson sits inside the tool root: draw the tool below it instead of over it */
+  function mount() { var r = document.getElementById('tool-root'); if (r && r.querySelector('.lesson')) { var d = document.createElement('div'); d.id = 'tool-app'; r.appendChild(d); return d; } return r; }
+  return { mount: mount, $: $, $$: $$, store: store, pad: pad, key: key, today: function () { return key(); }, uid: uid, rnd: rnd, num: num, esc: esc,
            root: document.getElementById('tool-root') };
 })();

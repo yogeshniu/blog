@@ -87,5 +87,7 @@ window.F = (function () {
     root.addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) { var f = files[+b.getAttribute('data-f')]; download(f.name, f.text, f.type); } });
     build();
   }
-  return { tool: tool, need: need, n: n, number: number, parse: parse, csv: csv, plot: plot, download: download };
+  /* significant digits, with e-notation for very small or very large values (good for errors) */
+  function sig(v, s) { if (!isFinite(v)) return '–'; if (v === 0) return '0'; s = s || 6; var a = Math.abs(v); if (a >= 1e-3 && a < 1e9) return String(Number(v.toPrecision(s))); return v.toExponential(Math.max(0, s - 1)).replace(/\.?0+e/, 'e').replace('e+', 'e'); }
+  return { tool: tool, need: need, n: n, sig: sig, number: number, parse: parse, csv: csv, plot: plot, download: download };
 })();
