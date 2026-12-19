@@ -22,6 +22,22 @@
   </a>
   {{- end }}
 </div>
+{{- with site.Data.dirtbike_links }}
+<section class="tcard" id="dirtbike" aria-labelledby="dbh" style="margin-top:22px">
+  <h2 id="dbh" style="margin-top:0">🏍️ Dirt bike games on other sites</h2>
+  <p class="thint">These are not my games. They are free to play on CrazyGames and each link opens in a new tab. They show their own ads. <a href="{{ .category_url }}" target="_blank" rel="noopener noreferrer">See all the dirt bike games there &rarr;</a></p>
+  <div class="topic-grid">
+    {{- range .games }}
+    <a class="topic-card tool-card" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+      <span class="tool-card__icon" aria-hidden="true">🏍️</span>
+      <span class="topic-card__title">{{ .title }}</span>
+      <span class="topic-card__desc">{{ .blurb }}</span>
+      <span class="topic-card__meta">Plays on CrazyGames <i aria-hidden="true">&nearr;</i></span>
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
 <p class="tool-back"><a href="{{ "tools/" | relURL }}">&larr; All tools</a></p>
 <script>
 (function () {
