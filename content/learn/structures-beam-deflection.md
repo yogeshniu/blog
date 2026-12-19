@@ -37,6 +37,7 @@ comments = false
 </div>
 <div class="tcard"><h2>What you will see in the calculator below</h2><ul>
 <li>The deflection diagram with its maximum, in millimetres</li>
+<li>Lessons 9 to 11 find the same deflections by three other routes: the moment-area theorems, virtual work and energy</li>
 <li>Hover to read the slope θ and the deflection at any point</li>
 <li>The exact solution, not a formula picture: it also works for load patterns that have no handbook formula</li>
 </ul>

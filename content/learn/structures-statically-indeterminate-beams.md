@@ -8,8 +8,8 @@ scripts = ["tools/structlib"]
 subject = "structures"
 lesson = true
 practice = true
-part = 9
-weight = 9
+part = 12
+weight = 12
 hideMeta = true
 ShowToc = false
 comments = false
@@ -21,7 +21,7 @@ comments = false
 <li><b>Disadvantages:</b> sensitive to support settlement and temperature, and the analysis needs the stiffness EI.</li>
 <li>Moments in an indeterminate structure depend on the <b>relative stiffness</b> of its members, not only on the loads.</li>
 </ul>
-<p>Two ways to solve: the <b>force (flexibility) method</b> chooses the redundants as unknowns (lesson 10); the <b>displacement (stiffness) method</b> chooses joint movements as unknowns (lessons 11 to 13). Computers use the second.</p></div>
+<p>Two ways to solve: the <b>force (flexibility) method</b> chooses the redundants as unknowns (lesson 13); the <b>displacement (stiffness) method</b> chooses joint movements as unknowns (lessons 14 to 16). Computers use the second.</p></div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Propped cantilever: fixed at A, roller at B, L = 6 m, uniform load w = 10 kN/m</li>
 </ul>

@@ -104,7 +104,17 @@ window.S = (function () {
     // statically determinate or not
     var r = 0; supList.forEach(function (o) { if (o.s.type === 'fixed') r += 2; else if (o.s.type === 'support') r += 1; });
     var degree = r - 2 + (spec.hinges || []).length * 0 - (spec.hinges || []).length;
-    return { xs: xs, nodes: nn, els: els, K: K, F: F, d: d, free: free, fixed: fixed, reactions: reactions, diag: diag, EI: EI, L: L, restraints: r, degree: degree, hasSpring: springs.length > 0, dofCount: dofCount, hinges: hingeNodes };
+    var U = 0; els.forEach(function (e) {                                  // strain energy  U = integral of M^2 / (2 EI)
+      for (var g2 = 0; g2 < 4; g2++) { var sx = e.l / 2 * (1 + GX[g2]), Mx = -e.q[1] + e.q[0] * sx - e.a * sx * sx / 2 - e.b * sx * sx * sx / 6; U += GW[g2] * e.l / 2 * Mx * Mx / (2 * EI); }
+    });
+    return { xs: xs, nodes: nn, els: els, K: K, F: F, d: d, free: free, fixed: fixed, reactions: reactions, diag: diag, U: U, EI: EI, L: L, restraints: r, degree: degree, hasSpring: springs.length > 0, dofCount: dofCount, hinges: hingeNodes };
+  }
+  /* exact V, M, slope and deflection at any x of a solved beam. side 'left' or 'right' picks the value just before or after a jump */
+  function evalAt(res, x, side) {
+    var e = res.els[res.els.length - 1], i, tol = 1e-9 * Math.max(1, res.L);
+    for (i = 0; i < res.els.length; i++) { var a0 = res.els[i].x0, b0 = a0 + res.els[i].l; if (side === 'left' ? (x > a0 + tol && x <= b0 + tol) : (x >= a0 - tol && x < b0 - tol)) { e = res.els[i]; break; } if (i === 0 && x <= a0 + tol) { e = res.els[0]; break; } }
+    var s = Math.min(Math.max(x - e.x0, 0), e.l);
+    return { V: e.q[0] - e.a * s - e.b * s * s / 2, M: -e.q[1] + e.q[0] * s - e.a * s * s / 2 - e.b * s * s * s / 6, th: e.d[1] + (-e.q[1] * s + e.q[0] * s * s / 2 - e.a * s * s * s / 6 - e.b * s * s * s * s / 24) / res.EI, v: e.d[0] + e.d[1] * s + (-e.q[1] * s * s / 2 + e.q[0] * s * s * s / 6 - e.a * s * s * s * s / 24 - e.b * s * s * s * s * s / 120) / res.EI };
   }
   /* maximum and minimum of a diagram, scanning the exact polynomial pieces */
   function extremes(res, key) {
@@ -215,5 +225,5 @@ window.S = (function () {
     var r = reactions.filter(function (q) { return !q.spring; }).length;
     return { members: mem, d: d, reactions: reactions, K: K, F: F, free: free, fixed: fixed, nodes: nn };
   }
-  return { solve: solve, beam: beam, extremes: extremes, truss: truss, frame: frame };
+  return { solve: solve, beam: beam, evalAt: evalAt, extremes: extremes, truss: truss, frame: frame };
 })();
