@@ -1,6 +1,6 @@
 +++
 title = "Dirt Bike"
-description = "Ride a dirt bike over hills, bumps, ramps and gaps to the flag. Twelve levels, three stars each. Keys or touch buttons."
+description = "Ride a dirt bike over hills, bumps, ramps and gaps to the flag. Eighteen levels, three stars each, with flips, sound and a ghost of your best run. Keys or touch buttons."
 url = "/games/dirt-bike/"
 layout = "tool"
 tool = "gdirtbike"

@@ -1,4 +1,5 @@
 # Dirt bike games on other sites. Plain links that open in a new tab (embedding is not allowed by their terms).
+show: false   # set to true to show the CrazyGames links on the Games page again
 category_url: https://www.crazygames.com/t/dirt-bike
 games:
   - { title: "Moto X3M", url: "https://www.crazygames.com/game/moto-x3m", blurb: "Stunt bike levels full of ramps, flips and traps. The one most people remember." }
