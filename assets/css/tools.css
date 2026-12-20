@@ -769,3 +769,7 @@ body:has(.lt) #menu { display: none; }
 .em-box { width: 100%; overflow: hidden; border-radius: 12px; background: #000; } .em-frame { display: block; border: 0; background: #000; transform-origin: 0 0; max-width: none; }
 .em-kb { display: none; } @media (pointer: coarse) { .em-kb { display: block; } }
 .em-credit { max-width: 900px; margin-left: auto; margin-right: auto; }
+
+/* ===== picture checker ===== */
+.ic-drop { display: block; border: 2px dashed var(--border); border-radius: 14px; padding: 28px 16px; text-align: center; cursor: pointer; background: var(--entry); line-height: 1.7; }
+.ic-drop:hover, .ic-drop.on { border-color: var(--accent2); background: var(--accent-soft); }
