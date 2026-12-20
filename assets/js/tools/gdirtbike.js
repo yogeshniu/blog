@@ -1,0 +1,200 @@
+/* Dirt bike: ride over hills, bumps, ramps and gaps to the flag. Twelve levels, three stars each.
+   Physics by Planck.js (a JavaScript Box2D, MIT licence); the bike, levels and drawing are written for this site. */
+(function () {
+  var root = T.root, $ = T.$, esc = T.esc;
+  root.innerHTML = '<div class="tcard"><p>Loading the game…</p></div>';
+  function boot() {
+  var W = 800, H = 450, PX = 36, STEP = 1 / 60;
+  var KEYS = { gas: false, brake: false, back: false, fwd: false };
+
+  /* ---------------------------------------------------------------- levels
+     A level is a list of terrain pieces laid end to end, starting flat at height 0.
+       flat L · rise L h (smooth) · ramp L h (straight, good for jumps) · hill L h (up and down) · gap L [dy]
+       bumps n spacing h · wave L h periods · stairs n width h · crates cols rows · rocks n spacing h (sharp bumps) */
+  var LEVELS = [
+    { name: 'Warm-up', ops: [['flat', 14], ['hill', 12, 1.2], ['flat', 8], ['hill', 14, 1.8], ['flat', 8], ['rise', 12, 2], ['flat', 8], ['rise', 12, -2], ['flat', 12]] },
+    { name: 'Bumpy road', ops: [['flat', 10], ['bumps', 6, 3.2, 0.35], ['flat', 6], ['bumps', 8, 2.6, 0.5], ['flat', 6], ['bumps', 10, 2.2, 0.5], ['flat', 12]] },
+    { name: 'First jump', ops: [['flat', 14], ['ramp', 6, 1.4], ['gap', 5, -1.4], ['flat', 12], ['ramp', 6, 1.6], ['gap', 6, -1.6], ['flat', 14]] },
+    { name: 'Big hill', ops: [['flat', 10], ['rise', 18, 5], ['flat', 6], ['hill', 16, 2.5], ['rise', 16, 5], ['flat', 5], ['rise', 22, -10], ['flat', 14]] },
+    { name: 'Roller coaster', ops: [['flat', 10], ['wave', 50, 1.6, 3], ['flat', 6], ['wave', 60, 2.4, 3], ['flat', 14]] },
+    { name: 'Gap city', ops: [['flat', 12], ['ramp', 6, 1.5], ['gap', 6, -1.5], ['flat', 6], ['ramp', 6, 1.5], ['gap', 7, -1.5], ['flat', 6], ['ramp', 6, 2.0], ['gap', 8.5, -2.0], ['flat', 14]] },
+    { name: 'Crate crash', ops: [['flat', 14], ['crates', 2, 1], ['flat', 10], ['crates', 3, 1], ['flat', 8], ['hill', 12, 1.5], ['crates', 2, 1], ['flat', 18]] },
+    { name: 'Stairs', ops: [['flat', 10], ['stairs', 5, 3.2, 0.28], ['flat', 6], ['stairs', 6, 3.0, -0.28], ['flat', 8], ['stairs', 8, 2.6, 0.3], ['flat', 14]] },
+    { name: 'Long jump', ops: [['flat', 16], ['ramp', 9, 3.2], ['gap', 7.5, -3.2], ['flat', 10], ['ramp', 9, 3.5], ['gap', 8.5, -3.5], ['flat', 16]] },
+    { name: 'Rhythm section', ops: [['flat', 12], ['ramp', 5, 1.1], ['gap', 4, -1.1], ['ramp', 5, 1.1], ['gap', 4, -1.1], ['ramp', 5, 1.1], ['gap', 4, -1.1], ['flat', 6], ['bumps', 6, 2.6, 0.45], ['hill', 14, 2.6], ['flat', 14]] },
+    { name: 'Mountain pass', ops: [['flat', 10], ['rise', 14, 5], ['rocks', 8, 2.4, 0.4], ['rise', 12, 4], ['flat', 4], ['rise', 12, -4], ['rocks', 6, 2.2, 0.45], ['rise', 16, -5], ['flat', 14]] },
+    { name: 'The final run', ops: [['flat', 10], ['bumps', 5, 2.6, 0.5], ['ramp', 6, 1.6], ['gap', 6, -1.6], ['rise', 12, 3], ['crates', 2, 1], ['flat', 6], ['wave', 42, 1.2, 3], ['ramp', 8, 2.2], ['gap', 7, -2.2], ['rocks', 6, 2.2, 0.45], ['hill', 14, 2.4], ['flat', 14]] }
+  ];
+  LEVELS.forEach(function (l, i) { l.par = [12, 16, 8, 13, 19, 9, 9, 16, 9, 11, 14, 24][i]; });   // seconds for three stars: about 1.45 times what an automatic rider needs
+
+  function build(level) {
+    var chains = [[]], x = 0, y = 0, crates = [], res = 0.25, cur = chains[0];
+    cur.push([-12, 0], [0, 0]); x = 0;
+    function pt(px, py) { cur.push([px, py]); }
+    function along(len, fn) { var n = Math.max(2, Math.round(len / res)), i; for (i = 1; i <= n; i++) { var t = i / n; pt(x + len * t, fn(t)); } x += len; }
+    level.ops.forEach(function (op) {
+      var k = op[0], a = op[1], b = op[2], c = op[3], i, base = y;
+      if (k === 'flat') along(a, function () { return base; });
+      else if (k === 'rise') { along(a, function (t) { return base + b * (1 - Math.cos(Math.PI * t)) / 2; }); y = base + b; }
+      else if (k === 'ramp') { along(a, function (t) { return base + b * t; }); y = base + b; }
+      else if (k === 'hill') along(a, function (t) { return base + b * (1 - Math.cos(2 * Math.PI * t)) / 2; });
+      else if (k === 'gap') { var dy = b || 0; x += a; y = base + dy; cur = []; chains.push(cur); cur.push([x, y]); }
+      else if (k === 'bumps') for (i = 0; i < a; i++) along(b, function (t) { return base + c * (1 - Math.cos(2 * Math.PI * t)) / 2; });
+      else if (k === 'rocks') for (i = 0; i < a; i++) along(b, function (t) { return base + c * (1 - Math.abs(2 * t - 1)); });
+      else if (k === 'wave') along(a, function (t) { return base + b * Math.sin(2 * Math.PI * c * t); });
+      else if (k === 'stairs') for (i = 0; i < a; i++) { var h = c; pt(x + 0.01, y); y += h; pt(x + 0.01, y); x += 0; along(b, function () { return y; }); }
+      else if (k === 'crates') { var cx = x + 1.2, cw = 0.9, col, row; for (col = 0; col < a; col++) for (row = 0; row < b; row++) crates.push({ x: cx + col * cw, y: y + cw / 2 + row * cw, s: cw }); along(a * cw + 2.4, function () { return base; }); }
+    });
+    var finish = x - 8; chains.forEach(function (ch) { });
+    return { chains: chains, crates: crates, finish: finish, end: x, minY: Math.min.apply(null, [].concat.apply([], chains).map(function (p) { return p[1]; })) };
+  }
+
+  /* ---------------------------------------------------------------- physics */
+  function makeSim(li) {
+    var pl = planck, V = pl.Vec2, lv = LEVELS[li], map = build(lv);
+    var world = new pl.World({ gravity: V(0, -19) });
+    var ground = world.createBody();
+    map.chains.forEach(function (ch) { if (ch.length > 1) ground.createFixture(new pl.Chain(ch.map(function (p) { return V(p[0], p[1]); }), false), { friction: 1.0, userData: 'ground' }); });
+    var boxes = map.crates.map(function (c) { var b = world.createBody({ type: 'dynamic', position: V(c.x, c.y) }); b.createFixture(new pl.Box(c.s / 2, c.s / 2), { density: 0.16, friction: 0.5, restitution: 0.05, userData: 'crate' }); return b; });
+    var bike = { crashed: false, why: '' }, G0 = -1;
+    var startY = 1.25;
+    var ch = world.createBody({ type: 'dynamic', position: V(0, startY) });
+    ch.createFixture(new pl.Box(0.85, 0.16, V(0, 0), 0), { density: 2.2, filterGroupIndex: G0, friction: 0.2 });
+    ch.createFixture(new pl.Box(0.13, 0.30, V(-0.15, 0.55), 0.12), { density: 0.5, filterGroupIndex: G0 });               // rider's body
+    ch.createFixture(new pl.Circle(V(0.0, 1.07), 0.21), { density: 0.4, filterGroupIndex: G0, userData: 'head' });       // the head: touching the ground ends the run
+    ch.setLinearDamping(0.02); ch.setAngularDamping(0.5);
+    function wheel(px) { var w = world.createBody({ type: 'dynamic', position: V(px, startY - 0.32) }); w.createFixture(new pl.Circle(0.37), { density: 1.1, friction: 1.4, restitution: 0.0, filterGroupIndex: G0 }); return w; }
+    var rw = wheel(-0.85), fw = wheel(0.95);
+    function joint(w) { return world.createJoint(new pl.WheelJoint({ motorSpeed: 0, maxMotorTorque: 0, enableMotor: true, frequencyHz: 4.2, dampingRatio: 0.75 }, ch, w, w.getPosition(), V(0, 1))); }
+    var jr = joint(rw), jf = joint(fw);
+    world.on('begin-contact', function (c) {
+      var a = c.getFixtureA().getUserData(), b = c.getFixtureB().getUserData();
+      if ((a === 'head' || b === 'head') && !bike.crashed) { bike.crashed = true; bike.why = 'Head hit the ground'; }
+    });
+    var sim = { lv: lv, li: li, map: map, world: world, ch: ch, rw: rw, fw: fw, jr: jr, jf: jf, boxes: boxes, bike: bike, t: 0, done: false, flip: 0, lastAng: 0, upsideT: 0, ground: 0 };
+    return sim;
+  }
+  function stepSim(sim, ctl) {
+    if (sim.done || sim.bike.crashed) { sim.world.step(STEP, 8, 3); return; }
+    var ch = sim.ch, v = ch.getLinearVelocity(), speed = v.x;
+    var gasOn = ctl.gas, brakeOn = ctl.brake;
+    // rear wheel drive; the engine fades out at high speed so the bike has a top speed
+    var top = 22, power = 1 - Math.min(1, Math.max(0, speed) / top);
+    if (gasOn) { sim.jr.setMaxMotorTorque(30); sim.jr.setMotorSpeed(-48 * (0.25 + 0.75 * power) - 6); sim.jf.setMaxMotorTorque(0); }
+    else if (brakeOn) { if (speed > 0.8) { sim.jr.setMaxMotorTorque(40); sim.jf.setMaxMotorTorque(14); sim.jr.setMotorSpeed(0); sim.jf.setMotorSpeed(0); } else { sim.jr.setMaxMotorTorque(14); sim.jr.setMotorSpeed(14); sim.jf.setMaxMotorTorque(0); } }
+    else { sim.jr.setMaxMotorTorque(0); sim.jf.setMaxMotorTorque(0); }
+    if (ctl.back) ch.applyTorque(26, true); if (ctl.fwd) ch.applyTorque(-26, true);
+    var av = ch.getAngularVelocity(); if (Math.abs(av) > 7) ch.setAngularVelocity(7 * Math.sign(av));
+    sim.world.step(STEP, 8, 3); sim.t += STEP;
+    // upside down for a while, or fallen off the world, ends the run
+    var ang = ch.getAngle(), a360 = Math.atan2(Math.sin(ang), Math.cos(ang)), p = ch.getPosition();
+    if (Math.abs(a360) > 2.1 && Math.hypot(v.x, v.y) < 2.5) { sim.upsideT += STEP; if (sim.upsideT > 0.7) { sim.bike.crashed = true; sim.bike.why = 'Landed on the roof'; } } else sim.upsideT = Math.max(0, sim.upsideT - STEP);
+    if (p.y < sim.map.minY - 9) { sim.bike.crashed = true; sim.bike.why = 'Fell into the gap'; }
+    if (p.x > sim.map.finish && !sim.bike.crashed) { sim.done = true; }
+    // count flips in the air
+    var d = a360 - sim.lastAng; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; sim.lastAng = a360; sim.flip += d;
+  }
+
+  /* ---------------------------------------------------------------- drawing */
+  var cam = { x: 0, y: 0 };
+  function draw(cx, sim, now) {
+    var ch = sim.ch, p = ch.getPosition(), v = ch.getLinearVelocity();
+    var tx = p.x + 3.5 + Math.max(0, v.x) * 0.12, ty = p.y + 1.2; cam.x += (tx - cam.x) * 0.12; cam.y += (ty - cam.y) * 0.08;
+    var sx = function (x) { return W / 2 + (x - cam.x) * PX; }, sy = function (y) { return H * 0.62 - (y - cam.y) * PX; };
+    // sky
+    var g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#6fb7ee'); g.addColorStop(0.7, '#cfe9f7'); g.addColorStop(1, '#f6f0d8'); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    cx.fillStyle = 'rgba(255,244,190,.95)'; cx.beginPath(); cx.arc(W - 110, 70, 30, 0, 7); cx.fill();
+    // far hills and clouds (move slowly)
+    function hills(par, col, amp, base, freq) { cx.fillStyle = col; cx.beginPath(); cx.moveTo(0, H); for (var i = 0; i <= W; i += 10) { var wx = cam.x * par + i / PX * 1.0; cx.lineTo(i, H * base - amp * (Math.sin(wx * freq) + 0.6 * Math.sin(wx * freq * 2.3 + 1.3)) - cam.y * par * PX * 0.3); } cx.lineTo(W, H); cx.closePath(); cx.fill(); }
+    hills(0.15, '#9ec5d6', 38, 0.62, 0.18); hills(0.3, '#7fb08a', 30, 0.72, 0.28);
+    cx.fillStyle = 'rgba(255,255,255,.8)'; [[120, 60, 1], [400, 40, 0.8], [640, 85, 1.1]].forEach(function (c) { var xx = ((c[0] - cam.x * 6 * c[2]) % (W + 160) + W + 160) % (W + 160) - 80; cx.beginPath(); cx.arc(xx, c[1], 18 * c[2], 0, 7); cx.arc(xx + 20 * c[2], c[1] + 4, 14 * c[2], 0, 7); cx.arc(xx - 20 * c[2], c[1] + 5, 13 * c[2], 0, 7); cx.fill(); });
+    // ground
+    sim.map.chains.forEach(function (chn) {
+      if (chn.length < 2) return; var x0 = chn[0][0], x1 = chn[chn.length - 1][0]; if (sx(x1) < -20 || sx(x0) > W + 20) return;
+      cx.beginPath(); cx.moveTo(sx(chn[0][0]), sy(chn[0][1])); chn.forEach(function (q, i) { if (i) cx.lineTo(sx(q[0]), sy(q[1])); });
+      var line = cx.getLineDash; cx.lineTo(sx(x1), H + 60); cx.lineTo(sx(x0), H + 60); cx.closePath(); var gg = cx.createLinearGradient(0, 0, 0, H); gg.addColorStop(0, '#9a7040'); gg.addColorStop(1, '#5c3f22'); cx.fillStyle = gg; cx.fill();
+      cx.beginPath(); chn.forEach(function (q, i) { if (i) cx.lineTo(sx(q[0]), sy(q[1])); else cx.moveTo(sx(q[0]), sy(q[1])); }); cx.lineWidth = 7; cx.strokeStyle = '#57934a'; cx.lineJoin = 'round'; cx.stroke(); cx.lineWidth = 2; cx.strokeStyle = '#7bbd63'; cx.stroke();
+    });
+    // finish flag
+    var fx = sim.map.finish, fy = (function () { var best = 0; sim.map.chains.forEach(function (c) { c.forEach(function (q) { if (Math.abs(q[0] - fx) < 0.3) best = q[1]; }); }); return best; })();
+    cx.fillStyle = '#e2e8f0'; cx.fillRect(sx(fx) - 2, sy(fy + 3.2), 4, 3.2 * PX); for (var r = 0; r < 4; r++) for (var cc = 0; cc < 5; cc++) { cx.fillStyle = (r + cc) % 2 ? '#111' : '#fff'; cx.fillRect(sx(fx) + 2 + cc * 9, sy(fy + 3.2) + r * 9, 9, 9); }
+    // crates
+    sim.boxes.forEach(function (b) { var q = b.getPosition(), a = b.getAngle(), s = 0.9 * PX; cx.save(); cx.translate(sx(q.x), sy(q.y)); cx.rotate(-a); cx.fillStyle = '#b98a4e'; cx.fillRect(-s / 2, -s / 2, s, s); cx.strokeStyle = '#6e4b22'; cx.lineWidth = 3; cx.strokeRect(-s / 2 + 1.5, -s / 2 + 1.5, s - 3, s - 3); cx.beginPath(); cx.moveTo(-s / 2, -s / 2); cx.lineTo(s / 2, s / 2); cx.moveTo(s / 2, -s / 2); cx.lineTo(-s / 2, s / 2); cx.stroke(); cx.restore(); });
+    // bike
+    function wheelDraw(w) { var q = w.getPosition(), a = w.getAngle(), r = 0.37 * PX; cx.save(); cx.translate(sx(q.x), sy(q.y)); cx.rotate(-a); cx.fillStyle = '#1a1a1a'; cx.beginPath(); cx.arc(0, 0, r, 0, 7); cx.fill(); cx.strokeStyle = '#777'; cx.lineWidth = 2; for (var k = 0; k < 6; k++) { cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(Math.cos(k * 1.047) * r * 0.78, Math.sin(k * 1.047) * r * 0.78); cx.stroke(); } cx.fillStyle = '#d9d9d9'; cx.beginPath(); cx.arc(0, 0, r * 0.3, 0, 7); cx.fill(); cx.strokeStyle = '#444'; cx.lineWidth = 3; for (k = 0; k < 14; k++) { cx.beginPath(); cx.moveTo(Math.cos(k * 0.449) * r * 0.94, Math.sin(k * 0.449) * r * 0.94); cx.lineTo(Math.cos(k * 0.449) * r, Math.sin(k * 0.449) * r); cx.stroke(); } cx.restore(); }
+    var cq = ch.getPosition(), ca = ch.getAngle(); function bodyPt(lx, ly) { var c = Math.cos(ca), s = Math.sin(ca); return [sx(cq.x + lx * c - ly * s), sy(cq.y + lx * s + ly * c)]; }
+    // forks and swing arm (from the wheels up to the frame)
+    var rwp = sim.rw.getPosition(), fwp = sim.fw.getPosition(); cx.lineCap = 'round';
+    cx.strokeStyle = '#8c8c8c'; cx.lineWidth = 5; var f1 = bodyPt(0.62, 0.22); cx.beginPath(); cx.moveTo(f1[0], f1[1]); cx.lineTo(sx(fwp.x), sy(fwp.y)); cx.stroke();
+    var s1 = bodyPt(-0.35, -0.05); cx.beginPath(); cx.moveTo(s1[0], s1[1]); cx.lineTo(sx(rwp.x), sy(rwp.y)); cx.stroke();
+    wheelDraw(sim.rw); wheelDraw(sim.fw);
+    // frame, tank, seat, bars
+    var P = function (pts, col) { cx.fillStyle = col; cx.beginPath(); pts.forEach(function (q, i) { var b = bodyPt(q[0], q[1]); if (i) cx.lineTo(b[0], b[1]); else cx.moveTo(b[0], b[1]); }); cx.closePath(); cx.fill(); };
+    P([[-0.85, 0.0], [-0.45, 0.28], [0.5, 0.3], [0.72, 0.15], [0.35, -0.15], [-0.4, -0.18]], '#d9381e');          // body
+    P([[-0.55, 0.3], [-0.5, 0.4], [0.0, 0.42], [0.1, 0.3]], '#222');                                              // seat
+    P([[0.1, 0.3], [0.2, 0.52], [0.55, 0.5], [0.55, 0.3]], '#f5c518');                                            // tank
+    P([[0.0, -0.12], [0.35, -0.12], [0.3, -0.28], [0.0, -0.26]], '#555');                                         // engine
+    var hb = bodyPt(0.6, 0.62), hb2 = bodyPt(0.52, 0.28); cx.strokeStyle = '#222'; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(hb2[0], hb2[1]); cx.lineTo(hb[0], hb[1]); cx.stroke();
+    // rider: legs, body, arm, helmet
+    var hip = bodyPt(-0.2, 0.42), sh = bodyPt(-0.1, 0.95), hd = bodyPt(0.0, 1.07), peg = bodyPt(0.1, -0.12), hand = bodyPt(0.6, 0.62);
+    cx.lineWidth = 8; cx.strokeStyle = '#2b4c9b'; cx.beginPath(); cx.moveTo(hip[0], hip[1]); cx.lineTo(peg[0] + 4, peg[1] - 4); cx.stroke();
+    cx.strokeStyle = '#2d3a8c'; cx.lineWidth = 11; cx.beginPath(); cx.moveTo(hip[0], hip[1]); cx.lineTo(sh[0], sh[1]); cx.stroke();
+    cx.strokeStyle = '#ffd24a'; cx.lineWidth = 6; cx.beginPath(); cx.moveTo(sh[0], sh[1]); cx.lineTo(hand[0], hand[1]); cx.stroke();
+    cx.fillStyle = sim.bike.crashed ? '#ff5a4a' : '#f1f1f1'; cx.beginPath(); cx.arc(hd[0], hd[1], 0.23 * PX, 0, 7); cx.fill(); cx.fillStyle = '#222'; var vz = bodyPt(0.16, 1.07); cx.beginPath(); cx.arc(vz[0], vz[1], 0.1 * PX, 0, 7); cx.fill();
+    // dust behind the rear wheel when pushing hard
+    if (!sim.bike.crashed && KEYS.gas) { for (var d = 0; d < 3; d++) { cx.fillStyle = 'rgba(190,160,120,' + (0.25 - d * 0.07) + ')'; cx.beginPath(); cx.arc(sx(rwp.x) - 14 - d * 12 - (now % 3) * 2, sy(rwp.y) + 10 + d * 3, 5 + d * 3, 0, 7); cx.fill(); } }
+  }
+
+  /* ---------------------------------------------------------------- the game shell */
+  var save = T.store.get('dirtbike', { stars: [], best: [] }), cur = null, sim = null, running = false, acc = 0, last = 0, gen = 0;
+  function stars(li, t) { var par = LEVELS[li].par; return t <= par ? 3 : t <= par * 1.45 ? 2 : 1; }
+  function fmt(t) { return t == null ? '–' : (t < 60 ? t.toFixed(1) + ' s' : Math.floor(t / 60) + ':' + T.pad(Math.floor(t % 60)) + '.' + Math.floor((t % 1) * 10)); }
+  root.innerHTML = '<div class="g-wrap db"><div id="dbmenu"></div><div id="play" hidden><div class="g-hud"><span>Level <b id="lv">1</b></span><span>Time <b id="tm">0.0</b></span><span>Best <b id="bs">–</b></span><span>Flips <b id="fl">0</b></span>' +
+    '<button type="button" class="tbtn" id="levels">Levels</button><button type="button" class="tbtn tbtn--primary" id="again">Restart (R)</button></div>' +
+    '<div class="db-stage"><canvas class="g-canvas" id="cv" tabindex="0" aria-label="Dirt bike game"></canvas><div class="db-over" id="over" hidden></div></div>' +
+    '<div class="db-pad" id="pad"><div class="db-l"><button type="button" data-k="back" aria-label="Lean back">⟲</button><button type="button" data-k="fwd" aria-label="Lean forward">⟳</button></div><div class="db-r"><button type="button" data-k="brake" aria-label="Brake">BRAKE</button><button type="button" data-k="gas" aria-label="Gas">GAS</button></div></div>' +
+    '<p class="thint">Keys: ↑ or W gas · ↓ or S brake and reverse · ← or A lean back · → or D lean forward · R restart. Keep your head off the ground!</p></div></div>';
+  var cv = $('#cv'), cx = cv.getContext('2d'), ratio = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W * ratio; cv.height = H * ratio; cx.scale(ratio, ratio); cv.style.width = '100%'; cv.style.maxWidth = W + 'px'; cv.style.aspectRatio = W + ' / ' + H; cv.style.height = 'auto';
+  function menu() {
+    running = false; gen++; $('#play').hidden = true; $('#dbmenu').hidden = false; var unlocked = 1; save.stars.forEach(function (s, i) { if (s > 0) unlocked = Math.max(unlocked, i + 2); }); unlocked = Math.min(unlocked, LEVELS.length);
+    var total = save.stars.reduce(function (a, b) { return a + (b || 0); }, 0);
+    $('#dbmenu').innerHTML = '<div class="tcard"><h2 style="margin-top:0">Dirt Bike</h2><p>Ride to the chequered flag without hitting your head. Finish fast for three stars. <b>' + total + ' of ' + LEVELS.length * 3 + ' stars</b>. A level opens when you finish the one before it.</p><div class="db-grid">' + LEVELS.map(function (l, i) {
+      var s = save.stars[i] || 0, lock = i >= unlocked; return '<button type="button" class="db-tile" data-l="' + i + '"' + (lock ? ' disabled' : '') + '><b>' + (i + 1) + '</b><span>' + esc(l.name) + '</span><i>' + (lock ? '🔒' : '★'.repeat(s) + '☆'.repeat(3 - s)) + '</i><em>' + (save.best[i] ? fmt(save.best[i]) : '&nbsp;') + '</em></button>'; }).join('') + '</div><p class="thint">Progress is saved in this browser. Works on a phone too: use the buttons at the bottom of the screen.</p></div>';
+  }
+  function start(li) {
+    cur = li; sim = makeSim(li); cam.x = 3.5; cam.y = 2; acc = 0; last = 0; $('#dbmenu').hidden = true; $('#play').hidden = false; $('#over').hidden = true; $('#lv').textContent = li + 1; $('#bs').textContent = save.best[li] ? fmt(save.best[li]) : '–'; running = true; cv.focus({ preventScroll: true });
+    var my = ++gen; requestAnimationFrame(function loop(now) { if (my !== gen || !running) return; frame(now); requestAnimationFrame(loop); });
+  }
+  function finish() {
+    var t = sim.t, s = stars(cur, t), better = !save.best[cur] || t < save.best[cur]; if (better) save.best[cur] = Math.round(t * 100) / 100; save.stars[cur] = Math.max(save.stars[cur] || 0, s); T.store.set('dirtbike', save);
+    G.beep(880, 120, 'triangle', 0.15);
+    var next = cur + 1 < LEVELS.length;
+    $('#over').innerHTML = '<div class="db-card"><h3>Level complete!</h3><div class="db-stars">' + '★'.repeat(s) + '<span>' + '★'.repeat(3 - s) + '</span></div><p>Time <b>' + fmt(t) + '</b>' + (better ? ' · a new best' : '') + ' · three stars under ' + fmt(LEVELS[cur].par) + '</p><div class="db-btns">' + (next ? '<button type="button" class="tbtn tbtn--primary" id="nx">Next level</button>' : '') + '<button type="button" class="tbtn" id="rt">Retry</button><button type="button" class="tbtn" id="ml">Levels</button></div></div>'; $('#over').hidden = false;
+    $('#bs').textContent = fmt(save.best[cur]);
+  }
+  function crash() { G.beep(150, 220, 'sawtooth', 0.12); $('#over').innerHTML = '<div class="db-card"><h3>Crash!</h3><p>' + esc(sim.bike.why) + '</p><div class="db-btns"><button type="button" class="tbtn tbtn--primary" id="rt">Try again</button><button type="button" class="tbtn" id="ml">Levels</button></div></div>'; $('#over').hidden = false; }
+  function frame(now) {
+    if (!running) return;
+    if (!last) last = now; var dt = Math.min(0.05, (now - last) / 1000); last = now; acc += dt;
+    var wasDone = sim.done, wasCrash = sim.bike.crashed;
+    while (acc >= STEP) { stepSim(sim, KEYS); acc -= STEP; }
+    if (!wasDone && sim.done) finish(); if (!wasCrash && sim.bike.crashed) crash();
+    $('#tm').textContent = sim.t.toFixed(1); $('#fl').textContent = Math.floor(Math.abs(sim.flip) / (2 * Math.PI) + 0.12);
+    draw(cx, sim, Math.floor(now / 60));
+  }
+  /* input */
+  var MAP = { ArrowUp: 'gas', w: 'gas', W: 'gas', ArrowDown: 'brake', s: 'brake', S: 'brake', ArrowLeft: 'back', a: 'back', A: 'back', ArrowRight: 'fwd', d: 'fwd', D: 'fwd' };
+  window.addEventListener('keydown', function (e) { if (!running || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return; var k = MAP[e.key]; if (k) { KEYS[k] = true; e.preventDefault(); } else if (e.key === 'r' || e.key === 'R' || (e.key === 'Enter' && !$('#over').hidden)) { start(cur); e.preventDefault(); } else if (e.key === ' ') e.preventDefault(); });
+  window.addEventListener('keyup', function (e) { var k = MAP[e.key]; if (k) KEYS[k] = false; });
+  window.addEventListener('blur', function () { KEYS.gas = KEYS.brake = KEYS.back = KEYS.fwd = false; });
+  $('#pad').addEventListener('pointerdown', function (e) { var b = e.target.closest('button'); if (b) { KEYS[b.dataset.k] = true; b.classList.add('on'); e.preventDefault(); b.setPointerCapture(e.pointerId); } });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) { $('#pad').addEventListener(ev, function (e) { var b = e.target.closest('button'); if (b) { KEYS[b.dataset.k] = false; b.classList.remove('on'); } }); });
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.l !== undefined) start(+b.dataset.l); else if (b.id === 'levels' || b.id === 'ml') menu(); else if (b.id === 'again' || b.id === 'rt') start(cur); else if (b.id === 'nx') start(cur + 1);
+  });
+  menu();
+  }
+  if (window.planck) boot(); else { var s = document.createElement('script'); s.src = '/vendor/planck.min.js'; s.onload = boot; s.onerror = function () { root.innerHTML = '<div class="tcard"><p>The game could not load. Check your connection and reload.</p></div>'; }; document.head.appendChild(s); }
+})();

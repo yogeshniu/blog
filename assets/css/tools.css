@@ -750,3 +750,16 @@ body:has(.lt) #menu { display: none; }
 .bs-tog { font-size: .9rem; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
 .bs-ev { padding-left: 1.2rem; } .bs-ev li { margin: 6px 0; }
 .bs-mat { font-family: ui-monospace, Consolas, monospace; font-size: .82rem; display: block; overflow-x: auto; white-space: nowrap; max-width: 100%; } .bs-mat td { text-align: right; padding: 3px 9px; }
+
+/* ===== dirt bike ===== */
+.db-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin: 14px 0; }
+.db-tile { min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--entry); color: var(--primary); cursor: pointer; text-align: left; font: inherit; }
+.db-tile b { font-size: 1.5rem; line-height: 1; } .db-tile span { font-size: .85rem; font-weight: 600; } .db-tile i { font-style: normal; color: #d97706; letter-spacing: 2px; font-size: .95rem; } .db-tile em { font-style: normal; color: var(--secondary); font-size: .78rem; }
+.db-tile:hover:not(:disabled) { border-color: var(--accent2); } .db-tile:disabled { opacity: .5; cursor: not-allowed; }
+.db-stage { position: relative; max-width: 800px; } .db-over { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(15, 23, 42, .45); border-radius: 12px; }
+.db-card { background: var(--theme); color: var(--primary); border: 1px solid var(--border); border-radius: 14px; padding: 16px 22px; text-align: center; min-width: 240px; box-shadow: 0 8px 30px rgba(0, 0, 0, .3); } .db-card h3 { margin: 0 0 6px; } .db-card p { margin: 6px 0 12px; font-size: .92rem; }
+.db-stars { font-size: 2rem; color: #f59e0b; letter-spacing: 4px; } .db-stars span { color: #cbd5e1; } .db-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.db-pad { display: none; justify-content: space-between; gap: 10px; margin: 10px 0; user-select: none; -webkit-user-select: none; touch-action: none; }
+.db-pad button { min-width: 74px; height: 62px; border-radius: 14px; border: 2px solid var(--border); background: var(--entry); color: var(--primary); font: 700 1rem system-ui, sans-serif; touch-action: none; }
+.db-pad .db-l, .db-pad .db-r { display: flex; gap: 10px; } .db-pad button.on { background: var(--accent2); color: #fff; border-color: var(--accent2); } .db-pad [data-k="gas"] { min-width: 96px; background: #15803d; color: #fff; border-color: #15803d; }
+@media (pointer: coarse), (max-width: 760px) { .db-pad { display: flex; } }
