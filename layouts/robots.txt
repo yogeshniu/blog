@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /play/
+{{- if hugo.IsProduction | or (eq site.Params.env "production") }}
+Sitemap: {{ "sitemap.xml" | absURL }}
+{{- end }}

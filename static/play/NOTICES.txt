@@ -1,0 +1,18 @@
+Third-party games on yogeshsn.com.np/games/
+
+These games were written by other people and are shared under open-source licences that allow
+them to be used and shown on other websites. They are served unchanged except for the edits listed here.
+
+Radius Raid        Jack Rugile             MIT       https://github.com/jackrugile/radius-raid-js13k
+Asteroids          Doug McInnes            MIT       https://github.com/dmcinnes/HTML5-Asteroids
+                   (edit: white lines on a black page through a style rule)
+Bullet Hell        Amelia Clarke           MIT       https://github.com/selenebun/bullethell
+                   includes p5.js v0.6.0 (LGPL 2.1, unchanged; licence text in scripts/lib) and Source Code Pro (SIL OFL)
+Ravaged Planet     zenoamaro               MIT       https://github.com/zenolove/ravaged-planet
+Canvas TD          Teddy Cross, Tkaz       MIT       https://github.com/tkazec/canvas-td
+                   (edits: removed web statistics code, web font and the share-on-Twitter button)
+Chess              Kaj Bjorklund           MIT       https://github.com/kbjorklu/chess
+                   (edits: the web libraries it needed are served from this site: jQuery 3.7.1, jQuery UI 1.13.3,
+                   jQuery UI Touch Punch 0.2.3, all MIT)
+
+Each game folder keeps its own licence file. Nothing in these games sends data to any server.

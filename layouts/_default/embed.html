@@ -1,0 +1,33 @@
+{{- define "main" }}
+{{- $css := resources.Get "css/tools.css" | resources.Minify | resources.Fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  <div class="post-description">{{ .Description }}</div>
+</header>
+<div class="em-wrap" style="max-width:{{ .Params.width | default 900 }}px">
+  <div class="em-bar"><span class="thint">{{ .Params.keys }}</span><button type="button" class="tbtn" id="em-fs">Full screen</button></div>
+  <div class="em-box" id="em-box" data-w="{{ .Params.width | default 900 }}" data-h="{{ .Params.height | default 640 }}">
+    <iframe id="em-frame" class="em-frame" src="{{ .Params.embed | relURL }}" title="{{ .Title }}" style="width:{{ .Params.width | default 900 }}px;height:{{ .Params.height | default 640 }}px" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="fullscreen; autoplay" allowfullscreen></iframe>
+  </div>
+  {{- if .Params.keyboard }}<p class="em-kb thint">This game is made for a keyboard. On a phone or tablet it may not respond to touch.</p>{{ end }}
+</div>
+<div class="tcard em-credit">
+  <h2 style="margin-top:0">About this game</h2>
+  <p>This game was made by <b>{{ .Params.author }}</b> and is shared under the <b>{{ .Params.license }}</b> licence, which allows it to be used and shown on other websites. I did not write it. I removed its tracking and outside web links so that nothing is sent anywhere, and placed it on this page. Everything it needs is stored on this site, and your scores stay in your own browser.</p>
+  <p class="thint"><a href="{{ .Params.source }}" target="_blank" rel="noopener noreferrer">Original project &nearr;</a>{{ with .Params.licensefile }} · <a href="{{ . | relURL }}" target="_blank" rel="noopener">Licence text</a>{{ end }}{{ with .Params.extra }} · {{ . | safeHTML }}{{ end }}</p>
+</div>
+<p class="tool-back"><a href="{{ "games/" | relURL }}">&larr; All games</a></p>
+<script>
+(function () {
+  var box = document.getElementById('em-box'), f = document.getElementById('em-frame'), b = document.getElementById('em-fs'), W = +box.dataset.w, H = +box.dataset.h;
+  function fit() {
+    if (document.fullscreenElement === f || document.webkitFullscreenElement === f) { f.style.width = '100vw'; f.style.height = '100vh'; f.style.transform = 'none'; return; }
+    var s = Math.min(1, box.clientWidth / W); f.style.width = W + 'px'; f.style.height = H + 'px'; f.style.transform = s < 1 ? 'scale(' + s + ')' : 'none'; box.style.height = Math.round(H * s) + 'px';
+  }
+  window.addEventListener('resize', fit); document.addEventListener('fullscreenchange', fit); document.addEventListener('webkitfullscreenchange', fit); fit();
+  f.addEventListener('load', function () { try { f.contentWindow.focus(); } catch (e) {} });
+  b.addEventListener('click', function () { var r = f.requestFullscreen || f.webkitRequestFullscreen; if (r) { r.call(f); setTimeout(function () { try { f.contentWindow.focus(); } catch (e) {} }, 300); } else b.hidden = true; });
+})();
+</script>
+{{- end }}
