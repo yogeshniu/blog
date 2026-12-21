@@ -2,9 +2,9 @@
 {{- $css := resources.Get "css/tools.css" | resources.Minify | resources.Fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{- $lessons := slice }}
-{{- range slice "hydraulics" "hydrology" "numerical" "design" "structures" }}{{ $lessons = $lessons | append (where $.RegularPages "Params.subject" .).ByWeight }}{{ end }}
-{{- $names := dict "hydraulics" "Hydraulics" "hydrology" "Hydrology" "numerical" "Numerical modelling" "design" "Hydropower design" "structures" "Structural analysis" }}
-{{- $blurbs := dict "hydraulics" "Open channels, pipes, water hammer and surge tanks." "hydrology" "Rain, runoff, floods and how floods travel." "numerical" "How the computer solves the equations." "design" "Dams, intakes, tunnels, penstocks, turbines and money." "structures" "Beams, frames and trusses: forces, moments and the displacement method." }}
+{{- range slice "hydraulics" "hydrology" "numerical" "design" "structures" "outlets" }}{{ $lessons = $lessons | append (where $.RegularPages "Params.subject" .).ByWeight }}{{ end }}
+{{- $names := dict "hydraulics" "Hydraulics" "hydrology" "Hydrology" "numerical" "Numerical modelling" "design" "Hydropower design" "structures" "Structural analysis" "outlets" "Intakes and outlet works" }}
+{{- $blurbs := dict "hydraulics" "Open channels, pipes, water hammer and surge tanks." "hydrology" "Rain, runoff, floods and how floods travel." "numerical" "How the computer solves the equations." "design" "Dams, intakes, tunnels, penstocks, turbines and money." "structures" "Beams, frames and trusses: forces, moments and the displacement method." "outlets" "Vortices, submergence, gates and stilling basins, after US Army Corps manual EM 1110-2-1602." }}
 <header class="lh-head">
   <h1>Free engineering lessons</h1>
   <p class="lh-sub">Hydropower, hydraulics and hydrology, each with a calculator, graphs and a worked example. No sign-up.</p>
@@ -19,7 +19,7 @@
 
 <div class="lh-tiles" id="lt" role="tablist" aria-label="Choose what to learn">
   <button type="button" class="lh-tile" role="tab" data-v="courses" aria-selected="true"><b>{{ len site.Data.paths }}</b><span class="lh-tn">Guided courses</span><span class="lh-tb">Step by step. The best place to start.</span></button>
-  {{- range slice "design" "hydraulics" "hydrology" "numerical" "structures" }}
+  {{- range slice "design" "outlets" "hydraulics" "hydrology" "numerical" "structures" }}
   <button type="button" class="lh-tile" role="tab" data-v="{{ . }}" aria-selected="false"><b>{{ len (where $lessons "Params.subject" .) }}</b><span class="lh-tn">{{ index $names . }}</span><span class="lh-tb">{{ index $blurbs . }}</span></button>
   {{- end }}
 </div>
@@ -39,7 +39,7 @@
   </div>
 </section>
 
-{{- range slice "design" "hydraulics" "hydrology" "numerical" "structures" }}
+{{- range slice "design" "outlets" "hydraulics" "hydrology" "numerical" "structures" }}
 {{- $subj := . }}
 {{- $pool := where $lessons "Params.subject" $subj }}
 <section class="lh-panel" id="p-{{ $subj }}" data-p="{{ $subj }}" hidden>
@@ -116,7 +116,7 @@
   var params = new URLSearchParams(location.search), s = params.get('s') || location.hash.slice(1);
   if (params.get('q')) q.value = params.get('q').slice(0, 80);
   if (s === 'practice') prac.checked = true;
-  if (['design', 'hydraulics', 'hydrology', 'numerical', 'structures'].indexOf(s) !== -1) view = s;
+  if (['design', 'outlets', 'hydraulics', 'hydrology', 'numerical', 'structures'].indexOf(s) !== -1) view = s;
   setView(view, true);
 
   /* courses: progress bar, and where to go next */

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 <header class="page-header">
   {{- if .Params.lesson }}
-  {{- $names := dict "hydraulics" "Hydraulics" "hydrology" "Hydrology" "numerical" "Numerical modelling" "design" "Hydropower design" "structures" "Structural analysis" }}
+  {{- $names := dict "hydraulics" "Hydraulics" "hydrology" "Hydrology" "numerical" "Numerical modelling" "design" "Hydropower design" "structures" "Structural analysis" "outlets" "Intakes and outlet works" }}
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ "learn/" | relURL }}">Learn</a> <span aria-hidden="true">&rsaquo;</span> <a href="{{ "learn/" | relURL }}?s={{ .Params.subject }}">{{ index $names .Params.subject }}</a></nav>
   {{- end }}
   <h1>{{ .Title }}</h1>

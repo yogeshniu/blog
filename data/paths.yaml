@@ -264,3 +264,11 @@
     - /learn/structures/moving-loads-and-absolute-maximum-moment/
     - /learn/structures/trusses-method-of-joints-and-sections/
     - /learn/structures/frames-sway-and-the-box-culvert/
+- title: Intakes and vortices
+  blurb: How deep an intake must be, and what goes wrong when it is not.
+  steps:
+    - /learn/outlets/flow-through-outlet-works/
+    - /learn/outlets/intakes-and-gates-for-embankment-dams/
+    - /learn/outlets/vortices-at-intakes/
+    - /learn/outlets/critical-submergence/
+    - /learn/outlets/submergence-and-vortex-shedding/
