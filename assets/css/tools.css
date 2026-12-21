@@ -784,3 +784,9 @@ body:has(.lt) #menu { display: none; }
 .lesson table { margin: 8px 0 14px; }
 .lesson .tcard h3 { margin-top: 18px; }
 @media (max-width: 480px) { .lesson table { display: block; overflow-x: auto; } .lesson td, .lesson th { padding: 4px 6px; font-size: .84em; } }
+
+.story-body figure { margin: 1.4rem 0; }
+.story-body figure img { display: block; max-width: 100%; height: auto; max-height: 460px; width: auto; margin: 0 auto; border-radius: 12px; border: 1px solid var(--border); }
+.story-body figcaption { font-size: .82rem; color: var(--secondary); margin-top: 6px; text-align: center; line-height: 1.4; }
+.story-body .dia { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
+.story-body table { display: block; overflow-x: auto; font-size: .9rem; }

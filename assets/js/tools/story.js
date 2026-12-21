@@ -427,6 +427,71 @@
     pick(0);
   }
 
-  var WIDGETS = { calc: calc, stages: stages, scheme: scheme, power: power, fdc: fdc, turbine: turbine, hammer: hammer, money: money, regime: regime, backwater: backwater, jump: jump, dambreak: dambreak, boundary: boundary };
+
+  /* ---------- ground investigation ---------- */
+  var PICK = {
+    'How deep is the bedrock?': ['Seismic refraction (SRT) and ERT along the same line', 'A few boreholes to check the depth', 'Refraction gives velocity, resistivity shows wet or dry. Drilling settles it.'],
+    'How stiff is the ground under a foundation?': ['MASW, with MAM for greater depth', 'SPT or plate load test', 'Surface waves give shear-wave velocity, which is stiffness. Tests give strength and settlement.'],
+    'Where is the water, or a wet zone?': ['ERT, supported by self-potential (SP)', 'Piezometers and permeability tests', 'Water lowers resistivity strongly. A piezometer measures the actual water pressure.'],
+    'Is there a weak or sheared zone across the tunnel?': ['ERT and refraction across the zone; GPR or TSP from inside the tunnel', 'Core drilling and probe holes', 'Low resistivity and low velocity together are a warning. Cores show what it really is.'],
+    'How leaky is the rock under the dam?': ['ERT helps to place the holes', 'Lugeon (packer) tests in boreholes', 'Only pumping water into the rock measures leakage.'],
+    'Are there buried pipes or cavities near the surface?': ['GPR, electromagnetic survey or magnetics (for iron)', 'A trial pit', 'These are quick and shallow.']
+  };
+  function groundpick(box) {
+    var keys = Object.keys(PICK);
+    box.innerHTML = '<div class="sw-card"><h3>What do you want to know?</h3><label class="sw-field"><select id="gp-q" aria-label="Question">' + keys.map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select></label><div class="sw-note" id="gp-o" aria-live="polite"></div></div>';
+    var q = box.querySelector('#gp-q');
+    function run() { var a = PICK[q.value]; box.querySelector('#gp-o').innerHTML = '<b>Look first with:</b> ' + a[0] + '.<br><b>Then prove it with:</b> ' + a[1] + '.<br>' + a[2]; }
+    q.addEventListener('change', run); run();
+  }
+  function wenner(box) {
+    box.innerHTML = '<div class="sw-card"><h3>Wider electrodes look deeper</h3>' + slider('wn-a', 'Spacing between neighbouring electrodes, a', 1, 40, 1, 5, 'm') + slider('wn-r', 'Measured resistance V / I', 0.5, 50, 0.5, 10, 'Ω') + '<div class="sw-grid3"><div><span>Apparent resistivity 2πaR</span><b id="wn-p"></b></div><div><span>Typical depth seen, about 0.52 a</span><b id="wn-d"></b></div><div><span>Length of the four electrodes, 3a</span><b id="wn-l"></b></div></div></div>';
+    function run() { var a = read(box, 'wn-a'), r = read(box, 'wn-r'); show(box, 'wn-a', a); show(box, 'wn-r', r); box.querySelector('#wn-p').textContent = num(2 * Math.PI * a * r, 0) + ' Ωm'; box.querySelector('#wn-d').textContent = num(0.52 * a, 1) + ' m'; box.querySelector('#wn-l').textContent = num(3 * a, 0) + ' m'; }
+    box.addEventListener('input', run); run();
+  }
+  function refraction(box) {
+    box.innerHTML = '<div class="sw-card"><h3>Which wave arrives first?</h3>' + slider('rf-1', 'Velocity of the top layer V1', 300, 2000, 50, 600, 'm/s') + slider('rf-2', 'Velocity of the layer below V2', 500, 6000, 100, 2500, 'm/s') + slider('rf-h', 'Thickness of the top layer h', 1, 30, 1, 8, 'm') + '<div id="rf-plot"></div><div class="sw-note" id="rf-o" aria-live="polite"></div></div>';
+    function run() {
+      var v1 = read(box, 'rf-1'), v2 = read(box, 'rf-2'), h = read(box, 'rf-h'); show(box, 'rf-1', v1); show(box, 'rf-2', v2); show(box, 'rf-h', h);
+      var o = box.querySelector('#rf-o'), pl = box.querySelector('#rf-plot');
+      var fast = v2 > v1, ti = fast ? 2 * h * Math.sqrt(v2 * v2 - v1 * v1) / (v1 * v2) * 1000 : 0, xc = fast ? 2 * h * Math.sqrt((v2 + v1) / (v2 - v1)) : 0;
+      var X = Math.max(60, Math.min(300, Math.ceil((fast ? xc * 2 : 60) / 20) * 20)), Y = Math.ceil(X / v1 * 1000 / 10) * 10;
+      var lines = [{ pts: [[0, 0], [X, X / v1 * 1000]], color: C.a, label: 'direct' }];
+      if (fast) lines.push({ pts: [[0, ti], [X, ti + X / v2 * 1000]], color: C.b, label: 'refracted' });
+      pl.innerHTML = plot({ label: 'Travel time against distance', xmin: 0, xmax: X, ymin: 0, ymax: Y, xlab: 'Distance from the hammer (m)', ylab: 'Arrival time (ms)', lines: lines, marks: fast && xc < X ? [{ x: xc, color: C.g, label: 'crossover' }] : [] });
+      o.innerHTML = fast ? 'Beyond <b>' + num(xc, 1) + ' m</b> the wave through the deeper layer arrives first. The bend in the graph gives the velocities, and the crossover gives the depth. Intercept time ' + num(ti, 1) + ' ms.' : '<b>No refraction.</b> The lower layer is not faster, so no wave comes back first and the method cannot see it. This is its main blind spot.';
+    }
+    box.addEventListener('input', run); run();
+  }
+  function vs30(box) {
+    box.innerHTML = '<div class="sw-card"><h3>Your site class from shear-wave velocity</h3>' + slider('v3-h1', 'Top layer thickness', 1, 15, 1, 5, 'm') + slider('v3-1', 'Top layer Vs', 100, 800, 10, 200, 'm/s') + slider('v3-h2', 'Middle layer thickness', 1, 14, 1, 10, 'm') + slider('v3-2', 'Middle layer Vs', 150, 1200, 10, 350, 'm/s') + slider('v3-3', 'Vs below, down to 30 m', 200, 2500, 10, 700, 'm/s') + '<div class="sw-out" id="v3-o" aria-live="polite"></div></div>';
+    function run() {
+      var h1 = read(box, 'v3-h1'), h2 = read(box, 'v3-h2'), a = read(box, 'v3-1'), b = read(box, 'v3-2'), c = read(box, 'v3-3');
+      [['v3-h1', h1], ['v3-h2', h2], ['v3-1', a], ['v3-2', b], ['v3-3', c]].forEach(function (x) { show(box, x[0], x[1]); });
+      var v = 30 / (h1 / a + h2 / b + (30 - h1 - h2) / c), cls = v > 1500 ? 'A, hard rock' : v > 760 ? 'B, rock' : v > 360 ? 'C, very dense soil or soft rock' : v >= 180 ? 'D, stiff soil' : 'E, soft soil';
+      box.querySelector('#v3-o').innerHTML = '<div class="sw-big">' + num(v, 0) + ' m/s</div><div>VS30 · NEHRP site class <b>' + cls + '</b></div><div class="sw-math">VS30 = 30 / (h1/V1 + h2/V2 + h3/V3). It is a time average, so a soft layer pulls it down strongly.</div>';
+    }
+    box.addEventListener('input', run); run();
+  }
+  function spt(box) {
+    box.innerHTML = '<div class="sw-card"><h3>From blow counts to a corrected N</h3>' + slider('sp-1', 'Blows, first 150 mm (seating)', 0, 40, 1, 5, '') + slider('sp-2', 'Blows, second 150 mm', 0, 50, 1, 8, '') + slider('sp-3', 'Blows, third 150 mm', 0, 50, 1, 11, '') + slider('sp-e', 'Hammer energy ratio', 45, 90, 1, 60, '%') + slider('sp-s', 'Effective vertical stress at the test depth', 25, 300, 5, 100, 'kPa') + '<div class="sw-grid3"><div><span>Field N (second + third)</span><b id="sp-n"></b></div><div><span>N60 (energy corrected)</span><b id="sp-60"></b></div><div><span>(N1)60 (also for depth)</span><b id="sp-160"></b></div></div></div>';
+    function run() {
+      var v = ['sp-1', 'sp-2', 'sp-3', 'sp-e', 'sp-s'].map(function (id) { var x = read(box, id); show(box, id, x); return x; });
+      var n = v[1] + v[2], n60 = n * v[3] / 60, cn = Math.min(1.7, Math.sqrt(100 / v[4]));
+      box.querySelector('#sp-n').textContent = n; box.querySelector('#sp-60').textContent = num(n60, 1); box.querySelector('#sp-160').textContent = num(n60 * cn, 1);
+    }
+    box.addEventListener('input', run); run();
+  }
+  function lugeon(box) {
+    box.innerHTML = '<div class="sw-card"><h3>Work out a Lugeon value</h3>' + slider('lu-q', 'Water taken in', 1, 300, 1, 40, 'litres per minute') + slider('lu-l', 'Length of the test section', 1, 10, 0.5, 5, 'm') + slider('lu-p', 'Test pressure in the section', 1, 10, 0.5, 5, 'bar') + '<div class="sw-out" id="lu-o" aria-live="polite"></div></div>';
+    function run() {
+      var q = read(box, 'lu-q'), l = read(box, 'lu-l'), p = read(box, 'lu-p'); show(box, 'lu-q', q); show(box, 'lu-l', l); show(box, 'lu-p', p);
+      var u = q / l * 10 / p, w = u < 1 ? 'very tight' : u < 5 ? 'tight' : u < 15 ? 'moderately open' : u < 50 ? 'open' : 'very open';
+      box.querySelector('#lu-o').innerHTML = '<div class="sw-big">' + num(u, 1) + ' Lu</div><div>Rock that is <b>' + w + '</b></div><div class="sw-math">Lu = (litres per minute / metre of section) × (10 bar / test pressure)</div>';
+    }
+    box.addEventListener('input', run); run();
+  }
+
+  var WIDGETS = { groundpick: groundpick, wenner: wenner, refraction: refraction, vs30: vs30, spt: spt, lugeon: lugeon, calc: calc, stages: stages, scheme: scheme, power: power, fdc: fdc, turbine: turbine, hammer: hammer, money: money, regime: regime, backwater: backwater, jump: jump, dambreak: dambreak, boundary: boundary };
   T.$$('.story-widget').forEach(function (box) { var f = WIDGETS[box.getAttribute('data-widget')]; if (f) f(box); });
 })();

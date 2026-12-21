@@ -5,7 +5,7 @@
   <h1>Stories</h1>
   <div class="post-description">{{ .Description }}</div>
 </header>
-{{- range slice "Hydropower from river to grid" "Rivers, channels and floods" }}
+{{- range slice "Hydropower from river to grid" "Rivers, channels and floods" "Looking underground" }}
 {{- $series := . }}
 <h2 class="series-h">{{ $series }}</h2>
 <div class="topic-grid">
@@ -14,7 +14,7 @@
     <span class="tool-card__icon" aria-hidden="true">{{ .Params.icon }}</span>
     <span class="topic-card__title">{{ .Title }}</span>
     <span class="topic-card__desc">{{ .Description }}</span>
-    <span class="topic-card__meta">{{ with .Params.volume }}NTNU volume {{ . }} · {{ end }}{{ .Params.minutes }} min read · interactive <i aria-hidden="true">&rarr;</i></span>
+    <span class="topic-card__meta">{{ with .Params.volume }}NTNU volume {{ . }} · {{ end }}{{ .Params.minutes }} min read{{ if not .Params.static }} · interactive{{ end }} <i aria-hidden="true">&rarr;</i></span>
   </a>
   {{- end }}
 </div>
