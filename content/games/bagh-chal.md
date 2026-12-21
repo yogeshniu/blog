@@ -1,5 +1,5 @@
 +++
-title = "Bagh-Chal (बाघ चाल)"
+title = "Bagh-Chal"
 description = "Play Nepal's board game of tigers and goats, against the computer or with a friend."
 layout = "tool"
 url = "/games/bagh-chal/"

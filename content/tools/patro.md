@@ -1,9 +1,9 @@
 +++
-title = "Nepali Patro · नेपाली पात्रो"
+title = "Nepali Patro"
 linkTitle = "Nepali Patro"
 url = "/patro/"
 aliases = ["/tools/nepali-calendar/", "/tools/date-converter/"]
-description = "आजको नेपाली मिति, तिथि र चाडपर्व। Nepali calendar with panchang, daily sait, festivals, holidays and BS to AD converter."
+description = "Nepali calendar with panchang, daily sait, festivals, holidays and BS to AD converter."
 layout = "tool"
 tool = "patro"
 scripts = ["tools/bs", "tools/patrolib", "tools/panchang"]

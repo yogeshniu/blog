@@ -4,6 +4,6 @@
   if (!link || !BS) return;
   var a = BS.todayAd(), b = BS.adToBs(a.y, a.m, a.d);
   if (!b) return;
-  link.textContent = '🪔 आज ' + BS.toDigits(b.d, true) + ' ' + BS.MONTHS_NE[b.m - 1] + ' ' + BS.toDigits(b.y, true) + ', ' + BS.WD_NE[b.wd] + ' · पात्रो हेर्नुहोस् →';
+  link.textContent = '🪔 Today: ' + b.d + ' ' + BS.MONTHS_EN[b.m - 1] + ' ' + b.y + ', ' + BS.WD_EN[b.wd] + ' · See the calendar →';
   link.hidden = false;
 })();

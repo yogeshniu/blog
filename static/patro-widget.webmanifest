@@ -1,7 +1,7 @@
 {
   "id": "/patro/widget/",
   "name": "Patro Widget",
-  "short_name": "पात्रो",
+  "short_name": "Patro",
   "start_url": "/patro/widget/",
   "scope": "/patro/widget/",
   "display": "standalone",

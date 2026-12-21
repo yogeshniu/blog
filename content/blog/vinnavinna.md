@@ -1,27 +1,30 @@
 +++
-title = 'भिन्न भिन्न'
+title = 'Worlds Apart'
 date = 2023-09-18T14:22:08+05:45
-categories = ["Nepali","Poetry"]
+categories = ["Poetry"]
 draft = false
 aliases = ["/posts/vinnavinna/"]
 +++
-ऊ पानी म आगो, हाम्रो जात मिलेन  
-ऊ भोगी म भोको, हाम्रो साथ मिलेन  
 
-मेरो आसु मेरो परिचय थियो  
-ऊ खुसीहरुको पर्याय थियो  
-म मासु लुस्ने, ऊ साग रुचाउने  
-संगत कसरी बक्लिन्थ्यो, जब भाग मिलेन  
+*Translated from Nepali.*
 
-म उसमा खोट भेट्थे, आफू भित्र रोग देख्थे  
-उसँग सपना थिए, म निरासाको सिरक भित्रै लुकिरन्थे  
-म ईश्वर खोज्दथे, ऊ ईश्वर देख्दथ्यो  
-ऊ उत्साह, म निरिह, हाम्रो थान मिलेन  
+She was water, I was fire: our kinds did not match.  
+She had plenty, I was hungry: our company did not match.  
 
-बाक्लिदै थियो सम्बन्धमा बादल, विश्वासको आकाश छोपिएपछी  
-रंगिदै थियो एउटा बिरामी, मृत्युको एक दिन अगाडि  
-बल्दै थियो किन दियो, निभ्नु अघि त्यति बढी  
-सुक्दै थियो आशाको मुहान, भोगेपछि जिउनुको महँगी  
+My tears were who I was,  
+she was another word for joy.  
+I picked meat from the bone, she loved her greens;  
+how could the friendship deepen when our plates did not match?  
 
-ऊ सिमल म सिस्नु, हाम्रो काध मिलेन  
-ऊ खोली म अगेनो, हाम्रो जात मिलेन  
+I found faults in her, I saw sickness in myself.  
+She had dreams; I hid inside a quilt of despair.  
+I searched for God, she saw God.  
+She was eagerness, I was helpless: our places did not match.  
+
+Clouds were thickening over the bond once the sky of trust was covered.  
+A patient was gaining colour, a day before death.  
+Why did the lamp burn so bright just before going out?  
+The spring of hope was drying, after suffering the price of living.  
+
+She was a silk-cotton tree, I a nettle: our shoulders did not match.  
+She was a river, I a hearth: our kinds did not match.  

@@ -7,7 +7,6 @@
     <p class="story-eyebrow"><a href="{{ "stories/" | relURL }}">Stories</a> &middot; {{ .Params.series | default "Hydropower" }}{{ with .Params.volume }} &middot; NTNU volume {{ . }}{{ end }} &middot; {{ .Params.minutes }} minute read</p>
     <h1>{{ .Title }}</h1>
     <p class="story-lead">{{ .Description }}</p>
-    {{- with .Params.nepali }}<p class="story-ne" lang="ne">{{ . }}</p>{{ end }}
   </header>
   <div class="story-body">
     {{ .Content }}
