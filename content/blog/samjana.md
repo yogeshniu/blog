@@ -1,29 +1,26 @@
 +++
-title = 'Samjana (Remembrance)'
+title = 'Samjana'
 date = 2021-12-30T14:26:44+05:45
-categories = ["Poetry"]
+categories = ["Nepali","Poetry"]
 draft = false
 aliases = ["/posts/samjana/"]
 +++
+सोचेको जैले हुँदैन पूरा, के गर्नु सोचेर   
+मागेको त विशै होला, सम्हाल्नु बुझेर    
+यो कस्तो जालो,सारै अफ्ठ्यारो, माकुरा अल्झिने    
+मायाको बाटो, फर्केकै बेश, स्वार्थ बल्झिने    
 
-*Translated from Nepali.*
+देखको सपना, बुझेको संसार, भोगेको येथार्थ    
+सम्हाल्ननै गारो , यो मेरो मन, फुटेको माथ    
+होला है आराम भनेरै होनी, पौडेको म पनि    
+सोचेको थिन, डुबिन्छ भन्ने , कसरी निस्कनी    
+ 
+नाफा र घाटा हुँदैन रैछ, मुटुको व्यापारमा    
+हुँदो त रैछ, गहिरो छाल , यहाँ हरेक चालमा    
+पोखेथे मैले मनको चाह , खुलेरै प्रशंसा    
+सुन्दथ्यो तर कसरी पत्थर, घाउ केवल सहन्छ    
 
-What we plan is never fulfilled, so what is the use of planning?  
-What we ask for may be poison; take it only after understanding.  
-What a web this is, so difficult, where the spider gets tangled.  
-On the road of love it is better to turn back, before self-interest takes root.  
-
-The dreams I saw, the world I understood, the reality I lived:  
-it is hard to steady this heart of mine, this broken head.  
-Thinking there would be rest, I too swam out.  
-I never thought one could drown, or how one would get out.  
-
-There is no profit and loss, it turns out, in the trade of the heart;  
-there are deep waves, it turns out, in every move here.  
-I poured out my heart's wish, I praised openly,  
-but how would a stone hear? It only bears the wound.  
-
-Her weeping, yesterday's shadow, how does it live on,  
-the way the sunken sun gets ready to rise again?  
-A crossed boundary, a lamp gone out, who is there to worship it?  
-The tale of love: ask a lover, there are a hundred answers.  
+उसको रोदन , हिजोको छाया, बाच्दैछ कसरी  
+डुबेको घाम, निस्कने प्रहर , तम्सिन्छ जसरी  
+मिचेको सीमा, निभेको दियो, पुजने को हो नि  
+प्रेम को कथा, प्रेमी लाई सोथ, उत्तर सय थरी  

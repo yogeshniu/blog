@@ -1,15 +1,11 @@
 +++
-title = 'Aastha (Faith)'
+title = 'Aastha'
 date = 2023-09-03T14:46:13+05:45
 draft = false
-categories = ["Personal"]
+categories = ["Nepali"]
 aliases = ["/posts/aastha/"]
 +++
 
-*Translated from Nepali.*
-
-How deep people's faith in God is. An old man past seventy was standing in a queue of five hundred to a thousand people. I asked him, "Sir, please take some rest. Could you not go in later, when your family is let in?" He argued that his religious merit would then be wasted. I wondered: are a lifetime's sins washed away just by coming to a temple? Temples, churches, mosques and idols are only symbols of faith; religion should be one's own deeds. Otherwise, can people who were corrupt, exploiting and violent all their lives reach heaven by bathing in the Ganga when they are about to die? Besides, heaven and hell are inside the mind, in this very life. If we can keep the mind healthy, happiness lives within us.
-
-Of the many devotees I met yesterday, some were calling on the goddess because of difficulties in their lives, and some, their wishes fulfilled, were leading hens and goats as they had vowed. Some were weighing arguments for and against animal sacrifice. I was searching for myself in the sound of the bells. Looking at a different world through the eyes of each person in the crowd, I slowly fell silent.
-
-And there, there was no talk of caste, no difference of gender, religion, region or looks. From small children to wrinkled elders with walking sticks, all waited together to meet the goddess and ask for their share. Then I thought: no, everyone has come carrying a problem, so whose wish will the goddess grant? I did not feel like asking for anything.
+मानिसहरुको आस्था ईश्वर प्रति कति धेरै हुन्छ है, एउटा ७० नाघेका बुवा , ५००-१००० को लाइनमा हुनुहुन्थ्यो, मैले सोधें हजुर आराम गर्नुस्, अनि पछि परिवार छिर्ने बेलामा जाँदा हुदैँन? उहाँले आफ्नो धर्म खेर जाने तर्क राख्नुभयो। म सोचें, जीवन भरिका पाप मन्दिर आउँदैमा पखालिन्छ र? मठ मन्दिर, चर्च मश्चिद, देव मूर्ति त आस्थाका प्रतीक मात्र त हुन्, धर्म त आफ्नै कर्म हुनुपर्ने । नत्र जीवन भरी भ्रष्ट, शोसक अनि हिंसक भएका, मर्ने बेला गंगा स्नान गरेर स्वर्ग पुग्छन्? फेरि स्वर्ग नर्क त मन भित्रै छ, यही जीवन मै छ। मन लाई स्वस्थ राख्न सके, खुसियाली त आफैमा बसेको हो ।
+हिजो भेट हुने कति भक्तजनहरु जीवनमा केही अप्ठ्यारा परेर देवी पुकार्दै थिए, कति भाकल पूरा भएर कुखुरा, बाख्रा डोर्याउदै थिए। कति बली को पक्ष  विपक्ष मा तर्क केलाउँदै थिए । म घन्ट को आवाज मा आफैलाई खोज्दै थिए । भीडका अनेक पात्र को आँखा बाट बेग्लै बेग्लै संसार हेर्दै थिए, म बिस्तारै मौन हुँदै गए।
+अनि त्यहाँ थिएन न जात को कुरा, कहाँ थियो लिङ्ग, धर्म , भेग अनि रूप को विभेद, साना नानी देखि चाउरी परेका लौरी हरु सँगै सँगै प्रतीक्षा मा थिए, देवी भेट्ने अनि आफ्नो भाग माग्ने प्रतीक्षामा। फेरि म सोच्न पुगे, हैन सबै जना समस्या बोकेर आएका छन्, देवीले क कसको इच्छा पूरा गर्लिन् ? मलाई केही माग्नै मन लागेन ।
