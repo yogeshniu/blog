@@ -1,0 +1,17 @@
+{
+  "name": "Word to Markdown",
+  "short_name": "Word to MD",
+  "description": "Turn Word, Google Docs or web writing into Markdown. Works offline.",
+  "id": "/word-to-markdown/",
+  "start_url": "/word-to-markdown/?source=app",
+  "scope": "/word-to-markdown/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b2545",
+  "lang": "en",
+  "icons": [
+    { "src": "/img/mdword-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/mdword-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/mdword-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

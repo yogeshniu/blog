@@ -22,7 +22,8 @@
     '<button type="button" class="tbtn tbtn--small" id="mdv-img" title="Load pictures from the internet" aria-pressed="true">🌐 Online pictures</button>' +
     '<button type="button" class="tbtn tbtn--small" id="mdv-print" title="Print or save as PDF">🖨</button>' +
     '<button type="button" class="tbtn tbtn--small" id="mdv-focus" title="Hide everything but the text (F). Esc to leave">⛶ Focus</button>' +
-    '</div>' +
+    '<button type="button" class="tbtn tbtn--small" id="mdv-install" title="Install as an app and use it without internet">⬇ Install app</button>' +
+    '</div><p class="mdv-offline" id="mdv-offline" role="status"></p>' +
     '<div class="mdv-body">' +
     '<aside class="mdv-side" id="mdv-sidebar" aria-label="Files"><input type="search" class="tinput" id="mdv-q" placeholder="Filter names. Enter searches inside the files" aria-label="Filter files" autocomplete="off"><div class="mdv-count" id="mdv-n"></div><ul class="mdv-files" id="mdv-list"></ul></aside>' +
     '<main class="mdv-main"><article class="mdv-doc" id="mdv-doc" tabindex="-1"></article></main>' +
@@ -230,5 +231,11 @@
   el.doc.innerHTML = '<div class="mdv-empty"><div class="mdv-empty-icon" aria-hidden="true">📖</div><h2>Drop a Markdown file here</h2><p>or a whole folder, or press <kbd>O</kbd>.<br>Files stay on your computer. Nothing is uploaded.</p>' +
     '<p class="mdv-keys"><kbd>F</kbd> focus · <kbd>S</kbd> files · <kbd>T</kbd> contents · <kbd>+</kbd> <kbd>−</kbd> text size · <kbd>[</kbd> <kbd>]</kbd> previous and next file · <kbd>/</kbd> search files</p></div>';
   applySettings(); headerHeight();
+  MD.offline($('#mdv-install'), $('#mdv-offline'));
+  /* installed app: files opened from Explorer, Finder or the file manager arrive here */
+  if ('launchQueue' in window) window.launchQueue.setConsumer(function (p) {
+    if (!p.files || !p.files.length) return;
+    Promise.all(p.files.map(function (h) { return h.getFile(); })).then(function (fs) { addItems(fs.map(function (f) { return { file: f, path: f.name }; })); });
+  });
   window.__mdv = { addItems: addItems };
 })();

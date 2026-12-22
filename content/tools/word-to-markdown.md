@@ -8,6 +8,7 @@ scripts = ["tools/mdlib"]
 weight = 7
 group = "Text"
 icon = "📝"
+manifest = "word-to-markdown.webmanifest"
 hideMeta = true
 ShowToc = false
 comments = false

@@ -1,0 +1,20 @@
+{
+  "name": "Markdown Reader",
+  "short_name": "MD Reader",
+  "description": "A quiet reader for Markdown files. Works offline and opens .md files from your computer.",
+  "id": "/markdown-reader/",
+  "start_url": "/markdown-reader/?source=app",
+  "scope": "/markdown-reader/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b2545",
+  "lang": "en",
+  "icons": [
+    { "src": "/img/mdread-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/mdread-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/mdread-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "file_handlers": [
+    { "action": "/markdown-reader/", "accept": { "text/markdown": [".md", ".markdown", ".mdown", ".mkd"] } }
+  ]
+}

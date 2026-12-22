@@ -1,7 +1,8 @@
 /* Keeps lessons readable without internet. Pages come from the network first, so updates always show;
    the saved copy is used only when there is no connection. */
 var STORE = 'ysn-learn';
-var LESSONS = /^\/(learn|hydraulics|learn-hydrology|numerical-modelling|games|stories)(\/|$)/;
+var LESSONS = /^\/(learn|hydraulics|learn-hydrology|numerical-modelling|games|stories|markdown-reader|word-to-markdown)(\/|$)/;
+var STATIC = /^\/(fonts|img)\//;   /* fonts and icons: kept after first use */
 var DATA = /^\/data\/(nepal-hydro\.json|geoglows\/)/;   /* small files the stories draw their pictures from */
 var FIXED = /\.[0-9a-f]{32,}\.(js|css)$/;   /* file names that change whenever their content does */
 
@@ -13,6 +14,14 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET' || url.origin !== location.origin) return;
   var page = req.mode === 'navigate';
   if (FIXED.test(url.pathname)) {
+    e.respondWith(caches.open(STORE).then(function (c) {
+      return c.match(req).then(function (hit) {
+        return hit || fetch(req).then(function (res) { if (res.ok) c.put(req, res.clone()); return res; });
+      });
+    }));
+    return;
+  }
+  if (STATIC.test(url.pathname) && !page) {
     e.respondWith(caches.open(STORE).then(function (c) {
       return c.match(req).then(function (hit) {
         return hit || fetch(req).then(function (res) { if (res.ok) c.put(req, res.clone()); return res; });

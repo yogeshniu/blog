@@ -501,6 +501,7 @@
     '<button type="button" class="tbtn tbtn--small tbtn--primary" id="mdc-paste">📋 Paste from clipboard</button>' +
     '<button type="button" class="tbtn tbtn--small" id="mdc-open">📂 Open a Word file (.docx)</button>' +
     '<button type="button" class="tbtn tbtn--small" id="mdc-clear">Clear</button>' +
+    '<button type="button" class="tbtn tbtn--small" id="mdc-install" title="Install as an app and use it without internet">⬇ Install app</button>' +
     '<span class="mdc-gap"></span>' +
     '<details class="mdc-opt"><summary class="tbtn tbtn--small">⚙ Options</summary><div class="mdc-optbox">' +
     '<label>Bullets <select id="o-bullet"><option value="-">- dash</option><option value="*">* star</option><option value="+">+ plus</option></select></label>' +
@@ -509,7 +510,7 @@
     '<label>Pictures <select id="o-pics"><option value="files">separate files (zip)</option><option value="embed">inside the text</option><option value="skip">leave out</option></select></label>' +
     '<label>Underline <select id="o-under"><option value="drop">ignore</option><option value="tag">keep as &lt;u&gt;</option></select></label>' +
     '<label class="mdc-check"><input type="checkbox" id="o-escape"> Escape special characters</label>' +
-    '</div></details></div>' +
+    '</div></details></div><p class="mdc-offline" id="mdc-offline" role="status"></p>' +
     '<div class="mdc-cols">' +
     '<section class="mdc-pane"><h2>1. Your writing</h2><div id="mdc-src" class="mdv-doc mdc-src" contenteditable="true" spellcheck="false" role="textbox" aria-label="Paste your writing here" data-ph="Click here, then press Ctrl+V to paste from Word, Google Docs or a web page. You can also drop a .docx file here."></div></section>' +
     '<section class="mdc-pane"><div class="mdc-tabs" role="tablist"><button type="button" role="tab" id="t-md" aria-selected="true">2. Markdown</button><button type="button" role="tab" id="t-pv" aria-selected="false">Preview</button></div>' +
@@ -600,6 +601,7 @@
     lastPics.forEach(function (p) { var bin = atob(p.b64), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); files.push({ name: base + '/' + p.name, data: u }); });
     save(makeZip(files), base + '.zip');
   });
+  MD.offline($('#mdc-install'), $('#mdc-offline'));
   window.__mdc = { clean: cleanClipboardHtml, toMd: toMarkdown, docx: docxToHtml, set: fromClipboard, S: S, readFile: readFile };
   update();
 })();

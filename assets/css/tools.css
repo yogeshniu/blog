@@ -872,3 +872,5 @@ html.mdv-focus main, html.mdv-focus .main { max-width: none !important; padding-
 .tool-compact main.main { padding-top: 0; }
 .tool-compact .mdc-bar { margin-bottom: 8px; } .tool-compact .mdc-pane > h2 { margin-bottom: 4px; font-size: .9rem; }
 .tool-compact .mdc-note { margin-top: 6px; min-height: 0; }
+
+.mdv-offline, .mdc-offline { margin: 0 0 6px; min-height: 0; font-size: .8rem; color: var(--secondary); } .mdv-offline:empty, .mdc-offline:empty { display: none; }

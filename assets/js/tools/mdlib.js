@@ -224,5 +224,38 @@ window.MD = (function () {
     }
     return { html: html, toc: toc, title: title, front: front };
   }
-  return { render: render, esc: esc, slug: slug };
+  /* Install as an app, and keep the page and everything it uses for offline use.
+   * MD.offline(installButton, statusElement) */
+  function offline(btn, status) {
+    var deferred = null, standalone = window.matchMedia && matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    function say(t) { if (status) status.textContent = t; }
+    if (btn) {
+      btn.hidden = !!standalone;
+      btn.addEventListener('click', function () {
+        if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; }); return; }
+        var ua = navigator.userAgent;
+        say(/iPhone|iPad|iPod/.test(ua) ? 'On iPhone or iPad: tap Share, then “Add to Home Screen”.' : /Firefox/.test(ua) && !/Android/.test(ua) ? 'Firefox on a computer cannot install apps, but this page still works offline after one visit.' : 'Open the browser menu and choose “Install app” or “Add to Home Screen”. (If you do not see it, the app may already be installed.)');
+      });
+    }
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+    window.addEventListener('appinstalled', function () { if (btn) btn.hidden = true; say('Installed. You can open it from your apps or Start menu.'); });
+    if (!('serviceWorker' in navigator) || !window.caches) return;
+    function keep() {
+      var store = 'ysn-learn', urls = {};
+      urls[location.pathname] = 1;
+      performance.getEntriesByType('resource').forEach(function (r) { try { var u = new URL(r.name); if (u.origin === location.origin && !/\.map$/.test(u.pathname)) urls[u.pathname + u.search] = 1; } catch (e) { /* skip */ } });
+      [].forEach.call(document.querySelectorAll('link[rel=manifest], link[rel=icon], link[rel=apple-touch-icon], script[src], link[rel=stylesheet]'), function (n) { var h = n.getAttribute('href') || n.getAttribute('src'); try { var u = new URL(h, location.href); if (u.origin === location.origin) urls[u.pathname] = 1; } catch (e) { /* skip */ } });
+      return caches.open(store).then(function (c) {
+        return Promise.all(Object.keys(urls).map(function (u) {
+          var isPage = u === location.pathname;
+          return (isPage ? Promise.resolve(null) : c.match(u)).then(function (hit) { return hit || fetch(u, { cache: 'reload' }).then(function (res) { if (res.ok) return c.put(u, res); }); });
+        }));
+      });
+    }
+    navigator.serviceWorker.register('/sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function () {
+      var go = function () { keep().then(function () { say('✓ Ready to use offline'); }).catch(function () { /* try again next visit */ }); };
+      if (document.readyState === 'complete') setTimeout(go, 800); else window.addEventListener('load', function () { setTimeout(go, 800); });
+    }).catch(function () { /* no offline copy on this browser */ });
+  }
+  return { render: render, esc: esc, slug: slug, offline: offline };
 })();
