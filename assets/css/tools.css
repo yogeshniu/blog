@@ -842,3 +842,25 @@ html.mdv-focus .mdv-bar { position: fixed; left: 0; right: 0; top: 0; padding: 8
 html.mdv-focus main, html.mdv-focus .main { max-width: none !important; padding-top: 0 !important; margin: 0 !important; } html.mdv-focus .mdv-body { padding-top: 28px; }
 @media (max-width: 900px) { .mdv-body, .mdv.mdv-no-side .mdv-body, .mdv.mdv-no-toc .mdv-body { grid-template-columns: minmax(0, 1fr); } .mdv-tocbox { display: none; } .mdv-side { position: static; max-height: 240px; } }
 @media print { header, footer, .page-header, .mdv-bar, .mdv-side, .mdv-tocbox, .tool-back, .lesson-tools, .mdv-copy, .mdv-anchor { display: none !important; } .mdv-body { display: block; } .mdv-doc { max-width: none; font-size: 11pt; } }
+
+/* ---- Word to Markdown ---- */
+.mdc { position: relative; width: min(1400px, 100vw - 48px); margin-left: calc(50% - min(700px, 50vw - 24px)); }
+@media (max-width: 760px) { .mdc { width: auto; margin-left: 0; } }
+.mdc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; } .mdc-gap { flex: 1 1 8px; }
+.mdc-opt { position: relative; } .mdc-opt summary { list-style: none; cursor: pointer; } .mdc-opt summary::-webkit-details-marker { display: none; }
+.mdc-optbox { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; display: grid; gap: 8px; min-width: 250px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--theme, #fff); box-shadow: 0 10px 30px rgba(0,0,0,.14); }
+.mdc-optbox label { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: .88rem; } .mdc-optbox select { max-width: 150px; } .mdc-check { justify-content: flex-start !important; }
+.mdc-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .mdc-cols { grid-template-columns: minmax(0, 1fr); } }
+.mdc-pane > h2 { margin: 0 0 8px; font-size: 1rem; font-family: var(--font-sans, system-ui, sans-serif); }
+.mdc-src, .mdc-out, .mdc-pv { min-height: 340px; max-height: 70vh; overflow: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--entry); padding: 14px 18px; box-sizing: border-box; width: 100%; --mdv-fs: 16px; font-size: 16px; line-height: 1.6; }
+.mdc-src { outline: none; max-width: none; margin: 0; } .mdc-src:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.mdc-src:empty::before { content: attr(data-ph); color: var(--secondary); font-family: var(--font-sans, system-ui, sans-serif); font-size: .92rem; }
+.mdc-plain { white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; font-size: .88rem; }
+.mdc-out { display: block; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86rem; line-height: 1.55; color: var(--primary); } .mdc-pv { max-width: none; margin: 0; }
+.mdc-out[hidden], .mdc-pv[hidden] { display: none; }
+.mdc-tabs { display: flex; gap: 4px; margin-bottom: 8px; } .mdc-tabs button { font: 600 .92rem var(--font-sans, system-ui, sans-serif); border: 0; background: none; padding: 2px 10px; border-radius: 8px; color: var(--secondary); cursor: pointer; } .mdc-tabs button[aria-selected="true"] { color: var(--primary); background: var(--accent-soft); }
+.mdc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.mdc-note { min-height: 1.4em; margin: 12px 0 0; color: var(--secondary); font-size: .9rem; } .mdc-bad { color: #c92a2a; }
+.mdc-pane.mdc-drop .mdc-src { border: 2px dashed var(--accent); background: var(--accent-soft); }
+.mdc-src img { max-width: 100%; height: auto; }
