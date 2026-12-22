@@ -853,7 +853,7 @@ html.mdv-focus main, html.mdv-focus .main { max-width: none !important; padding-
 .mdc-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 @media (max-width: 860px) { .mdc-cols { grid-template-columns: minmax(0, 1fr); } }
 .mdc-pane > h2 { margin: 0 0 8px; font-size: 1rem; font-family: var(--font-sans, system-ui, sans-serif); }
-.mdc-src, .mdc-out, .mdc-pv { min-height: 340px; max-height: 70vh; overflow: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--entry); padding: 14px 18px; box-sizing: border-box; width: 100%; --mdv-fs: 16px; font-size: 16px; line-height: 1.6; }
+.mdc-src, .mdc-out, .mdc-pv { height: calc(100vh - 230px); min-height: 420px; max-height: none; overflow: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--entry); padding: 14px 18px; box-sizing: border-box; width: 100%; --mdv-fs: 16px; font-size: 16px; line-height: 1.6; }
 .mdc-src { outline: none; max-width: none; margin: 0; } .mdc-src:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .mdc-src:empty::before { content: attr(data-ph); color: var(--secondary); font-family: var(--font-sans, system-ui, sans-serif); font-size: .92rem; }
 .mdc-plain { white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; font-size: .88rem; }
@@ -864,3 +864,11 @@ html.mdv-focus main, html.mdv-focus .main { max-width: none !important; padding-
 .mdc-note { min-height: 1.4em; margin: 12px 0 0; color: var(--secondary); font-size: .9rem; } .mdc-bad { color: #c92a2a; }
 .mdc-pane.mdc-drop .mdc-src { border: 2px dashed var(--accent); background: var(--accent-soft); }
 .mdc-src img { max-width: 100%; height: auto; }
+
+/* tools that need room to work: a smaller heading and description */
+.tool-compact .page-header { margin-bottom: 6px; padding-bottom: 0; }
+.tool-compact .page-header h1 { font-size: 1.2rem; line-height: 1.3; margin: 0; }
+.tool-compact .page-header .post-description { font-size: .78rem; line-height: 1.4; margin: 2px 0 6px; color: var(--secondary); }
+.tool-compact main.main { padding-top: 0; }
+.tool-compact .mdc-bar { margin-bottom: 8px; } .tool-compact .mdc-pane > h2 { margin-bottom: 4px; font-size: .9rem; }
+.tool-compact .mdc-note { margin-top: 6px; min-height: 0; }

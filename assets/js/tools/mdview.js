@@ -2,6 +2,7 @@
  * Uses MD from mdlib.js. */
 (function () {
   var root = T.mount(), $ = T.$, esc = T.esc;
+  document.body.classList.add('tool-compact');
   var DEF = { fs: 18, font: 'serif', width: 760, toc: true, side: true, remote: true };
   var S = Object.assign({}, DEF, T.store.get('mdv', {}));
   var MD_RE = /\.(md|markdown|mdown|mkd|mdx|txt)$/i, IMG_RE = /\.(png|jpe?g|gif|webp|svg|bmp|avif)$/i;

@@ -3,6 +3,7 @@
  *        (2) that tidy HTML is written out as Markdown.  Uses MD from mdlib.js for the preview. */
 (function () {
   var root = T.mount(), $ = T.$, esc = T.esc;
+  document.body.classList.add('tool-compact');
   var DEF = { bullet: '-', em: '*', br: 'spaces', pics: 'files', under: 'drop', escape: true };
   var S = Object.assign({}, DEF, T.store.get('mdc', {}));
   var HEAD_RE = /^h[1-6]$/, BLOCK_RE = /^(p|div|h[1-6]|ul|ol|li|table|tr|td|th|pre|blockquote|hr|section|article|header|footer|figure|dl|dt|dd|center)$/;
