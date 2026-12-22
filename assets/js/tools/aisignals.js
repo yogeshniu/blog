@@ -193,7 +193,7 @@
     '<details class="tcard as-local" id="as-local"><summary><b>Optional: add the BERT model, running on your own computer</b></summary>' +
     '<p>A trained model (from the <a href="https://github.com/Imalwayshere/Open-Detector" target="_blank" rel="noopener">Open-Detector</a> project) is too big (438 MB) to run in a web page. ' +
     'If you install <a href="https://github.com/yogeshniu/Yo-AI-Detect" target="_blank" rel="noopener">Yo AI Detect</a> and start its small local server, this page can use it. Your text goes only to your own computer.</p>' +
-    '<ol><li>Install once: <code>pip install "yo-ai-detect[bert]"</code> (the first run also downloads the model).</li><li>Start it and leave the window open: <code>yo-detect serve</code></li><li>Press Connect below.</li></ol>' +
+    '<ol><li>Install once: <code>pip install "yo-ai-detect[bert] @ https://github.com/yogeshniu/Yo-AI-Detect/archive/refs/heads/main.zip"</code> (the first run also downloads the model).</li><li>Start it and leave the window open: <code>yo-detect serve</code></li><li>Press Connect below.</li></ol>' +
     '<div class="as-tools"><input class="tinput" id="as-url" type="text" value="" aria-label="Address of the local detector" style="max-width:260px"> <button type="button" class="tbtn tbtn--small" id="as-connect">Connect</button> ' +
     '<button type="button" class="tbtn tbtn--small tbtn--primary" id="as-runbert" disabled>Run the BERT model on this text</button><span class="thint" id="as-ls" aria-live="polite"></span></div></details>' +
     '<div class="tcard as-about"><h2>What this is, and what it is not</h2><ul>' +
