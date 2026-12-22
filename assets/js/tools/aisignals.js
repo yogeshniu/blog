@@ -323,7 +323,39 @@
     return 'At least one engine is undecided, so there is no clear reading.';
   }
   var NAMES = { bert: 'BERT', desklib: 'desklib', e5: 'e5 small' };
-  function renderBert(b, s) {
+  // Plain facts about the text, shown beside a model's score. They are counted here, not taken from the model.
+  var COMMON = {};
+  ('about above after again also among because been before being below between both could does doing down during each from further have having here into itself just more most once only other ours over same should some such than that their theirs them then there these they this those through under until very were what when where which while whom will with would your yours').split(' ').forEach(function (w) { COMMON[w] = 1; });
+  var LINKS = ['however', 'moreover', 'furthermore', 'additionally', 'therefore', 'thus', 'consequently', 'overall', 'ultimately', 'in addition', 'as a result', 'for example', 'for instance', 'in conclusion', 'in summary', 'on the other hand'];
+  function styleFacts(raw) {
+    var text = String(raw).replace(/[\u2018\u2019]/g, "'"), words = text.match(WORD) || [];
+    if (words.length < 20) return '';
+    var spans = sentenceSpans(text), lens = spans.map(function (s) { return s[2]; });
+    if (!lens.length) return '';
+    var mean = words.length / lens.length, low = words.map(function (w) { return w.toLowerCase(); });
+    var count = {}; low.forEach(function (w) { if (w.length > 3 && !COMMON[w]) count[w] = (count[w] || 0) + 1; });
+    var often = Object.keys(count).filter(function (w) { return count[w] >= 3; }).sort(function (a, b) { return count[b] - count[a]; }).slice(0, 6);
+    var flat = ' ' + low.join(' ') + ' ', links = [];
+    LINKS.forEach(function (l) { var n = flat.split(' ' + l + ' ').length - 1; if (n) links.push(l + (n > 1 ? ' ×' + n : '')); });
+    // capital letters that do not start a sentence are a rough sign of names and places
+    var names = {};
+    spans.forEach(function (s) { (text.slice(s[0], s[1]).match(WORD) || []).slice(1).forEach(function (w) { if (/^\p{Lu}/u.test(w) && w !== 'I' && !/^I'/.test(w)) names[w] = 1; }); });
+    names = Object.keys(names);
+    var numbers = (text.match(/\d+(?:[.,]\d+)*/g) || []).length;
+    var first = low.filter(function (w) { return /^(i|me|my|mine|we|us|our|ours)$/.test(w) || /^(i|we)'/.test(w); }).length;
+    var rows = [
+      ['Length', words.length + ' words in ' + lens.length + (lens.length === 1 ? ' sentence' : ' sentences')],
+      ['Sentence length', 'average ' + Math.round(mean) + ' words, shortest ' + Math.min.apply(null, lens) + ', longest ' + Math.max.apply(null, lens)],
+      ['Repeated words', often.length ? often.map(function (w) { return w + ' ×' + count[w]; }).join(', ') : 'none used three times or more'],
+      ['Linking phrases', links.length ? links.join(', ') : 'none of the common ones'],
+      ['Numbers', numbers ? String(numbers) : 'none'],
+      ['Likely names and places', names.length ? names.slice(0, 8).join(', ') + (names.length > 8 ? '…' : '') : 'none found'],
+      ['“I”, “my”, “we” and the like', first ? String(first) : 'none']
+    ];
+    return '<div class="tcard as-facts"><h2>Style facts about your text</h2><p><b>These are not the model’s reasons.</b> They are simple counts to help you read the text yourself. None of them shows who wrote it.</p>' +
+      '<dl>' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl></div>';
+  }
+  function renderBert(b, s, text) {
     var h = '<div class="tcard"><h2>' + esc(NAMES[b.engine] || 'BERT') + ' model (running on your computer)</h2>';
     if (b.status === 'insufficient_text') h += '<p>No estimate: the text is too short.</p>';
     else if (b.status === 'unsupported_script') h += '<p>No estimate: the text is not mainly in the Latin alphabet, and the model only knows English.</p>';
@@ -346,7 +378,7 @@
       var ag = agreement(s, b); if (ag) h += '<p><b>Together:</b> ' + esc(ag) + '</p>';
     }
     h += '<ul class="as-cautions">' + b.cautions.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>';
-    $('#as-bert').innerHTML = h;
+    $('#as-bert').innerHTML = h + styleFacts(text || '');
   }
   function runBert() {
     var text = el.text.value;
@@ -356,7 +388,7 @@
     $('#as-runbert').disabled = true;
     fetch(local.url + '/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, engine: name, min_words: 40 }), signal: withTimeout(1800000) })
       .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'The local detector refused the request.'); return d; }); })
-      .then(function (d) { renderBert(name === 'bert' ? d.bert : d.models[name], last); lsay('Done.'); })
+      .then(function (d) { renderBert(name === 'bert' ? d.bert : d.models[name], last, text); lsay('Done.'); })
       .catch(function (e) { lsay(e && e.name === 'AbortError' ? 'It took too long.' : (e && e.message) || 'The local detector did not answer.', true); })
       .then(function () { $('#as-runbert').disabled = !local.ok; });
   }
