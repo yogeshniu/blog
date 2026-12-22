@@ -190,12 +190,13 @@
     '<textarea id="as-text" class="tinput as-text" rows="12" spellcheck="false" aria-label="Paste your writing here" placeholder="Paste your writing here, or open a file. Nothing is uploaded: the check runs in your browser. At least 80 words are needed, and 649 or more for a reading."></textarea>' +
     '<input type="file" id="as-file" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden></div>' +
     '<div id="as-out" aria-live="polite"></div><div id="as-bert" aria-live="polite"></div>' +
-    '<details class="tcard as-local" id="as-local"><summary><b>Optional: add the BERT model, running on your own computer</b></summary>' +
-    '<p>A trained model (from the <a href="https://github.com/Imalwayshere/Open-Detector" target="_blank" rel="noopener">Open-Detector</a> project) is too big (438 MB) to run in a web page. ' +
+    '<details class="tcard as-local" id="as-local"><summary><b>Optional: add a trained model, running on your own computer</b></summary>' +
+    '<p>Trained models are too big to run in this web page. Two can run on your computer: BERT from <a href="https://github.com/Imalwayshere/Open-Detector" target="_blank" rel="noopener">Open-Detector</a> (438 MB) and <a href="https://huggingface.co/desklib/ai-text-detector-v1.01" target="_blank" rel="noopener">desklib</a> (1.7 GB, slower, caught far more AI text in our test). ' +
     'If you install <a href="https://github.com/yogeshniu/Yo-AI-Detect" target="_blank" rel="noopener">Yo AI Detect</a> and start its small local server, this page can use it. Your text goes only to your own computer.</p>' +
-    '<ol><li>Install once: <code>pip install "yo-ai-detect[bert] @ https://github.com/yogeshniu/Yo-AI-Detect/archive/refs/heads/main.zip"</code> (the first run also downloads the model).</li><li>Start it and leave the window open: <code>yo-detect serve</code></li><li>Press Connect below.</li></ol>' +
+    '<ol><li>Install once: <code>pip install "yo-ai-detect[bert] @ https://github.com/yogeshniu/Yo-AI-Detect/archive/refs/heads/main.zip"</code> (a model is downloaded the first time you run it).</li><li>Start it and leave the window open: <code>yo-detect serve</code></li><li>Press Connect below.</li></ol>' +
     '<div class="as-tools"><input class="tinput" id="as-url" type="text" value="" aria-label="Address of the local detector" style="max-width:260px"> <button type="button" class="tbtn tbtn--small" id="as-connect">Connect</button> ' +
-    '<button type="button" class="tbtn tbtn--small tbtn--primary" id="as-runbert" disabled>Run the BERT model on this text</button><span class="thint" id="as-ls" aria-live="polite"></span></div></details>' +
+    '<select class="tinput" id="as-model" aria-label="Model to run" style="max-width:120px"><option value="bert">BERT</option><option value="desklib">desklib</option></select> ' +
+    '<button type="button" class="tbtn tbtn--small tbtn--primary" id="as-runbert" disabled>Run the model on this text</button><span class="thint" id="as-ls" aria-live="polite"></span></div></details>' +
     '<div class="tcard as-about"><h2>What this is, and what it is not</h2><ul>' +
     '<li><b>It is a writing check, not a detector.</b> It lists habits that chat models share: stock phrases, stacked linking words, very even sentence rhythm. Careful human writers have some of them too.</li>' +
     '<li><b>A low score tells you very little.</b> Most machine-written text slips through. A published benchmark found about three in four missed.</li>' +
@@ -289,7 +290,9 @@
     T.store.set('as-local-url', local.url); lsay('Connecting…');
     return fetch(local.url + '/health', { signal: withTimeout(3000) }).then(function (r) { if (!r.ok) throw new Error('refused'); return r.json(); }).then(function (d) {
       local.ok = true; $('#as-runbert').disabled = false;
-      lsay('Connected: Yo AI Detect ' + d.version + '. Model: ' + d.model + (d.bert_ready ? ' (loaded).' : ' (loads on first use).'));
+      var has = d.engines || [];
+      Array.prototype.forEach.call($('#as-model').options, function (o) { o.disabled = o.value !== 'bert' && has.indexOf(o.value) < 0; });
+      lsay('Connected: Yo AI Detect ' + d.version + '.' + (has.indexOf('desklib') < 0 ? ' Update it to use the other two models.' : ''));
     }).catch(function () {
       local.ok = false; $('#as-runbert').disabled = true;
       lsay('Could not connect. Is “yo-detect serve” running? Some browsers (Safari) block pages from reaching your computer.', true);
@@ -303,14 +306,27 @@
     if ((sAi && bHu) || (sHu && bAi)) return 'The two engines disagree. Treat the text as undecided, and do not pick the answer you prefer.';
     return 'At least one engine is undecided, so there is no clear reading.';
   }
+  var NAMES = { bert: 'BERT', desklib: 'desklib', e5: 'e5 small' };
   function renderBert(b, s) {
-    var h = '<div class="tcard"><h2>BERT engine (running on your computer)</h2>';
+    var h = '<div class="tcard"><h2>' + esc(NAMES[b.engine] || 'BERT') + ' model (running on your computer)</h2>';
     if (b.status === 'insufficient_text') h += '<p>No estimate: the text is too short.</p>';
     else if (b.status === 'unsupported_script') h += '<p>No estimate: the text is not mainly in the Latin alphabet, and the model only knows English.</p>';
     else {
       h += '<div class="as-top"><div class="as-score">' + Math.round(b.ai_probability * 100) + '<small>%</small></div><div><h2>' + esc(LEAN[b.leaning]) + '</h2><p>AI-style probability, averaged by words. ' +
         Math.round(b.share_ai_words * 100) + '% of the words sit in pieces scored 50% or higher.</p></div></div>';
-      if (b.chunks.length > 1) h += '<ul>' + b.chunks.map(function (c) { return '<li>piece ' + c.index + ' (' + c.words + ' words): <b>' + Math.round(c.ai_probability * 100) + '%</b> “' + esc(c.preview) + '”</li>'; }).join('') + '</ul>';
+      var pct = function (p) { return Math.round(p * 100) + '%'; };
+      // why each flagged piece scored as it did: what happened to the score when one sentence at a time was taken out
+      var why = function (c) {
+        if (!c.explanation) return '';
+        return '<p class="as-why' + (c.support === 'fragile' ? ' as-why--unsure' : '') + '">' + esc(c.explanation) + '</p>' +
+          (c.reasons && c.reasons.length ? '<ul>' + c.reasons.map(function (r) { return '<li>Without “' + esc(r.sentence) + '” the score is <b>' + pct(r.score_without) + '</b></li>'; }).join('') + '</ul>' : '');
+      };
+      if (b.chunks.length > 1 || b.chunks.some(function (c) { return c.explanation; })) {
+        h += '<ul class="as-pieces">' + b.chunks.map(function (c) { return '<li>piece ' + c.index + ' (' + c.words + ' words): <b>' + pct(c.ai_probability) + '</b> “' + esc(c.preview) + '”' + why(c) + '</li>'; }).join('') + '</ul>';
+      }
+      if (b.chunks.some(function (c) { return c.ai_probability >= 0.5 && c.explanation === undefined; })) {
+        h += '<p class="thint">To see why a piece scored high, update Yo AI Detect on your computer and restart <code>yo-detect serve</code>.</p>';
+      }
       var ag = agreement(s, b); if (ag) h += '<p><b>Together:</b> ' + esc(ag) + '</p>';
     }
     h += '<ul class="as-cautions">' + b.cautions.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>';
@@ -319,11 +335,12 @@
   function runBert() {
     var text = el.text.value;
     if (!text.trim()) { lsay('Paste some text first.', true); return; }
-    lsay('Running the model… the first time it loads (a minute or more).');
+    var name = $('#as-model').value;
+    lsay('Running the model… the first time it downloads and loads, which can take several minutes.');
     $('#as-runbert').disabled = true;
-    fetch(local.url + '/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, engine: 'bert', min_words: 40 }), signal: withTimeout(600000) })
+    fetch(local.url + '/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, engine: name, min_words: 40 }), signal: withTimeout(1800000) })
       .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'The local detector refused the request.'); return d; }); })
-      .then(function (d) { renderBert(d.bert, last); lsay('Done.'); })
+      .then(function (d) { renderBert(name === 'bert' ? d.bert : d.models[name], last); lsay('Done.'); })
       .catch(function (e) { lsay(e && e.name === 'AbortError' ? 'It took too long.' : (e && e.message) || 'The local detector did not answer.', true); })
       .then(function () { $('#as-runbert').disabled = !local.ok; });
   }
