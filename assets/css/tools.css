@@ -894,3 +894,4 @@ html.mdv-focus main, html.mdv-focus .main { max-width: none !important; padding-
 .as-hl { white-space: pre-wrap; line-height: 1.8; font-size: 1rem; max-height: 480px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--entry); }
 .as-hl mark { color: inherit; border-radius: 4px; padding: 1px 2px; cursor: help; } .as-hl mark.as-gated { background: none; border-bottom: 2px dotted var(--secondary); }
 .as-about ul { margin: 6px 0 0; padding-left: 1.2em; } .as-about li { margin: 6px 0; }
+.as-local summary { cursor: pointer; } .as-local p, .as-local ol { margin: 8px 0; } .as-local code { background: var(--code-bg, var(--entry)); padding: 1px 6px; border-radius: 5px; font-size: .88em; }

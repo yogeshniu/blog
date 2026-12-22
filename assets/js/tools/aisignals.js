@@ -189,7 +189,13 @@
     '<span class="as-gap"></span><span class="thint" id="as-count" aria-live="polite"></span></div>' +
     '<textarea id="as-text" class="tinput as-text" rows="12" spellcheck="false" aria-label="Paste your writing here" placeholder="Paste your writing here, or open a file. Nothing is uploaded: the check runs in your browser. At least 80 words are needed, and 649 or more for a reading."></textarea>' +
     '<input type="file" id="as-file" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden></div>' +
-    '<div id="as-out" aria-live="polite"></div>' +
+    '<div id="as-out" aria-live="polite"></div><div id="as-bert" aria-live="polite"></div>' +
+    '<details class="tcard as-local" id="as-local"><summary><b>Optional: add the BERT model, running on your own computer</b></summary>' +
+    '<p>A trained model (from the <a href="https://github.com/Imalwayshere/Open-Detector" target="_blank" rel="noopener">Open-Detector</a> project) is too big (438 MB) to run in a web page. ' +
+    'If you install <a href="https://github.com/yogeshniu/Yo-AI-Detect" target="_blank" rel="noopener">Yo AI Detect</a> and start its small local server, this page can use it. Your text goes only to your own computer.</p>' +
+    '<ol><li>Install once: <code>pip install "yo-ai-detect[bert]"</code> (the first run also downloads the model).</li><li>Start it and leave the window open: <code>yo-detect serve</code></li><li>Press Connect below.</li></ol>' +
+    '<div class="as-tools"><input class="tinput" id="as-url" type="text" value="" aria-label="Address of the local detector" style="max-width:260px"> <button type="button" class="tbtn tbtn--small" id="as-connect">Connect</button> ' +
+    '<button type="button" class="tbtn tbtn--small tbtn--primary" id="as-runbert" disabled>Run the BERT model on this text</button><span class="thint" id="as-ls" aria-live="polite"></span></div></details>' +
     '<div class="tcard as-about"><h2>What this is, and what it is not</h2><ul>' +
     '<li><b>It is a writing check, not a detector.</b> It lists habits that chat models share: stock phrases, stacked linking words, very even sentence rhythm. Careful human writers have some of them too.</li>' +
     '<li><b>A low score tells you very little.</b> Most machine-written text slips through. A published benchmark found about three in four missed.</li>' +
@@ -253,12 +259,12 @@
     el.out.innerHTML = h;
     el.clean.hidden = !res.artifacts.total;
   }
-  var timer = null;
+  var timer = null, last = null;
   function run() {
     var t = el.text.value, n = (t.match(WORD) || []).length;
     el.count.textContent = n ? n + ' word' + (n === 1 ? '' : 's') : '';
     if (!t.trim()) { el.out.innerHTML = ''; el.clean.hidden = true; return; }
-    render(analyze(t));
+    last = analyze(t); render(last);
   }
   el.text.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 250); });
   function load(t) { el.text.value = t; run(); window.scrollTo({ top: root.getBoundingClientRect().top + scrollY - 10, behavior: 'smooth' }); }
@@ -271,5 +277,58 @@
   $('#as-file').addEventListener('change', function (e) { if (e.target.files[0]) readFile(e.target.files[0]); });
   window.addEventListener('dragover', function (e) { if (e.dataTransfer && [].indexOf.call(e.dataTransfer.types || [], 'Files') >= 0) e.preventDefault(); });
   window.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) { e.preventDefault(); readFile(e.dataTransfer.files[0]); } });
+
+  /* ====================== optional: the BERT model on your own computer (yo-detect serve) ====================== */
+  var LEAN = { leans_human: 'leans human-style', uncertain: 'uncertain', leans_ai: 'leans AI-style' };
+  var local = { url: T.store.get('as-local-url', 'http://127.0.0.1:8765'), ok: false };
+  $('#as-url').value = local.url;
+  function lsay(t, bad) { var s = $('#as-ls'); s.textContent = t; s.style.color = bad ? '#c92a2a' : ''; }
+  function withTimeout(ms) { var c = new AbortController(); setTimeout(function () { c.abort(); }, ms); return c.signal; }
+  function connect() {
+    local.url = $('#as-url').value.trim().replace(/\/$/, '') || 'http://127.0.0.1:8765';
+    T.store.set('as-local-url', local.url); lsay('Connecting…');
+    return fetch(local.url + '/health', { signal: withTimeout(3000) }).then(function (r) { if (!r.ok) throw new Error('refused'); return r.json(); }).then(function (d) {
+      local.ok = true; $('#as-runbert').disabled = false;
+      lsay('Connected: Yo AI Detect ' + d.version + '. Model: ' + d.model + (d.bert_ready ? ' (loaded).' : ' (loads on first use).'));
+    }).catch(function () {
+      local.ok = false; $('#as-runbert').disabled = true;
+      lsay('Could not connect. Is “yo-detect serve” running? Some browsers (Safari) block pages from reaching your computer.', true);
+    });
+  }
+  function agreement(s, b) {
+    if (!s || s.status !== 'ok' || b.status !== 'ok') return '';
+    if (!s.reading) return 'The signals engine gives no reading for a text this short, so there is nothing to compare.';
+    var sAi = s.band === 'above' || s.band === 'well', sHu = s.band === 'below', bAi = b.leaning === 'leans_ai', bHu = b.leaning === 'leans_human';
+    if ((sAi && bAi) || (sHu && bHu)) return 'The two engines point the same way. That is still not proof: they share blind spots.';
+    if ((sAi && bHu) || (sHu && bAi)) return 'The two engines disagree. Treat the text as undecided, and do not pick the answer you prefer.';
+    return 'At least one engine is undecided, so there is no clear reading.';
+  }
+  function renderBert(b, s) {
+    var h = '<div class="tcard"><h2>BERT engine (running on your computer)</h2>';
+    if (b.status === 'insufficient_text') h += '<p>No estimate: the text is too short.</p>';
+    else if (b.status === 'unsupported_script') h += '<p>No estimate: the text is not mainly in the Latin alphabet, and the model only knows English.</p>';
+    else {
+      h += '<div class="as-top"><div class="as-score">' + Math.round(b.ai_probability * 100) + '<small>%</small></div><div><h2>' + esc(LEAN[b.leaning]) + '</h2><p>AI-style probability, averaged by words. ' +
+        Math.round(b.share_ai_words * 100) + '% of the words sit in pieces scored 50% or higher.</p></div></div>';
+      if (b.chunks.length > 1) h += '<ul>' + b.chunks.map(function (c) { return '<li>piece ' + c.index + ' (' + c.words + ' words): <b>' + Math.round(c.ai_probability * 100) + '%</b> “' + esc(c.preview) + '”</li>'; }).join('') + '</ul>';
+      var ag = agreement(s, b); if (ag) h += '<p><b>Together:</b> ' + esc(ag) + '</p>';
+    }
+    h += '<ul class="as-cautions">' + b.cautions.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>';
+    $('#as-bert').innerHTML = h;
+  }
+  function runBert() {
+    var text = el.text.value;
+    if (!text.trim()) { lsay('Paste some text first.', true); return; }
+    lsay('Running the model… the first time it loads (a minute or more).');
+    $('#as-runbert').disabled = true;
+    fetch(local.url + '/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text, engine: 'bert', min_words: 40 }), signal: withTimeout(600000) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'The local detector refused the request.'); return d; }); })
+      .then(function (d) { renderBert(d.bert, last); lsay('Done.'); })
+      .catch(function (e) { lsay(e && e.name === 'AbortError' ? 'It took too long.' : (e && e.message) || 'The local detector did not answer.', true); })
+      .then(function () { $('#as-runbert').disabled = !local.ok; });
+  }
+  $('#as-connect').addEventListener('click', connect);
+  $('#as-runbert').addEventListener('click', runBert);
+  $('#as-local').addEventListener('toggle', function () { if (this.open && !local.ok) connect(); });
   window.__aisig = { analyze: analyze, scanAndClean: scanAndClean };
 })();
