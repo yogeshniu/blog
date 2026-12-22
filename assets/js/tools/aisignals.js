@@ -285,17 +285,33 @@
   $('#as-url').value = local.url;
   function lsay(t, bad) { var s = $('#as-ls'); s.textContent = t; s.style.color = bad ? '#c92a2a' : ''; }
   function withTimeout(ms) { var c = new AbortController(); setTimeout(function () { c.abort(); }, ms); return c.signal; }
+  // Chrome and Edge ask before a website may talk to your own computer. 'granted', 'denied', 'prompt', or '' where unknown.
+  function localPermission() {
+    var names = ['loopback-network', 'local-network-access'];
+    var ask = function (i) {
+      if (i >= names.length || !navigator.permissions) return Promise.resolve('');
+      return navigator.permissions.query({ name: names[i] }).then(function (p) { return p.state; }, function () { return ask(i + 1); });
+    };
+    return ask(0);
+  }
+  var BLOCKED = 'Your browser is blocking this page from reaching your computer. Click the icon left of the address bar, open “Site settings”, set “Apps on device” (or “Local network access”) to Allow, then reload the page.';
   function connect() {
     local.url = $('#as-url').value.trim().replace(/\/$/, '') || 'http://127.0.0.1:8765';
     T.store.set('as-local-url', local.url); lsay('Connecting…');
-    return fetch(local.url + '/health', { signal: withTimeout(3000) }).then(function (r) { if (!r.ok) throw new Error('refused'); return r.json(); }).then(function (d) {
+    return localPermission().then(function (state) {
+      if (state === 'prompt') lsay('Your browser may ask whether this site can reach apps on this device. Press Allow.');
+      // leave time to answer that question; otherwise give up quickly
+      return fetch(local.url + '/health', { signal: withTimeout(state === 'prompt' ? 90000 : 5000) });
+    }).then(function (r) { if (!r.ok) throw new Error('refused'); return r.json(); }).then(function (d) {
       local.ok = true; $('#as-runbert').disabled = false;
       var has = d.engines || [];
       Array.prototype.forEach.call($('#as-model').options, function (o) { o.disabled = o.value !== 'bert' && has.indexOf(o.value) < 0; });
-      lsay('Connected: Yo AI Detect ' + d.version + '.' + (has.indexOf('desklib') < 0 ? ' Update it to use the other two models.' : ''));
+      lsay('Connected: Yo AI Detect ' + d.version + '.' + (has.indexOf('desklib') < 0 ? ' Update it to use the desklib model.' : ''));
     }).catch(function () {
       local.ok = false; $('#as-runbert').disabled = true;
-      lsay('Could not connect. Is “yo-detect serve” running? Some browsers (Safari) block pages from reaching your computer.', true);
+      return localPermission().then(function (state) {
+        lsay(state === 'denied' ? BLOCKED : 'Could not connect. Is the “yo-detect serve” window still open? Safari blocks pages from reaching your computer.', true);
+      });
     });
   }
   function agreement(s, b) {
