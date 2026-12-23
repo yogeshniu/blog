@@ -897,3 +897,4 @@ html.mdv-focus main, html.mdv-focus .main { max-width: none !important; padding-
 .as-local summary { cursor: pointer; } .as-local p, .as-local ol { margin: 8px 0; } .as-local code { background: var(--code-bg, var(--entry)); padding: 1px 6px; border-radius: 5px; font-size: .88em; }
 .as-pieces li { margin: 6px 0; } .as-why { margin: 4px 0; font-size: .92em; } .as-why--unsure { font-weight: 600; }
 .as-facts dl { display: grid; grid-template-columns: minmax(8em, max-content) 1fr; gap: 4px 14px; margin: 8px 0 0; } .as-facts dt { font-weight: 600; } .as-facts dd { margin: 0; overflow-wrap: anywhere; } @media (max-width: 520px) { .as-facts dl { grid-template-columns: 1fr; } }
+[data-tool="sitequant"] th, [data-tool="sitequant"] td { padding: 4px 10px; text-align: left; }
