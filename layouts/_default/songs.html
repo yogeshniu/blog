@@ -1,0 +1,30 @@
+{{- define "main" }}
+{{- /* Playlists and free-to-publish words listed in data/songs.yaml */ -}}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  <div class="post-description">{{ .Description }}</div>
+</header>
+{{ partial "read-switch.html" "songs" }}
+{{- range site.Data.songs.playlists }}
+<section>
+  <h2 class="videos-series">{{ .name }}</h2>
+  <p>Videos from the {{ .channel }} channel on YouTube.</p>
+  <ul class="video-grid">
+    {{- range .songs }}{{ partial "video-card.html" . }}{{ end }}
+  </ul>
+</section>
+{{- end }}
+<section class="post-content">
+  <h2>Words</h2>
+  {{- range site.Data.songs.lyrics }}
+  <details>
+    <summary><b>{{ .title }}</b></summary>
+    <p>{{ .by }} <a href="{{ .source }}" rel="noopener" target="_blank">Text from Wikisource</a>.</p>
+    <p>{{ .about }}</p>
+    <p lang="ne" style="white-space:pre-line">{{ trim .text "\n" }}</p>
+  </details>
+  {{- end }}
+  <h2>Your own song</h2>
+  <p>Wrote a song or a rap and want its words here? <a href="mailto:{{ site.Data.cv.email }}?subject=My%20song%20lyrics">Send them to me</a> with your YouTube link, and say that I may publish them.</p>
+</section>
+{{- end }}

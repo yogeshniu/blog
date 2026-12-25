@@ -1,0 +1,73 @@
+# Songs page. "id" is the part after watch?v= in the YouTube link. Add only uploads from the artist's or label's own channel.
+# Lyrics: only texts that are free to publish, or sent by the writer with permission.
+playlists:
+- name: "Old classics: Narayan Gopal"
+  channel: "Music Nepal"
+  songs:
+  - {id: "CAv5Ii8V5AU", title: "Yo Samjhine Man Chha"}
+  - {id: "5GwJXq3Jva4", title: "Kehi Mitho Baat Gara"}
+  - {id: "x7faDV25Dxs", title: "Yeti Dherai Maya"}
+  - {id: "4xfUFn6mx9g", title: "Euta Manchhe Ko Mayale Kati"}
+  - {id: "3lnxLN4dlEY", title: "Jun Phool Maile"}
+  - {id: "Pkj6YFJFI8U", title: "Malai Nasodha"}
+  - {id: "2_JKbtuB61o", title: "Himal Sari, with Aruna Lama"}
+  - {id: "i5convKzdLs", title: "Galti Hajar Hunchhan"}
+- name: "Nepali rap"
+  channel: "Saayen Beats"
+  songs:
+  - {id: "YoK0bNIRobg", title: "VTEN: Maafi Chahanchhu, with Yama Buddha"}
+  - {id: "2p_fibueP58", title: "VTEN: Aafnai Taal Ma, with Yama Buddha"}
+  - {id: "2t5jits83Wg", title: "VTEN: Revolution, with Yama Buddha, Balen and 5:55"}
+  - {id: "cHuqotjcd8o", title: "SACAR: Safalta, with VTEN"}
+  - {id: "RoGPoDVQdRo", title: "VTEN: Wild, with SACAR"}
+lyrics:
+- title: "यात्री (Yatri, The Traveller)"
+  by: "Laxmi Prasad Devkota, 1953. Out of copyright in Nepal."
+  source: "https://wikisource.org/wiki/%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%80"
+  about: "The poem asks a pilgrim which temple they are walking to, when God lives within, walks beside working people and is served by healing those who suffer."
+  text: |
+      कुन मन्दिरमा जान्छौ यात्री, कुन मन्दिरमा जाने हो?
+      कुन सामग्री पूजा गर्ने साथ कसोरी लाने हो?
+      मानिसहरूका काँध चढी कुन देवपुरीमा जाने हो?
+
+      हाडहरूका सुन्दर खम्बा, मांसपिण्डका दिवार,
+      मस्तिष्कको यो सुनको छानो, इन्द्रियहरूका द्वार,
+      नशा-नदीका तरल तरङ्ग, मन्दिर आफू अपार,
+      कुन मन्दिरमा जान्छौ यात्री, कुन मन्दिरको द्वार?
+
+      मनको सुन्दर सिंहासनमा जगदीश्वरको राज
+      चेतनको यो ज्योतिहिरण्य, उसको शिरको ताज
+      शरीरको यो सुन्दर मन्दिर, विश्वक्षेत्रको माझ ।
+
+      भित्र छ ईश्वर बाहिर आँखा, खोजी हिँडछौ कुन पुर?
+      ईश्वर बस्तछ गहिराइमा, सतह बहन्छौ कति दूर?
+      खोजी गर्छौ? हृदय उगाऊ, बत्ति बाली तेज प्रचुर ।
+
+      साथी यात्री ! बीच सडकमा, ईश्वर हिँडछ साथ
+      चुम्दछ ईश्वर काम सुनौला गरिरहेको हात
+      छुन्छ तिलस्मी करले उसले, सेवकहरूको माथ।
+
+      सडक किनारा गाउँछ ईश्वर, चराहरूको तानामा
+      बोल्दछ ईश्वर मानिसहरूको पीडा, दु:खको गानामा
+      दर्शन किन्तु कहीँ दिँदैन, चर्म-चक्षुले कानामा
+      कुन मन्दिरमा जान्छौ यात्री, कुन नवदेश बिरानामा?
+
+      फर्क फर्क हे ! जाऊ समाऊ, मानिसहरूको पाउ
+      मलम लगाऊ आर्तहरूको, चहराइरहेको घाउ
+      मानिस भई ईश्वरको यो दिव्य मुहार हँसाऊ।
+- title: "सयौं थुँगा फूलका (Sayaun Thunga Phulka)"
+  by: "National anthem of Nepal. Words by Byakul Maila, music by Amber Gurung."
+  source: "https://wikisource.org/wiki/Sayaun_Thunga_Phulka"
+  about: "Nepal as one garland of many flowers: its land from the Mechi to the Mahakali, its freedom, and its many peoples, languages, faiths and cultures."
+  text: |
+      सयौं थुँगा फूलका हामी, एउटै माला नेपाली
+      सार्वभौम भई फैलिएका, मेची-महाकाली।
+
+      प्रकृतिका कोटि-कोटि सम्पदाको आँचल
+      वीरहरूका रगतले स्वतन्त्र र अटल।
+
+      ज्ञानभूमि, शान्तिभूमि, तराई, पहाड, हिमाल
+      अखण्ड यो प्यारो हाम्रो मातृभूमि नेपाल।
+
+      बहुल जाति, भाषा, धर्म, संस्कृति छन् विशाल
+      अग्रगामी राष्ट्र हाम्रो, जय जय नेपाल॥
