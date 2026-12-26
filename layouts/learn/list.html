@@ -2,12 +2,12 @@
 {{- $css := resources.Get "css/tools.css" | resources.Minify | resources.Fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{- $lessons := slice }}
-{{- range slice "hydraulics" "hydrology" "numerical" "design" "structures" "outlets" }}{{ $lessons = $lessons | append (where $.RegularPages "Params.subject" .).ByWeight }}{{ end }}
-{{- $names := dict "hydraulics" "Hydraulics" "hydrology" "Hydrology" "numerical" "Numerical modelling" "design" "Hydropower design" "structures" "Structural analysis" "outlets" "Intakes and outlet works" }}
-{{- $blurbs := dict "hydraulics" "Open channels, pipes, water hammer and surge tanks." "hydrology" "Rain, runoff, floods and how floods travel." "numerical" "How the computer solves the equations." "design" "Dams, intakes, tunnels, penstocks, turbines and money." "structures" "Beams, frames and trusses: forces, moments and the displacement method." "outlets" "Vortices, submergence, gates and stilling basins, after US Army Corps manual EM 1110-2-1602." }}
+{{- range slice "hydraulics" "hydrology" "numerical" "design" "structures" "outlets" "python" "rust" "vibe" }}{{ $lessons = $lessons | append (where $.RegularPages "Params.subject" .).ByWeight }}{{ end }}
+{{- $names := dict "hydraulics" "Hydraulics" "hydrology" "Hydrology" "numerical" "Numerical modelling" "design" "Hydropower design" "structures" "Structural analysis" "outlets" "Intakes and outlet works" "python" "Python" "rust" "Python to Rust" "vibe" "Vibe coding" }}
+{{- $blurbs := dict "hydraulics" "Open channels, pipes, water hammer and surge tanks." "hydrology" "Rain, runoff, floods and how floods travel." "numerical" "How the computer solves the equations." "design" "Dams, intakes, tunnels, penstocks, turbines and money." "structures" "Beams, frames and trusses: forces, moments and the displacement method." "outlets" "Vortices, submergence, gates and stilling basins, after US Army Corps manual EM 1110-2-1602." "python" "From the first line to advanced, plus problem solving with quizzes." "rust" "For Python users: the same small engineering calculations in Rust." "vibe" "Building software with AI: how, why, and what to watch." }}
 <header class="lh-head">
-  <h1>Free engineering lessons</h1>
-  <p class="lh-sub">Hydropower, hydraulics and hydrology, each with a calculator, graphs and a worked example. No sign-up.</p>
+  <h1>Free engineering and coding lessons</h1>
+  <p class="lh-sub">Hydropower, hydraulics and hydrology with calculators, and coding lessons with examples and quizzes. No sign-up.</p>
   <div class="lh-search">
     <input class="tinput" type="search" id="lq" placeholder="Search {{ len $lessons }} lessons, e.g. surge tank" aria-label="Search lessons" autocomplete="off">
     <label class="lh-check"><input type="checkbox" id="lprac"> ✏️ Only lessons with practice questions</label>
@@ -18,8 +18,10 @@
 
 <div class="lh-tiles" id="lt" role="tablist" aria-label="Choose what to learn">
   <button type="button" class="lh-tile" role="tab" data-v="courses" aria-selected="true"><b>{{ len site.Data.paths }}</b><span class="lh-tn">Guided courses</span><span class="lh-tb">Step by step. The best place to start.</span></button>
-  {{- range slice "design" "outlets" "hydraulics" "hydrology" "numerical" "structures" }}
+  {{- range slice "design" "outlets" "hydraulics" "hydrology" "numerical" "structures" "python" "rust" "vibe" }}
+  {{- if where $lessons "Params.subject" . }}
   <button type="button" class="lh-tile" role="tab" data-v="{{ . }}" aria-selected="false"><b>{{ len (where $lessons "Params.subject" .) }}</b><span class="lh-tn">{{ index $names . }}</span><span class="lh-tb">{{ index $blurbs . }}</span></button>
+  {{- end }}
   {{- end }}
 </div>
 
@@ -38,13 +40,15 @@
   </div>
 </section>
 
-{{- range slice "design" "outlets" "hydraulics" "hydrology" "numerical" "structures" }}
+{{- range slice "design" "outlets" "hydraulics" "hydrology" "numerical" "structures" "python" "rust" "vibe" }}
 {{- $subj := . }}
 {{- $pool := where $lessons "Params.subject" $subj }}
 <section class="lh-panel" id="p-{{ $subj }}" data-p="{{ $subj }}" hidden>
   <h2 class="lh-h2">{{ index $names $subj }} <small>{{ len $pool }} lessons</small></h2>
-  {{- if eq $subj "design" }}
-  {{- range site.Data.learn_chapters }}
+  {{- $chapters := index site.Data.code_chapters $subj }}
+  {{- if eq $subj "design" }}{{ $chapters = site.Data.learn_chapters }}{{ end }}
+  {{- if and $chapters $pool }}
+  {{- range $chapters }}
   <details class="lh-chap">
     <summary><span class="lc-t">{{ .title }}</span><span class="lc-n">{{ len .parts }} lessons</span></summary>
     <ul class="ll">
@@ -115,7 +119,7 @@
   var params = new URLSearchParams(location.search), s = params.get('s') || location.hash.slice(1);
   if (params.get('q')) q.value = params.get('q').slice(0, 80);
   if (s === 'practice') prac.checked = true;
-  if (['design', 'outlets', 'hydraulics', 'hydrology', 'numerical', 'structures'].indexOf(s) !== -1) view = s;
+  if (['design', 'outlets', 'hydraulics', 'hydrology', 'numerical', 'structures', 'python', 'rust', 'vibe'].indexOf(s) !== -1) view = s;
   setView(view, true);
 
   /* courses: progress bar, and where to go next */

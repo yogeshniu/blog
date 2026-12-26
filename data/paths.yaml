@@ -272,3 +272,56 @@
     - /learn/outlets/vortices-at-intakes/
     - /learn/outlets/critical-submergence/
     - /learn/outlets/submergence-and-vortex-shedding/
+- title: Python from zero
+  blurb: "First program to functions and files, with examples and quizzes."
+  steps:
+    - /learn/python/first-program/
+    - /learn/python/variables-and-types/
+    - /learn/python/numbers-and-arithmetic/
+    - /learn/python/strings-and-f-strings/
+    - /learn/python/if-and-decisions/
+    - /learn/python/for-loops/
+    - /learn/python/while-loops/
+    - /learn/python/lists/
+    - /learn/python/tuples-and-sets/
+    - /learn/python/dictionaries/
+    - /learn/python/functions/
+    - /learn/python/scope-and-arguments/
+    - /learn/python/errors-and-exceptions/
+    - /learn/python/files-and-csv/
+- title: Think like a programmer
+  blurb: "Understand, plan, trace, debug and test, with workflows and quizzes."
+  steps:
+    - /learn/python/think-understand-the-problem/
+    - /learn/python/think-break-it-down/
+    - /learn/python/think-flowcharts-and-pseudocode/
+    - /learn/python/think-trace-by-hand/
+    - /learn/python/think-debugging/
+    - /learn/python/think-patterns/
+    - /learn/python/think-searching-and-sorting/
+    - /learn/python/think-edge-cases/
+    - /learn/python/think-simulate-step-by-step/
+    - /learn/python/think-capstone/
+- title: Vibe coding, carefully
+  blurb: "What it is, the evidence for and against, and how to stay safe."
+  steps:
+    - /learn/vibe/what-is-vibe-coding/
+    - /learn/vibe/how-the-tools-work/
+    - /learn/vibe/why-it-may-be-the-future/
+    - /learn/vibe/the-evidence-against/
+    - /learn/vibe/writing-a-good-brief/
+    - /learn/vibe/small-steps/
+    - /learn/vibe/reading-the-diff/
+    - /learn/vibe/testing-ai-code/
+    - /learn/vibe/debugging-with-ai/
+    - /learn/vibe/git-safety-net/
+    - /learn/vibe/made-up-code-and-packages/
+    - /learn/vibe/security-basics/
+    - /learn/vibe/secrets-and-privacy/
+    - /learn/vibe/prompt-injection-and-agents/
+    - /learn/vibe/licences-and-copyright/
+    - /learn/vibe/over-trust-and-skills/
+    - /learn/vibe/engineering-responsibility/
+    - /learn/vibe/when-not-to-vibe-code/
+    - /learn/vibe/a-first-project/
+    - /learn/vibe/checklist-and-resources/

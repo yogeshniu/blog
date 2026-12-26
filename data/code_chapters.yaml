@@ -1,0 +1,19 @@
+# How the coding lessons are grouped on the Learn page. Numbers are the lesson's `part` value within its subject.
+python:
+  - title: "Basics"
+    parts: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  - title: "Intermediate"
+    parts: [15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+  - title: "Advanced"
+    parts: [25, 26, 27, 28, 29, 30, 31, 32]
+  - title: "Thinking like a programmer: questions, workflows and quizzes"
+    parts: [33, 34, 35, 36, 37, 38, 39, 40, 41, 42]
+vibe:
+  - title: "What it is, and the case for and against"
+    parts: [1, 2, 3, 4]
+  - title: "Doing it well"
+    parts: [5, 6, 7, 8, 9, 10]
+  - title: "What to be careful about"
+    parts: [11, 12, 13, 14, 15, 16, 17, 18]
+  - title: "Put it into practice"
+    parts: [19, 20]

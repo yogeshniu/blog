@@ -11,14 +11,14 @@
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 <header class="page-header">
   {{- if .Params.lesson }}
-  {{- $names := dict "hydraulics" "Hydraulics" "hydrology" "Hydrology" "numerical" "Numerical modelling" "design" "Hydropower design" "structures" "Structural analysis" "outlets" "Intakes and outlet works" }}
+  {{- $names := dict "hydraulics" "Hydraulics" "hydrology" "Hydrology" "numerical" "Numerical modelling" "design" "Hydropower design" "structures" "Structural analysis" "outlets" "Intakes and outlet works" "python" "Python" "rust" "Python to Rust" "vibe" "Vibe coding" }}
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ "learn/" | relURL }}">Learn</a> <span aria-hidden="true">&rsaquo;</span> <a href="{{ "learn/" | relURL }}?s={{ .Params.subject }}">{{ index $names .Params.subject }}</a></nav>
   {{- end }}
   <h1>{{ .Title }}</h1>
   {{- with .Description }}{{ if and (not $.Params.lesson) (not $.Params.hideDesc) }}<div class="post-description">{{ . }}</div>{{ end }}{{ end }}
 </header>
 <div id="tool-root" class="tool" data-tool="{{ $name }}"{{ if .Params.lesson }} data-part="{{ .Params.part }}"{{ end }}>
-  <noscript><p>The calculator and graphs need JavaScript. Please turn it on in your browser.</p></noscript>
+  <noscript><p>{{ if eq $name "codelesson" }}The quiz buttons need{{ else }}The calculator and graphs need{{ end }} JavaScript. Please turn it on in your browser.</p></noscript>
   {{- if .Params.lesson }}{{ .Content }}{{ end }}
 </div>
 {{- if .Params.subject }}
