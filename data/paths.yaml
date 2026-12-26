@@ -348,3 +348,26 @@
     - /learn/rust/command-line-tool/
     - /learn/rust/speed-and-when-to-migrate/
     - /learn/rust/call-rust-from-python/
+- title: Data science with AI
+  blurb: "From a question to a tested answer, using AI without being fooled."
+  steps:
+    - /learn/data/what-is-data-science/
+    - /learn/data/asking-a-good-question/
+    - /learn/data/tables-with-pandas/
+    - /learn/data/cleaning-data/
+    - /learn/data/summaries-and-groupby/
+    - /learn/data/charts/
+    - /learn/data/correlation-and-causation/
+    - /learn/data/linear-regression/
+    - /learn/data/train-test-and-overfitting/
+    - /learn/data/classification/
+    - /learn/data/trees-and-forests/
+    - /learn/data/clustering/
+    - /learn/data/time-series/
+    - /learn/data/using-ai-for-data-analysis/
+    - /learn/data/asking-ai-for-data-code/
+    - /learn/data/checking-ai-analysis/
+    - /learn/data/data-leakage/
+    - /learn/data/privacy-and-fairness/
+    - /learn/data/reproducible-work/
+    - /learn/data/capstone-project/
