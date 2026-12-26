@@ -325,3 +325,26 @@
     - /learn/vibe/when-not-to-vibe-code/
     - /learn/vibe/a-first-project/
     - /learn/vibe/checklist-and-resources/
+- title: From Python to Rust
+  blurb: "The same small engineering calculations, rewritten and tested."
+  steps:
+    - /learn/rust/setup-and-cargo/
+    - /learn/rust/variables-and-types/
+    - /learn/rust/functions/
+    - /learn/rust/decisions-and-loops/
+    - /learn/rust/ownership/
+    - /learn/rust/borrowing/
+    - /learn/rust/strings/
+    - /learn/rust/structs-and-methods/
+    - /learn/rust/enums-and-match/
+    - /learn/rust/option-and-result/
+    - /learn/rust/vectors-and-iterators/
+    - /learn/rust/hash-maps/
+    - /learn/rust/traits/
+    - /learn/rust/modules-and-crates/
+    - /learn/rust/testing/
+    - /learn/rust/python-to-rust-side-by-side/
+    - /learn/rust/reading-csv-files/
+    - /learn/rust/command-line-tool/
+    - /learn/rust/speed-and-when-to-migrate/
+    - /learn/rust/call-rust-from-python/

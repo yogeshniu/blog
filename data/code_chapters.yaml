@@ -8,6 +8,13 @@ python:
     parts: [25, 26, 27, 28, 29, 30, 31, 32]
   - title: "Thinking like a programmer: questions, workflows and quizzes"
     parts: [33, 34, 35, 36, 37, 38, 39, 40, 41, 42]
+rust:
+  - title: "The basics, next to Python"
+    parts: [1, 2, 3, 4, 5, 6, 7]
+  - title: "Organising a program"
+    parts: [8, 9, 10, 11, 12, 13, 14, 15]
+  - title: "Moving from Python"
+    parts: [16, 17, 18, 19, 20]
 vibe:
   - title: "What it is, and the case for and against"
     parts: [1, 2, 3, 4]
