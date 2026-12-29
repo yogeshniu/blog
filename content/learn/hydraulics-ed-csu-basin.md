@@ -1,0 +1,115 @@
++++
+title = "HEC-14 notes 15: CSU rigid basin"
+description = "The Colorado State University basin with staggered rows of roughness blocks."
+url = "/learn/hydraulics/ed-csu-basin/"
+layout = "tool"
+tool = "codelesson"
+subject = "hydraulics"
+lesson = true
+practice = true
+part = 81
+weight = 81
+hideMeta = true
+ShowToc = false
+comments = false
++++
+<article class="lesson">
+
+<div class="tcard">
+
+Chapter 9 covers dissipators built **at stream bed level**. They drain by gravity and lead straight back into the channel. The first is the CSU rigid boundary basin: a widening concrete floor with staggered rows of blocks.
+
+</div>
+
+<div class="tcard">
+
+## Plan view
+<svg class="em-svg" viewBox="0 0 440 180" role="img" aria-label="Plan of a flaring basin with staggered rows of roughness blocks" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 75H80L170 15H390M20 105H80L170 165H390"/><path d="M180 45h8M180 75h8M180 105h8M180 135h8M235 30h8M235 60h8M235 90h8M235 120h8M235 150h8M290 45h8M290 75h8M290 105h8M290 135h8M345 30h8M345 60h8M345 90h8M345 120h8M345 150h8" stroke="#e8590c" stroke-width="14"/><g stroke="none" fill="currentColor" font-size="13"><text x="25" y="65">W₀</text><text x="398" y="95">W<tspan dy="3" font-size="10">B</tspan><tspan dy="-3"></tspan></text></g></svg>
+
+</div>
+
+<div class="tcard">
+
+## How it is calculated
+The blocks exert a drag. **Momentum** balances it: what enters, plus the pressure at the outlet, equals the drag plus what leaves.
+
+<p class="hd-eq">ρV₀Q + C<sub>p</sub> γ (y₀²/2) W₀ = C<sub>B</sub> A<sub>F</sub> N ρV<sub>A</sub>²/2 + ρV<sub>B</sub> Q + γQ² / (2 V<sub>B</sub>² W<sub>B</sub>)</p>
+
+| Symbol | Meaning |
+|---|---|
+| V₀, y₀, W₀ | velocity, depth and width at the outlet |
+| V<sub>A</sub> | velocity two culvert widths downstream (lesson 5) |
+| V<sub>B</sub>, W<sub>B</sub> | velocity and width at the basin exit |
+| N, A<sub>F</sub> | number of blocks and front area of one |
+| C<sub>B</sub> | drag coefficient measured for each layout, about 0.2 to 0.7 |
+| C<sub>p</sub> | pressure correction, 0.7 for a box |
+
+For slopes of 10% or more, the weight of water in the basin is added.
+
+</div>
+
+<div class="tcard">
+
+## Limits
+- Block height h between 0.31 and 0.91 of the approach depth.
+- Row spacing L = 6h or 12h.
+- Basin width 2 to 8 culvert widths.
+- Block width 2h to 8h, gaps about equal to block width, alternate rows staggered.
+
+</div>
+
+<div class="tcard">
+
+## Worked example
+Box 2.438 m, Q = 39.64 m³/s at 8.87 m/s and 1.829 m deep. Basin 12.19 m wide, 19 blocks each 1.524 m wide and 0.429 m high, CB = 0.38. Channel depth 1.0 m.
+
+
+<p class="out-label">Results</p>
+
+```text
+exit velocity to match the channel = 3.25 m/s
+drag needed  CB AF N = 4.67 m²
+drag supplied        = 4.72 m²   enough
+```
+
+Four rows of blocks gave too little drag, five rows were enough. If the supplied drag is less than needed, choose a layout with more blocks.
+
+</div>
+
+<div class="tcard">
+
+## Splash
+Water strikes the first row and flies up. HEC-14 suggests side wall height of at least h + y<sub>A</sub> + 0.5 (V<sub>A</sub> sin 45°)²/g, or a splash shield, or putting the first rows inside the barrel.
+
+</div>
+
+<div class="tcard">
+
+## Common mistakes
+- Forgetting the outlet pressure term.
+- Using block heights outside the tested range.
+- Leaving a straight path for a jet between aligned blocks.
+
+</div>
+
+<div class="tcard">
+
+## Check yourself
+<div class="quiz-q"><p>The CSU basin is analysed with…</p><button type="button" data-ok>Momentum with a drag force</button><button type="button">Manning's equation only</button><button type="button">Darcy's law</button><p class="quiz-why" hidden>The blocks act as a force on the water.</p></div>
+
+<div class="quiz-q"><p>Alternate rows should be…</p><button type="button" data-ok>Staggered</button><button type="button">In line</button><button type="button">Removed</button><p class="quiz-why" hidden>Every streamline should meet a block.</p></div>
+
+<div class="quiz-q"><p>If drag supplied is less than needed…</p><button type="button" data-ok>Add more blocks or rows</button><button type="button">Remove blocks</button><button type="button">Ignore it</button><p class="quiz-why" hidden>The exit velocity would stay too high.</p></div>
+
+</div>
+
+<div class="tcard">
+
+## In short
+- A flaring floor with staggered blocks.
+- Balance momentum with the drag CB AF N.
+- Guard against splash.
+
+</div>
+
+</article>

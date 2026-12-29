@@ -1,0 +1,111 @@
++++
+title = "HEC-14 notes 11: chutes and weirs"
+description = "The USBR Type IX baffled apron, broken-back culverts and outlet weirs."
+url = "/learn/hydraulics/ed-baffled-apron-and-weirs/"
+layout = "tool"
+tool = "codelesson"
+subject = "hydraulics"
+lesson = true
+practice = true
+part = 77
+weight = 77
+hideMeta = true
+ShowToc = false
+comments = false
++++
+<article class="lesson">
+
+<div class="tcard">
+
+Chapter 7 ends with three more ways of removing energy along the way: a blocked chute, a broken-back culvert and a weir near the outlet.
+
+</div>
+
+<div class="tcard">
+
+## Baffled apron (USBR Type IX)
+Rows of staggered blocks down a steep chute. The water never gets fast, so no basin or tailwater is needed.
+
+<svg class="em-svg" viewBox="0 0 440 170" role="img" aria-label="Staggered baffle blocks on a sloping chute" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 30H100L340 150H420"/><path d="M140 50l12-20 18 9-12 20M200 80l12-20 18 9-12 20M260 110l12-20 18 9-12 20M320 140l12-20 18 9-12 20" fill="#e8590c" stroke="#e8590c"/><path d="M30 18H100Q150 30 160 22Q190 75 215 55Q250 105 275 85Q310 138 335 115Q370 145 420 138" stroke="#1c7ed6" stroke-width="3"/><g stroke="none" fill="currentColor" font-size="13"><text x="90" y="120">slope 1 in 4 to 1 in 2</text></g></svg>
+
+| Rule | Value |
+|---|---|
+| Slope | 25 to 50% |
+| Discharge per metre width | up to 5.6 m³/s per m |
+| Block height H | 0.8 × critical depth (up to 0.9) |
+| Block width and gap | about 1.5 H, never less than H |
+| Rows | at least four, last ones buried below the bed |
+| Side wall height | 3 H |
+
+The velocity at the bottom is about a third of critical velocity or less.
+
+
+<p class="out-label">Results</p>
+
+```text
+critical depth 0.82 m, critical velocity 2.84 m/s
+block height 0.66 m, width and gap 0.99 m
+```
+
+</div>
+
+<div class="tcard">
+
+## Broken-back culvert
+A culvert laid in two slopes, steep then flat. A jump can form in the flat part, so energy is lost inside the barrel. It happens if the tailwater is strong enough, or if friction slows the fast flow until its Froude number falls to about 1.7. The flat part must be long enough to hold the jump. Keep the steep part no steeper than about 1.4 in 1.
+
+</div>
+
+<div class="tcard">
+
+## Outlet weir
+A low wall about 3 m inside the outlet of a box forces a jump.
+
+<svg class="em-svg" viewBox="0 0 440 130" role="img" aria-label="A low weir near a culvert outlet holding a jump upstream of it" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 105H420"/><path d="M290 105V65H302V105" fill="#e8590c" stroke="#e8590c"/><path d="M20 90H90Q140 30 290 35Q300 30 320 50Q335 85 420 85" stroke="#1c7ed6" stroke-width="3"/><g stroke="none" fill="currentColor" font-size="13"><text x="240" y="90">h<tspan dy="3" font-size="10">w</tspan><tspan dy="-3"></tspan></text><text x="30" y="80">y₁</text><text x="370" y="76">y₀ outlet</text><text x="140" y="125">L<tspan dy="3" font-size="10">w</tspan><tspan dy="-3"> = 5 y₂</tspan></text></g></svg>
+
+<p class="hd-eq">h<sub>w</sub> = (0.0331 Fr² + 0.4385 Fr − 0.6534) y₁</p>
+
+It applies to rectangular culverts with Fr from 2 to 7. Leave drain holes in the wall.
+
+
+<p class="out-label">Results</p>
+
+```text
+V1 = 8.81 m/s, Fr = 4.6
+weir height 0.77 m, placed 11.3 m from the start of the jump
+```
+
+A **drop followed by a weir** is a variation for Fr 3.5 to 6, with the floor stepped down ahead of the wall.
+
+</div>
+
+<div class="tcard">
+
+## Common mistakes
+- Using the baffled apron on a gentle slope.
+- Placing the weir with no drainage.
+- Assuming a jump will form in a flat section that is too short.
+
+</div>
+
+<div class="tcard">
+
+## Check yourself
+<div class="quiz-q"><p>A USBR IX apron needs tailwater…</p><button type="button" data-ok>No</button><button type="button">Always a lot</button><button type="button">Only in summer</button><p class="quiz-why" hidden>The blocks control the velocity all the way down.</p></div>
+
+<div class="quiz-q"><p>The block height depends on…</p><button type="button" data-ok>Critical depth</button><button type="button">Pipe colour</button><button type="button">Downstream slope only</button><p class="quiz-why" hidden>H = 0.8 yc.</p></div>
+
+<div class="quiz-q"><p>A broken-back culvert dissipates energy by…</p><button type="button" data-ok>Forming a jump in the flatter part</button><button type="button">Making the barrel longer only</button><button type="button">Using riprap inside</button><p class="quiz-why" hidden>The jump must finish inside the flat runout.</p></div>
+
+</div>
+
+<div class="tcard">
+
+## In short
+- Baffled apron: steep chute, small unit discharge.
+- Broken-back: a jump inside the barrel.
+- Outlet weir: a low wall that forces the jump.
+
+</div>
+
+</article>

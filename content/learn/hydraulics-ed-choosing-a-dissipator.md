@@ -1,0 +1,107 @@
++++
+title = "HEC-14 notes 2: which dissipator?"
+description = "The dissipator types in HEC-14 and the Froude number, debris and tailwater limits."
+url = "/learn/hydraulics/ed-choosing-a-dissipator/"
+layout = "tool"
+tool = "codelesson"
+subject = "hydraulics"
+lesson = true
+practice = true
+part = 68
+weight = 68
+hideMeta = true
+ShowToc = false
+comments = false
++++
+<article class="lesson">
+
+<div class="tcard">
+
+There is no single best dissipator. The choice depends mostly on the **Froude number** of the flow, on what the stream carries, and on the **tailwater** (the water depth downstream).
+
+<p class="hd-eq">Fr = V / √(g y)</p>
+
+Fr below 1 is slow, deep flow (subcritical). Fr above 1 is fast, shallow flow (supercritical). Most highway outlets have Fr below 3.
+
+</div>
+
+<div class="tcard">
+
+## Three places to remove energy
+<svg class="em-svg" viewBox="0 0 440 130" role="img" aria-label="Energy can be removed inside the culvert, at the outlet, or in the channel downstream" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 45H190M20 80H190"/><path d="M90 80v-10M115 80v-10M140 80v-10M165 80v-10" stroke="#e8590c" stroke-width="5"/><path d="M190 80L220 105H310L340 80H420M190 45h20"/><path d="M230 105v-12M255 105v-12" stroke="#e8590c" stroke-width="6"/><path d="M30 63H180M168 56L182 63L168 70M350 70H410M398 63L412 70L398 77" stroke="#1c7ed6" stroke-width="3"/><g stroke="none" fill="currentColor" font-size="13"><text x="80" y="30">inside</text><text x="240" y="125">at the outlet</text><text x="350" y="100">channel</text></g></svg>
+
+</div>
+
+<div class="tcard">
+
+## The options at a glance
+| Type | Froude number at entry | Needs tailwater? | Lesson |
+|---|---|---|---|
+| Flare or transition | any | helpful | 5 |
+| Free hydraulic jump | above 1 | yes | 8 |
+| Tumbling flow (inside, slopes 4 to 25%) | above 1 | no | 9 |
+| Increased resistance (inside) | any | no | 10 |
+| USBR IX baffled apron | below 1 | no | 11 |
+| Outlet weir, or drop and weir | 2 to 7 | no | 11 |
+| USBR III basin | 4.5 to 17 | yes | 13 |
+| USBR IV basin | 2.5 to 4.5 | yes | 13 |
+| SAF basin | 1.7 to 17 | yes | 14 |
+| CSU rigid boundary basin | below 3 | no | 15 |
+| Contra Costa basin | below 3, tailwater under half the culvert height | no | 16 |
+| Hook basin | 1.8 to 3 | no | 16 |
+| USBR VI impact basin | any, for limited size | not required, but helpful | 17 |
+| Riprap basin | below 3 | no | 18 |
+| Riprap apron | small outlets | no | 19 |
+| Straight drop or box inlet drop | below 1 | yes | 20, 21 |
+| Stilling well | any | helpful | 22 |
+
+</div>
+
+<div class="tcard">
+
+## Debris and sediment
+Blocks and baffles catch logs, stones and rubbish. Where a stream carries much debris, prefer the simple forms: a smooth transition, a scour hole, a free jump or riprap. The impact basin and the boxes with many blocks need little debris, or debris control upstream.
+
+</div>
+
+<div class="tcard">
+
+## Size limits to remember
+| Type | Limit in HEC-14 |
+|---|---|
+| USBR VI impact basin | discharge below about 11 m³/s, velocity below about 15 m/s |
+| Straight drop | drop below 4.6 m |
+| Box inlet drop | drop below 3.7 m |
+
+</div>
+
+<div class="tcard">
+
+## Common mistakes
+- Using a USBR III basin at Fr = 2. It is outside its range.
+- Placing a blocked basin on a stream full of boulders.
+- Assuming the tailwater is there in every flood without checking the channel.
+
+</div>
+
+<div class="tcard">
+
+## Check yourself
+<div class="quiz-q"><p>A jump basin only works well if there is enough…</p><button type="button" data-ok>Tailwater</button><button type="button">Debris</button><button type="button">Slope in the floor</button><p class="quiz-why" hidden>The jump needs a downstream depth to stay where you want it.</p></div>
+
+<div class="quiz-q"><p>Fr = 6 at the basin entry. Which is within range?</p><button type="button">USBR IV</button><button type="button" data-ok>USBR III</button><button type="button">Hook basin</button><p class="quiz-why" hidden>USBR III covers about 4.5 to 17.</p></div>
+
+<div class="quiz-q"><p>A stream carries many boulders. You would prefer…</p><button type="button" data-ok>A simple riprap or smooth option</button><button type="button">Many small blocks</button><button type="button">Rings inside the pipe</button><p class="quiz-why" hidden>Obstructions trap and are damaged by debris.</p></div>
+
+</div>
+
+<div class="tcard">
+
+## In short
+- Start from the Froude number.
+- Check debris and tailwater next.
+- Then compare cost and space.
+
+</div>
+
+</article>

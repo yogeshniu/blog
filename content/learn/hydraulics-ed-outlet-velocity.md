@@ -1,0 +1,120 @@
++++
+title = "HEC-14 notes 4: outlet velocity"
+description = "How to find the culvert outlet depth and velocity on mild and steep slopes."
+url = "/learn/hydraulics/ed-outlet-velocity/"
+layout = "tool"
+tool = "codelesson"
+subject = "hydraulics"
+lesson = true
+practice = true
+part = 70
+weight = 70
+hideMeta = true
+ShowToc = false
+comments = false
++++
+<article class="lesson">
+
+<div class="tcard">
+
+Every dissipator design starts from the depth and velocity at the culvert outlet. Outlet velocities of 3 to 9 m/s are common.
+
+<p class="hd-eq">V = Q / A</p>
+
+So the real question is: **what is the flow area at the outlet?** It depends on whether the culvert slope is mild or steep.
+
+</div>
+
+<div class="tcard">
+
+## Mild slope (outlet control)
+<svg class="em-svg" viewBox="0 0 440 140" role="img" aria-label="Water surface drawing down to the brink depth at the outlet of a mild culvert" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 30H330M20 115H330"/><path d="M20 55Q220 55 330 80" stroke="#1c7ed6" stroke-width="3"/><path d="M330 80Q370 92 420 92" stroke="#1c7ed6"/><path d="M330 80V115M310 30V115" stroke-dasharray="5 4" stroke="#e8590c"/><g stroke="none" fill="currentColor" font-size="13"><text x="338" y="110">y₀</text><text x="290" y="72">D</text><text x="370" y="80">TW</text></g></svg>
+
+- If the outlet is **submerged**, the barrel flows full and the area is the full area.
+- If it is not, use the higher of the **brink depth** yo (near critical depth) and the tailwater.
+
+HEC-14 gives charts for yo, using Ku Q / (B D^1.5) for boxes and Ku Q / D^2.5 for pipes, with Ku = 1.811 in metric units. Using critical depth instead of the brink depth is acceptable, though it gives a slightly low velocity.
+
+</div>
+
+<div class="tcard">
+
+## Critical depth
+For a rectangular barrel:
+
+<p class="hd-eq">y<sub>c</sub> = (q² / g)^(1/3),   where q = Q / B</p>
+
+
+<p class="out-label">Results</p>
+
+```text
+q = 3.0 m²/s   yc = 0.972 m   critical velocity = 3.09 m/s
+```
+
+</div>
+
+<div class="tcard">
+
+## A bigger pipe helps only when submerged
+For a full barrel, V goes with 1/D². HEC-14 shows that going from 914 to 1219 mm cuts a submerged outlet velocity by about 44%.
+
+
+<p class="out-label">Results</p>
+
+```text
+914 to 1219 mm: velocity falls 44%
+1219 to 1524 mm: velocity falls 36%
+1524 to 1829 mm: velocity falls 31%
+```
+
+</div>
+
+<div class="tcard">
+
+## Steep slope (inlet control)
+Here the flow inside the barrel is supercritical. Unless submerged, use the **normal depth** from Manning's equation:
+
+<p class="hd-eq">Q = (1/n) A R^(2/3) S^(1/2)</p>
+
+
+<p class="out-label">Results</p>
+
+```text
+concrete          n = 0.012: normal depth 0.63 m, velocity 4.01 m/s
+corrugated metal  n = 0.024: normal depth 0.95 m, velocity 2.38 m/s
+```
+
+Q = 2.832 m³/s in a 1.524 m pipe at 1% slope. The rough pipe is deeper and slower. Its normal depth is about the critical depth (0.9 m), so HEC-14 treats it as exiting at critical depth, near 2.4 m/s.
+
+</div>
+
+<div class="tcard">
+
+## Common mistakes
+- Using the full area when the pipe is only partly full.
+- Expecting a larger pipe to slow flow on a steep slope. Normal velocity barely changes.
+- Forgetting that tailwater can raise the outlet depth.
+
+</div>
+
+<div class="tcard">
+
+## Check yourself
+<div class="quiz-q"><p>On a steep, unsubmerged culvert, the outlet depth is taken as…</p><button type="button" data-ok>Normal depth</button><button type="button">The culvert height</button><button type="button">Zero</button><p class="quiz-why" hidden>The flow is supercritical and close to uniform by the outlet.</p></div>
+
+<div class="quiz-q"><p>For a submerged outlet, a larger diameter…</p><button type="button" data-ok>Lowers the velocity</button><button type="button">Raises the velocity</button><button type="button">Has no effect</button><p class="quiz-why" hidden>The whole larger area carries the flow.</p></div>
+
+<div class="quiz-q"><p>A rougher barrel gives…</p><button type="button">A faster, shallower flow</button><button type="button" data-ok>A slower, deeper flow</button><button type="button">The same flow</button><p class="quiz-why" hidden>Friction takes more energy.</p></div>
+
+</div>
+
+<div class="tcard">
+
+## In short
+- V = Q/A; the work is finding A.
+- Mild slope: brink depth or tailwater. Steep slope: normal depth.
+- Barrel roughness is itself a way to reduce velocity.
+
+</div>
+
+</article>

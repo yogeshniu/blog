@@ -1,0 +1,105 @@
++++
+title = "HEC-14 notes 3: erosion hazards"
+description = "Erosion and failure risks at culvert inlets and outlets, from HEC-14 chapter 2."
+url = "/learn/hydraulics/ed-erosion-hazards/"
+layout = "tool"
+tool = "codelesson"
+subject = "hydraulics"
+lesson = true
+practice = true
+part = 69
+weight = 69
+hideMeta = true
+ShowToc = false
+comments = false
++++
+<article class="lesson">
+
+<div class="tcard">
+
+Before designing a basin, look at what can go wrong at **both ends** of a culvert. Chapter 2 of HEC-14 is about these hazards.
+
+</div>
+
+<div class="tcard">
+
+## At the inlet
+A culvert usually narrows the stream, so water speeds up as it goes in.
+
+<p class="hd-eq">approach velocity ≈ Q / A of the opening</p>
+
+The speed-up is felt only a short way upstream, about one culvert height. Smaller floods can sometimes be faster than the design flood, so check them too.
+
+| Hazard | What helps |
+|---|---|
+| Bed erosion just upstream | a concrete apron or riprap |
+| Culvert set below the stream bed (0.3 to 0.6 m is common) | protect against the channel cutting back upstream |
+| Poorly aligned entrance | line up the culvert with the approach channel |
+| Large flexible pipe with a sticking-out or mitred end | headwall or slope paving, anchor the end (especially metal end sections over 1350 mm) |
+| Water seeping along the outside of the pipe (piping) | good compaction and cutoff collars |
+
+</div>
+
+<div class="tcard">
+
+## Why a pipe end can lift
+<svg class="em-svg" viewBox="0 0 440 160" role="img" aria-label="Water pressure under a projecting pipe inlet pushes it upward" fill="none" stroke="currentColor" stroke-width="2"><path d="M180 30L260 30L340 130H420M20 130H340"/><path d="M110 80H330M110 130H330M110 80V130"/><path d="M20 55H190"  stroke="#1c7ed6"/><path d="M135 155V135M128 142L135 132L142 142M165 155V135M158 142L165 132L172 142" stroke="#e8590c" stroke-width="3"/><g stroke="none" fill="currentColor" font-size="13"><text x="30" y="48">high water</text><text x="185" y="155">uplift</text><text x="300" y="60">road fill</text></g></svg>
+
+When the inlet is submerged and the soil below is full of water, pressure pushes up on a light pipe. A headwall adds the weight that holds it down.
+
+</div>
+
+<div class="tcard">
+
+## At the outlet
+There are two different things, and they need different answers.
+
+- **Local scour** is a hole just past the outlet, made by the jet. It reaches only a limited distance. Where the flow leaves at critical depth, the speed is usually 3 to 6 m/s.
+- **Channel degradation** is the whole stream bed lowering over time, often as a step that moves upstream (headcutting). It happens with or without your culvert, and a small apron will not stop it.
+
+</div>
+
+<div class="tcard">
+
+## A practical habit
+For small culverts, HEC-14 suggests placing at least a modest riprap apron and inspecting it after floods. Add more only if it moves. For an unstable stream, study the channel itself (FHWA HEC-20).
+
+
+<p class="out-label">Results</p>
+
+```text
+pipe 1.2 m, Q = 4.0 m³/s: full area = 1.13 m², mean speed = 3.5 m/s
+```
+
+</div>
+
+<div class="tcard">
+
+## Common mistakes
+- Protecting the outlet and forgetting the inlet.
+- Treating degradation as if it were local scour.
+- Leaving out cutoff walls, so water works its way under the structure.
+
+</div>
+
+<div class="tcard">
+
+## Check yourself
+<div class="quiz-q"><p>A step in the stream bed that moves upstream is called…</p><button type="button" data-ok>Headcutting</button><button type="button">A hydraulic jump</button><button type="button">Piping</button><p class="quiz-why" hidden>It is part of channel degradation.</p></div>
+
+<div class="quiz-q"><p>Piping means…</p><button type="button">Using more pipes</button><button type="button" data-ok>Water carrying soil away along a seepage path</button><button type="button">Pipe corrosion</button><p class="quiz-why" hidden>Compaction and cutoff collars reduce it.</p></div>
+
+<div class="quiz-q"><p>Why does a submerged, projecting metal inlet sometimes rise?</p><button type="button" data-ok>Uplift pressure is larger than the weight holding it</button><button type="button">The metal expands</button><button type="button">The velocity is zero</button><p class="quiz-why" hidden>A headwall or anchor resists the uplift.</p></div>
+
+</div>
+
+<div class="tcard">
+
+## In short
+- Check the inlet and the outlet.
+- Local scour and channel degradation are different problems.
+- Inspect protection after floods.
+
+</div>
+
+</article>

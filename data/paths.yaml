@@ -427,3 +427,29 @@
     - /learn/structures/stab-p-delta/
     - /learn/structures/stab-lateral-torsional/
     - /learn/structures/stab-plate-buckling/
+- title: "Energy dissipators (HEC-14)"
+  blurb: "Study notes on the FHWA manual: scour, hydraulic jumps, stilling basins, riprap and drops."
+  steps:
+    - /learn/hydraulics/ed-design-steps/
+    - /learn/hydraulics/ed-choosing-a-dissipator/
+    - /learn/hydraulics/ed-erosion-hazards/
+    - /learn/hydraulics/ed-outlet-velocity/
+    - /learn/hydraulics/ed-flow-transitions/
+    - /learn/hydraulics/ed-scour-sand-gravel/
+    - /learn/hydraulics/ed-scour-clay/
+    - /learn/hydraulics/ed-hydraulic-jump/
+    - /learn/hydraulics/ed-tumbling-flow/
+    - /learn/hydraulics/ed-increased-resistance/
+    - /learn/hydraulics/ed-baffled-apron-and-weirs/
+    - /learn/hydraulics/ed-stilling-basins/
+    - /learn/hydraulics/ed-usbr-3-and-4/
+    - /learn/hydraulics/ed-saf-basin/
+    - /learn/hydraulics/ed-csu-basin/
+    - /learn/hydraulics/ed-contra-costa-and-hook/
+    - /learn/hydraulics/ed-impact-basin/
+    - /learn/hydraulics/ed-riprap-basin/
+    - /learn/hydraulics/ed-riprap-apron/
+    - /learn/hydraulics/ed-straight-drop/
+    - /learn/hydraulics/ed-box-inlet-drop/
+    - /learn/hydraulics/ed-stilling-wells/
+    - /learn/hydraulics/ed-anchoring-and-summary/

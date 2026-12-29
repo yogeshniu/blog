@@ -1,0 +1,128 @@
++++
+title = "HEC-14 notes 6: scour in sand, gravel"
+description = "Estimate the scour hole at a culvert outlet in sand and gravel with HEC-14."
+url = "/learn/hydraulics/ed-scour-sand-gravel/"
+layout = "tool"
+tool = "codelesson"
+subject = "hydraulics"
+lesson = true
+practice = true
+part = 72
+weight = 72
+hideMeta = true
+ShowToc = false
+comments = false
++++
+<article class="lesson">
+
+<div class="tcard">
+
+Before building anything, estimate the hole the water would dig on its own. If it does no harm, you may not need a dissipator.
+
+</div>
+
+<div class="tcard">
+
+## The shape of a scour hole
+<svg class="em-svg" viewBox="0 0 440 160" role="img" aria-label="Scour hole with depth h, length L and the deepest point at 0.4 of the length" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 40H120M20 70H120"/><path d="M120 70Q160 130 200 130T340 70H420"/><path d="M120 70H340" stroke-dasharray="5 4"/><path d="M200 70V128M194 118L200 128L206 118" stroke="#e8590c"/><path d="M120 148H340M130 143L120 148L130 153M330 143L340 148L330 153" stroke="#e8590c"/><g stroke="none" fill="currentColor" font-size="13"><text x="208" y="105">h<tspan dy="3" font-size="10">s</tspan><tspan dy="-3"></tspan></text><text x="225" y="145">L<tspan dy="3" font-size="10">s</tspan><tspan dy="-3"></tspan></text><text x="140" y="60">0.4 L<tspan dy="3" font-size="10">s</tspan><tspan dy="-3"> to deepest point</tspan></text></g></svg>
+
+</div>
+
+<div class="tcard">
+
+## One equation, four answers
+HEC-14 uses one form for the depth hs, width Ws, length Ls and volume Vs:
+
+<p class="hd-eq">size / R<sub>c</sub> (volume / R<sub>c</sub>³) = C<sub>s</sub> C<sub>h</sub> (α / σ^(1/3)) (Q / √(g R<sub>c</sub>^5))^β (t / 316)^θ</p>
+
+- Rc is the hydraulic radius of the full barrel (D/4 for a pipe).
+- t is the flood duration in **minutes**. Use 30 if unknown.
+- σ = √(D84 / D16) describes how mixed the soil is. Typical: 2.10 gravel, 1.87 sand.
+
+| Size | α | β | θ |
+|---|---|---|---|
+| Depth | 2.27 | 0.39 | 0.06 |
+| Width | 6.94 | 0.53 | 0.08 |
+| Length | 17.10 | 0.47 | 0.10 |
+| Volume | 127.08 | 1.24 | 0.18 |
+
+</div>
+
+<div class="tcard">
+
+## Two corrections
+Ch for an outlet raised above the bed (Hd in pipe diameters), and Cs for culvert slope.
+
+| Hd | Depth | Width | Length | Volume |
+|---|---|---|---|---|
+| 0 | 1.00 | 1.00 | 1.00 | 1.00 |
+| 1 | 1.22 | 1.51 | 0.73 | 1.28 |
+| 2 | 1.26 | 1.54 | 0.73 | 1.47 |
+| 4 | 1.34 | 1.66 | 0.73 | 1.55 |
+
+| Slope | Depth | Width | Length | Volume |
+|---|---|---|---|---|
+| 0% | 1.00 | 1.00 | 1.00 | 1.00 |
+| 2% | 1.03 | 1.28 | 1.17 | 1.30 |
+| 5% | 1.08 | 1.28 | 1.17 | 1.30 |
+| over 7% | 1.12 | 1.28 | 1.17 | 1.30 |
+
+</div>
+
+<div class="tcard">
+
+## Worked example
+A 457 mm pipe carries 0.764 m³/s. It is 2 diameters above the bed, slope 2%, sand (σ = 1.87), 30 minutes.
+
+
+<p class="out-label">Results</p>
+
+```text
+depth    1.13 m
+width    8.81 m
+length   7.06 m
+volume  27.87 m³
+```
+
+A half-metre pipe can dig a hole over a metre deep and several metres wide.
+
+</div>
+
+<div class="tcard">
+
+## What else matters
+- The largest holes form when tailwater is below half the culvert height.
+- A headwall moves the hole downstream but hardly changes its size. Take the headwall foundation down at least to the scour depth.
+
+</div>
+
+<div class="tcard">
+
+## Common mistakes
+- Using the pipe diameter where Rc is needed.
+- Putting time in hours.
+- Using this sand equation for clay.
+
+</div>
+
+<div class="tcard">
+
+## Check yourself
+<div class="quiz-q"><p>For a round pipe flowing full, Rc is…</p><button type="button" data-ok>D/4</button><button type="button">D/2</button><button type="button">D</button><p class="quiz-why" hidden>Area divided by wetted perimeter.</p></div>
+
+<div class="quiz-q"><p>Where is the hole deepest?</p><button type="button" data-ok>About 0.4 of its length from the outlet</button><button type="button">At the far end</button><button type="button">Exactly under the outlet</button><p class="quiz-why" hidden>Lm = 0.4 Ls.</p></div>
+
+<div class="quiz-q"><p>A raised outlet makes the hole…</p><button type="button" data-ok>Deeper, wider and shorter</button><button type="button">Shallower and longer</button><button type="button">No different</button><p class="quiz-why" hidden>The jet falls more steeply.</p></div>
+
+</div>
+
+<div class="tcard">
+
+## In short
+- Estimate scour first.
+- One equation form gives depth, width, length and volume.
+- Correct for outlet height and slope.
+
+</div>
+
+</article>
