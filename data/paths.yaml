@@ -414,3 +414,16 @@
     - /learn/hydraulics/cm-bernoulli-with-losses/
     - /learn/hydraulics/cm-bernoulli-pumps-and-turbines/
     - /learn/hydraulics/cm-bernoulli-three-laws-together/
+- title: Structural stability
+  blurb: "Ten lessons on buckling: columns, frames, beams and thin plates."
+  steps:
+    - /learn/structures/stab-equilibrium/
+    - /learn/structures/stab-euler-buckling/
+    - /learn/structures/stab-effective-length/
+    - /learn/structures/stab-slenderness/
+    - /learn/structures/stab-short-columns/
+    - /learn/structures/stab-eccentric-load/
+    - /learn/structures/stab-energy-method/
+    - /learn/structures/stab-p-delta/
+    - /learn/structures/stab-lateral-torsional/
+    - /learn/structures/stab-plate-buckling/
