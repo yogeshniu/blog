@@ -83,6 +83,39 @@ This is the check most often missed. The weir equation alone says the pond level
 
 <div class="tcard">
 
+## Where the formulas come from
+| Formula | Why it is used | Where it comes from |
+|---|---|---|
+| y<sub>0</sub> formula | finds the highest water level behind the weir | derived from momentum, the side-channel method of Hinds (1926) |
+
+</div>
+
+<div class="tcard">
+
+## Derivation
+Water entering from the side brings no momentum along the channel. Take the whole channel as a control volume, level bed first:
+
+1. Pressure force at the upstream end: ρ g b y<sub>0</sub>²/2, where the velocity is zero.
+2. At the outlet: pressure ρ g b y<sub>c</sub>²/2 plus momentum out ρ Q²/(b y<sub>c</sub>) = ρ g b y<sub>c</sub>².
+3. Balance: y<sub>0</sub>²/2 = 3 y<sub>c</sub>²/2, so y<sub>0</sub> = √3 y<sub>c</sub>.
+
+On a slope the weight of the water helps it along. Taking the mean depth as (y<sub>0</sub> + y<sub>c</sub>)/2 adds the force ρ g b S L (y<sub>0</sub> + y<sub>c</sub>)/2:
+
+<p class="hd-eq">y<sub>0</sub>² + S L y<sub>0</sub> + S L y<sub>c</sub> − 3 y<sub>c</sub>² = 0</p>
+
+Solving this quadratic gives the formula above. Friction is neglected, which is reasonable only for a short channel.
+
+</div>
+
+<div class="tcard">
+
+## Read further
+- The momentum lessons in [Hydraulics](/learn/?s=hydraulics), chapter Continuity, momentum and Bernoulli
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Treating the collecting channel as ordinary uniform flow.
 - Checking only normal depth.

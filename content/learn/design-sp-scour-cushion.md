@@ -7,8 +7,8 @@ tool = "codelesson"
 subject = "design"
 lesson = true
 practice = true
-part = 176
-weight = 176
+part = 175
+weight = 175
 hideMeta = true
 ShowToc = false
 comments = false
@@ -66,6 +66,33 @@ It ignores rock strength, joints, air in the jet and flow duration. Treat it as 
 About **6 m**.
 
 </details>
+
+</div>
+
+<div class="tcard">
+
+## Where the formulas come from
+| Formula | Why it is used | Where it comes from |
+|---|---|---|
+| D = 1.90 H<sup>0.225</sup> q<sup>0.54</sup> | first estimate of how deep the jet may dig | empirical, Veronese (1937), from tests with falling jets on loose material |
+
+</div>
+
+<div class="tcard">
+
+## Converting the US form
+In feet the formula is D = 1.32 H<sup>0.225</sup> q<sup>0.54</sup>. To change to metres, the units of D, H and q must all change:
+
+<p class="hd-eq">factor = 0.3048<sup>1 − 0.225 − 2 × 0.54</sup> = 0.3048<sup>−0.305</sup> = 1.44, &nbsp; 1.32 × 1.44 = 1.90</p>
+
+The formula is not dimensionally consistent, which is the sign of a purely experimental rule.
+
+</div>
+
+<div class="tcard">
+
+## Read further
+- [HEC-14 notes: scour in sand and gravel (culvert outlets)](/learn/hydraulics/ed-scour-sand-gravel/)
 
 </div>
 

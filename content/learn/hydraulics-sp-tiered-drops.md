@@ -1,14 +1,14 @@
 +++
 title = "Drops in tiers with pools"
 description = "Depth before the jump, pool depth, end sill and tier length for stepped pools."
-url = "/learn/design/sp-tiered-drops/"
+url = "/learn/hydraulics/sp-tiered-drops/"
 layout = "tool"
 tool = "codelesson"
-subject = "design"
+subject = "hydraulics"
 lesson = true
 practice = true
-part = 178
-weight = 178
+part = 104
+weight = 104
 hideMeta = true
 ShowToc = false
 comments = false
@@ -85,6 +85,38 @@ The fall of each tier here is above the 4.6 m that HEC-14 covers once the sill i
 The water leaves from the sill top, so the fall is tier height **plus** sill.
 
 </details>
+
+</div>
+
+<div class="tcard">
+
+## Where the formulas come from
+| Formula | Why it is used | Where it comes from |
+|---|---|---|
+| E = y1 + q²/(2g y1²) | depth at the foot of the fall | energy equation, losses ignored |
+| y2/y1 = (√(1+8Fr1²) − 1)/2 | pool depth for a jump | derived from momentum (Bélanger) |
+| s = y2 + q²/(2g y2²) − 1.5 y<sub>c</sub> | end sill height | energy: pool energy must equal sill height plus critical energy |
+| L<sub>j</sub> = 220 y1 tanh[(Fr1−1)/22] | free jump length | experimental fit by Hager, quoted in HEC-14 |
+| throw and floor blocks | fit the tier | Rand's curves and HEC-14 proportions |
+
+</div>
+
+<div class="tcard">
+
+## Deriving the sill height
+The pool surface is y2 above the floor, and the water there has a small speed q/y2. It must pass over the sill at critical flow, which needs 1.5 y<sub>c</sub> above the sill top:
+
+<p class="hd-eq">y2 + q²/(2g y2²) = s + 1.5 y<sub>c</sub></p>
+
+</div>
+
+<div class="tcard">
+
+## Read further
+- [HEC-14 notes: the hydraulic jump](/learn/hydraulics/ed-hydraulic-jump/)
+- [HEC-14 notes: straight drop structure](/learn/hydraulics/ed-straight-drop/)
+- [Canal drop: a worked design](/learn/hydraulics/cd-design-example/)
+- [FHWA HEC-14](https://www.fhwa.dot.gov/engineering/hydraulics/pubs/06086/hec14.pdf), Chapters 6 and 11
 
 </div>
 

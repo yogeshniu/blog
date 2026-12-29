@@ -78,6 +78,26 @@ It **falls**: the same flow spreads out.
 
 <div class="tcard">
 
+## Where the formulas come from
+| Formula | Why it is used | Where it comes from |
+|---|---|---|
+| Manning: V = R<sup>2/3</sup> S<sup>1/2</sup> / n | depth of steady uniform flow | empirical, fitted to measurements in pipes and channels in the 19th century |
+| repetition formula | solves for depth without a goal-seek tool | Manning's equation rearranged |
+
+</div>
+
+<div class="tcard">
+
+## Rearranging step by step
+1. Q = (1/n) A R<sup>2/3</sup> √S with A = b y and R = b y / P.
+2. So Q n / √S = (b y)<sup>5/3</sup> / P<sup>2/3</sup>.
+3. Raise both sides to the power 0.6: (Q n / √S)<sup>0.6</sup> = b y / P<sup>0.4</sup>.
+4. Put P = b + 2y and solve for the y on top.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using the trapezium formula for a rectangle, or the reverse.
 - Typing the solved depth as a fixed number.

@@ -7,8 +7,8 @@ tool = "codelesson"
 subject = "design"
 lesson = true
 practice = true
-part = 177
-weight = 177
+part = 176
+weight = 176
 hideMeta = true
 ShowToc = false
 comments = false
@@ -61,6 +61,22 @@ The inlet (tangential or spiral) and the bottom chamber are usually confirmed by
 Without air, pressure drops, the flow can choke or surge, and cavitation can damage the lining.
 
 </details>
+
+</div>
+
+<div class="tcard">
+
+## Where the formulas come from
+| Formula | Why it is used | Where it comes from |
+|---|---|---|
+| D = 1.25 (Q²/g)<sup>1/5</sup> | first shaft size | form from Froude similarity; the 1.25 is experimental, attributed to Hager and co-workers |
+
+</div>
+
+<div class="tcard">
+
+## Why the power 1/5
+Q has units m³/s and g has m/s². The only length that can be made from them is (Q²/g)<sup>1/5</sup>. Experiments are needed only for the constant in front. Check the original source before final design.
 
 </div>
 

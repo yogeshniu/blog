@@ -1,14 +1,14 @@
 +++
 title = "Stepped chute: energy left at the toe"
 description = "How much energy the steps remove and the depth and speed entering the basin."
-url = "/learn/design/sp-step-energy/"
+url = "/learn/hydraulics/sp-step-energy/"
 layout = "tool"
 tool = "codelesson"
-subject = "design"
+subject = "hydraulics"
 lesson = true
 practice = true
-part = 180
-weight = 180
+part = 106
+weight = 106
 hideMeta = true
 ShowToc = false
 comments = false
@@ -59,6 +59,31 @@ The real flow also carries air, which deepens it, so chute walls need extra heig
 **12 m**.
 
 </details>
+
+</div>
+
+<div class="tcard">
+
+## Where the formulas come from
+| Formula | Why it is used | Where it comes from |
+|---|---|---|
+| E<sub>left</sub>/E<sub>max</sub> = exp[...] | energy left at the toe | Boes and Hager (2003), with Chanson (1994); Eq. 57 in the USBR report |
+| E = y + q²/(2g y²) | depth and speed from the energy | energy equation |
+
+</div>
+
+<div class="tcard">
+
+## Range of use
+The report gives Eq. 57 for slopes from 19° to 55°, where the drop divided by critical depth is below about 15 to 20, and says accuracy is limited in this gradually varied region.
+
+</div>
+
+<div class="tcard">
+
+## Read further
+- [Stepped spillway notes: energy and friction](/learn/hydraulics/ss-energy-and-friction/)
+- [USBR HL-2005-06, Hydraulic Design of Stepped Spillways](https://www.usbr.gov/tsc/techreferences/hydraulics_lab/pubs/HL/HL-2005-06.pdf)
 
 </div>
 

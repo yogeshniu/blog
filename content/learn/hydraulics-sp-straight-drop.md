@@ -1,14 +1,14 @@
 +++
 title = "Vertical drop: throw and pool depth"
 description = "Drop number, jet throw, water cushion and chamber length for one vertical drop."
-url = "/learn/design/sp-straight-drop/"
+url = "/learn/hydraulics/sp-straight-drop/"
 layout = "tool"
 tool = "codelesson"
-subject = "design"
+subject = "hydraulics"
 lesson = true
 practice = true
-part = 175
-weight = 175
+part = 103
+weight = 103
 hideMeta = true
 ShowToc = false
 comments = false
@@ -87,6 +87,36 @@ HEC-14 gives the straight drop basin for falls up to about 4.6 m. A 12 m fall is
 16/(9.81 × 512) = **0.0032**.
 
 </details>
+
+</div>
+
+<div class="tcard">
+
+## Where the formulas come from
+| Formula | Why it is used | Where it comes from |
+|---|---|---|
+| N = q²/(g h³) | one number that describes the drop | dimensional analysis |
+| L1, y<sub>p</sub>, y1, y2 | size the basin | curves fitted to model tests (Rand, 1955), used in HEC-14 |
+| L1 + 2.55 y<sub>c</sub> | chamber length | HEC-14 lengths: 0.8 y<sub>c</sub> to the blocks plus 1.75 y<sub>c</sub> to the end |
+| V = √[2g(h + 1.5 y<sub>c</sub>)] | speed of the falling jet | energy equation, losses ignored |
+
+</div>
+
+<div class="tcard">
+
+## Why the drop number
+The jet depends on q, g and h. The only way to combine them without units is q²/(g h³). Tests with different sizes then fall on one curve, so a small model predicts a large drop.
+
+</div>
+
+<div class="tcard">
+
+## Read further
+- [HEC-14 notes: straight drop structure](/learn/hydraulics/ed-straight-drop/)
+- [Sarda vertical drop on canals](/learn/hydraulics/cd-sarda-vertical-drop/)
+- [Glacis and baffle falls](/learn/hydraulics/cd-glacis-and-baffle-falls/)
+- [FHWA HEC-14](https://www.fhwa.dot.gov/engineering/hydraulics/pubs/06086/hec14.pdf), Chapter 11
+- Rand, W. (1955), Flow geometry at straight drop spillways, Proceedings ASCE, 81
 
 </div>
 

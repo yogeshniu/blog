@@ -7,8 +7,8 @@ tool = "codelesson"
 subject = "design"
 lesson = true
 practice = true
-part = 181
-weight = 181
+part = 177
+weight = 177
 hideMeta = true
 ShowToc = false
 comments = false
@@ -56,7 +56,7 @@ y2 = 4.84 m, basin length = 13.5 m
 control height if the river is low = 2.27 m
 ```
 
-Here the velocity without chute losses is close to the limit, so the step losses of lesson 11 and the block design need care.
+Here the velocity without chute losses is close to the limit, so the [step losses](/learn/hydraulics/sp-step-energy/) and the block design need care.
 
 </div>
 
@@ -71,6 +71,37 @@ The jump stays only if the water downstream reaches about y2 above the basin flo
 2.8 × 5 = **14 m**.
 
 </details>
+
+</div>
+
+<div class="tcard">
+
+## Where the formulas come from
+| Formula | Why it is used | Where it comes from |
+|---|---|---|
+| y2/y1 = (√(1+8Fr1²) − 1)/2 | depth needed to hold the jump | derived from momentum (Bélanger) |
+| L<sub>B</sub> ≈ 2.8 y2 | basin length | experimental: USBR basin tests, curve in HEC-14 Figure 8.2 |
+| 18.6 m²/s, 18.3 m/s, Fr 4.5 to 17 | range of validity | the range that was tested, HEC-14 Section 8.3 |
+
+</div>
+
+<div class="tcard">
+
+## Deriving the jump equation
+Across the jump the friction on the floor is small, so pressure force plus momentum is the same on both sides:
+
+<p class="hd-eq">y1²/2 + q²/(g y1) = y2²/2 + q²/(g y2)</p>
+
+Factor out (y2 − y1), leaving y2² + y1 y2 − 2q²/(g y1) = 0. Its positive root is the formula above.
+
+</div>
+
+<div class="tcard">
+
+## Read further
+- [HEC-14 notes: the hydraulic jump](/learn/hydraulics/ed-hydraulic-jump/)
+- [HEC-14 notes: USBR Type III and IV basins](/learn/hydraulics/ed-usbr-3-and-4/)
+- [FHWA HEC-14](https://www.fhwa.dot.gov/engineering/hydraulics/pubs/06086/hec14.pdf), Chapter 8
 
 </div>
 

@@ -83,6 +83,33 @@ H = (40/34)^(2/3) = **1.11 m**.
 
 <div class="tcard">
 
+## Where the formulas come from
+| Formula | Why it is used | Where it comes from |
+|---|---|---|
+| Q = C L H<sup>1.5</sup> | links pond level to discharge | derived from energy and critical flow; C adjusted by experiment |
+
+</div>
+
+<div class="tcard">
+
+## Derivation for a broad crest
+1. On a long flat crest the flow passes through **critical depth**.
+2. For critical flow the depth is two thirds of the head: y = 2H/3, and the speed is V = √(g y).
+3. Discharge per metre: q = V y = √g (2H/3)<sup>1.5</sup> = 1.705 H<sup>1.5</sup>.
+
+That is where 1.7 comes from. It ignores friction, so a real crest may give less. An ogee crest has a higher value, found from model tests.
+
+</div>
+
+<div class="tcard">
+
+## Read further
+- [Hydraulics of a drop: weir equations for canal falls](/learn/hydraulics/cd-hydraulics-of-a-drop/)
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using an ogee coefficient for a flat concrete crest.
 - Leaving no freeboard above the design head.

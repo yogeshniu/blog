@@ -66,8 +66,17 @@ All numbers in this chapter are invented for teaching.
 
 ## The order of work
 
-<ol class="flow"><li>Weir head<small>lesson 2</small></li><li>Channel depth, critical depth, regime<small>lessons 3 and 4</small></li><li>Does the channel drown the weir?<small>lesson 5</small></li><li>Way down: drop, shaft, tiers or steps<small>lessons 6 to 11</small></li><li>Basin and river<small>lessons 7 and 12</small></li><li>Compare options and check the work<small>lessons 13 and 14</small></li></ol>
+<ol class="flow"><li>Weir head<small>weir equation</small></li><li>Channel depth, critical depth, regime<small>Manning and critical flow</small></li><li>Does the channel drown the weir?<small>momentum</small></li><li>Way down: drop, shaft, tiers or steps<small>energy and test data</small></li><li>Basin and river<small>jump and scour</small></li><li>Compare options and check the work<small>trial table</small></li></ol>
 <p class="flow-cap">Calculation order</p>
+
+</div>
+
+<div class="tcard">
+
+## The ways down, with their literature
+- [Vertical drop](/learn/hydraulics/sp-straight-drop/) and [drops in tiers](/learn/hydraulics/sp-tiered-drops/), beside the canal drop lessons
+- [Vortex shaft](/learn/design/sp-vortex-shaft/)
+- [Stepped chute: flow and air](/learn/hydraulics/sp-stepped-chute/) and [energy left at the toe](/learn/hydraulics/sp-step-energy/), beside the stepped spillway notes
 
 </div>
 

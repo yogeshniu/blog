@@ -1,14 +1,14 @@
 +++
 title = "Stepped chute: flow and air"
 description = "Nappe or skimming flow, where air enters, and the chute length."
-url = "/learn/design/sp-stepped-chute/"
+url = "/learn/hydraulics/sp-stepped-chute/"
 layout = "tool"
 tool = "codelesson"
-subject = "design"
+subject = "hydraulics"
 lesson = true
 practice = true
-part = 179
-weight = 179
+part = 105
+weight = 105
 hideMeta = true
 ShowToc = false
 comments = false
@@ -67,6 +67,32 @@ air starts 28.3 m down, chute length 21.6 m
 **Sooner**: y<sub>c</sub> is smaller, so L<sub>i</sub> is shorter.
 
 </details>
+
+</div>
+
+<div class="tcard">
+
+## Where the formulas come from
+| Formula | Why it is used | Where it comes from |
+|---|---|---|
+| y<sub>c</sub>/s > 1.057 − 0.465 s/l | which type of flow to design for | Chanson (1994), fitted to model data; Eq. 7 in the USBR report, slopes 11° to 39° |
+| L<sub>i</sub> = 5.9 y<sub>c</sub><sup>1.2</sup>/(sin<sup>1.4</sup>θ s<sup>0.2</sup>) | where air starts protecting the steps | Boes and Hager (2003), model tests; Eq. 16, slopes 26° to 75° |
+
+</div>
+
+<div class="tcard">
+
+## Why these cannot be derived
+Flow over steps is turbulent, three dimensional and mixes with air. No simple balance gives these limits, so they come from experiments and hold only inside the tested slopes.
+
+</div>
+
+<div class="tcard">
+
+## Read further
+- [Stepped spillway notes: nappe and skimming flow](/learn/hydraulics/ss-nappe-and-skimming/)
+- [Stepped spillway notes: crest and air](/learn/hydraulics/ss-crest-and-air/)
+- [USBR HL-2005-06, Hydraulic Design of Stepped Spillways](https://www.usbr.gov/tsc/techreferences/hydraulics_lab/pubs/HL/HL-2005-06.pdf)
 
 </div>
 
