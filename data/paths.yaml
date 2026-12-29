@@ -371,3 +371,36 @@
     - /learn/data/privacy-and-fairness/
     - /learn/data/reproducible-work/
     - /learn/data/capstone-project/
+- title: Continuity and momentum
+  blurb: "Two laws, thirty short lessons: jets, bends, gates and jumps."
+  steps:
+    - /learn/hydraulics/cm-two-laws-and-the-control-volume/
+    - /learn/hydraulics/cm-discharge-and-mean-velocity/
+    - /learn/hydraulics/cm-steady-and-uniform-flow/
+    - /learn/hydraulics/cm-from-system-to-control-volume/
+    - /learn/hydraulics/cm-momentum-correction-factor/
+    - /learn/hydraulics/cm-continuity-in-a-pipe/
+    - /learn/hydraulics/cm-branches-and-junctions/
+    - /learn/hydraulics/cm-pipe-with-many-outlets/
+    - /learn/hydraulics/cm-continuity-at-a-point/
+    - /learn/hydraulics/cm-filling-and-emptying-a-tank/
+    - /learn/hydraulics/cm-continuity-in-open-channels/
+    - /learn/hydraulics/cm-unsteady-continuity-in-a-channel/
+    - /learn/hydraulics/cm-momentum-and-newton/
+    - /learn/hydraulics/cm-signs-and-directions/
+    - /learn/hydraulics/cm-forces-on-the-water/
+    - /learn/hydraulics/cm-solving-method/
+    - /learn/hydraulics/cm-jet-on-a-flat-plate/
+    - /learn/hydraulics/cm-jet-on-an-inclined-plate/
+    - /learn/hydraulics/cm-jet-on-a-curved-vane/
+    - /learn/hydraulics/cm-moving-vane-and-pelton-bucket/
+    - /learn/hydraulics/cm-force-on-a-nozzle/
+    - /learn/hydraulics/cm-force-on-a-reducer/
+    - /learn/hydraulics/cm-force-on-a-pipe-bend/
+    - /learn/hydraulics/cm-sudden-expansion/
+    - /learn/hydraulics/cm-momentum-in-open-channels/
+    - /learn/hydraulics/cm-force-on-a-sluice-gate/
+    - /learn/hydraulics/cm-hydraulic-jump-from-momentum/
+    - /learn/hydraulics/cm-force-on-baffle-blocks/
+    - /learn/hydraulics/cm-wall-shear-in-uniform-flow/
+    - /learn/hydraulics/cm-jet-propulsion-and-review/
