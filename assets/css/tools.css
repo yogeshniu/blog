@@ -936,3 +936,4 @@ html.mdv-focus main, html.mdv-focus .main { max-width: none !important; padding-
 
 .lesson-list summary{cursor:pointer;font-weight:600;font-size:1.1rem}
 .lesson-list details[open] summary{margin-bottom:.6rem}
+.lesson p:has(+ .out-label){margin-bottom:16px}
