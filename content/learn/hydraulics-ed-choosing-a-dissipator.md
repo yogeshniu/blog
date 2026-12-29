@@ -77,6 +77,39 @@ Blocks and baffles catch logs, stones and rubbish. Where a stream carries much d
 
 <div class="tcard">
 
+## HEC-14 Table 1.1: dissipators and their limits
+Debris classes: N none, L low, M moderate, H heavy.
+
+| Ch. | Type | Fr | Silt/sand | Boulders | Floating | Tailwater |
+|---|---|---|---|---|---|---|
+| 4 | Flow transitions | any | H | H | H | desirable |
+| 5 | Scour hole | any | H | H | H | desirable |
+| 6 | Hydraulic jump | above 1 | H | H | H | required |
+| 7 | Tumbling flow (slope 4 to 25%) | above 1 | M | L | L | not needed |
+| 7 | Increased resistance | any | M | L | L | not needed |
+| 7 | USBR IX baffled apron | below 1 | M | L | L | not needed |
+| 7 | Broken-back culvert | above 1 | M | L | L | desirable |
+| 7 | Outlet weir | 2 to 7 | M | L | M | not needed |
+| 7 | Outlet drop and weir | 3.5 to 6 | M | L | M | not needed |
+| 8 | USBR III | 4.5 to 17 | M | L | M | required |
+| 8 | USBR IV | 2.5 to 4.5 | M | L | M | required |
+| 8 | SAF | 1.7 to 17 | M | L | M | required |
+| 9 | CSU rigid boundary | below 3 | M | L | M | not needed |
+| 9 | Contra Costa | below 3 | H | M | M | under 0.5 D |
+| 9 | Hook | 1.8 to 3 | H | M | M | not needed |
+| 9 | USBR VI impact | any | M | L | L | desirable |
+| 10 | Riprap basin | below 3 | H | H | H | not needed |
+| 10 | Riprap apron (D up to 1500 mm) | any | H | H | H | not needed |
+| 11 | Straight drop (under 4.6 m) | below 1 | H | L | M | required |
+| 11 | Box inlet drop (under 3.7 m) | below 1 | H | L | M | required |
+| 12 | USACE stilling well | any | M | L | N | desirable |
+
+The Froude number in this table is measured where the water is released from the culvert or channel. Check a headwater rise when using increased resistance, since it can change the culvert's control.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using a USBR III basin at Fr = 2. It is outside its range.
 - Placing a blocked basin on a stream full of boulders.
@@ -101,6 +134,14 @@ Blocks and baffles catch logs, stones and rubbish. Where a stream carries much d
 - Start from the Froude number.
 - Check debris and tailwater next.
 - Then compare cost and space.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Chapter 1, Table 1.1.
+- Bradley, J. B. et al. (2005). Debris Control Structures, HEC 9, FHWA-IF-04-16.
 
 </div>
 

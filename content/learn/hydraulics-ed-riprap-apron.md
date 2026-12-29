@@ -90,6 +90,36 @@ HEC-14 Appendix D compares several other sizing formulas. It does not recommend 
 
 <div class="tcard">
 
+## HEC-14 10.2: apron details
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-10-4.png" loading="lazy" alt="HEC-14 Figure 10.4: placed riprap at culverts (Central Federal Lands Highway Division)"><figcaption>HEC-14 Figure 10.4: placed riprap at culverts (Central Federal Lands Highway Division)</figcaption></figure>
+Width flares 1 in 3 each side. If TW is above the pipe diameter, find the downstream velocity from Figure 10.3 (previous lesson), size rock from velocity and run the apron to where the velocity is acceptable.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 10.3: aprons after other dissipators
+Extend the protection further the more the exit velocity exceeds the channel velocity. Always add a filter.
+
+</div>
+
+<div class="tcard">
+
+## Appendix D: other sizing formulas
+| Source | D₅₀ (metric) | Note |
+|---|---|---|
+| Berry | 0.0413 V² | velocity only, gave the largest sizes |
+| Searcy | (0.692/(S − 1)) V²/2g | velocity only |
+| Bohan, low tailwater | 0.25 D Fr<sub>o</sub> | |
+| Bohan, high tailwater | D (0.25 Fr<sub>o</sub> − 0.15) | |
+| Fletcher and Grace | 0.020 D (Q/(αD^2.5))^(4/3) (D/TW), α = 0.55 | the recommended form |
+
+The appendix prints 0.020 with α = 0.55, while Section 10.2 prints 0.2 with √g. The two are the same formula written two ways.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - An apron too short, which only moves the erosion downstream.
 - No filter under the stone.
@@ -114,6 +144,16 @@ HEC-14 Appendix D compares several other sizing formulas. It does not recommend 
 - D₅₀ from discharge, pipe size and tailwater.
 - Length 4D to 8D, growing with stone size.
 - Filter, flare and inspect.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Sections 10.2 and 10.3 and Appendix D.
+- Fletcher, B. P. and Grace, J. L. (1972). USAE WES Misc. Paper H-72-5.
+- Searcy, J. K. (1967). Use of Riprap for Bank Protection. FHWA.
+- Urban Drainage and Flood Control District (2004). Drainage Criteria Manual, Denver.
 
 </div>
 

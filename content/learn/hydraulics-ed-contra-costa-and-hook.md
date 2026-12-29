@@ -73,6 +73,43 @@ HEC-14 gives a second set of proportions for a uniform trapezoidal channel. Exit
 
 <div class="tcard">
 
+## HEC-14 9.2: Contra Costa basin
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-9-6.png" loading="lazy" alt="HEC-14 Figure 9.6: Contra Costa basin"><figcaption>HEC-14 Figure 9.6: Contra Costa basin</figcaption></figure>
+The general relations are L₂/h₂ = 1.35 Fr² (h₂/y<sub>e</sub>)^(−1.83), for L₂/h₂ between 2.5 and 7. Width one to three times the culvert width, side slopes 1:1, floor level, end sill 0.06 y₂ to 0.10 y₂. The exit depth is critical depth, so the exit velocity is found from Q²/g = A³/T.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 9.3.1: hook basin with warped wingwalls
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-9-8.png" loading="lazy" alt="HEC-14 Figure 9.7: hook basin with warped wingwalls"><figcaption>HEC-14 Figure 9.7: hook basin with warped wingwalls</figcaption></figure>
+Length L<sub>B</sub> = (W₆ − W<sub>o</sub>)/(2 tan 5.7°). First hooks at 0.75 L<sub>B</sub>, spaced 0.66 of the width there; second hook at 0.83 L<sub>B</sub>; hook width 0.16 W<sub>o</sub> with side gaps 1.5 to 2.5 hook widths. End sill slot 0.33 W₆. Armour the hook faces where debris is heavy.
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-9-9.png" loading="lazy" alt="HEC-14 Figure 9.9: velocity ratio V_o/V_B"><figcaption>HEC-14 Figure 9.9: velocity ratio V<sub>o</sub>/V<sub>B</sub></figcaption></figure>
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 9.3.2: hook basin with trapezoidal channel
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-9-10.png" loading="lazy" alt="HEC-14 Figure 9.10: hook basin in a uniform trapezoidal channel"><figcaption>HEC-14 Figure 9.10: hook basin in a uniform trapezoidal channel</figcaption></figure>
+| Quantity | Rule |
+|---|---|
+| Width W₆ | W<sub>o</sub> to 2 W<sub>o</sub> |
+| Side slopes | 1V:1.5H to 1V:2H |
+| Length | 3 W<sub>o</sub> |
+| First hooks | 1.25 W<sub>o</sub>, spaced 0.65 W<sub>o</sub> |
+| Second hook | 2.085 W<sub>o</sub> |
+| Hook radius centre, tip, top | 0.78 y<sub>e</sub>, y<sub>e</sub>, 1.4 h₁; angle 135°, radius 0.4 h₁ |
+| Wall height | 3.33 y<sub>e</sub> (1:1.5) or 2.69 y<sub>e</sub> (1:2) |
+| Sill | 0.67 y<sub>e</sub>, slot 0.33 W<sub>B</sub>, top 0.70 h₆ |
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-9-12.png" loading="lazy" alt="HEC-14 Figures 9.11 and 9.12: hook shape and velocity ratio"><figcaption>HEC-14 Figures 9.11 and 9.12: hook shape and velocity ratio</figcaption></figure>
+
+**Manual results** for a 3.658 m arch culvert at 76.4 m³/s and 11.43 m/s: exit velocity about 6.0 m/s with warped wingwalls (12.2 m long) and 5.7 m/s with the trapezoidal basin.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using either basin at high Froude numbers.
 - Putting hooks where the stream carries heavy debris without armouring them.
@@ -97,6 +134,15 @@ HEC-14 gives a second set of proportions for a uniform trapezoidal channel. Exit
 - Contra Costa: two baffles and a sill.
 - Hook: three hooks and a slotted sill.
 - Both work at bed level with little tailwater.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Sections 9.2 and 9.3.
+- Keim, R. S. (1962). The Contra Costa energy dissipator. J. Hydraulics Division, ASCE, paper 3077.
+- MacDonald, T. C. (1967). Model studies of energy dissipators for large culverts. University of California, Berkeley, HEL-13-5.
 
 </div>
 

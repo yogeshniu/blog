@@ -74,6 +74,47 @@ The equation has two positive answers. With no tailwater take the fast one; with
 
 <div class="tcard">
 
+## HEC-14 9.4: design charts and dimensions
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-9-13.png" loading="lazy" alt="HEC-14 Figure 9.13: USBR Type VI impact basin"><figcaption>HEC-14 Figure 9.13: USBR Type VI impact basin</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-9-14.png" loading="lazy" alt="HEC-14 Figure 9.14: design curve H_o/W_B against Fr"><figcaption>HEC-14 Figure 9.14: design curve H<sub>o</sub>/W<sub>B</sub> against Fr</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-9-15.png" loading="lazy" alt="HEC-14 Figure 9.15: energy loss compared with a hydraulic jump"><figcaption>HEC-14 Figure 9.15: energy loss compared with a hydraulic jump</figcaption></figure>
+
+Table 9.2 (metric, m). Round W<sub>B</sub> to the nearest row; do not interpolate.
+
+| W<sub>B</sub> | h₁ | h₂ | h₃ | h₄ | L | L₁ | L₂ |
+|---|---|---|---|---|---|---|---|
+| 1.0 | 0.79 | 0.38 | 0.17 | 0.43 | 1.40 | 0.59 | 0.79 |
+| 2.0 | 1.54 | 0.75 | 0.33 | 0.83 | 2.68 | 1.14 | 1.54 |
+| 3.0 | 2.30 | 1.12 | 0.50 | 1.25 | 4.02 | 1.72 | 2.30 |
+| 4.0 | 3.12 | 1.51 | 0.67 | 1.67 | 5.33 | 2.28 | 3.08 |
+| 5.0 | 3.82 | 1.87 | 0.83 | 2.08 | 6.52 | 2.84 | 3.82 |
+| 6.0 | 4.60 | 2.25 | 1.00 | 2.50 | 7.98 | 3.42 | 4.60 |
+
+| W<sub>B</sub> | W₁ | W₂ | t₁ | t₂ | t₃ | t₄ | t₅ |
+|---|---|---|---|---|---|---|---|
+| 1.0 | 0.08 | 0.26 | 0.15 | 0.15 | 0.15 | 0.15 | 0.08 |
+| 2.0 | 0.15 | 0.55 | 0.15 | 0.15 | 0.15 | 0.15 | 0.08 |
+| 3.0 | 0.22 | 0.83 | 0.20 | 0.20 | 0.22 | 0.20 | 0.08 |
+| 4.0 | 0.30 | 0.91 | 0.20 | 0.28 | 0.25 | 0.25 | 0.10 |
+| 5.0 | 0.39 | 0.91 | 0.22 | 0.31 | 0.30 | 0.30 | 0.15 |
+| 6.0 | 0.45 | 0.91 | 0.25 | 0.36 | 0.35 | 0.35 | 0.19 |
+
+The manual also lists the half-metre widths.
+
+</div>
+
+<div class="tcard">
+
+## Layout rules
+- Tailwater is not required, but helps; keep it no higher than h₃ + h₂/2.
+- Floor horizontal. Entry slopes up to 15° (27%) work directly; steeper pipes need a level length of at least four pipe widths first (useful for gentler ones too).
+- If a jump can form in that level pipe and it flows full, add an air vent about one sixth of the pipe diameter.
+- Support the hanging baffle at its centre.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using it where logs and boulders arrive.
 - Interpolating block sizes without the table.
@@ -98,6 +139,16 @@ The equation has two positive answers. With no tailwater take the fast one; with
 - A compact box for small, fast flows.
 - Width from a chart, sizes from a table.
 - No tailwater needed, little debris allowed.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Section 9.4.
+- American Society of Civil Engineers (1957). J. Hydraulics Division, paper 1406.
+- AASHTO (1999, 2005). Model Drainage Manual.
+- Peterka, A. J. (1978). USBR Engineering Monograph 25.
 
 </div>
 

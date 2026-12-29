@@ -75,6 +75,19 @@ A well set in a low spot, where water ponds around the outlet, dissipates better
 
 <div class="tcard">
 
+## HEC-14 Chapter 12: charts
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-12-1.png" loading="lazy" alt="HEC-14 Figure 12.1: USACE stilling well"><figcaption>HEC-14 Figure 12.1: USACE stilling well</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-12-2.png" loading="lazy" alt="HEC-14 Figure 12.2: well diameter from pipe diameter and discharge"><figcaption>HEC-14 Figure 12.2: well diameter from pipe diameter and discharge</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-12-3.png" loading="lazy" alt="HEC-14 Figure 12.3: depth below the invert against pipe slope"><figcaption>HEC-14 Figure 12.3: depth below the invert against pipe slope</figcaption></figure>
+
+The tests gave good performance for K<sub>u</sub> Q/D^2.5 up to 10 (K<sub>u</sub> = 1.811 metric) with wells 1 to 5 pipe diameters across.
+
+Procedure: fix pipe D and Q; read D<sub>W</sub>; read h₁/D<sub>W</sub> from the slope; take h₂ = 2D or more; total depth h₁ + h₂.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using it where logs and cobbles arrive.
 - Making the well shallower than the chart value.
@@ -99,6 +112,15 @@ A well set in a low spot, where water ponds around the outlet, dissipates better
 - A vertical well at a pipe end.
 - Diameter and depth from charts.
 - Protect downstream.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Chapter 12.
+- US Army Corps of Engineers (1963). Impact type energy dissipators for storm-drainage outfalls: stilling well design. WES Technical Report 2-620.
+- Grace, J. L. and Pickering, G. A. (1971). Evaluation of three energy dissipators for storm drain outlets. USAE WES.
 
 </div>
 

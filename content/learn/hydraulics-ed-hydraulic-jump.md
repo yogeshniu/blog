@@ -90,6 +90,60 @@ If y₂ is more than D, the jump length is taken as 7 (y₂ − y₁). On slopes
 
 <div class="tcard">
 
+## HEC-14 6.1: nature of the jump
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-6-2.png" loading="lazy" alt="HEC-14 Figure 6.2: jump forms by Froude number (after USBR, 1987)"><figcaption>HEC-14 Figure 6.2: jump forms by Froude number (after USBR, 1987)</figcaption></figure>
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 6.2.1: rectangular channels
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-6-5.png" loading="lazy" alt="HEC-14 Figures 6.4 and 6.5: depth ratio (top) and jump length ratio L/y₁ (bottom)"><figcaption>HEC-14 Figures 6.4 and 6.5: depth ratio (top) and jump length ratio L/y₁ (bottom)</figcaption></figure>
+The energy lost is HL = (y₂ − y₁)³ / (4 y₁ y₂).
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 6.2.2: circular channels
+For y₂ below D the momentum balance is K₂C₂y₂ D² − K₁C₁y₁ D² = (Q²/g)(1/A₁ − 1/A₂), with A = C D². Solve by trial or use the chart.
+
+| y/D | 0.1 | 0.3 | 0.5 | 0.7 | 0.9 |
+|---|---|---|---|---|---|
+| K | 0.410 | 0.416 | 0.424 | 0.445 | 0.473 |
+| C | 0.041 | 0.198 | 0.393 | 0.587 | 0.745 |
+
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-6-6.png" loading="lazy" alt="HEC-14 Figure 6.6: jump in a horizontal circular channel"><figcaption>HEC-14 Figure 6.6: jump in a horizontal circular channel</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-6-7.png" loading="lazy" alt="HEC-14 Figure 6.7: the same using hydraulic depth"><figcaption>HEC-14 Figure 6.7: the same using hydraulic depth</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-6-8.png" loading="lazy" alt="HEC-14 Figure 6.8: jump length in a circular channel when y₂ is below D"><figcaption>HEC-14 Figure 6.8: jump length in a circular channel when y₂ is below D</figcaption></figure>
+**HEC-14 example.** D = 2.134 m, Q = 5.664 m³/s, V₁ = 5.18 m/s, y₁ = 0.732 m: y₂ = 1.68 m, length 13.9 m, V₂ = 1.89 m/s.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 6.2.3: energy loss by channel shape
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-6-9.png" loading="lazy" alt="HEC-14 Figure 6.9: relative energy loss for several shapes"><figcaption>HEC-14 Figure 6.9: relative energy loss for several shapes</figcaption></figure>
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 6.3: jumps on sloping floors
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-6-10.png" loading="lazy" alt="HEC-14 Figure 6.10: jump cases on slopes (Bradley and Peterka)"><figcaption>HEC-14 Figure 6.10: jump cases on slopes (Bradley and Peterka)</figcaption></figure>
+| Case | Where the jump sits |
+|---|---|
+| A | on the flat floor below the slope |
+| B | toe on the slope, end on the flat |
+| C | ends at the foot of the slope |
+| D | wholly on the slope |
+
+On a slope the weight of the water acts along the flow and must be added to the momentum equation. HEC-14 neglects it below 10%.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using the energy equation across the jump.
 - Using the rectangular formula for a pipe.
@@ -114,6 +168,17 @@ If y₂ is more than D, the jump length is taken as 7 (y₂ − y₁). On slopes
 - Momentum is conserved, energy is not.
 - y₂/y₁ = ½(√(1+8Fr²) − 1).
 - Fr 4.5 to 9 gives the best jump.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Chapter 6.
+- Chow, V. T. (1959). Open-Channel Hydraulics. McGraw-Hill.
+- Sylvester, R. (1964). Hydraulic jump in all shapes of horizontal channels. J. Hydraulics Division, ASCE 90(HY1).
+- Bradley, J. N. and Peterka, A. J. (1961). Stilling basins with sloping apron. ASCE Symposium.
+- US Bureau of Reclamation (1987). Design of Small Dams, 3rd edition.
 
 </div>
 

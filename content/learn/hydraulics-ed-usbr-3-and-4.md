@@ -85,6 +85,26 @@ At low Froude numbers the jump is weak and sensitive to tailwater, so HEC-14 ask
 
 <div class="tcard">
 
+## HEC-14 8.3: USBR Type III
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-8-3.png" loading="lazy" alt="HEC-14 Figure 8.3: USBR Type III basin"><figcaption>HEC-14 Figure 8.3: USBR Type III basin</figcaption></figure>
+Conditions: unit discharge up to 18.6 m³/s per m, entry velocity up to 18.3 m/s, Fr₁ 4.5 to 17, tailwater at least the full sequent depth (a 15 to 18% margin), vertical side walls. Baffle top thickness 0.2 h₃ with a 1:1 back slope; end sill front slope 1V:0.5H. If these cannot be met, test a model.
+
+**Manual result** for the common example: floor 26.7 m, V₁ = 12.2 m/s, y₁ = 0.322 m, y₂ = 2.98 m, L<sub>B</sub> = 8.0 m, total 20.5 m.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 8.4: USBR Type IV
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-8-4.png" loading="lazy" alt="HEC-14 Figure 8.4: USBR Type IV basin"><figcaption>HEC-14 Figure 8.4: USBR Type IV basin</figcaption></figure>
+Chute blocks and end sill only. Take L<sub>B</sub> from the dashed part of the free jump curve and use C = 1.1. Block width should not exceed y₁.
+
+**Manual result:** floor 25.0 m, y₁ = 0.29 m, 4 chute blocks 0.58 m high and 0.21 m wide with 0.53 m gaps, sill 0.43 m, total 38.1 m. Its Fr₁ of 8 is outside the range and is shown only for comparison.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Moving the baffles: too far upstream makes waves, too far downstream lengthens the basin.
 - Rounding the block corners, which reduces the dissipation.
@@ -109,6 +129,16 @@ At low Froude numbers the jump is weak and sensitive to tailwater, so HEC-14 ask
 - III: strong jumps, short basin.
 - IV: weak jumps, extra tailwater.
 - Follow the tested proportions.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Sections 8.3 and 8.4.
+- US Bureau of Reclamation (1987). Design of Small Dams, 3rd edition.
+- Peterka, A. J. (1978). USBR Engineering Monograph 25.
+- American Society of Civil Engineers (1957). Hydraulic design of stilling basins. J. Hydraulics Division, paper 1406.
 
 </div>
 

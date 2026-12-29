@@ -91,6 +91,47 @@ These are the numbers of one example in the manual, a box culvert on a 6.5% slop
 
 <div class="tcard">
 
+## HEC-14 1.1: the procedure in detail
+**Step 1, design data.** Treat culvert, dissipator and channel as one system. Changing the culvert (size, slope, roughness) changes the outlet velocity, and a dissipator can change the culvert's capacity.
+
+| Group | Symbols to record |
+|---|---|
+| Culvert | type, height D, width B, length L, slope S<sub>o</sub>, Manning n, design discharge Q, tailwater TW, control type, outlet depth y<sub>o</sub>, velocity V<sub>o</sub>, Froude number Fr<sub>o</sub> |
+| Transition | shape, flare, length |
+| Channel | Q, slope, cross section, n, normal depth y<sub>n</sub>, normal velocity V<sub>n</sub>, debris, bedload |
+| Allowable scour | depth h<sub>s</sub>, width W<sub>s</sub>, length L<sub>s</sub> |
+| Soil | D<sub>16</sub> and D<sub>84</sub>, or shear strength S<sub>v</sub> and plasticity index PI |
+| Stability | is the channel rising, falling or stable? |
+
+**Step 2, velocities.** Compute V<sub>o</sub> (lesson 4) and V<sub>n</sub>. If V<sub>o</sub> is close to or below V<sub>n</sub>, a simple end treatment may do.
+
+**Step 3, scour.** Estimate the hole (lessons 6 and 7). If it threatens nothing, accept it or protect it lightly.
+
+**Step 4, alternatives.** Designs fall in two groups. Most have Fr below 3. For Fr above 3 HEC-14 lists tumbling flow, USBR III, USBR IV, SAF and USBR VI.
+
+**Step 5, selection.** Choose the best balance of cost and velocity reduction, and write down what was considered and why.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 1.2: design examples
+The manual works through two box culverts.
+
+| | Example A | Example B |
+|---|---|---|
+| Culvert | 3048 × 1829 mm box, slope 6.5% | 1524 mm box |
+| Discharge | 11.8 m³/s | 5.66 m³/s |
+| Outlet velocity | 8.47 m/s (channel 4.85) | 5.79 m/s (allowed 3 m/s) |
+| Estimated scour depth | 2.53 m | 1.71 m (allowed 0.91) |
+| Chosen dissipator | USBR VI impact basin, velocity reduced 61% | riprap basin |
+
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-3-1.png" loading="lazy" alt="HEC-14 Figure 3.1: flow types in outlet control"><figcaption>HEC-14 Figure 3.1: flow types in outlet control</figcaption></figure>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Choosing a dissipator before checking whether one is needed.
 - Trying to make the outlet slower than the natural stream. Matching the stream is usually enough.
@@ -115,6 +156,15 @@ These are the numbers of one example in the manual, a box culvert on a 6.5% slop
 - A dissipator removes energy that would otherwise erode the stream.
 - Five steps: data, velocities, scour, alternatives, selection.
 - More than 30% above channel velocity is a clear warning.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). Hydraulic Design of Energy Dissipators for Culverts and Channels, HEC-14, 3rd edition, Chapter 1. FHWA-NHI-06-086.
+- Corry, M. L. et al. (1983). HEC-14, 2nd edition. FHWA-EPD-86-110.
+- Normann, J. M. et al. (2001). Hydraulic Design of Highway Culverts, HDS 5, FHWA-NHI-01-020.
 
 </div>
 

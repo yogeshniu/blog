@@ -85,6 +85,20 @@ One small block can carry more than a tonne of force.
 
 <div class="tcard">
 
+## Appendices of HEC-14
+| Appendix | Content |
+|---|---|
+| A | metric system and conversion |
+| B | open channel geometry and critical depth aids |
+| C | structural forces on roughness elements (this lesson) |
+| D | riprap apron sizing formulas (lesson 19) |
+
+For tumbling flow and increased resistance, take V<sub>a</sub> as the normal velocity of the barrel without elements.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Designing the hydraulics and not the anchors.
 - Using a formula outside its tested range.
@@ -109,6 +123,14 @@ One small block can carry more than a tonne of force.
 - Anchor every block for its drag.
 - Most methods are model results with limits.
 - Design from the manual, review with these notes.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Appendices A to D.
+- Horner, S. F. (1965). Fluid Dynamic Drag.
 
 </div>
 

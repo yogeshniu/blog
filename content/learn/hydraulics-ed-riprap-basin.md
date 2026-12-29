@@ -82,6 +82,38 @@ The flow leaves at about critical depth. Check that this velocity is no more tha
 
 <div class="tcard">
 
+## HEC-14 10.1 and 10.1.1: the basin and its test basis
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-10-1.png" loading="lazy" alt="HEC-14 Figure 10.1: profile of the riprap basin"><figcaption>HEC-14 Figure 10.1: profile of the riprap basin</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-10-2.png" loading="lazy" alt="HEC-14 Figure 10.2: half plan of the riprap basin"><figcaption>HEC-14 Figure 10.2: half plan of the riprap basin</figcaption></figure>
+The relations come from Colorado State University tests with pipes of 152 to 914 mm, boxes 305 to 610 mm wide, discharges 0.003 to 2.8 m³/s, rock of D₅₀ 6 to 177 mm and slopes 0 and 3.75%. The design equations use 149 of the runs.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 10.1.2 and 10.1.3: length and high tailwater
+Side walls flare 3 along to 1 across. Above TW/y<sub>e</sub> = 0.75 the hole grows longer and narrower, and the jet keeps its speed beyond the basin; find the speed downstream from the chart.
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-10-3.png" loading="lazy" alt="HEC-14 Figure 10.3: centreline velocity downstream of a submerged outlet"><figcaption>HEC-14 Figure 10.3: centreline velocity downstream of a submerged outlet</figcaption></figure>
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 10.1.4 and 10.1.5: rock and procedure
+Rock thickness 2 D₅₀ or 1.5 D_max; on the road fill slope at the outlet 3 D₅₀ or 2 D_max. Follow HEC 11 for gradation and filter.
+
+1. Outlet V<sub>o</sub> and y<sub>o</sub> (brink depth for mild slopes, normal depth for steep).
+2. Try an available D₅₀; find C<sub>o</sub> and h<sub>s</sub>; check h<sub>s</sub>/D₅₀ and D₅₀/y<sub>e</sub>.
+3. Size pool, apron and exit width.
+4. Exit velocity at critical depth; compare with the allowable.
+5. If TW/y<sub>o</sub> exceeds 0.75, protect further downstream.
+
+**Manual mild slope example:** 1.83 m corrugated pipe, 3.82 m³/s: brink depth 0.82 m, V<sub>o</sub> 3.32 m/s. With D₅₀ 0.15 m the pool is 0.71 m deep and the basin 10.7 m long; exit 1.5 m/s.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Choosing rock so large that h<sub>s</sub>/D₅₀ is under 2.
 - Leaving out the filter layer, so soil washes out between stones.
@@ -106,6 +138,16 @@ The flow leaves at about critical depth. Check that this velocity is no more tha
 - A rock-lined pool and apron.
 - Depth from rock size, velocity and tailwater.
 - h<sub>s</sub>/D₅₀ of at least 2.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Section 10.1.
+- Simons, D. B. et al. (1970) and Stevens, M. A. and Simons, D. B. (1971). Colorado State University reports.
+- Stevens, M. A., Simons, D. B. and Watts, F. J. (1971). Riprapped basins for culvert outfalls. Highway Research Record 373.
+- Brown, S. A. and Clyde, E. S. (1989). Design of Riprap Revetment, HEC 11, FHWA-IP-89-016.
 
 </div>
 

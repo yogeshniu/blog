@@ -97,6 +97,46 @@ Steel bars laid across the crest split the water into thin jets that fall throug
 
 <div class="tcard">
 
+## HEC-14 11.1.1: simple straight drop
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-11-1.png" loading="lazy" alt="HEC-14 Figure 11.1: flow over a straight drop"><figcaption>HEC-14 Figure 11.1: flow over a straight drop</figcaption></figure>
+A drop with N<sub>d</sub> above 1, or h<sub>o</sub>/y<sub>c</sub> below 1, is a "low drop" and is not covered. Compare the tailwater with y₃: higher means a drowned jump and a longer basin; equal is ideal; lower needs blocks, a sill or a lower floor.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 11.1.2: grate
+<p class="hd-eq">L<sub>G</sub> = Q / (0.245 W N √(2g y<sub>o</sub>))</p>
+W is slot width, N the number of slots. Beams about 1.5 W wide, a full slot at each wall, grate tilted about 3° downstream.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 11.1.3: the designed basin
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-11-3.png" loading="lazy" alt="HEC-14 Figure 11.3: straight drop basin (after Rand, 1955)"><figcaption>HEC-14 Figure 11.3: straight drop basin (after Rand, 1955)</figcaption></figure>
+<p class="hd-eq">h₂ = −(h − y<sub>o</sub>),   h<sub>o</sub> = h₂ − y₃   (negative: below the crest)</p>
+<p class="hd-eq">L<sub>B</sub> = L₁ + L₂ + L₃,   L₁ = (L<sub>f</sub> + L<sub>s</sub>)/2</p>
+<p class="hd-eq">L<sub>f</sub> = (−0.406 + √(3.195 − 4.368 h<sub>o</sub>/y<sub>c</sub>)) y<sub>c</sub></p>
+<p class="hd-eq">L<sub>s</sub> = [(0.691 + 0.228 (L<sub>t</sub>/y<sub>c</sub>)² − h<sub>o</sub>/y<sub>c</sub>) y<sub>c</sub>] / [0.185 + 0.456 (L<sub>t</sub>/y<sub>c</sub>)]</p>
+<p class="hd-eq">L<sub>t</sub> = (−0.406 + √(3.195 − 4.368 h₂/y<sub>c</sub>)) y<sub>c</sub></p>
+
+Use h<sub>o</sub> and h₂ with their negative signs. Longitudinal sills are optional and must pass through blocks, not between them. Wingwalls at 45° with 1:1 top slope.
+
+
+<p class="out-label">Results</p>
+
+```text
+yc = 0.812 m   y3 = 1.745 m   h2 = -0.805 m   ho = -2.55 m
+floor is 0.72 m below the downstream bed
+Lf = 3.01  Lt = 1.90  Ls = 3.30  L1 = 3.15 m
+basin length = 5.22 m
+```
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using these equations for a supercritical approach.
 - Not letting air under the falling sheet.
@@ -121,6 +161,16 @@ Steel bars laid across the crest split the water into thin jets that fall throug
 - Drops replace slope with steps.
 - Drop number for a flat apron.
 - Blocks and sill shorten and steady the basin.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Section 11.1.
+- Donnelly, C. A. and Blaisdell, F. W. (1954). Straight drop spillway stilling basin. University of Minnesota, SAF Laboratory, Technical Paper 15-B.
+- Rand, W. (1955). Flow geometry at straight drop spillways. Proc. ASCE 81, paper 791.
+- US Bureau of Reclamation (1987). Design of Small Dams.
 
 </div>
 

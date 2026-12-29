@@ -75,6 +75,46 @@ pipe 1.2 m, Q = 4.0 m³/s: full area = 1.13 m², mean speed = 3.5 m/s
 
 <div class="tcard">
 
+## HEC-14 2.1.1: channel alignment and approach velocity
+The culvert should follow the natural stream line. A sharp turn at the entrance sends the flow against one side and causes scour and debris build-up there.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 2.1.2: depressed inlets
+A depression lowers the inlet to gain capacity. Upstream the bed then has a steeper local slope and can erode back. Protect it with paving or riprap.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 2.1.3: headwalls and wingwalls
+They retain the fill, guide the water, resist uplift and stop the pipe end being bent. A concrete apron between wingwalls is the best protection for their footings.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 2.1.4: inlet and barrel failures
+Large flexible pipes with projecting or mitred ends can fail by buoyancy or buckling. Water moving through the backfill can carry fines away until the fill collapses.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 2.2.1 to 2.2.3: outlet hazards and end treatments
+| Item | What it means for design |
+|---|---|
+| Local scour | size from velocity, soil and flood duration (lessons 6 and 7) |
+| Degradation | a stream problem; it needs channel study and grade control |
+| Standard end sections | reduce local damage at the pipe end but remove little energy |
+| Cutoff wall | stops undermining of the end section |
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Protecting the outlet and forgetting the inlet.
 - Treating degradation as if it were local scour.
@@ -99,6 +139,14 @@ pipe 1.2 m, Q = 4.0 m³/s: full area = 1.13 m², mean speed = 3.5 m/s
 - Check the inlet and the outlet.
 - Local scour and channel degradation are different problems.
 - Inspect protection after floods.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Chapter 2.
+- Lagasse, P. F., Schall, J. D. and Richardson, E. V. (2001). Stream Stability at Highway Structures, HEC 20, FHWA-NHI-01-002.
 
 </div>
 

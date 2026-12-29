@@ -90,6 +90,44 @@ Q = 2.832 m³/s in a 1.524 m pipe at 1% slope. The rough pipe is deeper and slow
 
 <div class="tcard">
 
+## HEC-14 3.1: culverts on mild slopes
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-3-1.png" loading="lazy" alt="HEC-14 Figure 3.1: A, B unsubmerged inlet; C, D submerged inlet"><figcaption>HEC-14 Figure 3.1: A, B unsubmerged inlet; C, D submerged inlet</figcaption></figure>
+**3.1.1 Submerged outlet.** The whole barrel flows full. Only a larger barrel reduces the velocity.
+
+| Diameter change | Velocity reduction in HEC-14 Table 3.1 |
+|---|---|
+| 914 to 1219 mm | 44% |
+| 1219 to 1524 mm | 35% |
+| 1524 to 1829 mm | 31% |
+
+**3.1.2 Critical depth and tailwater.** Use the larger of the two. Critical depth in any shape satisfies Q² T / (g A³) = 1.
+
+**3.1.3 Brink depth.** The depth right at the lip is a little below critical depth. Enter the chart with TW/D and the discharge ratio, then read y<sub>o</sub>/D.
+
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-3-2.png" loading="lazy" alt="HEC-14 Figure 3.2: brink depth y_o at the outlet"><figcaption>HEC-14 Figure 3.2: brink depth y<sub>o</sub> at the outlet</figcaption></figure>
+
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-3-3.png" loading="lazy" alt="HEC-14 Figure 3.3: brink depth for rectangular culverts"><figcaption>HEC-14 Figure 3.3: brink depth for rectangular culverts</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-3-4.png" loading="lazy" alt="HEC-14 Figure 3.4: brink depth for circular culverts"><figcaption>HEC-14 Figure 3.4: brink depth for circular culverts</figcaption></figure>
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 3.2: culverts on steep slopes
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-3-5.png" loading="lazy" alt="HEC-14 Figure 3.5: flow types in inlet control"><figcaption>HEC-14 Figure 3.5: flow types in inlet control</figcaption></figure>
+**3.2.1 Submerged outlet:** full area. **3.2.2 Unsubmerged:** normal depth. **3.2.3 Broken-back culvert:** flattening the last part of the barrel can force a jump inside (lesson 11).
+
+</div>
+
+<div class="tcard">
+
+## Worked example: a mild slope
+HEC-14 compares a 900 mm and a 1200 mm corrugated pipe at 2.83 m³/s. The larger pipe lowers the outlet velocity from 4.4 to 2.95 m/s, a 32% reduction.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using the full area when the pipe is only partly full.
 - Expecting a larger pipe to slow flow on a steep slope. Normal velocity barely changes.
@@ -114,6 +152,15 @@ Q = 2.832 m³/s in a 1.524 m pipe at 1% slope. The rough pipe is deeper and slow
 - V = Q/A; the work is finding A.
 - Mild slope: brink depth or tailwater. Steep slope: normal depth.
 - Barrel roughness is itself a way to reduce velocity.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Chapter 3.
+- Normann, J. M. et al. (2001). HDS 5, FHWA-NHI-01-020.
+- FHWA (1961). Design Charts for Open-Channel Flow, HDS 3.
 
 </div>
 

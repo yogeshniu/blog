@@ -83,6 +83,37 @@ Full rings are used, inside an enlarged end section of diameter D1:
 
 <div class="tcard">
 
+## HEC-14 7.1.1: box culverts
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-7-1.png" loading="lazy" alt="HEC-14 Figure 7.1: tumbling flow in a culvert"><figcaption>HEC-14 Figure 7.1: tumbling flow in a culvert</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-7-3.png" loading="lazy" alt="HEC-14 Figure 7.3: slotted roughness elements"><figcaption>HEC-14 Figure 7.3: slotted roughness elements</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-7-5.png" loading="lazy" alt="HEC-14 Figure 7.5: geometry used for part-full circular pipes"><figcaption>HEC-14 Figure 7.5: geometry used for part-full circular pipes</figcaption></figure>
+The steps are:
+
+1. Confirm inlet control and find the smooth-barrel velocity.
+2. Compute y<sub>c</sub> and the element height h.
+3. Set L between 8.5 h and 10 h and use five rows.
+4. Place slots: width W₂ = h/2, block width W₁ = (B − N<sub>s</sub> W₂)/3.
+5. Jet height h₁ = 1.25 y<sub>c</sub>. Splash shield h₂ = 1.5 (D − (h₁ + h)), at least 50 mm, length L/2.
+6. Enlarge the last section if D is less than h₁ + h.
+
+A single large element may start the tumbling instead: h₁ greater than y₂ − y<sub>c</sub>, with y₂ = 7.5 Fr y<sub>n</sub> (S<sub>o</sub> + 0.153).
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 7.1.2: circular culverts
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-7-4.png" loading="lazy" alt="HEC-14 Figure 7.4: tumbling flow in a circular culvert"><figcaption>HEC-14 Figure 7.4: tumbling flow in a circular culvert</figcaption></figure>
+Critical flow in the ringed section satisfies Q² T<sub>c</sub> / (g A<sub>c</sub>³) = 1, using D<sub>i</sub> = D₁ − 2h. For part-full circles:
+
+<p class="hd-eq">θ = arccos(1 − 2y/D),  A = (D²/4)(θ − sin θ cos θ),  T = D sin θ</p>
+
+**HEC-14 example.** D₁ = 1.67 m, h = 0.21 m, y<sub>c</sub> = 0.91 m, outlet velocity 2.9 m/s (60% less), length 16.7 m.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using it on a flat culvert, where there is nothing to gain.
 - Forgetting the splash and the loss of head room.
@@ -107,6 +138,16 @@ Full rings are used, inside an enlarged end section of diameter D1:
 - Bars hold the flow near critical.
 - h from critical depth and slope; L = 8.5h to 10h.
 - Check head room and drainage.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Section 7.1.
+- Peterson, D. F. and Mohanty, P. K. (1960). Flume studies of flow in steep rough channels. ASCE HY9.
+- Wiggert, J. M. and Erfle, P. D. (1971). Roughness elements as energy dissipators in circular pipes. HPR 373.
+- Jones, J. S. (1975). FHWA in-house research used in HEC-14.
 
 </div>
 

@@ -937,3 +937,11 @@ html.mdv-focus main, html.mdv-focus .main { max-width: none !important; padding-
 .lesson-list summary{cursor:pointer;font-weight:600;font-size:1.1rem}
 .lesson-list details[open] summary{margin-bottom:.6rem}
 .lesson p:has(+ .out-label){margin-bottom:16px}
+
+/* compact quiz */
+.quiz-q { margin: 0 0 10px; }
+.quiz-q > p:first-child { font-size: .9rem; margin-bottom: 4px; }
+.quiz-q button { display: inline-block; width: auto; margin: 3px 6px 3px 0; padding: 4px 10px; min-height: 32px; font-size: .84rem; border-radius: 8px; }
+.quiz-why, .quiz-total { font-size: .84rem; margin: 2px 0; }
+.lesson .hec-fig img { background: #fff; padding: 6px; border-radius: 8px; max-width: min(100%, 620px); height: auto; display: block; margin: 0 auto; }
+.lesson .hec-fig figcaption { font-size: .82rem; color: var(--secondary); text-align: center; margin-top: 4px; }

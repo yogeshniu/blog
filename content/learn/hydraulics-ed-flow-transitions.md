@@ -85,6 +85,52 @@ Narrowing fast flow makes standing waves. Avoid it if you can. If a jump is acce
 
 <div class="tcard">
 
+## HEC-14 4.1: abrupt expansion
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-4-2.png" loading="lazy" alt="HEC-14 Figure 4.2: water surface contours in an abrupt expansion (Watts, 1968)"><figcaption>HEC-14 Figure 4.2: water surface contours in an abrupt expansion (Watts, 1968)</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-4-1.png" loading="lazy" alt="HEC-14 Figure 4.1: transition shapes"><figcaption>HEC-14 Figure 4.1: transition shapes</figcaption></figure>
+Besides velocity, the average depth at a distance L from the outlet is needed. Read y<sub>A</sub>/y<sub>o</sub> from the charts; L is counted in culvert widths.
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-4-3.png" loading="lazy" alt="HEC-14 Figure 4.3: average depth below a box culvert"><figcaption>HEC-14 Figure 4.3: average depth below a box culvert</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-4-4.png" loading="lazy" alt="HEC-14 Figure 4.4: average depth below a pipe culvert"><figcaption>HEC-14 Figure 4.4: average depth below a pipe culvert</figcaption></figure>
+
+Procedure: find V<sub>o</sub> and y<sub>o</sub>; compute Fr; get V<sub>A</sub> from the formula and y<sub>A</sub> from the chart; then the width of flow is W = Q / (V<sub>A</sub> y<sub>A</sub>).
+
+**HEC-14 example.** Box 1524 mm, Q = 7.65 m³/s, 45° wingwalls, L = 3.1 m: y<sub>o</sub> = 1.036 m, V<sub>o</sub> = 4.84 m/s, y<sub>A</sub> = 0.269 m, V<sub>A</sub> = 5.82 m/s, width 7.72 m.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 4.2: subcritical transition
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-4-5.png" loading="lazy" alt="HEC-14 Figure 4.5: a contraction into a culvert and an expansion out of it"><figcaption>HEC-14 Figure 4.5: a contraction into a culvert and an expansion out of it</figcaption></figure>
+Write energy between sections, working from the known downstream normal depth:
+
+<p class="hd-eq">z₄ − z₃ + y₄ + (1 − C<sub>e</sub>)(Q / (W₄ y₄))² / 2g = y₃ + (1 − C<sub>e</sub>)(Q / (W₃ y₃))² / 2g</p>
+
+The right side holds the unknown y₃, so solve by trial. Keep y₂ at the entrance at least 1.1 y<sub>c</sub> to limit waves.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 4.3: supercritical contraction
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-4-6.png" loading="lazy" alt="HEC-14 Figure 4.6: wave fronts in a fast contraction"><figcaption>HEC-14 Figure 4.6: wave fronts in a fast contraction</figcaption></figure>
+<p class="hd-eq">L = (W₁ − W₃) / (2 tan θ_w) = L₁ + L₂</p>
+<p class="hd-eq">L₁ = W₁ / (2 tan β₁),   L₂ = W₃ / (2 tan(β₂ − θ_w))</p>
+<p class="hd-eq">y₂ / y₁ = ½ (√(1 + 8 Fr₁² sin² β₁) − 1)</p>
+
+The wall angle is chosen so that L₁ + L₂ equals L; then the reflected waves meet the wall ends and cancel.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 4.4: supercritical expansion
+Use the abrupt expansion method when Fr is below 3, the section is within three diameters and the slope is under 10%. Otherwise balance energy between the sections.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Assuming wingwalls always slow the water.
 - Flaring at 45° and counting on the full width.
@@ -109,6 +155,17 @@ Narrowing fast flow makes standing waves. Avoid it if you can. If a jump is acce
 - Abrupt expansion can speed water up at first.
 - Flare gently: tan θ = 1/(3Fr).
 - Keep transitions away from critical depth.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Chapter 4.
+- Watts, F. J. (1968). Hydraulics of Rigid Boundary Basins. PhD thesis, Colorado State University.
+- US Army Corps of Engineers (1994). Hydraulic Design of Flood Control Channels, EM 1110-2-1601.
+- Ippen, A. T. (1951). Mechanics of supercritical flow. Trans. ASCE 116, 268-295.
+- Hinds, J. (1928). The hydraulic design of flume and siphon transitions. Trans. ASCE 92.
 
 </div>
 

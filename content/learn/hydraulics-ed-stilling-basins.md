@@ -90,6 +90,56 @@ The basin length of about 6 y₂ comes from the HEC-14 jump length chart.
 
 <div class="tcard">
 
+## HEC-14 8.1: expansion and depression
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-8-1.png" loading="lazy" alt="HEC-14 Figure 8.1: the general stilling basin and its symbols"><figcaption>HEC-14 Figure 8.1: the general stilling basin and its symbols</figcaption></figure>
+| Symbol | Meaning |
+|---|---|
+| z<sub>o</sub>, z₁, z₃ | levels of culvert outlet, basin floor, basin exit |
+| L<sub>T</sub>, L<sub>B</sub>, L<sub>S</sub> | lengths of the drop transition, basin, rising exit |
+| S<sub>T</sub>, S<sub>S</sub> | slopes of the two transitions (1V:2H or 1V:3H) |
+| W<sub>B</sub> | basin width |
+
+<p class="hd-eq">L<sub>T</sub> = (z<sub>o</sub> − z₁)/S<sub>T</sub>,   L<sub>S</sub> = [L<sub>T</sub> (S<sub>T</sub> − S<sub>o</sub>) − L<sub>B</sub> S<sub>o</sub>] / (S<sub>S</sub> + S<sub>o</sub>),   z₃ = L<sub>S</sub> S<sub>S</sub> + z₁</p>
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 8.2: general design procedure
+1. Outlet depth, velocity and Fr.
+2. Tailwater depth in the receiving channel.
+3. Sequent depth of the outlet flow with C = 1. If it is below the tailwater, no basin is needed.
+4. Trial floor level, width and slopes; entry depth and Fr₁.
+5. Sequent depth, basin length and exit level; repeat until the tailwater holds the jump.
+6. Radius of the curved transitions.
+7. Size blocks and sill for the chosen basin.
+
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-8-2.png" loading="lazy" alt="HEC-14 Figure 8.2: basin length L_B/y₂ against Fr₁"><figcaption>HEC-14 Figure 8.2: basin length L<sub>B</sub>/y₂ against Fr₁</figcaption></figure>
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 Tables 8.1 and 8.2: ranges and comparison
+| Basin | Fr₁ |
+|---|---|
+| USBR III | 4.5 to 17 |
+| USBR IV | 2.5 to 4.5 |
+| SAF | 1.7 to 17 |
+
+For one 3.0 m box culvert at 11.8 m³/s, the manual's total lengths are:
+
+| Basin | Total length | Fr₁ | Floor level |
+|---|---|---|---|
+| Free jump | 33.7 m | 7.6 | 25.7 m |
+| USBR III | 20.5 m | 6.9 | 26.7 m |
+| USBR IV (outside its range, for comparison) | 38.1 m | 8.0 | 25.0 m |
+| SAF | 12.4 m | 6.1 | 27.8 m |
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Not repeating the trial when tailwater is short.
 - Widening the floor faster than the water can spread.
@@ -114,6 +164,15 @@ The basin length of about 6 y₂ comes from the HEC-14 jump length chart.
 - Drop the floor, find y₁, then y₂.
 - Compare z₁ + y₂ with the tailwater level.
 - Iterate.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Sections 8.1 and 8.2.
+- Meshgin, K. and Moore, W. L. (1970). Radial flow energy dissipators. University of Texas Research Report 116-2F.
+- US Bureau of Reclamation (1987). Design of Small Dams.
 
 </div>
 

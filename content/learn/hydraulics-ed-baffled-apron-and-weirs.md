@@ -81,6 +81,41 @@ A **drop followed by a weir** is a variation for Fr 3.5 to 6, with the floor ste
 
 <div class="tcard">
 
+## HEC-14 7.3: USBR Type IX baffled apron
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-7-9.png" loading="lazy" alt="HEC-14 Figure 7.9: USBR Type IX baffled apron (Peterka, 1978)"><figcaption>HEC-14 Figure 7.9: USBR Type IX baffled apron (Peterka, 1978)</figcaption></figure>
+Design steps: find q = Q/W and y<sub>c</sub>; keep the approach velocity near or below V<sub>c</sub> − 1.5 m/s; choose H = 0.8 y<sub>c</sub>; block width and gap 1.5 H; rows 2H apart measured along the slope; extend the apron below the bed and bury at least one row; put 150 to 300 mm riprap at the wall ends; walls 3H high.
+
+**HEC-14 example.** Q = 2.8 m³/s, width 1.2 m, drop 8 m: H = 0.66 m, 13 rows, apron 25.3 m, bottom velocity 0.95 m/s.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 7.4.1: broken-back hydraulics
+Compute the water surface profile down the steep part, then compare with the sequent depth and tailwater in the runout section. The jump forms where they match.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 7.4.2 and 7.4.3: outlet weir, and drop with weir
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-7-11.png" loading="lazy" alt="HEC-14 Figure 7.11: weir near the outlet of a box culvert"><figcaption>HEC-14 Figure 7.11: weir near the outlet of a box culvert</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-7-12.png" loading="lazy" alt="HEC-14 Figure 7.12: drop followed by a weir"><figcaption>HEC-14 Figure 7.12: drop followed by a weir</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-6-9.png" loading="lazy" alt="HEC-14 Figure 6.9: energy loss available from a jump"><figcaption>HEC-14 Figure 6.9: energy loss available from a jump</figcaption></figure>
+Jump length: rectangular L = 220 y₁ tanh((Fr − 1)/22); circular L = 6 × sequent depth. Downstream of the weir:
+
+<p class="hd-eq">h<sub>w</sub> + y<sub>c</sub> + Q²/(2g B² y<sub>c</sub>²) = y₃ + Q²/(2g B² y₃²),  y<sub>o</sub> = 1.23 y₃ + 0.015 m</p>
+
+For the drop and weir: h<sub>d</sub> = 0.60 to 0.65 h<sub>w</sub>,
+
+<p class="hd-eq">h<sub>w</sub> = (h<sub>d</sub>/h<sub>w</sub>)(0.9326 Fr² − 6.8218 Fr + 14.859) y₁,  L<sub>w</sub> = 6 (y<sub>c</sub> + h<sub>w</sub>)</p>
+
+HEC-14 uses a drop about 1.5 m beyond the slope break, valid for Fr 3.5 to 6 and h<sub>w</sub>/y₁ from 1.3 to 4. The FHWA Broken-back Culvert Analysis Program (BCAP) does these calculations.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using the baffled apron on a gentle slope.
 - Placing the weir with no drainage.
@@ -105,6 +140,15 @@ A **drop followed by a weir** is a variation for Fr 3.5 to 6, with the floor ste
 - Baffled apron: steep chute, small unit discharge.
 - Broken-back: a jump inside the barrel.
 - Outlet weir: a low wall that forces the jump.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Sections 7.3 and 7.4.
+- Peterka, A. J. (1978). Hydraulic Design of Stilling Basins and Energy Dissipators. USBR Engineering Monograph 25.
+- Hotchkiss, R. H. et al. (2004, 2005). Broken-back culverts and forced jumps. Transportation Research Records 1851 and 1904.
 
 </div>
 

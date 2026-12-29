@@ -79,6 +79,25 @@ The deepest point is again about 0.4 of the length, near 4 m from the outlet.
 
 <div class="tcard">
 
+## HEC-14 5.2: design procedure
+
+<ol class="flow"><li>Peak discharge and duration<small>Q and t</small></li><li>Mean outlet velocity<small>V = Q/A</small></li><li>Soil sample<small>plasticity index and saturated shear strength</small></li><li>Critical shear stress<small>τ<sub>c</sub></small></li><li>Shear number<small>ρV²/τ<sub>c</sub></small></li><li>Sizes<small>equation 5.2, or 5.3 for non-circular barrels</small></li><li>Deepest point<small>L<sub>m</sub> = 0.4 L<sub>s</sub></small></li></ol>
+<p class="flow-cap">Scour in cohesive soil</p>
+
+
+| Size | α_e for non-circular barrels |
+|---|---|
+| Depth | 1.37 |
+| Width | 5.63 |
+| Length | 4.48 |
+| Volume | 2.48 |
+
+The laboratory tests needed are Atterberg limits for PI and an unconfined compression test on a saturated sample for S<sub>v</sub>.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Guessing Sv instead of testing a saturated sample.
 - Using the equation far outside PI 5 to 16.
@@ -103,6 +122,15 @@ The deepest point is again about 0.4 of the length, near 4 m from the outlet.
 - τc from a soil test, then the shear number ρV²/τc.
 - Same style of power equation as for sand.
 - Stay inside the tested range.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Section 5.2, Table 5.4.
+- Dunn, I. S. (1959). Tractive resistance of cohesive channels. J. Soil Mechanics and Foundations 85(SM3).
+- Abt, S. R., Thompson, P. L. and Lewis, T. M. (1996). Transportation Research Record 1523.
 
 </div>
 

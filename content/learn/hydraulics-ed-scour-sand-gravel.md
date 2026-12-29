@@ -98,6 +98,31 @@ A half-metre pipe can dig a hole over a metre deep and several metres wide.
 
 <div class="tcard">
 
+## HEC-14 5.1.1 to 5.1.5: what changes the hole
+| Factor | Effect |
+|---|---|
+| Geometry (5.1.1) | depth, width, length and volume each have their own coefficients; deepest at 0.4 L<sub>s</sub> |
+| Time (5.1.2) | most scour happens early; use 30 minutes if the flood duration is unknown |
+| Headwall (5.1.3) | shifts the hole downstream, same size |
+| Drop height (5.1.4) | raised outlet: deeper, wider, shorter |
+| Slope (5.1.5) | steeper culvert: larger hole |
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 5.1.6: design procedure
+
+<ol class="flow"><li>Peak discharge and its duration<small>t in minutes</small></li><li>Full-flow hydraulic radius<small>R<sub>c</sub></small></li><li>Outlet height ratio<small>H<sub>d</sub> = drop height / diameter</small></li><li>Coefficients<small>Tables 5.1, 5.2 and 5.3</small></li><li>Soil spread<small>σ = (D₈₄/D₁₆)^0.5 from a sieve test</small></li><li>Depth, width, length, volume<small>equation 5.1</small></li><li>Deepest point<small>L<sub>m</sub> = 0.4 L<sub>s</sub></small></li></ol>
+<p class="flow-cap">Scour in sand and gravel</p>
+
+
+The soil is called well graded (mixed) when σ is large and uniform when σ is below about 1.5.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using the pipe diameter where Rc is needed.
 - Putting time in hours.
@@ -122,6 +147,18 @@ A half-metre pipe can dig a hole over a metre deep and several metres wide.
 - Estimate scour first.
 - One equation form gives depth, width, length and volume.
 - Correct for outlet height and slope.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Section 5.1.
+- Bohan, J. P. (1970). Erosion and riprap requirements at culvert and storm-drain outlets. USAE WES Report H-70-2.
+- Fletcher, B. P. and Grace, J. L. (1972). USAE WES Misc. Paper H-72-5.
+- Abt, S. R. et al. (1985, 1987). Culvert slope and shape effects on outlet scour. J. Hydraulic Engineering, ASCE.
+- Doehring, F. K. and Abt, S. R. (1994). Drop height influence on outlet scour. J. Hydraulic Engineering 120(12).
+- Ruff, J. F. et al. (1982). Scour at culvert outlets in mixed bed materials. FHWA-RD-82-011.
 
 </div>
 

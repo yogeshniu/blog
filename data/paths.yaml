@@ -453,3 +453,13 @@
     - /learn/hydraulics/ed-box-inlet-drop/
     - /learn/hydraulics/ed-stilling-wells/
     - /learn/hydraulics/ed-anchoring-and-summary/
+- title: "Canal drops"
+  blurb: "Types of falls, hydraulics, Sarda, glacis and baffle falls, seepage and a worked design."
+  steps:
+    - /learn/hydraulics/cd-why-and-where/
+    - /learn/hydraulics/cd-types-of-drops/
+    - /learn/hydraulics/cd-hydraulics-of-a-drop/
+    - /learn/hydraulics/cd-sarda-vertical-drop/
+    - /learn/hydraulics/cd-seepage-and-floor/
+    - /learn/hydraulics/cd-glacis-and-baffle-falls/
+    - /learn/hydraulics/cd-design-example/

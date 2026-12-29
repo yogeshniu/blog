@@ -85,6 +85,46 @@ Water strikes the first row and flies up. HEC-14 suggests side wall height of at
 
 <div class="tcard">
 
+## HEC-14 9.1: CSU rigid boundary basin
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-9-1.png" loading="lazy" alt="HEC-14 Figure 9.1: CSU rigid boundary basin"><figcaption>HEC-14 Figure 9.1: CSU rigid boundary basin</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-9-2.png" loading="lazy" alt="HEC-14 Figure 9.2: symbols in the momentum equation"><figcaption>HEC-14 Figure 9.2: symbols in the momentum equation</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-9-3.png" loading="lazy" alt="HEC-14 Figure 9.3: tested layouts for width ratios 4 to 8"><figcaption>HEC-14 Figure 9.3: tested layouts for width ratios 4 to 8</figcaption></figure>
+Table 9.1, drag coefficient C<sub>B</sub> for rectangular outlets (columns are 4, 5 and 6 rows where given):
+
+| h/y<sub>A</sub> | L/h | W<sub>B</sub>/W<sub>o</sub> 2 to 4 (N 14, 17, 21) | 5 (N 15, 19, 23) | 6 (N 17, 22, 27) | 7 (rows 5, 6; N 24, 30) | 8 (N 30) |
+|---|---|---|---|---|---|---|
+| 0.91 | 6 | .32 .28 .24 | .32 .28 .24 | .31 .27 .23 | .26 .22 | .22 |
+| 0.71 | 6 | .44 .40 .37 | .42 .38 .35 | .40 .36 .33 | .34 .31 | .29 |
+| 0.48 | 12 | .60 .55 .51 | .56 .51 .47 | .53 .48 .43 | .46 .39 | .35 |
+| 0.37 | 12 | .68 .66 .65 | .65 .62 .60 | .62 .58 .55 | .54 .50 | .45 |
+
+Element width ratio W₁/W<sub>o</sub>: 0.57, 0.63, 0.60, 0.58 and 0.62 for those five columns.
+
+Circular outlets:
+
+| h/y<sub>A</sub> | L/h | 2 to 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|
+| 0.91 | 6 | .21 .20 .48 | .21 .19 .17 | .21 .19 .17 | .18 .16 |
+| 0.71 | 6 | .29 .27 .40 | .27 .25 .23 | .25 .23 .22 | .22 .20 |
+| 0.31 | 6 | .38 .36 .34 | .36 .34 .32 | .34 .32 .30 | .30 .28 |
+| 0.48 | 12 | .45 .42 .25 | .40 .38 .36 | .36 .34 .32 | .30 .28 |
+| 0.37 | 12 | .52 .50 .18 | .48 .46 .44 | .44 .42 .40 | .38 .36 |
+
+A few circular values in the first columns break the trend (0.48, 0.25, 0.18). They are printed that way in the manual; treat them with caution.
+
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-9-4.png" loading="lazy" alt="HEC-14 Figure 9.4: momentum and energy coefficients (C_p)"><figcaption>HEC-14 Figure 9.4: momentum and energy coefficients (C<sub>p</sub>)</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-9-5.png" loading="lazy" alt="HEC-14 Figure 9.5: splash shield"><figcaption>HEC-14 Figure 9.5: splash shield</figcaption></figure>
+
+The procedure: outlet V<sub>o</sub>, y<sub>o</sub>, Fr; pick a layout; find V<sub>A</sub> and y<sub>A</sub> two culvert widths downstream; set h, L, W<sub>B</sub>, W₁, flare 4/7 + (10/7)L/W<sub>o</sub> to 1, C<sub>B</sub> and A<sub>F</sub> = W₁h; length L<sub>B</sub> = 2W<sub>o</sub> + L N<sub>r</sub>; check drag against the momentum equation.
+
+For slopes of 10% or more:
+
+<p class="hd-eq">2W<sub>o</sub> S<sub>o</sub> + y<sub>A</sub> + 0.25 (Q/(W<sub>A</sub> y<sub>A</sub>))²/2g = y<sub>o</sub> + 0.25 V<sub>o</sub>²/2g,   W<sub>A</sub> = W<sub>o</sub> (4/(3Fr) + 1)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Forgetting the outlet pressure term.
 - Using block heights outside the tested range.
@@ -109,6 +149,16 @@ Water strikes the first row and flies up. HEC-14 suggests side wall height of at
 - A flaring floor with staggered blocks.
 - Balance momentum with the drag CB AF N.
 - Guard against splash.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Section 9.1.
+- Simons, D. B., Stevens, M. A. and Watts, F. J. (1970). Flood Protection at Culvert Outlets. Colorado State University.
+- Watts, F. J. (1968). PhD thesis, Colorado State University.
+- Morris, H. M. (1968). Hydraulics of energy dissipation in steep rough channels. VPI Bulletin 19.
 
 </div>
 

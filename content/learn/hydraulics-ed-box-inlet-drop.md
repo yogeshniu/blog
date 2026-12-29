@@ -82,6 +82,45 @@ tailwater over basin floor at least 0.84 m, end sill 0.14 m
 
 <div class="tcard">
 
+## HEC-14 11.2: figures and correction charts
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-11-4.png" loading="lazy" alt="HEC-14 Figure 11.4: box inlet drop structure"><figcaption>HEC-14 Figure 11.4: box inlet drop structure</figcaption></figure>
+With crest control, multiply the weir coefficient by the corrections for low head, inlet shape (only if W₁/L<sub>c</sub> is 3 or more), approach width (only if W₁/L<sub>c</sub> is under 3) and dikes. The charts are good to about 7% without dikes, 15% with them; headwall curves to about 10%.
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-11-5.png" loading="lazy" alt="HEC-14 Figure 11.5: discharge coefficient and low head correction"><figcaption>HEC-14 Figure 11.5: discharge coefficient and low head correction</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-11-6.png" loading="lazy" alt="HEC-14 Figure 11.6: correction for box inlet shape"><figcaption>HEC-14 Figure 11.6: correction for box inlet shape</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-11-7.png" loading="lazy" alt="HEC-14 Figure 11.7: correction for approach channel width"><figcaption>HEC-14 Figure 11.7: correction for approach channel width</figcaption></figure>
+
+Table 11.1, dike correction C<sub>E</sub>:
+
+| L₁/W₂ \ W₄/W₂ | 0.0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 |
+|---|---|---|---|---|---|---|---|
+| 0.5 | 0.90 | 0.96 | 1.00 | 1.02 | 1.04 | 1.05 | 1.05 |
+| 1.0 | 0.80 | 0.88 | 0.93 | 0.96 | 0.98 | 1.00 | 1.01 |
+| 1.5 | 0.76 | 0.83 | 0.88 | 0.92 | 0.94 | 0.96 | 0.97 |
+| 2.0 | 0.76 | 0.83 | 0.88 | 0.92 | 0.94 | 0.96 | 0.97 |
+
+Headwall control charts:
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-11-8.png" loading="lazy" alt="HEC-14 Figure 11.8: discharge coefficient C₂"><figcaption>HEC-14 Figure 11.8: discharge coefficient C₂</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-11-10.png" loading="lazy" alt="HEC-14 Figure 11.10: head correction C_H/h_o when h_o/W₂ exceeds 1/4"><figcaption>HEC-14 Figure 11.10: head correction C<sub>H</sub>/h<sub>o</sub> when h<sub>o</sub>/W₂ exceeds 1/4</figcaption></figure>
+
+</div>
+
+<div class="tcard">
+
+## Procedure and outlet details
+1. Trial h<sub>o</sub>, L₁, W₂.
+2. Crest control head.
+3. Headwall control head.
+4. Take the larger; correct it if the crest controls.
+5. Critical depths in the straight and flared sections.
+6. Lengths L₂ and L₃.
+7. Outlet depth: 1.6 y<sub>c3</sub> if the exit width is under 11.5 y<sub>c3</sub>, otherwise a separate expression (equation 11.26).
+8. End sill and longitudinal sills: two sills if W₃ is under 2.5 W₂, four if wider.
+9. Wall freeboard y₃/3; wingwalls flared 45 to 60° with 30 to 45° top slope.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Checking only crest control.
 - Allowing the structure to be drowned by tailwater without redesign.
@@ -106,6 +145,14 @@ tailwater over basin floor at least 0.84 m, end sill 0.14 m
 - Long crest on three sides.
 - Check crest and headwall control.
 - Outlet sized from critical depth.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Section 11.2.
+- Blaisdell, F. W. and Donnelly, C. A. (1956). The box inlet drop spillway and its outlet. Trans. ASCE 121, 955-986.
 
 </div>
 

@@ -92,6 +92,24 @@ Wingwalls as high as the basin walls, preferably at 45°, and a cutoff wall deep
 
 <div class="tcard">
 
+## HEC-14 8.5: SAF stilling basin
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-8-5.png" loading="lazy" alt="HEC-14 Figure 8.5: SAF basin, plan and section (Blaisdell, 1959)"><figcaption>HEC-14 Figure 8.5: SAF basin, plan and section (Blaisdell, 1959)</figcaption></figure>
+For box culverts W<sub>B</sub> equals the culvert width. For pipes use the larger of the diameter and
+
+<p class="hd-eq">W<sub>B</sub> = 1.7 D<sub>o</sub> (Q / (g^0.5 D<sub>o</sub>^2.5))</p>
+
+With a flared basin (z horizontal to 1 along):
+
+<p class="hd-eq">width at baffles W<sub>B2</sub> = W<sub>B</sub> + 2 z L<sub>B</sub>/3,   width at sill W<sub>B3</sub> = W<sub>B</sub> + 2 z L<sub>B</sub></p>
+
+Baffles: N<sub>B</sub> = W<sub>B2</sub>/(1.5 y₁), width and gap W<sub>B2</sub>/(2 N<sub>B</sub>), none closer to a side wall than 3y₁/8, top thickness 0.2 h₃ with 1:1 back slope. Wingwalls as long and high as the side walls, top slope 1H:1V, best at 45°.
+
+**Manual result:** floor 27.8 m, y₁ = 0.348 m, Fr₁ = 6.1, C = 0.85, y₂ = 2.41 m, L<sub>B</sub> = 3.2 m, total 12.4 m.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using C = 1 for an SAF basin.
 - Placing a baffle close against a side wall.
@@ -116,6 +134,14 @@ Wingwalls as high as the basin walls, preferably at 45°, and a cutoff wall deep
 - C depends on Fr₁.
 - L<sub>B</sub> = 4.5 y₂ / (C Fr^0.76).
 - Short, economical, wide range.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Section 8.5.
+- Blaisdell, F. W. (1959). The SAF Stilling Basin. US Government Printing Office.
 
 </div>
 

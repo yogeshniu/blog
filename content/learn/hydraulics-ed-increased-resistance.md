@@ -82,6 +82,35 @@ The same idea applies with bars on the floor, spaced at L/h = 10, on slopes up t
 
 <div class="tcard">
 
+## HEC-14 7.2.1: circular culverts
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-7-7.png" loading="lazy" alt="HEC-14 Figure 7.7: rings used to increase resistance"><figcaption>HEC-14 Figure 7.7: rings used to increase resistance</figcaption></figure>
+<figure class="em-fig hec-fig"><img src="/img/hec14/fig-7-6.png" loading="lazy" alt="HEC-14 Figure 7.6: flow regimes in rough pipes"><figcaption>HEC-14 Figure 7.6: flow regimes in rough pipes</figcaption></figure>
+**7.2.1.1** isolated roughness and **7.2.1.2** hyperturbulent flow use the two formulas above. **7.2.1.3** the boundary between them is where they give equal n, so compute both and take the lower.
+
+Procedure: confirm inlet control; find normal depth and velocity of the smooth pipe; choose L/D<sub>i</sub> and h/D<sub>i</sub>; compute n; find the new normal depth and velocity; check the capacity of the inside diameter at the inlet of the rough section.
+
+</div>
+
+<div class="tcard">
+
+## HEC-14 7.2.2: box culverts
+Two values are used: a low n for velocity and a high n for depth (capacity).
+
+<p class="hd-eq">n<sub>IR</sub> = n (1 + 200 (h/L)(L<sub>r</sub>/P))^0.5   (L/h = 12, low)</p>
+<p class="hd-eq">n<sub>IR</sub> = n (1 + 390 (h/L)(L<sub>r</sub>/P))^0.5   (L/h = 12, high)</p>
+
+The design uses L/h = 10, where HEC-14 interpolates between the isolated and hyperturbulent expressions (equations 7.21 to 7.23). The number of rows needed is
+
+<p class="hd-eq">N = [g B (y<sub>n</sub>² − y<sub>i</sub>²) + 2Q (V<sub>n</sub> − V<sub>i</sub>)] / (C<sub>D</sub> A<sub>f</sub> V<sub>w</sub>²),  V<sub>w</sub> = (V<sub>n</sub> + V<sub>i</sub>)/6</p>
+
+with y<sub>n</sub>, V<sub>n</sub> the smooth values and y<sub>i</sub>, V<sub>i</sub> the rough ones; use at least five.
+
+**HEC-14 example.** y<sub>i</sub> = 0.78 m, h = 0.10 m, V<sub>i</sub> = 2.98 m/s, 26 rows over 25 m.
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Slowing the flow but not checking the capacity.
 - Spacing the bars too closely.
@@ -106,6 +135,16 @@ The same idea applies with bars on the floor, spaced at L/h = 10, on slopes up t
 - More friction means slower, deeper flow.
 - Spacing decides the regime.
 - Always check capacity.
+
+</div>
+
+<div class="tcard">
+
+## References
+- FHWA (2006). HEC-14, Section 7.2.
+- Morris, H. M. (1963, 1968, 1969). Roughness and energy dissipation in steep channels and chutes.
+- Powell, R. W. (1946). Flow in a channel of definite roughness. Trans. ASCE.
+- American Concrete Pipe Association (1972). Culvert velocity reduction by internal energy dissipators.
 
 </div>
 
