@@ -33,12 +33,15 @@
 <script type="application/json" id="lesson-urls">{{ $urls | jsonify | safeJS }}</script>
 {{- end }}
 <nav class="tcard lesson-list" aria-label="Lessons">
-  <h2>All lessons in this subject</h2>
+  <details>
+  <summary>All lessons in this subject ({{ len . }})</summary>
+
   <ol>
     {{- range . }}
     <li><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $.RelPermalink }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
     {{- end }}
   </ol>
+  </details>
 </nav>
 {{- end }}
 {{- end }}

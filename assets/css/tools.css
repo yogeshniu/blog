@@ -933,3 +933,6 @@ html.mdv-focus main, html.mdv-focus .main { max-width: none !important; padding-
 .lesson-step a:last-child { margin-left: auto; }
 @media print { .code-copy, .lesson-step { display: none !important; } .lesson pre { white-space: pre-wrap; background: none; color: #000; border: 1px solid #bbb; } }
 .lesson .tcard ul, .lesson .tcard ol:not(.flow) { padding-left: 22px; }
+
+.lesson-list summary{cursor:pointer;font-weight:600;font-size:1.1rem}
+.lesson-list details[open] summary{margin-bottom:.6rem}

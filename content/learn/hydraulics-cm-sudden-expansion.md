@@ -17,30 +17,94 @@ comments = false
 
 <div class="tcard">
 
-Water leaves the small pipe as a jet and spreads into the large one. Take the control volume from just inside the large pipe at the step to where the flow is even again. The pressure on the step face is taken as equal to p₁.
+Here a small pipe opens suddenly into a large one. The water shoots in as a jet, then spreads out. Swirls form in the corners.
 
-<p class="hd-eq">(p₁ − p₂) A₂ = ρ Q (V₂ − V₁)</p>
-<p class="hd-eq">so p₂ − p₁ = ρ V₂ (V₁ − V₂)</p>
+</div>
 
+<div class="tcard">
+
+## Picture
 <svg class="em-svg" viewBox="0 0 420 160" role="img" aria-label="Sudden expansion with eddies in the corners" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 55H150V20H400M20 105H150V140H400"/><path d="M30 80H140C220 80 260 55 390 45M140 80C220 80 260 105 390 115" stroke="#1c7ed6"/><path d="M165 35Q195 25 190 45Q180 55 165 42M165 125Q195 135 190 115Q180 105 165 118" stroke="#e8590c"/><g stroke="none" fill="currentColor" font-size="14"><text x="60" y="72">V₁</text><text x="350" y="85">V₂</text><text x="195" y="38">eddies</text></g></svg>
 
 </div>
 
 <div class="tcard">
 
+## Step by step
+1. Box: starts just inside the large pipe at the step, ends where the flow is even again.
+2. At the start the pressure across the whole large section is taken as p₁.
+3. Continuity: A₁V₁ = A₂V₂.
+4. Momentum: (p₁ − p₂)A₂ = ρQ(V₂ − V₁).
+5. Put Q = A₂V₂:
+
+<p class="hd-eq">p₂ − p₁ = ρ V₂ (V₁ − V₂)</p>
+
+The pressure **rises** as the flow slows.
+
+</div>
+
+<div class="tcard">
+
 ## Worked example
-V₁ = 6 m/s, area ratio A₂/A₁ = 3.
+V₁ = 6 m/s and the large pipe has 3 times the area.
 
 
 <p class="out-label">Results</p>
 
 ```text
-V2 = 2 m/s
-pressure rise p2 − p1 = 8 kPa
-loss of head (V1−V2)²/2g = 0.82 m
+V2 = 6 / 3 = 2 m/s
+p2 − p1 = 1000 × 2 × (6 − 2) = 8 kPa
 ```
 
-The loss formula (V₁ − V₂)²/2g, due to Borda and Carnot, comes from comparing this momentum result with an energy balance.
+</div>
+
+<div class="tcard">
+
+## Energy lost
+If nothing were lost, the pressure would rise even more. Comparing the momentum result with an energy balance gives the **Borda–Carnot** loss of head:
+
+<p class="hd-eq">h = (V₁ − V₂)² / 2g</p>
+
+
+<p class="out-label">Results</p>
+
+```text
+h = (6 − 2)² / (2 × 9.81) = 0.82 m
+```
+
+</div>
+
+<div class="tcard">
+
+## Leaving into a large tank
+If the pipe ends in a big tank, V₂ is about zero, so the whole velocity head V₁²/2g is lost.
+
+</div>
+
+<div class="tcard">
+
+## Try it yourself
+
+<details><summary>A 100 mm pipe at 4 m/s expands to 200 mm. Find V₂, the pressure rise and the head loss.</summary>
+
+
+<p class="out-label">Results</p>
+
+```text
+V2 = 1.0 m/s
+pressure rise = 3.0 kPa
+head loss = 0.46 m
+```
+
+</details>
+
+</div>
+
+<div class="tcard">
+
+## Common mistakes
+- Using area A₁ in the momentum equation. The box uses A₂.
+- Expecting the pressure to fall where the pipe gets bigger.
 
 </div>
 
@@ -49,7 +113,17 @@ The loss formula (V₁ − V₂)²/2g, due to Borda and Carnot, comes from compa
 ## Check yourself
 <div class="quiz-q"><p>Across a sudden expansion the pressure…</p><button type="button" data-ok>Rises</button><button type="button">Falls</button><p class="quiz-why" hidden>The flow slows, so momentum needs a higher pressure behind.</p></div>
 
-<div class="quiz-q"><p>Where is the energy lost?</p><button type="button" data-ok>In the eddies</button><button type="button">In the pipe wall</button><p class="quiz-why" hidden>Mixing turns it to heat.</p></div>
+<div class="quiz-q"><p>Where does the lost energy go?</p><button type="button" data-ok>Into the eddies, then heat</button><button type="button">Into the pipe wall as pressure</button><p class="quiz-why" hidden>Mixing wastes energy.</p></div>
+
+<div class="quiz-q"><p>Why is momentum useful here?</p><button type="button" data-ok>We need not know the losses beforehand</button><button type="button">There are no forces</button><p class="quiz-why" hidden>Only end pressures and velocities are needed.</p></div>
+
+</div>
+
+<div class="tcard">
+
+## In short
+- p₂ − p₁ = ρV₂(V₁ − V₂).
+- Sudden changes waste energy; gradual ones waste less.
 
 </div>
 
