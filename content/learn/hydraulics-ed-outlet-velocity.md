@@ -128,6 +128,71 @@ HEC-14 compares a 900 mm and a 1200 mm corrugated pipe at 2.83 m³/s. The larger
 
 <div class="tcard">
 
+## The whole calculation, step by step
+1. Decide the control: is the flow limited at the inlet (steep slope) or by the barrel and tailwater (mild slope)?
+2. Find the outlet depth for that case.
+3. Compute the wetted area at that depth.
+4. V = Q/A.
+5. Compute Fr = V/√(g × A/T), where T is the water surface width.
+
+</div>
+
+<div class="tcard">
+
+## Worked example: a box on a steep slope
+Box 2.0 m wide, Q = 7 m³/s, slope 3%, n = 0.013. On a steep slope the outlet depth approaches normal depth.
+
+
+<p class="out-label">Results</p>
+
+```text
+normal depth = 0.532 m, critical depth = 1.077 m
+outlet velocity = 6.58 m/s, Froude = 2.88
+```
+
+Normal depth is below critical depth, which confirms that the slope is steep.
+
+</div>
+
+<div class="tcard">
+
+## The same box with a rough barrel
+Corrugated metal has n near 0.024. Repeating the calculation shows how much roughness alone can do.
+
+
+<p class="out-label">Results</p>
+
+```text
+n = 0.013: depth 0.53 m, velocity 6.58 m/s
+n = 0.018: depth 0.67 m, velocity 5.23 m/s
+n = 0.024: depth 0.82 m, velocity 4.25 m/s
+```
+
+</div>
+
+<div class="tcard">
+
+## Why slope matters more than size on steep culverts
+On a steep slope a wider barrel spreads the water thinner, but the velocity changes only a little. Roughness or internal dissipators are the effective tools there.
+
+
+<details><summary>A pipe flows full: D = 1.2 m, Q = 3 m³/s. Find V.</summary>
+
+A = π × 1.2²/4 = 1.131 m², so V = **2.65 m/s**.
+
+</details>
+
+
+<details><summary>Which gives a lower outlet velocity on a mild slope: high or low tailwater?</summary>
+
+**High** tailwater: the outlet depth is greater, so the area is larger.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using the full area when the pipe is only partly full.
 - Expecting a larger pipe to slow flow on a steep slope. Normal velocity barely changes.

@@ -114,6 +114,64 @@ Critical flow in the ringed section satisfies Q² T<sub>c</sub> / (g A<sub>c</su
 
 <div class="tcard">
 
+## What happens between two rows
+The flow meets a row of blocks, is thrown into the air, falls, jumps and passes again through critical depth before the next row. Each cell removes the energy gained since the last one. So the velocity cannot build up, however long the steep barrel is. The outlet velocity is set by critical flow, not by slope.
+
+</div>
+
+<div class="tcard">
+
+## Why only the end of the barrel needs blocks
+The aim is the outlet velocity. Five rows near the exit are enough to establish the tumbling pattern; blocks along the whole barrel would add cost and lose capacity.
+
+</div>
+
+<div class="tcard">
+
+## Sizing over a range of slopes
+
+<p class="out-label">Results</p>
+
+```text
+slope 0.04: h = 0.37 m, row spacing 3.1 to 3.7 m, exit velocity about 2.7 m/s
+slope 0.10: h = 0.39 m, row spacing 3.3 to 3.9 m, exit velocity about 2.7 m/s
+slope 0.15: h = 0.41 m, row spacing 3.5 to 4.1 m, exit velocity about 2.7 m/s
+slope 0.20: h = 0.43 m, row spacing 3.7 to 4.3 m, exit velocity about 2.7 m/s
+```
+
+The element height rises gently with slope, and the exit velocity stays at critical velocity.
+
+</div>
+
+<div class="tcard">
+
+## Things to watch
+| Issue | What to do |
+|---|---|
+| Barrel too low for the jet | raise the last section |
+| Debris caught on the first row | use only where debris is light |
+| Sediment filling the cells | slots between blocks let it pass |
+| Fish passage | blocks may block weak swimmers |
+| Abrasion by gravel | protect or thicken the blocks |
+
+
+<details><summary>q = 3 m²/s. What is the exit velocity with tumbling flow?</summary>
+
+y<sub>c</sub> = (9/9.81)^(1/3) = 0.97 m, so V ≈ 3/0.97 = **3.1 m/s**.
+
+</details>
+
+
+<details><summary>Why must the culvert be in inlet control?</summary>
+
+The rows are designed for supercritical approach flow. If the barrel is controlled from the outlet, the flow is already slow.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using it on a flat culvert, where there is nothing to gain.
 - Forgetting the splash and the loss of head room.

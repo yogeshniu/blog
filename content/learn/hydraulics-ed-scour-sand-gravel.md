@@ -123,6 +123,73 @@ The soil is called well graded (mixed) when σ is large and uniform when σ is b
 
 <div class="tcard">
 
+## How a scour hole forms
+The jet strikes the bed and lifts grains. A hole opens and water in it forms a cushion. As the hole deepens, the jet's force at the bottom weakens until it can no longer move the grains. Most of this happens in the first minutes of a flood, which is why duration enters with a small power.
+
+</div>
+
+<div class="tcard">
+
+## Using the equation, checklist
+1. Compute the hydraulic radius of the barrel flowing full.
+2. Note whether the outlet is above the bed (drop height).
+3. Take coefficients for depth, width, length and volume separately.
+4. Compute σ from the sieve test.
+5. Use the flood peak duration in minutes.
+
+</div>
+
+<div class="tcard">
+
+## What changes the answer
+The discharge intensity Q/√(g R<sub>c</sub>⁵) has the largest effect.
+
+
+<p class="out-label">Results</p>
+
+```text
+Q = 1.0: discharge intensity = 6.5
+Q = 2.0: discharge intensity = 13.0
+Q = 4.0: discharge intensity = 25.9
+t =  15 min: time factor (power 0.1) = 0.74
+t =  30 min: time factor (power 0.1) = 0.79
+t = 120 min: time factor (power 0.1) = 0.91
+t = 316 min: time factor (power 0.1) = 1.00
+```
+
+Doubling the discharge doubles the intensity. Changing the duration from 30 to 120 minutes changes the hole by only about 15% when the time exponent is near 0.1.
+
+</div>
+
+<div class="tcard">
+
+## What to do with the answer
+| Result | Action |
+|---|---|
+| Hole small and far from the road fill | accept it, maybe add a cutoff wall |
+| Hole reaches the fill or a property | protect or dissipate |
+| Hole deeper than the cutoff wall | deepen the wall or prevent the hole |
+
+A predicted hole can be the design itself: some outlets are built with a pre-shaped, rock-lined pool of about that size.
+
+
+<details><summary>Which has the greater effect on depth: doubling Q or doubling the flood duration?</summary>
+
+**Doubling Q**, by far.
+
+</details>
+
+
+<details><summary>Where is the hole deepest?</summary>
+
+About 0.4 of its length from the outlet.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using the pipe diameter where Rc is needed.
 - Putting time in hours.

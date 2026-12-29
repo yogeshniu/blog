@@ -115,6 +115,67 @@ The manual also lists the half-metre widths.
 
 <div class="tcard">
 
+## Why a hanging wall works
+The jet hits a vertical wall hung across the box. It is turned down and back, loses its forward momentum, and leaves under the wall with much less speed. Because the wall does the work, no tailwater jump is needed. That is why the basin removes more energy than a free jump at the same Froude number.
+
+</div>
+
+<div class="tcard">
+
+## Using the design curve
+1. Find the outlet area A, then y<sub>e</sub> = √(A/2) and V<sub>o</sub> = Q/A.
+2. Compute Fr = V<sub>o</sub>/√(g y<sub>e</sub>).
+3. Compute H<sub>o</sub> = y<sub>e</sub> + V<sub>o</sub>²/2g.
+4. Read H<sub>o</sub>/W<sub>B</sub> from the curve at your Fr.
+5. Divide to get W<sub>B</sub>, round, and take the other sizes from Table 9.2.
+
+</div>
+
+<div class="tcard">
+
+## Worked sizing
+A 900 mm pipe carries 2.5 m³/s with outlet area 0.45 m².
+
+
+<p class="out-label">Results</p>
+
+```text
+ye = 0.47 m, V = 5.56 m/s, Fr = 2.58, Ho = 2.05 m
+with Ho/WB read as about 0.7: WB = 2.92 m, take 3.0 m
+```
+
+Read the ratio from the chart yourself; the value here is only a reading for the illustration.
+
+</div>
+
+<div class="tcard">
+
+## Installation points
+| Point | Reason |
+|---|---|
+| Keep the entry pipe level near the basin | the jet must strike the wall correctly |
+| Provide a notch or drain | the box must empty between floods |
+| Riprap at the exit | the flow still carries some speed |
+| Grating or fence where people pass | deep box and fast water |
+
+
+<details><summary>Why can sediment be a problem?</summary>
+
+It settles in the box when flows are small and may block the opening under the wall until the next flood flushes it.
+
+</details>
+
+
+<details><summary>When is a larger basin not better?</summary>
+
+An oversize box lets the jet spread and miss the wall's effective zone, and costs more.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using it where logs and boulders arrive.
 - Interpolating block sizes without the table.

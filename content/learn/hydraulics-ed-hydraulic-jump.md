@@ -144,6 +144,70 @@ On a slope the weight of the water acts along the flow and must be added to the 
 
 <div class="tcard">
 
+## Why momentum and not energy
+Inside a jump the flow churns violently and loses an unknown amount of energy, so the energy equation cannot be applied across it. Momentum is different: the only large forces are the water pressures at the two ends. So momentum gives the second depth, and energy is then used afterwards to find the loss.
+
+</div>
+
+<div class="tcard">
+
+## A table worth knowing
+
+<p class="out-label">Results</p>
+
+```text
+ Fr1   y2/y1   energy lost (%)   length/y2
+ 2.0    2.37           9
+ 3.0    3.77          26
+ 4.5    5.88          44
+ 6.0    8.00          56
+ 9.0   12.24          70
+```
+
+At Fr = 2 the jump removes less than a tenth of the energy; at Fr = 9 about 70%. This is why low Froude number outlets are hard to treat.
+
+</div>
+
+<div class="tcard">
+
+## Holding the jump in place
+The jump sits where the downstream depth equals y₂. If the tailwater is less, the jump moves downstream; if more, it is drowned. A designer has three tools: lower the floor, add blocks to push back, or add a sill.
+
+</div>
+
+<div class="tcard">
+
+## Worked check with tailwater
+Entry depth 0.35 m, velocity 7.4 m/s, tailwater 1.4 m.
+
+
+<p class="out-label">Results</p>
+
+```text
+Fr1 = 3.99, required depth = 1.81 m, tailwater = 1.4 m
+floor must be lowered by about 0.41 m
+```
+
+Lowering the floor also raises the entry velocity, so the calculation is repeated until it closes. That loop is the next lesson on stilling basins.
+
+
+<details><summary>y₁ = 0.2 m and Fr₁ = 5. Find y₂.</summary>
+
+y₂ = 0.1 × (√201 − 1) = **1.32 m**.
+
+</details>
+
+
+<details><summary>What happens if the tailwater is higher than y₂?</summary>
+
+The jump is pushed upstream and **drowned**; less mixing occurs near the floor.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using the energy equation across the jump.
 - Using the rectangular formula for a pipe.

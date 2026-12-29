@@ -132,6 +132,73 @@ The manual works through two box culverts.
 
 <div class="tcard">
 
+## Why a method is needed
+A dissipator chosen by habit is often wrong. It may be far larger than the stream needs, or it may protect the outlet while the channel erodes just beyond it. The five steps force you to compare three things: what the water brings, what the channel can take, and what a structure would remove. Only the gap between the first two needs to be closed.
+
+Think of it as a budget of velocity. If the natural channel already carries 2 m/s during the design flood and your culvert delivers 6 m/s, you must remove 4 m/s, or show that a scour hole there does no harm.
+
+</div>
+
+<div class="tcard">
+
+## A worked screening
+A box culvert 2.0 m wide carries 8 m³/s. The depth at the outlet is 0.70 m. The channel below runs at 2.2 m/s.
+
+
+<p class="out-label">Results</p>
+
+```text
+outlet velocity = 5.71 m/s, 2.6 times the channel
+Froude number = 2.18
+velocity head: outlet 1.66 m, channel 0.25 m
+```
+
+The reading: the flow is supercritical with Fr about 2, the velocity is well above the channel value, and the energy to remove is about 1.4 m of head. From the table of dissipators, a riprap basin, a CSU basin, a hook basin, an impact basin or a SAF basin are all possible. A USBR III basin is not, because its range starts at 4.5.
+
+</div>
+
+<div class="tcard">
+
+## Writing the decision down
+| Heading | Example entry |
+|---|---|
+| Data used | discharge, slope, soil test, tailwater source |
+| Scour without protection | depth and length |
+| Options considered | riprap basin, impact basin |
+| Choice and reason | riprap basin: stone is local and cheap |
+| Maintenance | inspect after large floods |
+
+A short record like this lets another engineer check your work, and lets you revisit it after a flood.
+
+</div>
+
+<div class="tcard">
+
+## Questions students ask
+**Which discharge should I use?** The culvert design discharge. Check a larger flood too, to see that failure would not be sudden.
+
+**What if there is no tailwater information?** Compute normal depth in the downstream channel. If the channel is irregular, be cautious and assume low tailwater for anything that does not depend on it.
+
+**Is the culvert fixed?** Not always. A flatter or rougher barrel can sometimes remove the need for a dissipator.
+
+
+<details><summary>The outlet velocity is 3.0 m/s and the channel velocity 2.8 m/s. What would you do?</summary>
+
+The difference is small. A standard end section with a little riprap is likely enough. A basin would be wasted money.
+
+</details>
+
+
+<details><summary>A culvert discharges into a rock gorge. Do you need a dissipator?</summary>
+
+Probably not: check that the rock is sound and that nothing is at risk from scour.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Choosing a dissipator before checking whether one is needed.
 - Trying to make the outlet slower than the natural stream. Matching the stream is usually enough.

@@ -120,6 +120,66 @@ The appendix prints 0.020 with α = 0.55, while Section 10.2 prints 0.2 with √
 
 <div class="tcard">
 
+## Apron or basin?
+An apron is a flat blanket of stone at bed level. It does not dissipate much energy; it protects the bed while the jet spreads and slows. It suits small pipes and modest velocities. Where the predicted stone becomes very large, move to a basin.
+
+</div>
+
+<div class="tcard">
+
+## Stone size over a range of pipes
+
+<p class="out-label">Results</p>
+
+```text
+pipe 0.6 m, Q = 0.4 m3/s, low tailwater: D50 = 0.11 m
+pipe 0.9 m, Q = 1.2 m3/s, low tailwater: D50 = 0.18 m
+pipe 1.2 m, Q = 2.5 m3/s, low tailwater: D50 = 0.24 m
+pipe 1.5 m, Q = 4.5 m3/s, low tailwater: D50 = 0.31 m
+```
+
+Here TW is taken as 0.4 D, the value used when tailwater is unknown or very low.
+
+</div>
+
+<div class="tcard">
+
+## Laying it out
+| Feature | Detail |
+|---|---|
+| Surface level | flush with the channel bed, not a step |
+| Sides | carried up the banks above the tailwater |
+| Downstream edge | thickened or keyed in |
+| Underlayer | geotextile or graded gravel |
+
+</div>
+
+<div class="tcard">
+
+## Why aprons fail
+- Stone too small or poorly graded.
+- No filter, so soil washes through and the stone sinks.
+- Placed as a mound that concentrates flow round its edges.
+- Too short, so scour simply moves to its end.
+
+
+<details><summary>What should you do if the computed D₅₀ is larger than the stone available?</summary>
+
+Change the design: a riprap basin, a concrete basin, or lower the outlet velocity first.
+
+</details>
+
+
+<details><summary>Why must the apron not stick up above the bed?</summary>
+
+It would act as a weir and cause scour at its downstream edge and sides.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - An apron too short, which only moves the erosion downstream.
 - No filter under the stone.

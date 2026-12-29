@@ -110,6 +110,76 @@ The Froude number in this table is measured where the water is released from the
 
 <div class="tcard">
 
+## Reading the table as three filters
+Apply the limits one after another and cross out what fails.
+
+1. **Froude number** removes the basins outside their tested range.
+2. **Debris** removes devices with blocks and baffles if the stream carries logs or boulders.
+3. **Tailwater** removes jump basins if the channel cannot supply depth.
+
+What is left is compared on cost, space, safety and maintenance.
+
+</div>
+
+<div class="tcard">
+
+## Worked choice 1
+Fr = 6.5, little debris, tailwater known to be good. Candidates are USBR III, SAF and the impact basin (if the discharge and velocity are within its limits). SAF gives the shortest basin. USBR III is well proven for larger works.
+
+</div>
+
+<div class="tcard">
+
+## Worked choice 2
+Fr = 2.2, heavy boulders, no reliable tailwater. Blocks are ruled out by debris. A riprap basin needs no tailwater and tolerates boulders. That is the natural answer.
+
+</div>
+
+<div class="tcard">
+
+## Worked choice 3
+Fr = 0.8 at the top of a 3 m fall in a gully. This is subcritical flow with a drop: a straight drop structure or a box inlet drop. The box inlet helps where the gully is narrow.
+
+</div>
+
+<div class="tcard">
+
+## Cost and safety
+| Consideration | Effect on choice |
+|---|---|
+| Local rock available | favours riprap |
+| Narrow right of way | favours a compact concrete basin |
+| Children or livestock nearby | avoid deep pools or fence them |
+| Sediment load | avoid devices that hold silt and weed |
+| Remote site | avoid anything needing frequent cleaning |
+
+Energy removed is not the only measure. A structure that fills with debris in the first flood removes nothing.
+
+</div>
+
+<div class="tcard">
+
+## Combining devices
+Devices are often used in series: a flared transition to lower the Froude number, then a basin, then a short riprap apron as the transition to the natural bed. Each part does what it does well.
+
+
+<details><summary>Fr = 3.8, little debris, good tailwater. Name two suitable basins.</summary>
+
+**USBR IV** (2.5 to 4.5) and **SAF** (1.7 to 17).
+
+</details>
+
+
+<details><summary>Why not use a stilling well on a stream with floating logs?</summary>
+
+The table gives it no tolerance for floating debris: logs would lodge in the well.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using a USBR III basin at Fr = 2. It is outside its range.
 - Placing a blocked basin on a stream full of boulders.

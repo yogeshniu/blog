@@ -88,6 +88,62 @@ Procedure: fix pipe D and Q; read D<sub>W</sub>; read h₁/D<sub>W</sub> from th
 
 <div class="tcard">
 
+## How it works
+The pipe delivers water into the bottom of a vertical shaft. The jet hits the far wall and floor, turns upward, and spills over the top with low speed. The energy is spent in turbulence inside the well.
+
+</div>
+
+<div class="tcard">
+
+## Sizing walk through
+Pipe 0.9 m on a slope of 0.3 carrying 1.8 m³/s.
+
+
+<p class="out-label">Results</p>
+
+```text
+discharge parameter = 4.2 (tests covered up to 10)
+minimum depth above the invert h2 = 2D = 1.8 m
+```
+
+Then read the well diameter from Figure 12.2 and h₁/D<sub>W</sub> from Figure 12.3.
+
+</div>
+
+<div class="tcard">
+
+## Advantages and limits
+| For | Against |
+|---|---|
+| very small footprint | holds sediment and rubbish |
+| no tailwater needed | a deep shaft needs excavation and a safety grate |
+| works with steep incoming pipes | floating debris cannot pass |
+
+</div>
+
+<div class="tcard">
+
+## Maintenance
+Inspect after storms, remove sediment, and keep the grate secure. Where water stands in the well, consider mosquito breeding and drainage.
+
+
+<details><summary>D = 1.0 m, Q = 3 m³/s. Is it within the tested range?</summary>
+
+1.811 × 3 / 1 = 5.4, below 10: **yes**.
+
+</details>
+
+
+<details><summary>Why is a grate needed?</summary>
+
+A deep open shaft is a fall and drowning hazard.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using it where logs and cobbles arrive.
 - Making the well shallower than the chart value.

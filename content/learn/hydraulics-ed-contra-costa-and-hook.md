@@ -110,6 +110,58 @@ Length L<sub>B</sub> = (W₆ − W<sub>o</sub>)/(2 tan 5.7°). First hooks at 0.
 
 <div class="tcard">
 
+## How the two differ
+The Contra Costa basin uses two baffle walls across a flat, trapezoidal basin. The hook basin uses three curved hooks and a slotted end sill that turn the water back on itself. Both suit moderate Froude numbers and little tailwater.
+
+</div>
+
+<div class="tcard">
+
+## Contra Costa design order
+1. Find the equivalent outlet depth y<sub>e</sub> and Froude number.
+2. Choose a width one to three times the outlet width.
+3. Assume L₂/h₂ (about 3.5) and solve for the second wall height h₂.
+4. First wall height is half of h₂ and it sits at half of L₂.
+5. Find the length L₃ and the water depth.
+6. Add the end sill and check the exit velocity.
+
+</div>
+
+<div class="tcard">
+
+## Hook basin layout in words
+The first pair of hooks sits well down the basin, the single hook a little further on, and the end sill closes the basin with a centre slot that drains it. Hooks are shaped so that water strikes the curved face, is thrown up and backwards, and mixes with the following flow.
+
+</div>
+
+<div class="tcard">
+
+## Choosing
+| Situation | Better choice |
+|---|---|
+| Flat, rectangular or trapezoidal outlet channel | hook with trapezoidal basin |
+| Wide warped wingwalls already there | hook with warped walls |
+| Small to medium culvert, low tailwater | Contra Costa |
+| Heavy debris | neither without debris control |
+
+
+<details><summary>Why does the Contra Costa basin limit tailwater?</summary>
+
+It was developed for outlets with low tailwater; deep water changes the flow over the baffles.
+
+</details>
+
+
+<details><summary>Which part drains the hook basin after a flood?</summary>
+
+The slot in the end sill.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using either basin at high Froude numbers.
 - Putting hooks where the stream carries heavy debris without armouring them.

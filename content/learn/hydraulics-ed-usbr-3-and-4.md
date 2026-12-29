@@ -105,6 +105,63 @@ Chute blocks and end sill only. Take L<sub>B</sub> from the dashed part of the f
 
 <div class="tcard">
 
+## Sizing formulas
+| Element | USBR III | USBR IV |
+|---|---|---|
+| Chute block height | y₁ | 2 y₁ |
+| Chute block width | y₁ | not more than y₁ |
+| Chute block gap | y₁ | 2.5 times the width |
+| Baffle height | y₁ (0.168 Fr₁ + 0.63) | none |
+| Baffle width and gap | 0.75 of baffle height | none |
+| Baffle position | 0.8 y₂ from the chute blocks | none |
+| End sill height | y₁ (0.0536 Fr₁ + 0.93) | 1.25 y₁ |
+
+</div>
+
+<div class="tcard">
+
+## Sizes over a range
+
+<p class="out-label">Results</p>
+
+```text
+Fr1 = 5.0: baffle 0.51 m, sill 0.42 m, baffles at 1.8 m
+Fr1 = 7.0: baffle 0.63 m, sill 0.46 m, baffles at 2.6 m
+Fr1 = 10.0: baffle 0.81 m, sill 0.51 m, baffles at 3.8 m
+```
+
+</div>
+
+<div class="tcard">
+
+## Why type III is shorter
+The baffle blocks push back on the flow, so less water depth and less length are needed to balance the momentum. The price is that the blocks take a heavy load and, at high speed, can suffer cavitation. That is why there is a velocity limit of about 18 m/s.
+
+</div>
+
+<div class="tcard">
+
+## Why type IV looks different
+Between Fr 2.5 and 4.5 the jump oscillates and sends waves downstream. Tall, widely spaced chute blocks help to stabilise it. No baffle blocks are used. If possible, choose a geometry that avoids this Froude range altogether.
+
+
+<details><summary>y₁ = 0.4 m, Fr₁ = 6. Find the type III baffle height.</summary>
+
+h₃ = 0.4 × (0.168 × 6 + 0.63) = **0.66 m**.
+
+</details>
+
+
+<details><summary>Why must tailwater be at least y₂ for type III here?</summary>
+
+The full sequent depth gives a safety margin against the jump sweeping out.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Moving the baffles: too far upstream makes waves, too far downstream lengthens the basin.
 - Rounding the block corners, which reduces the dissipation.

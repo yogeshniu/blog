@@ -125,6 +125,61 @@ For slopes of 10% or more:
 
 <div class="tcard">
 
+## How it removes energy
+The jet meets rows of roughness blocks just beyond a flared outlet. The rows exert drag, which slows the flow. No pool and no tailwater are needed, so it suits dry outlets.
+
+</div>
+
+<div class="tcard">
+
+## The momentum bookkeeping
+| Term | Meaning |
+|---|---|
+| ρ V<sub>o</sub> Q + pressure at the outlet | momentum arriving |
+| C<sub>B</sub> A<sub>F</sub> N ρ V<sub>A</sub>²/2 | drag of all the blocks |
+| ρ V<sub>B</sub> Q + pressure at the exit | momentum leaving |
+
+If the drag is larger, V<sub>B</sub> is lower. You change the number of blocks N or their height to reach the target exit velocity.
+
+</div>
+
+<div class="tcard">
+
+## Design loop in words
+1. Choose the width ratio W<sub>B</sub>/W<sub>o</sub> and number of rows from the layouts.
+2. Read the drag coefficient C<sub>B</sub> for your h/y<sub>A</sub> and spacing.
+3. Compute the drag and solve for V<sub>B</sub> (there are two roots; take the realistic, faster-than-critical or stable one as the manual directs).
+4. Compare with the allowable velocity and adjust.
+
+</div>
+
+<div class="tcard">
+
+## Points in favour and against
+| For | Against |
+|---|---|
+| works without tailwater | needs a wide floor |
+| small depth of excavation | debris lodges on blocks |
+| flexible layout | only tested for Fr below about 3 |
+
+
+<details><summary>What is the first thing to change if V<sub>B</sub> is too high?</summary>
+
+Add rows or make the blocks taller, within the tested ratios.
+
+</details>
+
+
+<details><summary>Why is a splash shield sometimes needed?</summary>
+
+The first tall row can throw water into the air.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Forgetting the outlet pressure term.
 - Using block heights outside the tested range.

@@ -114,6 +114,67 @@ Rock thickness 2 D₅₀ or 1.5 D_max; on the road fill slope at the outlet 3 D�
 
 <div class="tcard">
 
+## Why a pre-shaped hole
+Scour would dig a hole anyway. The riprap basin digs it first and lines it with stone big enough to stay put. The pool of water in it cushions the jet, and the raised apron at the end spreads the flow back to channel depth.
+
+</div>
+
+<div class="tcard">
+
+## The tailwater coefficient
+| TW / y<sub>e</sub> | C<sub>o</sub> |
+|---|---|
+| below 0.75 | 1.4 |
+| 0.75 to 1.0 | 4.0 (TW/y<sub>e</sub>) − 1.6 |
+| above 1.0 | 2.4 |
+
+</div>
+
+<div class="tcard">
+
+## Trying stone sizes
+y<sub>e</sub> = 0.6 m, V<sub>o</sub> = 4.5 m/s, outlet width 1.5 m, low tailwater.
+
+
+<p class="out-label">Results</p>
+
+```text
+D50 0.15: pool depth 1.21 m, pool 12.1 m, basin 18.2 m, hs/D50 = 8.1 ok
+D50 0.25: pool depth 0.71 m, pool 7.1 m, basin 10.6 m, hs/D50 = 2.8 ok
+D50 0.35: pool depth 0.45 m, pool 4.5 m, basin 6.7 m, hs/D50 = 1.3 check
+D50 0.45: pool depth 0.28 m, pool 4.5 m, basin 6.0 m, hs/D50 = 0.6 check
+```
+
+Larger stone gives a shallower and shorter basin, but it is harder to place. Compare the volume of rock and excavation.
+
+</div>
+
+<div class="tcard">
+
+## Construction
+- Excavate to the shape including the rock thickness.
+- Place filter layer or geotextile first.
+- Place graded stone; do not drop it from height, which separates the sizes.
+- Keep the rock surface to the design levels, not above.
+
+
+<details><summary>y<sub>e</sub> = 0.5 m, D₅₀ = 0.2 m. What is D₅₀/y<sub>e</sub>, and is it acceptable?</summary>
+
+0.4, which is above 0.1: **acceptable**.
+
+</details>
+
+
+<details><summary>Why check hs/D₅₀ of at least 2?</summary>
+
+The equations were fitted to pools at least that deep relative to the stone.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Choosing rock so large that h<sub>s</sub>/D₅₀ is under 2.
 - Leaving out the filter layer, so soil washes out between stones.

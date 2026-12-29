@@ -116,6 +116,71 @@ HEC-14 uses a drop about 1.5 m beyond the slope break, valid for Fr 3.5 to 6 and
 
 <div class="tcard">
 
+## Choosing between the three
+| Device | Where the energy goes | Best for |
+|---|---|---|
+| Baffled apron | blocks along the whole chute | drops to a channel with no tailwater |
+| Broken-back culvert | a jump inside the flatter end | deep fills where the profile can be shaped |
+| Outlet weir | a forced jump behind a low wall | existing box culverts |
+
+</div>
+
+<div class="tcard">
+
+## Baffled apron, the sizes for a range of discharge
+
+<p class="out-label">Results</p>
+
+```text
+q = 1.0: yc = 0.47 m, block H = 0.37 m, width 0.56 m, row spacing 0.75 m, walls 1.12 m
+q = 2.0: yc = 0.74 m, block H = 0.59 m, width 0.89 m, row spacing 1.19 m, walls 1.78 m
+q = 3.5: yc = 1.08 m, block H = 0.86 m, width 1.29 m, row spacing 1.72 m, walls 2.58 m
+q = 5.0: yc = 1.37 m, block H = 1.09 m, width 1.64 m, row spacing 2.19 m, walls 3.28 m
+```
+
+</div>
+
+<div class="tcard">
+
+## Outlet weir: a numerical picture
+
+<p class="out-label">Results</p>
+
+```text
+Fr = 2.5: weir height 0.26 m, free jump depth 1.23 m, weir at about 6.1 m from the toe
+Fr = 4.0: weir height 0.65 m, free jump depth 2.07 m, weir at about 10.4 m from the toe
+Fr = 6.0: weir height 1.27 m, free jump depth 3.20 m, weir at about 16.0 m from the toe
+```
+
+The weir is much lower than the sequent depth: it only needs to make up the force the tailwater lacks.
+
+</div>
+
+<div class="tcard">
+
+## Maintenance points
+- Debris on a baffled apron can deflect water over the walls.
+- A weir traps sediment; small drain openings help.
+- The bed just beyond either device still needs some riprap.
+
+
+<details><summary>q = 2 m²/s on a baffled apron. Find the block height.</summary>
+
+y<sub>c</sub> = 0.74 m, H = 0.8 × 0.74 = **0.59 m**.
+
+</details>
+
+
+<details><summary>What is the advantage of a baffled apron where the downstream channel may lower in future?</summary>
+
+It extends below the bed, and more rows are exposed as the bed drops; it keeps working without tailwater.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using the baffled apron on a gentle slope.
 - Placing the weir with no drainage.

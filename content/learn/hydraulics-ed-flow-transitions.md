@@ -131,6 +131,72 @@ Use the abrupt expansion method when Fr is below 3, the section is within three 
 
 <div class="tcard">
 
+## Why the jet does not fill the channel at once
+Supercritical water carries its momentum straight ahead. It can only spread as fast as a surface wave travels sideways, and that wave is slower than the flow itself. So the jet widens as a narrow wedge. The higher the Froude number, the narrower the wedge: that is the meaning of tan θ ≤ 1/(3 Fr).
+
+</div>
+
+<div class="tcard">
+
+## Flare angles in numbers
+
+<p class="out-label">Results</p>
+
+```text
+Fr = 1.0: walls up to 18.4 degrees, about 1 across in 3 along
+Fr = 1.5: walls up to 12.5 degrees, about 1 across in 4 along
+Fr = 2.0: walls up to  9.5 degrees, about 1 across in 6 along
+Fr = 3.0: walls up to  6.3 degrees, about 1 across in 9 along
+Fr = 4.0: walls up to  4.8 degrees, about 1 across in 12 along
+```
+
+</div>
+
+<div class="tcard">
+
+## Worked example: how long is a flare?
+A 1.5 m box with Fr = 2.5 must widen to 4.5 m before a basin.
+
+
+<p class="out-label">Results</p>
+
+```text
+transition length = 11.2 m
+```
+
+Where space is short, the floor is also dropped: gravity then helps the water spread.
+
+</div>
+
+<div class="tcard">
+
+## Contractions and waves
+Narrowing a fast channel makes standing waves that cross from wall to wall. The designer either accepts higher walls or chooses the angle so that the reflected wave meets the wall end and cancels, which works well only at the design discharge.
+
+| Problem seen | Cause | Remedy |
+|---|---|---|
+| Water leaves the walls in an expansion | flare too wide | longer transition |
+| Diagonal waves down the channel | abrupt contraction | design for wave cancellation |
+| Jet in the middle, eddies at sides | sudden expansion | gradual flare or basin with blocks |
+
+
+<details><summary>Fr = 2. What flare is allowed, as a slope?</summary>
+
+About **1 across in 6 along**.
+
+</details>
+
+
+<details><summary>Does an abrupt expansion reduce velocity?</summary>
+
+A little, because the jet thins and spreads, but much less than the area suggests.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Assuming wingwalls always slow the water.
 - Flaring at 45° and counting on the full width.

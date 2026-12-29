@@ -99,6 +99,60 @@ For tumbling flow and increased resistance, take V<sub>a</sub> as the normal vel
 
 <div class="tcard">
 
+## Worked force
+A block face 0.3 m by 0.4 m in water moving at 6 m/s, C<sub>D</sub> = 1.9.
+
+
+<p class="out-label">Results</p>
+
+```text
+drag on the block = 4.1 kN
+anchor force = 2.5 kN
+```
+
+The drag grows with the square of velocity: doubling the speed means four times the force. Anchors and reinforcement are designed for this, with a safety factor.
+
+</div>
+
+<div class="tcard">
+
+## A revision walk through the manual
+| Question | Where to look |
+|---|---|
+| What is the outlet velocity? | lesson 4 |
+| Will it scour, and how much? | lessons 6 and 7 |
+| Can the flow simply spread? | lesson 5 |
+| Can energy go inside the culvert? | lessons 9 to 11 |
+| Does a jump basin fit? | lessons 8, 12 to 14 |
+| Is tailwater missing? | lessons 15 to 19 |
+| Is there a drop to take? | lessons 20 and 21 |
+| Very tight space? | lesson 22 |
+
+</div>
+
+<div class="tcard">
+
+## One problem from start to finish
+An outlet gives 7 m/s at 0.4 m depth into a channel that stands 2 m/s. Fr = 3.5, the tailwater is low and boulders are few. A free jump needs tailwater that is absent; a riprap basin handles Fr below 3 comfortably, so check it at this value or first flare the outlet to lower Fr, then size stone and pool. Compare with an impact basin, which works at this Froude number without tailwater. Choose on cost and maintenance.
+
+
+<details><summary>Velocity rises from 4 to 8 m/s. How does drag change?</summary>
+
+It becomes **four times** as large.
+
+</details>
+
+
+<details><summary>Which lesson would you open first for an unknown soil below an outlet?</summary>
+
+Scour: lesson 6 for sand and gravel, lesson 7 for clay. Test the soil.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Designing the hydraulics and not the anchors.
 - Using a formula outside its tested range.

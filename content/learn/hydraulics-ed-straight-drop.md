@@ -137,6 +137,64 @@ basin length = 5.22 m
 
 <div class="tcard">
 
+## What the four depths mean
+The nappe falls, strikes the floor, forms a pool behind it (depth y<sub>p</sub> in many texts), thins to y₁ where it leaves, and jumps to y₂. The drop number collects discharge and height into one value, so one set of formulas fits all sizes.
+
+</div>
+
+<div class="tcard">
+
+## Effect of height and discharge
+
+<p class="out-label">Results</p>
+
+```text
+q = 0.5, h = 1.5: Nd = 0.0076, L1 = 1.72 m, y1 = 0.51 m, y2 = 0.67 m
+q = 1.5, h = 1.5: Nd = 0.0680, L1 = 3.12 m, y1 = 0.83 m, y2 = 1.20 m
+q = 1.5, h = 3.0: Nd = 0.0085, L1 = 3.56 m, y1 = 1.05 m, y2 = 1.37 m
+q = 3.0, h = 3.0: Nd = 0.0340, L1 = 5.18 m, y1 = 1.43 m, y2 = 2.00 m
+```
+
+</div>
+
+<div class="tcard">
+
+## Blocks and sills
+| Element | Size |
+|---|---|
+| Floor blocks | height 0.8 y<sub>c</sub>, width and gap about 0.4 y<sub>c</sub> |
+| End sill | height 0.4 y<sub>c</sub> |
+| Tailwater | 2.15 y<sub>c</sub> above the floor |
+| Side walls | about 0.85 y<sub>c</sub> above tailwater |
+
+</div>
+
+<div class="tcard">
+
+## Stability points
+- The crest wall retains soil and water: check overturning and sliding.
+- Relieve uplift under the floor with drains.
+- Protect the approach, because the water speeds up toward the crest.
+- Keep the nappe aerated.
+
+
+<details><summary>q = 1 m²/s, y<sub>c</sub> = 0.47 m. What block height and sill height follow?</summary>
+
+Blocks **0.38 m**, sill **0.19 m**.
+
+</details>
+
+
+<details><summary>Why is a drop structure used in a gully?</summary>
+
+It lowers the bed in one controlled step, so the channel above and below can run at a gentle, non-eroding slope.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using these equations for a supercritical approach.
 - Not letting air under the falling sheet.

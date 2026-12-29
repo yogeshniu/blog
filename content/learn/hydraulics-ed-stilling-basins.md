@@ -140,6 +140,65 @@ For one 3.0 m box culvert at 11.8 m³/s, the manual's total lengths are:
 
 <div class="tcard">
 
+## Why the basin is a loop calculation
+The entry velocity depends on the floor level. The floor level depends on the jump depth. The jump depth depends on the entry velocity. So we guess a floor level, compute, and correct.
+
+</div>
+
+<div class="tcard">
+
+## The loop, shown
+Culvert outlet at level 30.0 m, velocity 8.0 m/s, depth 0.60 m. Box 2.0 m wide feeding a 3.0 m basin, Q = 9.6 m³/s. Downstream bed 29.0 m with 1.2 m tailwater.
+
+
+<p class="out-label">Results</p>
+
+```text
+floor 29.0: Fr1 = 5.2, water level needed 31.31 m, available 30.2 m, too high
+floor 28.5: Fr1 = 5.6, water level needed 30.89 m, available 30.2 m, too high
+floor 28.0: Fr1 = 6.0, water level needed 30.46 m, available 30.2 m, too high
+floor 27.5: Fr1 = 6.4, water level needed 30.03 m, available 30.2 m, OK
+```
+
+Lowering the floor raises Fr but lowers the needed water level. The first floor level marked OK is the answer, refined between the last two rows.
+
+</div>
+
+<div class="tcard">
+
+## Total length
+A basin is three pieces: the drop transition, the basin and the rising exit. A deeper floor makes both slopes longer. This is why a basin with blocks, shorter and shallower, is often cheaper in total.
+
+</div>
+
+<div class="tcard">
+
+## Dimensions to carry forward
+| From the calculation | Used for |
+|---|---|
+| y₁ and Fr₁ | block sizes |
+| y₂ | wall height and basin length |
+| V at the exit | riprap beyond the basin |
+| Floor level | excavation and drainage |
+
+
+<details><summary>Why is a sill placed at the basin end?</summary>
+
+It lifts the fast water near the floor and helps hold the jump.
+
+</details>
+
+
+<details><summary>What happens if tailwater is overestimated?</summary>
+
+The jump leaves the basin and attacks the bed downstream.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Not repeating the trial when tailwater is short.
 - Widening the floor faster than the water can spread.

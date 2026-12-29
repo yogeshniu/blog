@@ -115,6 +115,75 @@ Large flexible pipes with projecting or mitred ends can fail by buoyancy or buck
 
 <div class="tcard">
 
+## The inlet in numbers
+Water speeds up as it funnels into the barrel. The velocity a little upstream is roughly the discharge divided by the area of the opening. That is enough to move gravel.
+
+
+<p class="out-label">Results</p>
+
+```text
+D = 1.2 m: approach velocity about 5.3 m/s
+D = 1.5 m: approach velocity about 3.4 m/s
+D = 1.8 m: approach velocity about 2.4 m/s
+```
+
+A larger opening lowers the approach velocity quickly, because area grows with the square of the diameter.
+
+</div>
+
+<div class="tcard">
+
+## Uplift, worked
+An empty or partly full pipe under high water behaves like a boat. The upward force is the weight of water the pipe displaces, and only the pipe weight and the soil above hold it down.
+
+
+<p class="out-label">Results</p>
+
+```text
+buoyant force on 3.0 m of 1.8 m pipe under water = 75 kN
+```
+
+That is several tonnes on a short projecting end of thin metal pipe. Headwalls, anchors or a compacted soil cover resist it.
+
+</div>
+
+<div class="tcard">
+
+## An inspection list
+| Look for | It suggests |
+|---|---|
+| Hole just below the outlet | local scour |
+| Outlet perched above the stream bed | channel degradation |
+| Cracked or tilted wingwalls | undermining |
+| Fill settling above the pipe | backfill washing out |
+| Bent or lifted pipe end | buoyancy |
+| Debris blocking the inlet | capacity loss, higher headwater |
+
+</div>
+
+<div class="tcard">
+
+## Degradation or local scour?
+Local scour stays near the outlet and reaches a roughly stable size. Degradation lowers the whole stream bed over a long reach and keeps moving upstream. Riprap at the outlet cannot cure degradation; it needs grade control in the channel.
+
+
+<details><summary>A culvert outlet is now 1 m above the stream bed, and banks are collapsing far downstream. Local scour or degradation?</summary>
+
+**Degradation**: the whole reach is lowering. Study the stream, not only the outlet.
+
+</details>
+
+
+<details><summary>Why compact the backfill around a culvert?</summary>
+
+Loose backfill lets water seep along the pipe and carry soil away, which leads to piping and collapse.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Protecting the outlet and forgetting the inlet.
 - Treating degradation as if it were local scour.

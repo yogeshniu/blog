@@ -111,6 +111,69 @@ with y<sub>n</sub>, V<sub>n</sub> the smooth values and y<sub>i</sub>, V<sub>i</
 
 <div class="tcard">
 
+## The idea compared with tumbling flow
+Here the elements are smaller. The flow does not fall and jump at each one; it simply meets more friction, runs deeper and slower. It works on any slope, but it cannot force the velocity as low as tumbling flow does.
+
+</div>
+
+<div class="tcard">
+
+## The price: depth
+Slower water needs more area. The rough part must be checked for capacity, and may need a larger section than the smooth barrel.
+
+
+<p class="out-label">Results</p>
+
+```text
+n = 0.013: depth 0.42 m, velocity 8.35 m/s
+n = 0.03: depth 0.75 m, velocity 4.65 m/s
+n = 0.05: depth 1.10 m, velocity 3.18 m/s
+```
+
+</div>
+
+<div class="tcard">
+
+## Choosing the element geometry
+| Ratio | Effect |
+|---|---|
+| Small h/D | little resistance, little loss of capacity |
+| Large h/D | strong resistance, loss of capacity |
+| Close spacing (L/h small) | quasi-smooth flow: the water skims over |
+| Wide spacing | isolated wakes: each element acts alone |
+
+The strongest resistance lies between, where wakes reach the surface (hyperturbulent flow).
+
+</div>
+
+<div class="tcard">
+
+## Design check list
+1. Inlet control confirmed.
+2. Smooth-barrel depth and velocity known.
+3. Roughness chosen and n computed by the governing formula.
+4. New depth fits under the soffit with air space.
+5. Capacity of the reduced opening at the first ring is enough.
+6. Enough rows for the flow to reach the new depth.
+
+
+<details><summary>What happens to velocity when n doubles on a steep barrel?</summary>
+
+Velocity falls, by roughly a third, and depth rises.
+
+</details>
+
+
+<details><summary>Why at least five rows?</summary>
+
+The flow needs distance to reach the new, slower state.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Slowing the flow but not checking the capacity.
 - Spacing the bars too closely.

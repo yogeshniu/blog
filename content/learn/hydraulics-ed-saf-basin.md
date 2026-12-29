@@ -110,6 +110,59 @@ Baffles: N<sub>B</sub> = W<sub>B2</sub>/(1.5 y₁), width and gap W<sub>B2</sub>
 
 <div class="tcard">
 
+## Length compared with a free jump
+The SAF basin came from model tests at the St. Anthony Falls laboratory, aimed at small outlet works. It is several times shorter than a free jump.
+
+
+<p class="out-label">Results</p>
+
+```text
+Fr1 =  3.0: C = 1.03, depth 1.35 m, SAF length 2.5 m, free jump about 7.9 m
+Fr1 =  5.0: C = 0.89, depth 2.06 m, SAF length 3.4 m, free jump about 13.8 m
+Fr1 =  7.0: C = 0.85, depth 2.80 m, SAF length 4.0 m, free jump about 19.8 m
+Fr1 = 10.0: C = 0.85, depth 4.06 m, SAF length 4.4 m, free jump about 28.7 m
+```
+
+</div>
+
+<div class="tcard">
+
+## Sizing the elements
+| Element | Rule |
+|---|---|
+| Chute blocks | height y₁, width and gap about 0.75 y₁ |
+| Floor blocks | at L<sub>B</sub>/3 from the chute blocks, covering 40 to 55% of the width |
+| Floor block placing | opposite the gaps of the chute blocks |
+| End sill | about 0.07 y₂ |
+| Side walls | freeboard about y₂/3 above tailwater |
+
+</div>
+
+<div class="tcard">
+
+## Construction notes
+- A cutoff wall below the end sill protects against undermining.
+- Wingwalls guide the flow out and hold the banks.
+- Drainage under the floor relieves uplift.
+
+
+<details><summary>Which basin would you try first for Fr = 8 and a short space?</summary>
+
+The **SAF basin**.
+
+</details>
+
+
+<details><summary>What is the cost of the shorter basin?</summary>
+
+Less safety margin and more reliance on blocks, which debris can damage.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using C = 1 for an SAF basin.
 - Placing a baffle close against a side wall.

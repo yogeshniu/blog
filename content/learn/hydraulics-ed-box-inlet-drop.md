@@ -121,6 +121,66 @@ Headwall control charts:
 
 <div class="tcard">
 
+## Why a box
+A straight crest is only as long as the channel is wide. A box projecting upstream adds its two sides to the crest, so a large flow passes at a small head. The water then leaves through the narrower headwall opening.
+
+</div>
+
+<div class="tcard">
+
+## Crest length gained
+
+<p class="out-label">Results</p>
+
+```text
+box length 0.0 m: crest 2.0 m, head 1.64 m
+box length 1.0 m: crest 4.0 m, head 1.03 m
+box length 2.0 m: crest 6.0 m, head 0.79 m
+box length 3.0 m: crest 8.0 m, head 0.65 m
+```
+
+The head falls quickly at first. After a point the headwall opening controls, and a longer box no longer helps.
+
+</div>
+
+<div class="tcard">
+
+## Order of design
+| Step | Result |
+|---|---|
+| Trial box size | W₂ and L₁ |
+| Head at crest and at opening | the larger governs |
+| Corrections | low head, shape, approach, dikes |
+| Outlet depth and lengths | L₂, L₃ |
+| Sills and walls | finishing |
+
+</div>
+
+<div class="tcard">
+
+## Site cautions
+- Debris can blanket the long crest; provide a trash barrier where needed.
+- Dikes close to the crest reduce discharge.
+- The corrections are read from charts, so keep the chart limits in mind.
+
+
+<details><summary>W₂ = 1.5 m and L₁ = 2 m. What is the crest length?</summary>
+
+**5.5 m**.
+
+</details>
+
+
+<details><summary>If the headwall formula gives the larger head, which controls?</summary>
+
+The **headwall opening**.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Checking only crest control.
 - Allowing the structure to be drowned by tailwater without redesign.

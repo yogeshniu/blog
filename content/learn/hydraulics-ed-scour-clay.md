@@ -98,6 +98,67 @@ The laboratory tests needed are Atterberg limits for PI and an unconfined compre
 
 <div class="tcard">
 
+## Why clay is different
+Sand grains are held only by their weight. Clay particles stick together, so what matters is the **shear stress** needed to tear the soil apart, not grain size. That stress is estimated from the plasticity index and the saturated shear strength.
+
+</div>
+
+<div class="tcard">
+
+## Getting the soil values
+| Value | Test | Meaning |
+|---|---|---|
+| Plasticity index PI | Atterberg limits | range of water content where the soil is plastic |
+| Saturated shear strength S<sub>v</sub> | unconfined compression or vane test | strength when wet |
+
+Take samples at the depth of the expected hole, not only from the surface, and saturate them before testing.
+
+</div>
+
+<div class="tcard">
+
+## Sensitivity to the soil
+
+<p class="out-label">Results</p>
+
+```text
+PI =  5, Sv = 10000 Pa: critical stress = 15 Pa, shear number at 3 m/s = 604
+PI =  5, Sv = 30000 Pa: critical stress = 31 Pa, shear number at 3 m/s = 291
+PI = 10, Sv = 10000 Pa: critical stress = 20 Pa, shear number at 3 m/s = 446
+PI = 10, Sv = 30000 Pa: critical stress = 42 Pa, shear number at 3 m/s = 215
+PI = 20, Sv = 10000 Pa: critical stress = 39 Pa, shear number at 3 m/s = 229
+PI = 20, Sv = 30000 Pa: critical stress = 81 Pa, shear number at 3 m/s = 111
+```
+
+A small shear number means a strong soil compared with the water. The hole size grows as a power of the shear number.
+
+</div>
+
+<div class="tcard">
+
+## Practical points
+- The equation was derived from tests on a sandy clay with PI from 5 to 16; be careful far outside that range.
+- Fissured or slaking clay can fail much faster than the strength suggests.
+- Repeated wetting and drying weakens the surface between floods.
+
+
+<details><summary>Which soil scours more, one with a high or a low critical shear stress?</summary>
+
+The one with the **low** critical stress, since its shear number is larger.
+
+</details>
+
+
+<details><summary>Why saturate the sample before testing?</summary>
+
+In a flood the bed is wet; a dry sample would appear much stronger than it is.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Guessing Sv instead of testing a saturated sample.
 - Using the equation far outside PI 5 to 16.
