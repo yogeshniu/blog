@@ -73,6 +73,91 @@ Staggered blocks or a toothed end sill near the end of the floor break up the re
 
 <div class="tcard">
 
+## The sections
+<figure class="em-fig hec-fig"><img src="/img/cd/glacis-section.png" loading="lazy" alt="Straight glacis fall"><figcaption>Straight glacis fall</figcaption></figure>
+
+<figure class="em-fig hec-fig"><img src="/img/cd/baffle-section.png" loading="lazy" alt="Baffle (Inglis) fall"><figcaption>Baffle (Inglis) fall</figcaption></figure>
+
+</div>
+
+<div class="tcard">
+
+## Choosing the throat width
+A narrow throat saves concrete but raises q, H and the energy to destroy per metre. Compare a few widths:
+
+
+<p class="out-label">Results</p>
+
+```text
+throat 16 m (100% of bed)   q = 1.88   H = 1.07 m   yc = 0.71 m
+throat 14 m (88% of bed)   q = 2.14   H = 1.17 m   yc = 0.78 m
+throat 12 m (75% of bed)   q = 2.50   H = 1.29 m   yc = 0.86 m
+throat 10 m (62% of bed)   q = 3.00   H = 1.46 m   yc = 0.97 m
+```
+
+</div>
+
+<div class="tcard">
+
+## Transitions for a flumed fall
+The approach narrows quickly (about 1 along to 1 across is acceptable, because the flow is accelerating). The exit must widen slowly (about 3 along to 1 across), or the jet stays in the middle and whirlpools eat the banks.
+
+</div>
+
+<div class="tcard">
+
+## Jump position on a glacis
+On a slope, gravity adds force along the flow. The simple level-floor formula is slightly on the safe side for the depth needed. Designers put the toe of the jump on the glacis at full flow and check that it does not leave the floor at low flow.
+
+</div>
+
+<div class="tcard">
+
+## Sizing the baffle fall, worked
+
+<p class="out-label">Results</p>
+
+```text
+yc = 0.86 m
+baffle height about 0.86 m, thickness about 0.57 m
+platform length about 4.5 m
+```
+
+</div>
+
+<div class="tcard">
+
+## Appurtenances
+| Item | Purpose | Caution |
+|---|---|---|
+| Friction blocks | break high bottom velocity | damaged by boulders |
+| Toothed or solid end sill | lift the flow off the bed | holds sediment |
+| Splitters on the glacis | spread the jet | catch debris |
+| Deflector wall | keep the jump stable | adds cost |
+
+</div>
+
+<div class="tcard">
+
+## Comparison
+| Point | Vertical | Glacis | Baffle |
+|---|---|---|---|
+| Discharge | small | medium to large | large |
+| Tailwater sensitivity | moderate | higher | low |
+| Construction | simplest | moderate | most work |
+| Can measure flow | with a suitable crest | yes, if broad crested | yes, at the crest |
+
+
+<details><summary>q = 2 m²/s. Estimate the baffle height and platform length.</summary>
+
+y<sub>c</sub> = 0.74 m, so h<sub>b</sub> ≈ **0.74 m** and length ≈ **3.9 m**.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Fluming sharply without a gentle expansion, so the jet stays in the middle and eats the banks.
 - Setting the cistern floor without checking low flows.

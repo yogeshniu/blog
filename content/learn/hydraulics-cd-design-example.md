@@ -106,6 +106,79 @@ The creep path was too short for coarse sand, and the exit gradient left no marg
 
 <div class="tcard">
 
+## The layout you are designing
+<figure class="em-fig hec-fig"><img src="/img/cd/sarda-section.png" loading="lazy" alt="Section of the fall"><figcaption>Section of the fall</figcaption></figure>
+
+<figure class="em-fig hec-fig"><img src="/img/cd/sarda-plan.png" loading="lazy" alt="Plan of the fall"><figcaption>Plan of the fall</figcaption></figure>
+
+</div>
+
+<div class="tcard">
+
+## The rating of the designed crest
+<figure class="em-fig hec-fig"><img src="/img/cd/rating-curve.png" loading="lazy" alt="Head over the crest at other discharges"><figcaption>Head over the crest at other discharges</figcaption></figure>
+
+</div>
+
+<div class="tcard">
+
+## Uplift under the revised floor
+<figure class="em-fig hec-fig"><img src="/img/cd/uplift.png" loading="lazy" alt="Seepage head along the floor of the revised trial"><figcaption>Seepage head along the floor of the revised trial</figcaption></figure>
+
+</div>
+
+<div class="tcard">
+
+## Check at half discharge
+At 5 m³/s the head and the downstream depth are both lower. The fall must still hold the jump.
+
+
+<p class="out-label">Results</p>
+
+```text
+Q = 10.0: H = 0.777 m, cistern needed = 5.4 m, depth 0.28 m
+Q =  5.0: H = 0.513 m, cistern needed = 4.4 m, depth 0.21 m
+```
+
+The full flow governs the cistern here, so the design stands.
+
+</div>
+
+<div class="tcard">
+
+## Quantities to carry to the drawing
+| Item | Value |
+|---|---|
+| Crest length | 8.0 m |
+| Crest width | 0.82 m |
+| Crest height above downstream bed | 2.25 m |
+| Cistern length and depth | 5.4 m and 0.28 m (provide 6 m and 0.3 m) |
+| Total floor length | 20 m |
+| Cutoff depths | 1.5 m upstream, 2.5 m downstream |
+
+</div>
+
+<div class="tcard">
+
+## What a full design adds
+- Stability of the crest wall against overturning and sliding.
+- Design of wing walls as retaining walls, with the canal empty.
+- Reinforcement or joints in the floor.
+- Scour depth downstream and the length of pitching.
+- Dewatering and construction sequence.
+- Drawings and quantities.
+
+
+<details><summary>The discharge becomes 12 m³/s with the same crest. What happens to H?</summary>
+
+H = (12 × 0.82^(1/6)/(1.84 × 8))^0.6 = **0.87 m**, so the upstream level rises about 9 cm.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Stopping at the first trial.
 - Forgetting the case of an empty canal downstream with water held upstream.

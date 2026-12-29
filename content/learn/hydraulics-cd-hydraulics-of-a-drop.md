@@ -63,6 +63,97 @@ y<sub>c</sub> = (4/9.81)^(1/3) = **0.742 m**.
 
 <div class="tcard">
 
+## The energy picture
+Follow the total energy line from upstream to downstream. Upstream it is nearly level with a small velocity head. At the crest the flow passes through **critical depth**. Down the face or through the air, the depth becomes small and the speed high. The jump then loses energy suddenly, and the flow leaves at subcritical depth.
+
+<figure class="em-fig hec-fig"><img src="/img/cd/glacis-section.png" loading="lazy" alt="Water surface and total energy line through a glacis fall"><figcaption>Water surface and total energy line through a glacis fall</figcaption></figure>
+
+</div>
+
+<div class="tcard">
+
+## Critical flow in detail
+Specific energy is E = y + q²/(2 g y²). For a given q it is least at the critical depth, where
+
+<p class="hd-eq">Fr = q / (y √(g y)) = 1,   E_min = 1.5 y<sub>c</sub></p>
+
+Below E_min the flow cannot pass, which is why the crest controls the upstream level.
+
+
+<p class="out-label">Results</p>
+
+```text
+yc = 0.742 m, minimum energy = 1.112 m
+  depth 0.300 m  ->  E = 2.565 m
+  depth 0.500 m  ->  E = 1.315 m
+  depth 0.742 m  ->  E = 1.112 m
+  depth 1.200 m  ->  E = 1.342 m
+  depth 2.000 m  ->  E = 2.051 m
+```
+
+Notice that two different depths give the same energy: one fast and shallow, one slow and deep.
+
+</div>
+
+<div class="tcard">
+
+## The jump in two charts
+<figure class="em-fig hec-fig"><img src="/img/cd/jump-chart.png" loading="lazy" alt="Depth ratio and energy lost in a hydraulic jump on a level floor"><figcaption>Depth ratio and energy lost in a hydraulic jump on a level floor</figcaption></figure>
+
+A jump with Fr₁ below about 1.7 is only a wavy surface and loses little. From 2.5 to 4.5 it tends to oscillate. From 4.5 to 9 it is steady and loses about half to two thirds of the energy. Canal falls often work at Fr₁ between 2 and 4, so blocks or a baffle help.
+
+</div>
+
+<div class="tcard">
+
+## The vertical drop by drop number
+<figure class="em-fig hec-fig"><img src="/img/cd/drop-number.png" loading="lazy" alt="Where the nappe lands and the depths below it (equations of Rand)"><figcaption>Where the nappe lands and the depths below it (equations of Rand)</figcaption></figure>
+
+The water under the nappe forms a pool. Air must be able to reach that space; otherwise the pressure falls, the nappe clings to the wall and may vibrate.
+
+</div>
+
+<div class="tcard">
+
+## Three tailwater cases
+| Tailwater compared with y₂ | What happens | Action |
+|---|---|---|
+| Lower | jump swept downstream over unprotected bed | lower the floor, add a sill or blocks |
+| Equal | jump at the intended place | ideal |
+| Higher | jump drowned, jet may run along the bed | longer floor |
+
+Check several discharges, not only the full one. The downstream depth follows Manning's equation and can fall faster than y₂ as the flow drops.
+
+</div>
+
+<div class="tcard">
+
+## Worked example: both energy levels
+Upstream bed 101.50 m, depth 1.5 m, velocity 0.7 m/s. Downstream bed 100.00 m, same depth and velocity.
+
+
+<p class="out-label">Results</p>
+
+```text
+upstream TEL = 103.025 m
+downstream TEL = 101.525 m
+energy to be destroyed = 1.500 m
+power destroyed per metre of width = 18.4 kW
+```
+
+Even a modest fall destroys tens of kilowatts for every metre of width, all day. That is why the floor and pitching matter.
+
+
+<details><summary>q = 3 m²/s, y₁ = 0.4 m. Find y₂.</summary>
+
+Fr₁ = 3/(0.4√(9.81×0.4)) = 3.79, so y₂ = 0.2 (√(1+8×14.3) − 1) = **1.95 m**.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using total discharge where discharge per metre is needed.
 - Designing only for full flow; a lower flow with low tailwater can be worse.

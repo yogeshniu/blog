@@ -463,3 +463,12 @@
     - /learn/hydraulics/cd-seepage-and-floor/
     - /learn/hydraulics/cd-glacis-and-baffle-falls/
     - /learn/hydraulics/cd-design-example/
+- title: "Stepped spillways"
+  blurb: "Flow regimes, air, cavitation, energy at the toe and converging walls, from a USBR research report."
+  steps:
+    - /learn/hydraulics/ss-stepped-basics/
+    - /learn/hydraulics/ss-nappe-and-skimming/
+    - /learn/hydraulics/ss-crest-and-air/
+    - /learn/hydraulics/ss-cavitation-and-walls/
+    - /learn/hydraulics/ss-energy-and-friction/
+    - /learn/hydraulics/ss-walls-and-research/

@@ -101,6 +101,78 @@ L = 12 × 2 = **24 m**.
 
 <div class="tcard">
 
+## The exit gradient chart
+<figure class="em-fig hec-fig"><img src="/img/cd/khosla-chart.png" loading="lazy" alt="Khosla&#x27;s relation between α = b/d and the exit gradient"><figcaption>Khosla's relation between α = b/d and the exit gradient</figcaption></figure>
+
+To use it: find α, read the value, multiply by H<sub>s</sub>/d. A longer floor moves you right and lowers the value slowly; a deeper cutoff acts twice, raising d and lowering α.
+
+
+<p class="out-label">Results</p>
+
+```text
+ d (m)   alpha   G_E     1 in
+  1.0    20.0  0.221    4.5
+  1.5    13.3  0.178    5.6
+  2.0    10.0  0.152    6.6
+  2.5     8.0  0.135    7.4
+  3.0     6.7  0.121    8.2
+```
+
+</div>
+
+<div class="tcard">
+
+## Uplift along the floor
+<figure class="em-fig hec-fig"><img src="/img/cd/uplift.png" loading="lazy" alt="The worked example: seepage head left under each point of the floor"><figcaption>The worked example: seepage head left under each point of the floor</figcaption></figure>
+
+In Bligh's method the head falls in proportion to the creep length passed. The cutoffs use up head without adding floor length, which is why they are efficient.
+
+</div>
+
+<div class="tcard">
+
+## Why the floor is thickest near the crest
+Uplift is largest just downstream of the point where the water on top becomes shallow. Upstream of the crest the water above the floor presses down and balances the uplift, so a nominal thickness is enough there. Downstream, the floor's own weight must resist it, and in the jump trough there is little water on top.
+
+</div>
+
+<div class="tcard">
+
+## Ways to reduce uplift
+| Measure | Effect |
+|---|---|
+| Upstream floor or blanket | head is lost before the water reaches the crest |
+| Upstream cutoff | same, in less length |
+| Pressure relief holes with filter | release pressure safely near the downstream end |
+| Deeper downstream cutoff | mainly lowers the exit gradient, but raises uplift on the floor |
+
+The last row matters: a downstream cutoff holds pressure back under the floor. Put length upstream to cut uplift, and depth downstream to cut the exit gradient.
+
+</div>
+
+<div class="tcard">
+
+## Filters
+Where seepage comes out, graded layers of sand and gravel or a geotextile let water escape and keep soil in. A filter is cheaper than a failure.
+
+</div>
+
+<div class="tcard">
+
+## Minimum dimensions
+Department standards commonly set a minimum floor thickness of about 0.3 to 0.5 m and a minimum cutoff depth below the scour depth. Check the local standard.
+
+
+<details><summary>H<sub>s</sub> = 1.5 m, fine sand, safe G<sub>E</sub> = 1/6, b = 12 m. Is a 1.5 m cutoff enough?</summary>
+
+α = 8, λ = 4.53, G<sub>E</sub> = (1.5/1.5)/(π×2.13) = 0.150. Safe is 0.167, so **yes**.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Counting a cutoff only once. The path goes down one face and up the other.
 - Making the downstream floor thin because the water there looks calm.

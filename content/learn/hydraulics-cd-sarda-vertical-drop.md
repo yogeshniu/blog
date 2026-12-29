@@ -69,6 +69,98 @@ L<sub>c</sub> = 5√1.05 = **5.12 m**; x = ¼ × 1.05^(2/3) = **0.26 m**.
 
 <div class="tcard">
 
+## The drawings
+<figure class="em-fig hec-fig"><img src="/img/cd/sarda-section.png" loading="lazy" alt="Longitudinal section of a Sarda type fall with the symbols used below"><figcaption>Longitudinal section of a Sarda type fall with the symbols used below</figcaption></figure>
+
+<figure class="em-fig hec-fig"><img src="/img/cd/sarda-plan.png" loading="lazy" alt="Plan: curved wings upstream, straight walls at the cistern, warped wings and pitching downstream"><figcaption>Plan: curved wings upstream, straight walls at the cistern, warped wings and pitching downstream</figcaption></figure>
+
+</div>
+
+<div class="tcard">
+
+## Why this shape
+The fall was developed for the Sarda canal system in India, where the soil is sandy and a deep cut would reach groundwater. So the drop is kept low, the canal is not narrowed, and the cistern is shallow.
+
+</div>
+
+<div class="tcard">
+
+## Crest shapes
+<figure class="em-fig hec-fig"><img src="/img/cd/crest-shapes.png" loading="lazy" alt="The two crest sections and their top widths"><figcaption>The two crest sections and their top widths</figcaption></figure>
+
+The rectangular crest has a vertical upstream face and a slightly battered downstream face. The larger trapezoidal crest has sloping faces on both sides for stability.
+
+</div>
+
+<div class="tcard">
+
+## Deriving the head
+The discharge formula has H on both sides through (H/B)^(1/6). Solve it directly:
+
+<p class="hd-eq">H^(5/3) = Q B^(1/6) / (C L),   C = 1.84 or 1.99</p>
+
+<figure class="em-fig hec-fig"><img src="/img/cd/rating-curve.png" loading="lazy" alt="Head against discharge for an 8 m crest, B = 0.82 m"><figcaption>Head against discharge for an 8 m crest, B = 0.82 m</figcaption></figure>
+
+
+<p class="out-label">Results</p>
+
+```text
+Q =   3.0 m3/s   H = 0.377 m
+Q =   5.0 m3/s   H = 0.513 m
+Q =   7.5 m3/s   H = 0.654 m
+Q =  10.0 m3/s   H = 0.777 m
+Q =  14.0 m3/s   H = 0.951 m
+```
+
+Read the table: at low flow the head is small, so the upstream level falls less than the canal's normal depth would. Designers check half discharge as well as full.
+
+</div>
+
+<div class="tcard">
+
+## Cistern charts
+<figure class="em-fig hec-fig"><img src="/img/cd/cistern-chart.png" loading="lazy" alt="Cistern length and depth from the two empirical formulas"><figcaption>Cistern length and depth from the two empirical formulas</figcaption></figure>
+
+</div>
+
+<div class="tcard">
+
+## Floor, walls and protection, item by item
+| Part | Usual practice |
+|---|---|
+| Upstream floor | short, with a cutoff at its start |
+| Upstream wings | circular, radius several times H, running into the bank |
+| Crest wall | brick or concrete masonry, coped with strong concrete |
+| Drain holes | at upstream bed level, to empty the canal for repair |
+| Cistern | level floor, depth x below the downstream bed |
+| Downstream wings | vertical for the cistern length, then warped to the canal slope |
+| Pitching | stone on filter beyond the floor, ending in a toe wall |
+| End sill | low, to lift the fast bottom flow |
+
+</div>
+
+<div class="tcard">
+
+## Design order
+1. Fix discharge, bed width, depths and levels up and down.
+2. Choose rectangular or trapezoidal crest.
+3. Solve H and B together.
+4. Set the crest level.
+5. Size the cistern.
+6. Fix floor lengths and cutoffs from seepage (next lesson).
+7. Size walls and protection.
+
+
+<details><summary>Q = 6 m³/s, L = 6 m, B = 0.8 m, rectangular crest. Find H.</summary>
+
+H^(5/3) = 6 × 0.8^(1/6)/(1.84 × 6) = 0.524, so H = **0.68 m**.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using H without the velocity head on a fast approach channel.
 - Making the crest narrower than the bed, which concentrates the flow.

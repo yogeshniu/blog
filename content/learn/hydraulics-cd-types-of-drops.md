@@ -68,6 +68,114 @@ These are guides. Department standards and site conditions decide.
 
 <div class="tcard">
 
+## All the common types side by side
+<figure class="em-fig hec-fig"><img src="/img/cd/types.png" loading="lazy" alt="Eight types of canal drop (schematic, not to scale)"><figcaption>Eight types of canal drop (schematic, not to scale)</figcaption></figure>
+
+</div>
+
+<div class="tcard">
+
+## Ogee fall
+The face follows the shape of a falling jet, then curves back to the floor. The water stays in contact with the masonry, so little energy is lost. It draws down the upstream water because the crest is low. Old canals have many; new ones seldom use it.
+
+</div>
+
+<div class="tcard">
+
+## Rapid
+A long sloping paved bed, often 1 in 10 to 1 in 20. The jump forms weakly and the paving is expensive. It suits sites with plenty of boulders and a ground slope that already matches the rapid.
+
+</div>
+
+<div class="tcard">
+
+## Stepped fall
+The total drop is divided into several small ones. Each step loses some energy. Masonry work is large. The modern form, built with roller compacted concrete on dams, is covered in the stepped spillway chapter.
+
+</div>
+
+<div class="tcard">
+
+## Trapezoidal notch fall
+A high wall across the canal has one or more trapezoidal notches. The notch shape is chosen so that the upstream depth at any discharge is nearly the normal depth, so there is no draw-down or heading up. The discharge of one notch is
+
+<p class="hd-eq">Q = (2/3) C<sub>d</sub> √(2g) H^1.5 (l + 0.8 H tan θ)</p>
+
+where l is the bottom width, θ the side angle from vertical and C<sub>d</sub> about 0.7. Choose l and θ so the formula gives the full supply discharge at full supply depth and half the discharge at its depth.
+
+
+<p class="out-label">Results</p>
+
+```text
+tan(theta) = 0.201   bottom width l = 1.279 m
+check: Q at 1.20 m = 4.00 m3/s
+```
+
+</div>
+
+<div class="tcard">
+
+## Well drop and pipe drop
+The water drops into a shaft and leaves through a pipe or opening near the bottom. The pool in the well takes the impact. It is compact, so it suits large heights with small flows, for example where a field channel crosses a terrace.
+
+</div>
+
+<div class="tcard">
+
+## Simple vertical drop
+A crest wall, a free fall and a shallow cistern. It is cheap and reliable for small and medium flows. The next lessons design it.
+
+</div>
+
+<div class="tcard">
+
+## Straight glacis fall
+The crest is often narrowed. Water accelerates down a 2:1 slope and jumps near the foot. It suits discharges where a free fall would hit the floor too hard.
+
+</div>
+
+<div class="tcard">
+
+## Montague fall
+The glacis is curved in a parabola, so that the water keeps a horizontal speed component and the jump is slightly more efficient. The curved formwork costs more and the gain is small.
+
+</div>
+
+<div class="tcard">
+
+## Baffle fall
+A glacis followed by a level platform and a wall. The wall holds the jump on the platform whatever the downstream level.
+
+</div>
+
+<div class="tcard">
+
+## Chute and baffled chute
+For large drops a lined chute runs down the slope to a stilling basin. A **baffled apron** chute puts blocks on the slope and needs no tailwater (see HEC-14 notes 11).
+
+</div>
+
+<div class="tcard">
+
+## Classification by purpose
+| Class | Meaning |
+|---|---|
+| Meter fall | measures discharge |
+| Non-meter fall | only loses height |
+| Flumed fall | throat narrower than the canal |
+| Unflumed fall | full width |
+
+
+<details><summary>Which type would you pick for 0.1 m³/s dropping 4 m beside a terrace?</summary>
+
+A **pipe drop or well drop**: small flow, large height, little space.
+
+</details>
+
+</div>
+
+<div class="tcard">
+
 ## Common mistakes
 - Using an ogee face and expecting it to remove energy.
 - Fluming heavily on a weak foundation.
