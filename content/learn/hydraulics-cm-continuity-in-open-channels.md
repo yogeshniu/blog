@@ -36,6 +36,16 @@ For a rectangular channel of width b and depth y, A = b y:
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="a-gvJKOFTvc" title="Continuity Equation Open Channel Flow" >}}
+
+<p class="flow-cap">Continuity Equation Open Channel Flow, by ENG-School on YouTube (4:12)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Discharge per metre width
 It is often easier to work with one metre of width:
 

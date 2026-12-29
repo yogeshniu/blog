@@ -34,6 +34,16 @@ A length of river between two points is called a **reach**. If more water enters
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="t3mJeK8-oxk" title="Muskingum Method for Flood Routing: The Graphical Method with Animation" >}}
+
+<p class="flow-cap">Muskingum Method for Flood Routing: The Graphical Method with Animation, by Amro Mohamed Elfeki on YouTube (2:50)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Point form
 Make the reach very short and the time very small. We get:
 

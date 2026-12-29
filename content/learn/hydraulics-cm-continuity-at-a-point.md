@@ -30,6 +30,16 @@ Picture a tiny cube of water. If water leaves faster along one direction than it
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="7zkT41q3A2s" title="Differential Form of Continuity Equation" >}}
+
+<p class="flow-cap">Differential Form of Continuity Equation, by LearnChemE on YouTube (6:14)</p>
+
+</div>
+
+<div class="tcard">
+
 ## The equation
 Let u, v, w be the velocity in the x, y and z directions.
 

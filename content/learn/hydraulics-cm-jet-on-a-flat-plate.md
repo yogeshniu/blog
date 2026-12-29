@@ -30,6 +30,16 @@ Point a hose at a wall. You can see the water spread out and you know the wall i
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="0T5uolHvWi0" title="Fluids Lab: Impact of a Jet" >}}
+
+<p class="flow-cap">Fluids Lab: Impact of a Jet, by Western Illinois University on YouTube (2:54)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Step by step
 - Water enters the box moving towards the plate at V.
 - It leaves sideways, so its velocity towards the plate is now 0.

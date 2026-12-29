@@ -35,6 +35,16 @@ The efficiency compares useful power F×V with the energy given to the water.
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="Hg-7yJGfdak" title="How a Waterjet works, Jet propulsion pump" >}}
+
+<p class="flow-cap">How a Waterjet works, Jet propulsion pump, by Andy on YouTube (6:38)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Worked example
 V = 5 m/s, V_j = 15 m/s, Q = 0.2 m³/s.
 

@@ -30,6 +30,16 @@ A **sluice gate** holds back water and lets it out underneath. The gate must res
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="u5P9PowTegI" title="Open Channel Flow Experiment - Sluice Gate & Hydraulic Jump Analysis" >}}
+
+<p class="flow-cap">Open Channel Flow Experiment - Sluice Gate &amp; Hydraulic Jump Analysis, by Ozgur Kisi on YouTube (5:45)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Step by step
 Work with one metre of width. Put the faces where the flow is straight, a little before and after the gate.
 

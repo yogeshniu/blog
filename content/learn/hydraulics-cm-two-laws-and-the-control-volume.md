@@ -37,6 +37,16 @@ We cannot follow every drop of water. So we draw an imaginary box around the par
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="LDxSxqKCDJ0" title="CONTROL VOLUME - Thermodynamics Animation" >}}
+
+<p class="flow-cap">CONTROL VOLUME - Thermodynamics Animation, by EarthPen on YouTube (2:03)</p>
+
+</div>
+
+<div class="tcard">
+
 ## The two laws in words
 Think of a water tank. If 10 litres come in and 8 litres go out, 2 litres stay inside. That is continuity:
 

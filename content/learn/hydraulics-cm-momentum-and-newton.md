@@ -32,6 +32,16 @@ For flowing water, ρQ kilograms pass each second. Each second they carry moment
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="l4xjqsldi7U" title="Momentum Equation" >}}
+
+<p class="flow-cap">Momentum Equation, by TutorialsPoint on YouTube (1:33)</p>
+
+</div>
+
+<div class="tcard">
+
 ## The equation
 For steady flow with one inlet and one outlet:
 

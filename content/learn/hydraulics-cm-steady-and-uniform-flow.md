@@ -32,6 +32,16 @@ Stand at one spot and watch.
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="FHVPcoB7DVY" title="Steady and uniform flow combination, 3d animation fluid mechanics" >}}
+
+<p class="flow-cap">Steady and uniform flow combination, 3d animation fluid mechanics, by NiLTime on YouTube (1:55)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Question 2: does it change along the flow?
 Freeze time and walk downstream.
 - **Uniform:** the velocity is the same everywhere you go.

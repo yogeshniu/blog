@@ -30,6 +30,16 @@ Turn on a kitchen tap. In the sink the water spreads thin and fast, then suddenl
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="7tjf8HWiR3Y" title="What is a Hydraulic Jump?" >}}
+
+<p class="flow-cap">What is a Hydraulic Jump?, by Practical Engineering on YouTube (8:43)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Why momentum
 A jump loses much energy in its rolling water, and we do not know how much in advance. But the force balance is simple: on a level bed, with little friction, M₁ = M₂.
 

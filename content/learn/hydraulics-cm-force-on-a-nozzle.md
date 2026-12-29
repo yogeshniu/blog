@@ -30,6 +30,16 @@ A **nozzle** is a short narrowing piece that makes a fast jet. Water inside it t
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="QDQlR9PxjRc" title="Momentum Equation - Nozzle - Hydraulics Example 6" >}}
+
+<p class="flow-cap">Momentum Equation - Nozzle - Hydraulics Example 6, by Fast Civil Engineering on YouTube (4:32)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Step by step
 1. Box: from the bolted joint (section 1) to the jet just outside (section 2).
 2. Continuity: A₁V₁ = A₂V₂.

@@ -34,6 +34,16 @@ In a long straight canal, the water soon settles to one depth and one speed. Thi
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="4veqCRM-zY8" title="Expression for Shear Stress on Boundary of Channel" >}}
+
+<p class="flow-cap">Expression for Shear Stress on Boundary of Channel, by Hydropower on YouTube (5:19)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Step by step
 Weight along the slope = γ × A × L × sin α. Friction = τ₀ × P × L. Set them equal:
 

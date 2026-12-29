@@ -32,6 +32,16 @@ A smooth plate can only push **at right angles** to its surface. It cannot drag 
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="b7oBHRGr9eY" title="Force Exerted by a Jet on a Stationary Flat Inclined Plate" >}}
+
+<p class="flow-cap">Force Exerted by a Jet on a Stationary Flat Inclined Plate, by TutorialsPoint on YouTube (4:03)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Across the plate
 The jet has a velocity V sin θ towards the plate. After striking, none is left in that direction.
 

@@ -36,6 +36,16 @@ A is the area of flow. For a full round pipe, A = πD²/4.
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="hVb3DlcEovU" title="Volumetric Flow Rate Formula - Physics Animation" >}}
+
+<p class="flow-cap">Volumetric Flow Rate Formula - Physics Animation, by EarthPen on YouTube (1:37)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Why this formula is true
 In one second, water moving at speed V travels V metres. The water that passes a section in that second fills a tube of length V and area A. Its volume is A × V. That is the discharge.
 

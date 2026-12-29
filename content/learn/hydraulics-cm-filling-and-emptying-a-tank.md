@@ -36,6 +36,16 @@ dh/dt is how fast the water level moves, in metres per second.
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="HQ366gVl90w" title="Find Time Taken to Empty a Tank - Continuity Equation Example Problem" >}}
+
+<p class="flow-cap">Find Time Taken to Empty a Tank - Continuity Equation Example Problem, by Brian Bernard on YouTube (9:04)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Worked example
 A tank of plan area 25 m² receives 60 L/s and releases 35 L/s.
 

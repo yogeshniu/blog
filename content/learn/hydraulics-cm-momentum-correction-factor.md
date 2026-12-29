@@ -34,6 +34,16 @@ u is the velocity at each point. The average of the squares is bigger than the s
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="yOyeXZWL-SM" title="3.18.2 Momentum correction factor - ME404 -" >}}
+
+<p class="flow-cap">3.18.2 Momentum correction factor - ME404 -, by RGPV Official on YouTube (3:58)</p>
+
+</div>
+
+<div class="tcard">
+
 ## The factor β
 <p class="hd-eq">β = (∫ u² dA) / (V² A),  and momentum per second = β ρ Q V</p>
 

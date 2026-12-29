@@ -32,6 +32,16 @@ Run alongside a friend and they seem slow. In the same way, a bucket moving at u
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="7f5yd7g8MWg" title="Voith: Functioning of Pelton turbines (EN)" >}}
+
+<p class="flow-cap">Voith: Functioning of Pelton turbines (EN), by Voith Group on YouTube (2:53)</p>
+
+</div>
+
+<div class="tcard">
+
 ## A wheel full of buckets
 One bucket after another takes the jet, so the whole flow Q does work:
 

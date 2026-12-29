@@ -30,6 +30,16 @@ Water wants to go straight. A bend forces it to turn, so the water pushes outwar
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="xg7pnrfPwNc" title="Joint Restraint vs Thrust Blocks" >}}
+
+<p class="flow-cap">Joint Restraint vs Thrust Blocks, by EBAA Iron, Inc. on YouTube (5:31)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Step by step
 Take x along the incoming pipe. The bend turns the flow by θ.
 

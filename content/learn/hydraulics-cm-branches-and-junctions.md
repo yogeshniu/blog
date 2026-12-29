@@ -34,6 +34,16 @@ For this junction: Q₁ = Q₂ + Q₃.
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="EJK1Tsdis90" title="Physics 34.1 Bernoulli's Equation & Flow in Pipes (11 of 38) Flow Continuity at a Junction" >}}
+
+<p class="flow-cap">Physics 34.1 Bernoulli&#x27;s Equation &amp; Flow in Pipes (11 of 38) Flow Continuity at a Junction, by Michel van Biezen on YouTube (4:24)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Method
 1. Draw an arrow on every pipe to show the flow direction.
 2. Write "in = out".

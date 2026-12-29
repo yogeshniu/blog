@@ -38,6 +38,16 @@ The first part is momentum. The second is pressure.
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="BVj_lVXeu-Y" title="Specific Force - Flow through Open Channels - Applied Hydraulics" >}}
+
+<p class="flow-cap">Specific Force - Flow through Open Channels - Applied Hydraulics, by Ekeeda on YouTube (2:50)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Trying different depths
 
 <p class="out-label">Results</p>

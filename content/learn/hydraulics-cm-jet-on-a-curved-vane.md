@@ -30,6 +30,16 @@ A **vane** is a curved surface that turns a jet smoothly. Turbine blades work th
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="RwzeXVqM1ZM" title="Momentum Equation - Impact Of Jet On Curved Vane" >}}
+
+<p class="flow-cap">Momentum Equation - Impact Of Jet On Curved Vane, by SOSEngSolutions on YouTube (1:20)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Step by step
 The water enters along x at V. It leaves at the same speed V (smooth vane), turned by θ. So the outlet parts are V cos θ and V sin θ.
 

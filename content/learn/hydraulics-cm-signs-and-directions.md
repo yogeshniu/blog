@@ -32,6 +32,16 @@ Most wrong answers in momentum problems come from one wrong plus or minus sign. 
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="xmAnRNpxUKU" title="Solved Problem: Linear Momentum Quiz" >}}
+
+<p class="flow-cap">Solved Problem: Linear Momentum Quiz, by Fluid Matters on YouTube (9:39)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Splitting a velocity
 A velocity V at angle θ above the x-axis has:
 

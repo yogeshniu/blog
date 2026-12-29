@@ -32,6 +32,16 @@ The two laws work as a team. Continuity tells how fast the water goes. Momentum 
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="hXApWf1r0Eo" title="Integral Momentum Balance on a Pipe with Tee" >}}
+
+<p class="flow-cap">Integral Momentum Balance on a Pipe with Tee, by LearnChemE on YouTube (11:40)</p>
+
+</div>
+
+<div class="tcard">
+
 ## What each law gives
 | Law | Usual unknown |
 |---|---|

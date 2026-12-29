@@ -33,6 +33,16 @@ Imagine a queue passing through a doorway. You can follow one group of people, o
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="VZMAILszolA" title="Reynolds Transport Theorem in 82 Seconds" >}}
+
+<p class="flow-cap">Reynolds Transport Theorem in 82 Seconds, by TensorPhilia on YouTube (1:22)</p>
+
+</div>
+
+<div class="tcard">
+
 ## The link in words
 For anything the water carries (mass, momentum):
 

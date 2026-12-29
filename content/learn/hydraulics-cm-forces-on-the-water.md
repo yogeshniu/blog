@@ -35,6 +35,16 @@ The left side of the momentum equation is the sum of **all** forces on the water
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="3MvRpp7WnK0" title="HYDROSTATIC PRESSURE (Fluid Pressure) in 8 Minutes!" >}}
+
+<p class="flow-cap">HYDROSTATIC PRESSURE (Fluid Pressure) in 8 Minutes!, by Less Boring Lectures on YouTube (8:46)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Gauge pressure
 Use **gauge pressure**, which is pressure above the air. Then a jet in open air has p = 0.
 

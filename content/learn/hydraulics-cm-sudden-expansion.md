@@ -30,6 +30,16 @@ Here a small pipe opens suddenly into a large one. The water shoots in as a jet,
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="757hkD1nD1M" title="6.4 Total pressure loss at a sudden expansion" >}}
+
+<p class="flow-cap">6.4 Total pressure loss at a sudden expansion, by learnfluidmechanics on YouTube (0:43)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Step by step
 1. Box: starts just inside the large pipe at the step, ends where the flow is even again.
 2. At the start the pressure across the whole large section is taken as p₁.

@@ -30,6 +30,16 @@ comments = false
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="MGKAGDVCQZc" title="What is Stilling Basin - Type I (Explained)" >}}
+
+<p class="flow-cap">What is Stilling Basin - Type I (Explained), by Engineering Breakdown on YouTube (0:46)</p>
+
+</div>
+
+<div class="tcard">
+
 ## The idea
 The blocks add a force against the flow. So the specific force after the jump is smaller than before:
 

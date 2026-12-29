@@ -34,6 +34,16 @@ Water is treated as **incompressible**: its density stays the same.
 
 <div class="tcard">
 
+## Watch
+
+{{< youtube id="2Px0_fyDVq0" title="The Continuity Equation 3d animation fluid" >}}
+
+<p class="flow-cap">The Continuity Equation 3d animation fluid, by NiLTime on YouTube (1:58)</p>
+
+</div>
+
+<div class="tcard">
+
 ## Where it comes from
 Draw the box from section 1 to section 2. Mass in each second is ρA₁V₁. Mass out each second is ρA₂V₂. Nothing is stored. So the two are equal, and ρ cancels.
 
