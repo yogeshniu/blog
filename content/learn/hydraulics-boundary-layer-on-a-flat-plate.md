@@ -20,6 +20,12 @@ comments = false
 <p class="hd-eq">Laminar (Blasius): δ = 5 x / √Re_x,  C_f = 0.664 / √Re_x</p>
 <p class="hd-eq">Turbulent: δ = 0.37 x / Re_x^(1/5),  C_f = 0.059 / Re_x^(1/5)</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="hL19PH9UGWY" title="Boundary Layer Animated Over Flat Plate" >}}
+
+<p class="flow-cap">Boundary Layer Animated Over Flat Plate, by Tidepodious on YouTube (1:02)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Free-stream velocity (m/s): 1</li>
 <li>Distance from the leading edge (m): 2</li>

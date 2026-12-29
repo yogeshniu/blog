@@ -20,6 +20,12 @@ comments = false
 <p class="hd-eq">Joukowsky ΔH = a ΔV / g</p>
 <p class="hd-eq">Critical closure time T_c = 2L/a</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="6ydsAIHWVNM" title="What is Water Hammer? - DFT Inc." >}}
+
+<p class="flow-cap">What is Water Hammer? - DFT Inc., by DFT Inc. - Check &amp; Control Valve Manufacturer on YouTube (2:39)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Reservoir head above valve (m): 150</li>
 <li>Pipe length (m): 600</li>

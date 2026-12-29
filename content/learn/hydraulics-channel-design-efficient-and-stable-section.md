@@ -19,6 +19,12 @@ comments = false
 <p class="hd-eq">Best rectangle b = 2y; best trapezium: half a hexagon (z = 1/√3)</p>
 <p class="hd-eq">τ₀ = γ R S ≤ τ_c = θ_c (γ_s − γ) d</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="GHXY3TqLrzs" title="Most Efficient Channel Section Explained - Open Channel Flow - Last-Minute Revision #13" >}}
+
+<p class="flow-cap">Most Efficient Channel Section Explained - Open Channel Flow - Last-Minute Revision #13, by ToolsForEngineers (Nepal) on YouTube (1:23)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Design discharge (m³/s): 15</li>
 <li>Manning n: 0.022</li>

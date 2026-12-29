@@ -20,6 +20,12 @@ comments = false
 <p class="hd-eq">Log forms use the logarithms of the flows</p>
 <p class="hd-eq">Plotting position (Weibull) T = (n + 1) / rank</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="mEY64UpYj0M" title="100 year flood term explained" >}}
+
+<p class="flow-cap">100 year flood term explained, by Horizons Regional Council on YouTube (3:19)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Annual maximum flows (m³/s): 420, 515, 380, 690, 445, 580, 360, 810, 505, 470, 640, 395, 725, 540, 430, 600, 485, 950, 410, 560</li>
 <li>Return period of interest (years): 100</li>

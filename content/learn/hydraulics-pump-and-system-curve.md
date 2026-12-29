@@ -21,6 +21,12 @@ comments = false
 <p class="hd-eq">Power = ρ g Q H / η</p>
 <p class="hd-eq">NPSH available = p_atm/γ − h_suction − losses − p_vapour/γ</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="K_-44C_l4UU" title="Centrifugal Pumps: Pump Curve vs System Curve Explained - Operating Point, Throttling &amp; VFD" >}}
+
+<p class="flow-cap">Centrifugal Pumps: Pump Curve vs System Curve Explained - Operating Point, Throttling &amp; VFD, by Beyond the P&amp;ID on YouTube (3:05)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Static lift (m): 30</li>
 <li>System loss coefficient K (s²/m⁵): 400</li>

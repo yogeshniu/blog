@@ -20,6 +20,12 @@ comments = false
 <p class="hd-eq">A_s dz/dt = Q − Q_turbine</p>
 <p class="hd-eq">Thoma area A_th = L A_t / (2 g β H)</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="I2ZZoaoR83U" title="Surge tank Explained" >}}
+
+<p class="flow-cap">Surge tank Explained, by Electrical Engineering XYZ on YouTube (1:38)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Tunnel length (m): 3500</li>
 <li>Tunnel diameter (m): 5</li>

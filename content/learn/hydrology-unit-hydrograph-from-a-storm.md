@@ -19,6 +19,12 @@ comments = false
 <p class="hd-eq">Depth (cm) = Σ DRH × Δt / area</p>
 <p class="hd-eq">UH ordinate = DRH ordinate / depth</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="mMmzhQtRPmo" title="4-Hour Unit Hydrograph Derivation - Complex Storm Hydrograph Numerical Explained #civilengineering" >}}
+
+<p class="flow-cap">4-Hour Unit Hydrograph Derivation - Complex Storm Hydrograph Numerical Explained #civilengineering, by Class 1 to B.Tech(Civil)  on YouTube (6:25)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Measured flood, each time step (m³/s): 20, 20, 55, 130, 185, 160, 115, 80, 52, 34, 24, 20</li>
 <li>Baseflow (m³/s): 20</li>

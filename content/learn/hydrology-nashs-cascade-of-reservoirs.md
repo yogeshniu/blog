@@ -19,6 +19,12 @@ comments = false
 <p class="hd-eq">u(t) = (1 / (K Γ(n))) (t/K)^(n−1) e^(−t/K)</p>
 <p class="hd-eq">From data: n K = lag of runoff centroid behind rain centroid</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="2S6nVNAMAMU" title="Nash Unit Hydrograph Model: Cascade of Linear Reservoirs" >}}
+
+<p class="flow-cap">Nash Unit Hydrograph Model: Cascade of Linear Reservoirs, by Amro Mohamed Elfeki on YouTube (1:35)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Number of reservoirs n: 3</li>
 <li>Storage constant K (h): 4</li>

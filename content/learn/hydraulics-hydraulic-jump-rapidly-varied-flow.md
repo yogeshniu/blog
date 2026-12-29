@@ -20,6 +20,12 @@ comments = false
 <p class="hd-eq">ΔE = (y₂ − y₁)³ / (4 y₁ y₂)</p>
 <p class="hd-eq">Any section: M(y₁) = M(y₂)</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="v5gXfyViGIE" title="Hydraulic jump demonstration" >}}
+
+<p class="flow-cap">Hydraulic jump demonstration, by Ashe S on YouTube (2:30)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Channel shape: Trapezium</li>
 <li>Bed width b (m): 5</li>

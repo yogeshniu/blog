@@ -20,6 +20,12 @@ comments = false
 <p class="hd-eq">Critical: Q² T / (g A³) = 1</p>
 <p class="hd-eq">Fr = V / √(g A/T)</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="n_u5fPoQDQY" title="Uniform flow in an open channel" >}}
+
+<p class="flow-cap">Uniform flow in an open channel, by Fluids Explained on YouTube (8:42)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Channel shape: Trapezium</li>
 <li>Bed width b (m): 5</li>

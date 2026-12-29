@@ -21,6 +21,12 @@ comments = false
 <p class="hd-eq">Storm duration t_r = t_p / 5.5</p>
 <p class="hd-eq">W50 = 2.14 / q^1.08,  W75 = 1.22 / q^1.08,  q = Q_p/A</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="ZuSj53-H8eY" title="L 7 e Snyder Unit Hydrograph" >}}
+
+<p class="flow-cap">L 7 e Snyder Unit Hydrograph, by HEC-HMS on YouTube (4:13)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Catchment area (km²): 300</li>
 <li>Main river length L (km): 40</li>

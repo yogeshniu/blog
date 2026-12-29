@@ -19,6 +19,12 @@ comments = false
 <p class="hd-eq">∂(hu)/∂t + ∂(hu² + g h²/2)/∂x = g h (S₀ − S_f)</p>
 <p class="hd-eq">Stability: Courant number (|u| + √(gh)) Δt/Δx ≤ 1</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="hmKLxoAPU1c" title="Dam-breach experiment: outburst flood from an overtopping lake (USGS)" >}}
+
+<p class="flow-cap">Dam-breach experiment: outburst flood from an overtopping lake (USGS), by Daniel García-Castellanos on YouTube (1:55)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Water depth behind the dam (m): 10</li>
 <li>Depth downstream (0 = dry, m): 2</li>

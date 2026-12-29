@@ -19,6 +19,12 @@ comments = false
 <p class="hd-eq">I = Σ (T/5)^1.514</p>
 <p class="hd-eq">Surplus appears only when the soil store is full</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="9pu7iNMxpb8" title="Potential evapotranspiration using Thornthwaite's method" >}}
+
+<p class="flow-cap">Potential evapotranspiration using Thornthwaite&#x27;s method, by The Study Sphere on YouTube (5:53)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Monthly rain, Jan–Dec (mm): 15, 20, 35, 60, 120, 260, 380, 340, 200, 60, 10, 12</li>
 <li>Monthly mean temperature (°C): 10, 13, 17, 21, 23, 24, 24, 24, 23, 20, 15, 11</li>

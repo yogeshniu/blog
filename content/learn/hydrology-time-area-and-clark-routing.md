@@ -19,6 +19,12 @@ comments = false
 <p class="hd-eq">O_t = C I_t + (1 − C) O_(t−1)</p>
 <p class="hd-eq">C = Δt / (R + Δt/2),  I_t = average inflow of the step</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="5q0ULBwi9OI" title="Solving IUH with Clark's Method - IOE 2074 Aswin - Hydrology" >}}
+
+<p class="flow-cap">Solving IUH with Clark&#x27;s Method - IOE 2074 Aswin - Hydrology, by Hydropower on YouTube (5:18)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Area between isochrones, nearest first (km²): 15, 40, 55, 30, 10</li>
 <li>Excess rain in each time step (cm): 1</li>

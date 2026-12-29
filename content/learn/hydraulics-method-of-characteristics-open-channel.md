@@ -19,6 +19,12 @@ comments = false
 <p class="hd-eq">Along dx/dt = V − c:  d(V − 2c)/dt = g (S₀ − S_f)</p>
 <p class="hd-eq">c = √(g y); stable when Δt ≤ Δx / (|V| + c)</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="YAv5a3Cls-E" title="Characteristic Curves in PDEs - Mach Cones, Wave Propagation &amp; Discontinuities" >}}
+
+<p class="flow-cap">Characteristic Curves in PDEs - Mach Cones, Wave Propagation &amp; Discontinuities, by Sciwords on YouTube (5:14)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Starting depth (m): 2</li>
 <li>Starting velocity (m/s): 1</li>

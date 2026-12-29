@@ -20,6 +20,12 @@ comments = false
 <p class="hd-eq">1/√f = −2 log(k/3.7D + 2.51/(Re √f))</p>
 <p class="hd-eq">Minor loss h_m = K V²/2g</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="6V3Ctem6hdM" title="What is Head Loss? Pressure Drop? Pressure Loss? ( Fluid Animation)" >}}
+
+<p class="flow-cap">What is Head Loss? Pressure Drop? Pressure Loss? ( Fluid Animation), by NiLTime on YouTube (5:16)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Find: Head loss from discharge</li>
 <li>Discharge (m³/s): 0.5</li>

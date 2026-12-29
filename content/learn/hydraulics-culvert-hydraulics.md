@@ -18,6 +18,12 @@ comments = false
 <p class="hd-eq">Inlet, submerged: Q = C_d B H √(2g (HW − H/2))</p>
 <p class="hd-eq">Outlet: HW = TW + (1 + K_e + 2 g n² L / R^(4/3)) V²/2g − S₀ L</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="jyOb9fkYN1M" title="2022-03 - Inlet and Outlet Control of Culvert" >}}
+
+<p class="flow-cap">2022-03 - Inlet and Outlet Control of Culvert, by Eddy Lau on YouTube (1:06)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Discharge (m³/s): 12</li>
 <li>Barrel width (m): 2.5</li>

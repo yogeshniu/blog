@@ -19,6 +19,12 @@ comments = false
 <p class="hd-eq">Philip: f = ½ S t^(−½) + K,  F = S √t + K t</p>
 <p class="hd-eq">Horton: f = f_c + (f₀ − f_c) e^(−kt)</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="bs3BqBUPfrc" title="HORTON INFILTRATION EQUATION (Part A)" >}}
+
+<p class="flow-cap">HORTON INFILTRATION EQUATION (Part A), by Frances Angelique Ubana on YouTube (6:43)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Sorptivity S (cm/h^½): 3</li>
 <li>Philip K (cm/h): 0.8</li>

@@ -18,6 +18,12 @@ comments = false
 <div class="tcard"><p>Because the unit hydrograph is treated as <b>linear</b>, each burst of excess rain makes its own scaled and delayed copy of it. The flood is the sum of those copies plus baseflow.</p>
 <p class="hd-eq">Q_n = Σ P_m · U_(n−m+1) + baseflow</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="mgYaHGN-RHA" title="Convolution" >}}
+
+<p class="flow-cap">Convolution, by Seema Shah-Fairbank on YouTube (7:31)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Unit hydrograph (m³/s per cm): 0, 12, 40, 56, 47, 32, 20, 11, 5, 0</li>
 <li>Excess rain in each step (cm): 1.5, 3, 0.8</li>

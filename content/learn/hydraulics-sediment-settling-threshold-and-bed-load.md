@@ -20,6 +20,12 @@ comments = false
 <p class="hd-eq">Meyer-Peter and Müller: q_b / √((s − 1) g d³) = 8 (θ − 0.047)^1.5</p>
 <p class="hd-eq">Rouse number w / (κ u*)</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="oH41JmzIJz4" title="Bedload and suspended load in a sustained flow. Flume experiment explained. GCS Geology" >}}
+
+<p class="flow-cap">Bedload and suspended load in a sustained flow. Flume experiment explained. GCS Geology, by G.C.S Argentina on YouTube (1:18)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Grain size d (mm): 2</li>
 <li>Flow depth (m): 2</li>

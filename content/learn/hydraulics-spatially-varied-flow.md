@@ -18,6 +18,12 @@ comments = false
 <p class="hd-eq">Inflow: dy/dx = (S₀ − S_f − 2 Q q / (g A²)) / (1 − Fr²)</p>
 <p class="hd-eq">Side weir: dQ/dx = −(2/3) C_d √(2g) (y − p)^1.5</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="sbFKlGNFRfE" title="Earth dam model with side channel spillway" >}}
+
+<p class="flow-cap">Earth dam model with side channel spillway, by Yaseen Aziz on YouTube (1:49)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Case: Side-channel spillway (inflow)</li>
 <li>Channel width (m): 5</li>

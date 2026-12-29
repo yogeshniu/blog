@@ -19,6 +19,12 @@ comments = false
 <p class="hd-eq">E = y + Q² / (2 g A²)</p>
 <p class="hd-eq">M = Q² / (g A) + A ȳ</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="OVFZZbju52U" title="Specific Energy" >}}
+
+<p class="flow-cap">Specific Energy, by Kenneth Lamb on YouTube (5:59)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Channel shape: Trapezium</li>
 <li>Bed width b (m): 5</li>

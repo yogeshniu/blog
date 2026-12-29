@@ -360,6 +360,8 @@
     if (!kept[part]) { kept[part] = {}; PARTS[part].inputs.forEach(function (i) { kept[part][i[0]] = i[2]; }); }
     return kept[part];
   }
+  /* the lesson's own video card, taken from the page before the calculator redraws it */
+  var clip = root.querySelector('.lesson .yt-lite'), watch = clip && clip.closest('.tcard');
   function frame() {
     T.store.set(XT.key || 'hydraulics-part', part);
     var p = PARTS[part], v = values();
@@ -373,6 +375,7 @@
       (tip(part) ? '<div class="tcard hx-try"><h2>💡 Try this</h2><p>' + tip(part) + '</p></div>' : '') +
       '<div class="hd-move"><button class="tbtn" type="button" id="hx-prev"' + (part === 0 ? ' disabled' : '') + '>← Previous topic</button><button class="tbtn" type="button" id="hx-next"' + (part === PARTS.length - 1 ? ' disabled' : '') + '>Next topic →</button></div>' +
       '<details class="tcard hx-refs"><summary>📚 References and further study</summary>' + XT.references.map(function (g) { return '<h3>' + g[0] + '</h3><ul><li>' + g[1].join('</li><li>') + '</li></ul>'; }).join('') + '</details>';
+    if (watch) root.querySelector('.hd-lesson').after(watch);
     solve();
     practice();
   }

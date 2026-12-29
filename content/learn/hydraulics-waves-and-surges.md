@@ -20,6 +20,12 @@ comments = false
 <p class="hd-eq">(V₁ + w) y₁ = (V₂ + w) y₂</p>
 <p class="hd-eq">(V₁ + w)² = g y₂ (y₁ + y₂) / (2 y₁)</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="CQ5x1Jv_8IQ" title="An Introduction to Negative Surges, Expansion Waves and Negative Waves in Open Channel" >}}
+
+<p class="flow-cap">An Introduction to Negative Surges, Expansion Waves and Negative Waves in Open Channel, by Hubert Chanson on YouTube (1:07)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Initial depth (m): 2</li>
 <li>Initial velocity (m/s): 1.5</li>

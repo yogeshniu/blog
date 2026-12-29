@@ -18,6 +18,12 @@ comments = false
 <div class="tcard"><p>To turn a storm into a flood we need the part that runs off. The <b>φ index</b> is a constant loss rate chosen so that the rain above it equals the measured direct runoff.</p>
 <p class="hd-eq">Σ max(P_i − φ Δt, 0) = direct runoff depth</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="kCXQmelwjjk" title="Infiltration - Part 1: Phi Index Method" >}}
+
+<p class="flow-cap">Infiltration - Part 1: Phi Index Method, by HydroMohsen on YouTube (4:06)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Rain in each time step (mm): 6, 14, 28, 20, 9, 3</li>
 <li>Time step (h): 1</li>

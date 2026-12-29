@@ -19,6 +19,12 @@ comments = false
 <p class="hd-eq">Direct step: Δx = ΔE / (S₀ − S̄_f)</p>
 <p class="hd-eq">Standard step: E₂ = E₁ + (S₀ − S̄_f) Δx, solved for y₂</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="AxFTCY7-Fwk" title="Gradually Varied Flow: Mild and Steep Slopes and the Surface Profiles - Hydraulics 45" >}}
+
+<p class="flow-cap">Gradually Varied Flow: Mild and Steep Slopes and the Surface Profiles - Hydraulics 45, by It is Soft Info on YouTube (5:17)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Channel shape: Trapezium</li>
 <li>Bed width b (m): 5</li>

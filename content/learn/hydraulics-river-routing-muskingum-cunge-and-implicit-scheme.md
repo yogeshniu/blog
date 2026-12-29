@@ -18,6 +18,12 @@ comments = false
 <p class="hd-eq">K = Δx/c,  X = ½ (1 − q / (S₀ c Δx))</p>
 <p class="hd-eq">Preissmann: values weighted by θ between time levels (0.55 to 1)</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="aUdExHpePOY" title="L 9 d Muskingum Cunge Routing Method" >}}
+
+<p class="flow-cap">L 9 d Muskingum Cunge Routing Method, by HEC-HMS on YouTube (5:40)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Channel width (m): 50</li>
 <li>Manning n: 0.035</li>

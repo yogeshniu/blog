@@ -19,6 +19,12 @@ comments = false
 <p class="hd-eq">h = r Q|Q|,  r = 8 f L / (g π² D⁵)</p>
 <p class="hd-eq">Loop correction ΔQ = −Σ h / Σ (2 r |Q|)</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="pxCWxGHKo2M" title="Hardy Cross Method" >}}
+
+<p class="flow-cap">Hardy Cross Method, by Kenneth Lamb on YouTube (7:33)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Inflow at A (L/s): 100</li>
 <li>Demand at B (L/s): 30</li>

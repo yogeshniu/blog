@@ -19,6 +19,12 @@ comments = false
 <p class="hd-eq">Series: h = h₁ + h₂</p>
 <p class="hd-eq">Parallel: h₁ = h₂, Q = Q₁ + Q₂</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="As9JdyBUXHM" title="Pipes In Parallel" >}}
+
+<p class="flow-cap">Pipes In Parallel, by Kenneth Lamb on YouTube (5:24)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Total discharge (m³/s): 0.8</li>
 <li>Pipe 1 diameter (m): 0.6</li>

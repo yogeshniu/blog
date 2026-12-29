@@ -20,6 +20,12 @@ comments = false
 <p class="hd-eq">Sharp-crested: Q = (2/3) C_d √(2g) L H^1.5</p>
 <p class="hd-eq">V-notch: Q = (8/15) C_d √(2g) tan(θ/2) H^2.5</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="YkR79oDAgOg" title="What is a Weir?" >}}
+
+<p class="flow-cap">What is a Weir?, by Practical Engineering on YouTube (8:23)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Depth upstream of gate (m): 3</li>
 <li>Gate opening (m): 0.5</li>

@@ -18,6 +18,12 @@ comments = false
 <p class="hd-eq">S(t) = U(t) + U(t − D) + U(t − 2D) + …</p>
 <p class="hd-eq">U_new(t) = [S(t) − S(t − D′)] × D / D′</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="wSvFrX48JOo" title="S-Hydrograph" >}}
+
+<p class="flow-cap">S-Hydrograph, by Seema Shah-Fairbank on YouTube (5:41)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Unit hydrograph ordinates at the time step (m³/s): 0, 20, 60, 82, 70, 47, 30, 17, 8, 2, 0</li>
 <li>Time step of the ordinates (h): 2</li>

@@ -19,6 +19,12 @@ comments = false
 <p class="hd-eq">f = K (1 + ψ Δθ / F)</p>
 <p class="hd-eq">Ponding time t_p = K ψ Δθ / (i (i − K))</p>
 </div>
+<div class="tcard"><h2>Watch</h2>
+
+{{< youtube id="gohZTrsKcRg" title="3 3 6 2 1 Introducing the Green and Ampt model" >}}
+
+<p class="flow-cap">3 3 6 2 1 Introducing the Green and Ampt model, by Selker and Or: Soil Hydrology and Biophysics on YouTube (6:36)</p>
+</div>
 <div class="tcard"><h2>Worked example</h2><h3>Given</h3><ul>
 <li>Saturated conductivity K (cm/h): 1.09</li>
 <li>Suction head ψ (cm): 11</li>
