@@ -371,8 +371,8 @@
     - /learn/data/privacy-and-fairness/
     - /learn/data/reproducible-work/
     - /learn/data/capstone-project/
-- title: Continuity and momentum
-  blurb: "Two laws, thirty short lessons: jets, bends, gates and jumps."
+- title: Continuity, momentum and Bernoulli
+  blurb: "Forty lessons: jets, bends, gates, jumps, meters and pumps."
   steps:
     - /learn/hydraulics/cm-two-laws-and-the-control-volume/
     - /learn/hydraulics/cm-discharge-and-mean-velocity/
@@ -404,3 +404,13 @@
     - /learn/hydraulics/cm-force-on-baffle-blocks/
     - /learn/hydraulics/cm-wall-shear-in-uniform-flow/
     - /learn/hydraulics/cm-jet-propulsion-and-review/
+    - /learn/hydraulics/cm-bernoulli-the-idea/
+    - /learn/hydraulics/cm-bernoulli-heads-and-grade-lines/
+    - /learn/hydraulics/cm-bernoulli-when-it-applies/
+    - /learn/hydraulics/cm-bernoulli-flow-from-a-tank/
+    - /learn/hydraulics/cm-bernoulli-venturi-meter/
+    - /learn/hydraulics/cm-bernoulli-pitot-tube/
+    - /learn/hydraulics/cm-bernoulli-siphon/
+    - /learn/hydraulics/cm-bernoulli-with-losses/
+    - /learn/hydraulics/cm-bernoulli-pumps-and-turbines/
+    - /learn/hydraulics/cm-bernoulli-three-laws-together/

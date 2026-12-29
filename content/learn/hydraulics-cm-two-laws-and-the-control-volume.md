@@ -22,7 +22,7 @@ Water in pipes and rivers looks complicated. Yet a large share of everyday hydra
 - **Continuity:** water is not created and not destroyed. What goes in must come out, or stay inside.
 - **Momentum:** to speed water up, slow it down or turn it, something must push it.
 
-This chapter uses only these two ideas. We take them slowly, one step at a time.
+We take these two slowly, one step at a time. Lessons 31 to 40 then add a third tool, the Bernoulli equation.
 
 </div>
 

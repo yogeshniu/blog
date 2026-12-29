@@ -80,7 +80,7 @@ force on the reducer = p1A1 − p2A2 − ρQ(V2−V1) = 4929 N, downstream
 <div class="tcard">
 
 ## About pressures
-These two laws do not always give the pressure. In this chapter a pressure that is needed is stated as a measured value.
+These two laws do not always give the pressure. Here a pressure that is needed is stated as a measured value. Lessons 31 to 40 show how Bernoulli can estimate it.
 
 </div>
 
