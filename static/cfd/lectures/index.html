@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFD basics for hydraulic engineers: ten lectures</title>
+<style>
+:root{--ink:#1c2830;--soft:#55656f;--line:#d5dde2;--water:#0f6a86;--pale:#eef4f6;--warn:#9a4a12;--warnbg:#fcf3ea}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+main,header{max-width:900px;margin:0 auto;padding:0 24px}header{padding-top:52px}
+h1{font-size:36px;line-height:1.15;margin:0 0 12px}h2{font-size:26px;margin:60px 0 12px;padding-top:18px;border-top:2px solid var(--water)}
+h3{font-size:19px;margin:30px 0 6px}p,li{max-width:74ch}a{color:var(--water)}
+code{font:14.5px/1.5 Consolas,monospace;background:var(--pale);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:#14242d;color:#e4eef2;padding:14px 16px;border-radius:6px;overflow-x:auto;font:14.5px/1.55 Consolas,monospace}pre code{background:none;padding:0;color:inherit}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:22px 0}figure img,figure svg{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}figcaption{font-size:15px;color:var(--soft);margin-top:6px}
+.note{background:var(--pale);padding:12px 16px;border-radius:6px;margin:18px 0}.warn{background:var(--warnbg);color:#5b2d0c;padding:12px 16px;border-radius:6px;margin:18px 0}
+.note p,.warn p{margin:0}nav ol{columns:2;padding-left:22px}nav a{text-decoration:none}@media(max-width:640px){nav ol{columns:1}h1{font-size:29px}}
+@media print{h2{break-after:avoid}figure,table,pre{break-inside:avoid}pre{background:#fff;color:#000;border:1px solid #999}}
+
+.eq{font:19px/1.7 Cambria,"Times New Roman",serif;background:var(--pale);padding:10px 16px;border-radius:6px;margin:14px 0;overflow-x:auto}
+details{margin:12px 0;border:1px solid var(--line);border-radius:6px;padding:10px 14px}summary{cursor:pointer;font-weight:600}
+</style></head><body>
+<header><h1>CFD basics for hydraulic engineers</h1>
+<p>Ten lectures for someone who studied fluid mechanics once and wants it back. They start from Newton's law and end at reading an OpenFOAM file. You need Q = AV, Bernoulli and a little calculus. All examples are invented.</p></header>
+<main>
+<nav><h3>Lectures</h3><ol>
+<li><a href="#l1">What CFD is, and how it grew</a></li><li><a href="#l2">Water: pressure, viscosity, Reynolds number</a></li><li><a href="#l3">The Navier–Stokes equations</a></li><li><a href="#l4">From equations to cells: CFD by hand</a></li><li><a href="#l5">Numerical schemes</a></li><li><a href="#l6">Finding the pressure: SIMPLE and its family</a></li><li><a href="#l7">Turbulence and the k-ε, k-ω and SST models</a></li><li><a href="#l8">Walls and roughness</a></li><li><a href="#l9">What OpenFOAM is</a></li><li><a href="#l10">Errors, and how much to trust an answer</a></li></ol>
+<p><a href="#sheet">Formula sheet</a> · <a href="#test">Test yourself</a></p></nav>
+
+<h2 id="l1">Lecture 1. What CFD is, and how it grew</h2>
+<p>CFD means computational fluid dynamics: solving the equations of moving fluid with a computer. The equations are old. What is new is that we can solve them for real shapes.</p>
+<p>For a straight pipe, Manning or Darcy–Weisbach is enough. For a bend followed by a split, or flow around a pier, no simple formula fits. You then have two choices: build a physical model, or calculate the flow in many small pieces. The second is CFD.</p>
+<div class="tw"><table><tr><th>When</th><th>What happened</th></tr>
+<tr><td>1822–1845</td><td>Navier, then Stokes, write the equations of viscous flow</td></tr>
+<tr><td>1883–1895</td><td>Reynolds shows when flow becomes turbulent, then averages the equations</td></tr>
+<tr><td>1922</td><td>Richardson publishes an attempt to calculate the weather by hand, cell by cell. The forecast fails, but the idea is right.</td></tr>
+<tr><td>1950s–60s</td><td>Computers make it practical. Harlow's group at Los Alamos develops many of the early methods.</td></tr>
+<tr><td>1972–74</td><td>Patankar and Spalding publish SIMPLE; Launder and Spalding publish the standard k-ε model</td></tr>
+<tr><td>1981</td><td>Hirt and Nichols publish the volume of fluid method for water surfaces</td></tr>
+<tr><td>1994</td><td>Menter publishes the SST model</td></tr>
+<tr><td>2004</td><td>OpenFOAM, begun at Imperial College London around 1989, becomes free and open source</td></tr></table></div>
+<h3>The five steps of every CFD study</h3>
+<ol><li><b>Shape.</b> Describe the space filled by water.</li><li><b>Mesh.</b> Cut it into cells.</li><li><b>Physics.</b> Choose the equations, the turbulence model and the boundary conditions.</li><li><b>Solve.</b> Repeat until the balance settles.</li><li><b>Judge.</b> Check it against hand calculations and reality.</li></ol>
+<p>The computer does step 4. The engineer is responsible for the other four.</p>
+
+<h2 id="l2">Lecture 2. Water: pressure, viscosity, Reynolds number</h2>
+<h3>Two kinds of force between neighbours</h3>
+<p>Imagine a small cube of water inside a flow. Its neighbours act on it in two ways. <b>Pressure</b> pushes straight onto each face. <b>Shear stress</b> drags along the face, when neighbouring layers move at different speeds.</p>
+<div class="eq">τ = μ du/dy</div>
+<p>μ is the dynamic viscosity, how strongly the layers drag each other. Dividing by density gives the kinematic viscosity, ν = μ/ρ. For water it is about 1.0 × 10⁻⁶ m²/s at 20 °C and 1.3 × 10⁻⁶ at 10 °C.</p>
+<h3>Reynolds number</h3>
+<p>Moving water wants to keep going (inertia). Viscosity tries to calm it. Their ratio is the Reynolds number:</p>
+<div class="eq">Re = V L / ν</div>
+<p>L is a typical size. For a conduit we use the hydraulic diameter, D<sub>h</sub> = 4A/P, where P is the wetted perimeter. In a pipe, flow is smooth (laminar) below about 2,000 and normally turbulent above about 4,000.</p>
+<p><b>Example.</b> A conduit has V = 2 m/s and D<sub>h</sub> = 2 m. Re = 2 × 2 / 10⁻⁶ = 4 million. Nearly every flow in a hydropower scheme is strongly turbulent, which is why Lecture 7 matters so much.</p>
+
+<h2 id="l3">Lecture 3. The Navier–Stokes equations</h2>
+<p>They look frightening, but they say only two things: <b>water is not lost</b>, and <b>force = mass × acceleration</b>.</p>
+<h3>Water is not lost: continuity</h3>
+<p>Water hardly compresses. So whatever flows into a small box must flow out of it. If more leaves through the right than enters from the left, the difference must come in through the other faces:</p>
+<div class="eq">∂u/∂x + ∂v/∂y + ∂w/∂z = 0 &nbsp;&nbsp; or, in short, &nbsp; ∇·<b>U</b> = 0</div>
+<p>This is Q = A₁V₁ = A₂V₂, written for a point instead of a whole pipe.</p>
+<h3>Force = mass × acceleration: momentum</h3>
+<p>Take a cube of water with sides dx, dy, dz. Its mass is ρ dx dy dz.</p>
+<ol><li><b>Pressure force in x.</b> The left face is pushed by p and the right face by a slightly different pressure. The net push is −(∂p/∂x) dx dy dz.</li>
+<li><b>Friction force in x.</b> The shear on the top face differs slightly from the shear on the bottom. Adding all faces gives μ(∂²u/∂x² + ∂²u/∂y² + ∂²u/∂z²) dx dy dz.</li>
+<li><b>Weight</b> gives ρ g<sub>x</sub> dx dy dz.</li></ol>
+<p>Divide everything by the mass:</p>
+<div class="eq">∂<b>U</b>/∂t + (<b>U</b>·∇)<b>U</b> = −(1/ρ)∇p + ν∇²<b>U</b> + <b>g</b></div>
+<div class="tw"><table><tr><th>Term</th><th>In words</th><th>Where you meet it</th></tr>
+<tr><td>∂U/∂t</td><td>Speed changing with time at a fixed place</td><td>Gate opening, surges</td></tr>
+<tr><td>(U·∇)U</td><td>Speed changing because the water moves to a new place</td><td>Contractions, bends, piers</td></tr>
+<tr><td>−(1/ρ)∇p</td><td>Push from high pressure to low</td><td>Everywhere</td></tr>
+<tr><td>ν∇²U</td><td>Friction, which evens out differences in speed</td><td>Close to walls</td></tr>
+<tr><td>g</td><td>Gravity</td><td>Any flow with a free surface</td></tr></table></div>
+<h3>The term that causes all the trouble</h3>
+<p>The second term is acceleration without any change in time. Stand beside a nozzle in steady flow: nothing changes at any point, yet each drop of water speeds up as it passes through.</p>
+<p>That term multiplies velocity by velocity. Double the speed and it becomes four times larger. The equation is therefore <b>nonlinear</b>: small disturbances can grow, and that is where turbulence comes from. It is also why there is no general formula for the answer.</p>
+<h3>Bernoulli is hiding inside</h3>
+<p>Take steady flow, ignore friction, and follow one streamline. Then the equation can be added up along the line and becomes:</p>
+<div class="eq">p/(ρg) + V²/(2g) + z = constant</div>
+<p>So Bernoulli is Navier–Stokes without friction. Head loss is what friction and eddies take away.</p>
+<details><summary>Check: a contraction from 1 m/s to 3 m/s. How much does the pressure head fall?</summary><p>(3² − 1²) / (2 × 9.81) = 0.41 m, without losses.</p></details>
+
+<h2 id="l4">Lecture 4. From equations to cells: CFD by hand</h2>
+<p>A computer cannot handle a smooth curve with endless points. So we divide the space into cells and keep <b>one value per cell</b>. For each cell we write a balance. This is the <b>finite volume method</b>, the one OpenFOAM uses.</p>
+<p>Its great strength: what leaves one cell through a face enters the next cell through the same face. So water and momentum are conserved exactly, even on a coarse mesh.</p>
+<h3>A problem small enough for paper</h3>
+<p>Water flows slowly between two flat plates, 1 unit apart. A steady push G drives it and friction at the plates holds it back. Everything cancels in Navier–Stokes except push and friction:</p>
+<div class="eq">ν d²u/dy² + G = 0</div>
+<p>With ν = 1 and G = 1, calculus gives the exact answer, u = y(1 − y)/2. Let us pretend we do not know it, and use <b>four cells</b>, each h = 0.25 high.</p>
+<p><b>Balance for a middle cell:</b> drag from the cell above + drag from the cell below + push = 0.</p>
+<div class="eq">(u<sub>above</sub> − u)/h + (u<sub>below</sub> − u)/h + G h = 0 &nbsp; → &nbsp; u = (u<sub>above</sub> + u<sub>below</sub> + h²) / 2</div>
+<p><b>Balance for a cell at a plate:</b> the plate has speed 0 and is only half a cell away, so its drag counts double.</p>
+<div class="eq">u = (u<sub>neighbour</sub> + h²) / 3</div>
+<p>Each cell needs its neighbours, which we do not know yet. So <b>guess zero everywhere and go round and round</b>, always using the newest values. h² = 0.0625.</p>
+<div class="tw"><table><tr><th>Round</th><th class="n">Cell 1</th><th class="n">Cell 2</th><th class="n">Cell 3</th><th class="n">Cell 4</th></tr>
+<tr><td>Start</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr><td>1</td><td class="n">0.0208</td><td class="n">0.0417</td><td class="n">0.0521</td><td class="n">0.0382</td></tr><tr><td>2</td><td class="n">0.0347</td><td class="n">0.0747</td><td class="n">0.0877</td><td class="n">0.0501</td></tr><tr><td>5</td><td class="n">0.0577</td><td class="n">0.1174</td><td class="n">0.1194</td><td class="n">0.0606</td></tr><tr><td>20</td><td class="n">0.0625</td><td class="n">0.1250</td><td class="n">0.1250</td><td class="n">0.0625</td></tr><tr><td><b>Exact</b></td><td class="n">0.0547</td><td class="n">0.1172</td><td class="n">0.1172</td><td class="n">0.0547</td></tr></table></div>
+<p>Do rounds 1 and 2 yourself with a calculator. You have then done CFD by hand. A big solver does the same thing with millions of cells.</p>
+<figure><svg viewBox="0 0 760 380" role="img" font-family="Segoe UI, sans-serif" font-size="15"><rect x="90" y="30" width="640" height="10" fill="#8b9aa3"/><rect x="90" y="330" width="640" height="10" fill="#8b9aa3"/><path d="M90 40V330" stroke="#55656f"/><path d="M90 258H730" stroke="#d5dde2"/><path d="M90 185H730" stroke="#d5dde2"/><path d="M90 112H730" stroke="#d5dde2"/><polyline points="90.0,330.0 126.9,325.1 162.5,320.2 196.9,315.3 229.9,310.3 261.7,305.4 292.3,300.5 321.5,295.6 349.5,290.7 376.2,285.8 401.7,280.8 425.9,275.9 448.8,271.0 470.4,266.1 490.7,261.2 509.8,256.3 527.6,251.4 544.2,246.4 559.4,241.5 573.4,236.6 586.2,231.7 597.6,226.8 607.8,221.9 616.7,216.9 624.3,212.0 630.7,207.1 635.8,202.2 639.6,197.3 642.1,192.4 643.4,187.5 643.4,182.5 642.1,177.6 639.6,172.7 635.8,167.8 630.7,162.9 624.3,158.0 616.7,153.1 607.8,148.1 597.6,143.2 586.2,138.3 573.4,133.4 559.4,128.5 544.2,123.6 527.6,118.6 509.8,113.7 490.7,108.8 470.4,103.9 448.8,99.0 425.9,94.1 401.7,89.2 376.2,84.2 349.5,79.3 321.5,74.4 292.3,69.5 261.7,64.6 229.9,59.7 196.9,54.7 162.5,49.8 126.9,44.9 90.0,40.0" fill="none" stroke="#0f6a86" stroke-width="3"/><circle cx="366.8" cy="293.8" r="7" fill="#c8501e"/><text x="24" y="299" fill="#55656f">cell 1</text><circle cx="643.6" cy="221.2" r="7" fill="#c8501e"/><text x="24" y="226" fill="#55656f">cell 2</text><circle cx="643.6" cy="148.8" r="7" fill="#c8501e"/><text x="24" y="154" fill="#55656f">cell 3</text><circle cx="366.8" cy="76.2" r="7" fill="#c8501e"/><text x="24" y="81" fill="#55656f">cell 4</text><text x="90" y="366" fill="#55656f">speed 0</text><text x="660" y="366" fill="#55656f">faster</text><text x="350" y="172" fill="#0f6a86">line: exact answer</text><text x="350" y="222" fill="#c8501e">dots: our four cells</text></svg><figcaption>Speed between the plates. Four cells already find the right shape, but every value is a little too high.</figcaption></figure>
+<h3>Three lessons from this small problem</h3>
+<ul><li><b>Iterating means correcting a guess.</b> The numbers stop moving when the balances are satisfied. What is still out of balance is the <b>residual</b>.</li>
+<li><b>Converged does not mean correct.</b> After 20 rounds nothing moves any more, yet the answer is still wrong. That error comes from the mesh, and more iterations will never remove it.</li>
+<li><b>Smaller cells remove it in a predictable way.</b> Here is the average speed; the exact value is 0.08333:</li></ul>
+<div class="tw"><table><tr><th class="n">Cells</th><th class="n">Average speed</th><th class="n">Error</th></tr><tr><td class="n">4</td><td class="n">0.09375</td><td class="n">12.5%</td></tr><tr><td class="n">8</td><td class="n">0.08594</td><td class="n">3.1%</td></tr><tr><td class="n">16</td><td class="n">0.08398</td><td class="n">0.8%</td></tr><tr><td class="n">32</td><td class="n">0.08350</td><td class="n">0.2%</td></tr></table></div>
+<p>Halve the cells and the error falls to a quarter. That is called <b>second-order accuracy</b>. If it halves only once, the method is first order. This is the reason engineers repeat a run on a finer mesh.</p>
+
+<h2 id="l5">Lecture 5. Numerical schemes</h2>
+<p>We keep values at cell centres, but the balances need values <b>on the faces</b> between cells. A scheme is the rule for guessing the face value. It sounds like a detail, but it can change the answer.</p>
+<p>The test: a sharp front, like clean water followed by muddy water, moves along at constant speed. The exact answer is the same sharp step, only further on.</p>
+<figure><svg viewBox="0 0 760 325" role="img" font-family="Segoe UI, sans-serif" font-size="15"><path d="M60 270H740" stroke="#8b9aa3"/><path d="M60 70H740" stroke="#d5dde2"/><text x="22" y="275" fill="#55656f">0</text><text x="22" y="75" fill="#55656f">1</text><path d="M60.0 70H468V270H740" fill="none" stroke="#1c2830" stroke-width="2" stroke-dasharray="5 5"/><polyline points="66.8,70.0 80.4,70.0 94.0,70.0 107.6,70.0 121.2,70.0 134.8,70.0 148.4,70.0 162.0,70.0 175.6,70.0 189.2,70.0 202.8,70.0 216.4,70.0 230.0,70.0 243.6,70.0 257.2,70.0 270.8,70.0 284.4,70.0 298.0,70.0 311.6,70.0 325.2,70.1 338.8,70.2 352.4,70.6 366.0,71.7 379.6,73.8 393.2,78.1 406.8,85.4 420.4,96.8 434.0,113.0 447.6,133.6 461.2,157.5 474.8,182.5 488.4,206.4 502.0,227.0 515.6,243.2 529.2,254.6 542.8,261.9 556.4,266.2 570.0,268.3 583.6,269.4 597.2,269.8 610.8,269.9 624.4,270.0 638.0,270.0 651.6,270.0 665.2,270.0 678.8,270.0 692.4,270.0 706.0,270.0 719.6,270.0 733.2,270.0" fill="none" stroke="#0f6a86" stroke-width="3"/><polyline points="66.8,70.0 80.4,70.0 94.0,70.0 107.6,70.0 121.2,70.0 134.8,70.0 148.4,70.0 162.0,70.0 175.6,70.0 189.2,70.0 202.8,70.0 216.4,70.1 230.0,70.2 243.6,69.7 257.2,69.4 270.8,70.5 284.4,71.9 298.0,70.4 311.6,66.2 325.2,65.0 338.8,71.8 352.4,82.0 366.0,83.2 379.6,68.0 393.2,44.3 406.8,30.5 420.4,41.2 434.0,77.5 447.6,128.0 461.2,178.0 474.8,217.5 488.4,243.5 502.0,258.2 515.6,265.3 529.2,268.3 542.8,269.5 556.4,269.9 570.0,270.0 583.6,270.0 597.2,270.0 610.8,270.0 624.4,270.0 638.0,270.0 651.6,270.0 665.2,270.0 678.8,270.0 692.4,270.0 706.0,270.0 719.6,270.0 733.2,270.0" fill="none" stroke="#c8501e" stroke-width="3"/><polyline points="66.8,70.0 80.4,70.0 94.0,70.0 107.6,70.0 121.2,70.0 134.8,70.0 148.4,70.0 162.0,70.0 175.6,70.0 189.2,70.0 202.8,70.0 216.4,70.0 230.0,70.0 243.6,70.0 257.2,70.0 270.8,70.0 284.4,70.0 298.0,70.0 311.6,70.0 325.2,70.0 338.8,70.0 352.4,70.0 366.0,70.0 379.6,70.2 393.2,70.7 406.8,72.3 420.4,76.5 434.0,86.5 447.6,107.1 461.2,144.1 474.8,195.9 488.4,232.9 502.0,253.5 515.6,263.5 529.2,267.7 542.8,269.3 556.4,269.8 570.0,270.0 583.6,270.0 597.2,270.0 610.8,270.0 624.4,270.0 638.0,270.0 651.6,270.0 665.2,270.0 678.8,270.0 692.4,270.0 706.0,270.0 719.6,270.0 733.2,270.0" fill="none" stroke="#2f8f4e" stroke-width="3"/><text x="70" y="312" fill="#1c2830">dashed: exact</text><text x="220" y="312" fill="#0f6a86">upwind: smeared</text><text x="390" y="312" fill="#c8501e">second order: wiggles</text><text x="590" y="312" fill="#2f8f4e">limited: a compromise</text></svg><figcaption>The same front after moving 20 cells, with three schemes. The exact front is the dashed line.</figcaption></figure>
+<div class="tw"><table><tr><th>Scheme</th><th>Face value</th><th>Result</th></tr>
+<tr><td>Upwind (first order)</td><td>Copy the cell the water comes from</td><td>Never unstable, but smears. The step now spreads over 10 cells.</td></tr>
+<tr><td>Plain second order</td><td>Use both sides</td><td>Sharper, but it invents values: up to 1.20 where the most possible is 1.00</td></tr>
+<tr><td>Limited second order</td><td>Second order where smooth, upwind near jumps</td><td>Fairly sharp and stays between 0 and 1</td></tr></table></div>
+<p>The smearing by upwind acts like extra viscosity that does not exist in the water. It is called <b>false diffusion</b>, and it can hide an eddy or make a slow zone disappear. The invented values are just as dangerous for turbulence energy, which can never be negative.</p>
+<p>That is why a common choice is <code>linearUpwind</code> for velocity and <code>limitedLinear</code> for turbulence.</p>
+<h3>Time steps and the Courant number</h3>
+<div class="eq">Co = U Δt / Δx</div>
+<p>It tells how many cells the water crosses in one time step. When a water surface moves, keep it around 1 or below. <b>Example:</b> at 3 m/s with 0.1 m cells, Co = 1 means a step of 0.033 s. Halve the cells in three directions and you have 8 times the cells and twice the steps: 16 times the work.</p>
+
+<h2 id="l6">Lecture 6. Finding the pressure: SIMPLE and its family</h2>
+<p>We have three momentum equations for three velocities. The fourth unknown is pressure. The fourth equation, continuity, does not contain pressure at all. So how do we find it?</p>
+<p><b>The idea:</b> the correct pressure is the one that makes the velocities conserve water. If too much water piles into a cell, its pressure must rise and push some out.</p>
+<ol><li>Guess the pressure.</li><li>Solve momentum with that guess. The velocities will not conserve water.</li><li>Work out a pressure correction from the water error in each cell.</li><li>Correct pressure and velocities.</li><li>Update the turbulence. Go back to step 2.</li></ol>
+<p>This is <b>SIMPLE</b>. One trip round is one iteration of <code>simpleFoam</code>.</p>
+<h3>Under-relaxation: do not take the whole step</h3>
+<p>Every part of the loop depends on every other, so a full correction often overshoots. We take only a part of it:</p>
+<div class="eq">new value = old value + α × (calculated value − old value)</div>
+<p>With α = 0.7 we accept 70% of the change. Smaller is safer and slower. It changes the path, not the final answer.</p>
+<div class="tw"><table><tr><th>Method</th><th>Use</th><th>OpenFOAM solver</th></tr><tr><td>SIMPLE, SIMPLEC</td><td>Steady flow</td><td><code>simpleFoam</code></td></tr><tr><td>PISO</td><td>Changing flow with small time steps</td><td><code>pisoFoam</code></td></tr><tr><td>PIMPLE</td><td>Changing flow, PISO inside SIMPLE-like loops</td><td><code>pimpleFoam</code>, <code>interFoam</code></td></tr></table></div>
+<h3>Water with a surface</h3>
+<p><code>interFoam</code> adds one more unknown, α, the share of water in each cell: 1 is water, 0 is air, and the surface lies where it is between. This is the <b>volume of fluid</b> method. The flow carries α along, and an extra term keeps the surface from smearing, for the reason you saw in Lecture 5.</p>
+
+<h2 id="l7">Lecture 7. Turbulence and the k-ε, k-ω and SST models</h2>
+<h3>What turbulence is</h3>
+<p>Turbulent water is full of eddies of all sizes. Large eddies, about as big as the conduit, take energy from the main flow. They break into smaller ones, and those into smaller ones again. At the smallest size, viscosity turns the energy into heat. For our 2 m/s conduit the smallest eddies are roughly 0.1 to 0.2 mm across.</p>
+<p>To calculate every eddy, the cells would have to be about that small. That is impossible for a hydraulic structure. There are three ways out:</p>
+<div class="tw"><table><tr><th>Method</th><th>What is calculated</th><th>Use</th></tr><tr><td>DNS</td><td>Every eddy</td><td>Research, small and slow flows</td></tr><tr><td>LES</td><td>Large eddies; small ones are modelled</td><td>Vortices and strong unsteadiness, at high cost</td></tr><tr><td>RANS</td><td>Only the average flow; all eddies are modelled</td><td>Normal design work</td></tr></table></div>
+<h3>Averaging, and the price of it</h3>
+<p>Split the velocity into its average and its fluctuation: u = U + u′. Put this into Navier–Stokes and average. The fluctuations alone average to zero. But the nonlinear term contains <i>products</i>, and the average of a product such as u′v′ is <b>not</b> zero.</p>
+<p>Why not? Near a floor, water moving up (v′ positive) comes from a slower layer, so it is usually slower than its new neighbours (u′ negative). Water moving down is usually faster. Both products are negative. On average, eddies carry momentum towards the wall.</p>
+<p>So a new term appears, the <b>Reynolds stress</b>, −ρ⟨u′v′⟩. It is momentum carried by eddies, and it acts like a very strong friction. We now have more unknowns than equations. This is the <b>closure problem</b>, and every turbulence model is an attempt to solve it.</p>
+<h3>Eddy viscosity</h3>
+<p>In 1877 Boussinesq suggested treating the eddies as if they made the water more viscous:</p>
+<div class="eq">−⟨u′v′⟩ = ν<sub>t</sub> dU/dy</div>
+<p>ν<sub>t</sub> is the <b>eddy viscosity</b>. It is a property of the flow, not of water, and changes from place to place. The model's whole job is to supply ν<sub>t</sub> in each cell. By its units it is a speed times a length: how fast the eddies move, times how big they are. So we need two quantities to describe the eddies.</p>
+<h3>The quantities: k, ε and ω</h3>
+<div class="tw"><table><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>k</td><td>Energy of the eddies per kilogram: ½(u′² + v′² + w′²), averaged</td><td>m²/s²</td></tr><tr><td>ε</td><td>How fast that energy turns into heat</td><td>m²/s³</td></tr><tr><td>ω</td><td>How quickly the eddies turn over: ω = ε/(0.09 k)</td><td>1/s</td></tr></table></div>
+<p>Each has its own transport equation, and all follow one pattern:</p>
+<div class="eq">carried by the flow = spreading + production − destruction</div>
+<p>Production is large where the speed changes sharply: beside walls, and at the edge of a slow zone.</p>
+<h3>Three models</h3>
+<div class="tw"><table><tr><th>Model</th><th>Eddy viscosity</th><th>Strong</th><th>Weak</th></tr>
+<tr><td>k-ε</td><td>ν<sub>t</sub> = 0.09 k²/ε</td><td>Robust; open flow away from walls</td><td>Flow slowing down along a wall; often predicts too little separation</td></tr>
+<tr><td>k-ω</td><td>ν<sub>t</sub> = k/ω</td><td>Close to walls</td><td>Sensitive to the ω given at the inlet and in open flow</td></tr>
+<tr><td>SST</td><td>k/ω with a limit</td><td>Bends, widening flow, separation</td><td>Can make a separated zone too long; needs care with the mesh</td></tr></table></div>
+<p>SST uses k-ω near the wall and changes smoothly to k-ε away from it. Its limit stops ν<sub>t</sub> growing too large where flow slows against rising pressure. Too much ν<sub>t</sub> there would hold the flow on the wall when it should leave it.</p>
+<h3>Worked example: inlet values</h3>
+<p>V = 2 m/s, D<sub>h</sub> = 2 m, turbulence intensity 5%.</p>
+<div class="eq">k = 1.5 (V × I)² = 1.5 × (2 × 0.05)² = 0.015 m²/s²<br>eddy size l = 0.07 D<sub>h</sub> = 0.14 m<br>ε = 0.09<sup>0.75</sup> k<sup>1.5</sup> / l = 0.0022 m²/s³<br>ω = ε / (0.09 k) = 1.6 per second<br>ν<sub>t</sub> = k/ω = 0.0094 m²/s</div>
+<p>Water's own ν is 0.000001. So the eddies mix momentum about <b>9,400 times</b> more strongly than viscosity does. That is why the turbulence model matters so much.</p>
+<h3>Where all three struggle</h3>
+<p>They assume the eddies respond the same way in every direction. In strong swirl, intake vortices, sharp curves and corner currents that is not true. Use LES or a physical model there, or treat the RANS answer only as a guide.</p>
+
+<h2 id="l8">Lecture 8. Walls and roughness</h2>
+<p>At a wall the water stands still. A few centimetres away it moves at almost full speed. All wall friction is decided in that thin layer.</p>
+<p>We measure it with the <b>friction velocity</b>, u<sub>τ</sub> = √(τ<sub>w</sub>/ρ). It is not a real speed of the water. It is the wall stress written as a speed. For full conduit flow, u<sub>τ</sub> = V√(f/8).</p>
+<div class="eq">y⁺ = y u<sub>τ</sub> / ν &nbsp;&nbsp;&nbsp;&nbsp; u⁺ = U / u<sub>τ</sub></div>
+<div class="tw"><table><tr><th>Layer</th><th>y⁺</th><th>What rules there</th></tr><tr><td>Viscous sublayer</td><td>below 5</td><td>Viscosity: u⁺ = y⁺</td></tr><tr><td>Buffer layer</td><td>5 to 30</td><td>Both. Avoid placing the first cell centre here.</td></tr><tr><td>Logarithmic layer</td><td>above 30</td><td>Eddies: u⁺ = (1/0.41) ln(9.8 y⁺)</td></tr></table></div>
+<p><b>Example.</b> V = 2 m/s and f = 0.02 give u<sub>τ</sub> = 0.10 m/s, so the wall stress is 1000 × 0.10² = 10 Pa. The place where y⁺ = 1 is only 0.01 mm from the wall. A cell centre at 50 mm has y⁺ = 5,000.</p>
+<p>Resolving 0.01 mm in a real culvert would need far too many cells. A <b>wall function</b> places the first cell centre in the logarithmic layer and uses the formula to get the friction.</p>
+<h3>Roughness</h3>
+<p>Concrete is rough, and in large, fast conduits its grains stick out of the viscous sublayer. The friction then depends on grain height k<sub>s</sub>, not on viscosity. That is the regime where Manning works. A common approximate link is:</p>
+<div class="eq">k<sub>s</sub> = (26 n)⁶ (metres) &nbsp;&nbsp;&nbsp;&nbsp; f = 8 g n² / R<sup>1/3</sup></div>
+<p>n = 0.013 gives 1.5 mm, and n = 0.015 gives 3.5 mm. A small change in n more than doubles k<sub>s</sub>. So give a range for friction loss, never one exact value.</p>
+<details><summary>Check: a 3 m × 2 m box runs full. What is R?</summary><p>A = 6 m² and P = 3 + 2 + 3 + 2 = 10 m, because the roof is wet too. R = 0.6 m.</p></details>
+
+<h2 id="l9">Lecture 9. What OpenFOAM is</h2>
+<p>OpenFOAM is not one program with a window. It is a free library of C++ code with a large set of small programs built on it. Some make meshes, some solve flow, some examine results. You control all of them with text files.</p>
+<p>That has a price and a reward. It takes longer to learn. But nothing is hidden: you can read every setting, repeat a run exactly, and look at the source code.</p>
+<div class="note"><p>There are two main versions: <b>openfoam.com</b>, with numbers like v2512 (year and month), and <b>openfoam.org</b>, with numbers like 12. Their files differ slightly. Check which one an example was written for.</p></div>
+<h3>The code looks like the equation</h3>
+<p>This is, in simplified form, the momentum equation in <code>simpleFoam</code>:</p>
+<pre><code>fvm::div(phi, U)                 // (U·∇)U    carried by the flow
++ turbulence->divDevReff(U)      // friction from ν and ν_t
+==
+- fvc::grad(p)                   // push from pressure</code></pre>
+<p>There is no time term, because the flow is steady. There is no gravity, because in a full conduit it only adds a hydrostatic pressure that can be added afterwards.</p>
+<h3>Three folders</h3>
+<div class="tw"><table><tr><th>Folder</th><th>Question it answers</th></tr><tr><td><code>0</code></td><td>What happens at the edges, and what do we start from? (Lectures 7 and 8)</td></tr><tr><td><code>constant</code></td><td>Which shape, which fluid, which turbulence model?</td></tr><tr><td><code>system</code></td><td>How do we calculate it? (Lectures 5 and 6)</td></tr></table></div>
+<h3>You can now read this line</h3>
+<pre><code>div(phi,U)   bounded Gauss linearUpwind grad(U);</code></pre>
+<ul><li><code>div(phi,U)</code>: the term where flow carries momentum, (U·∇)U.</li><li><code>bounded</code>: a small correction that helps steady runs before water is fully conserved.</li><li><code>Gauss</code>: add up what passes through the faces of each cell (Lecture 4).</li><li><code>linearUpwind grad(U)</code>: take the upstream value and correct it with the gradient (Lecture 5).</li></ul>
+
+<h2 id="l10">Lecture 10. Errors, and how much to trust an answer</h2>
+<div class="tw"><table><tr><th>Error</th><th>Where it comes from</th><th>How to find it</th></tr>
+<tr><td>Input</td><td>Wrong flow, level, roughness or shape</td><td>Check with drawings and site. Vary the input and see.</td></tr>
+<tr><td>Model</td><td>The turbulence model or the assumptions do not fit</td><td>Try a second model. Compare with measurements.</td></tr>
+<tr><td>Mesh</td><td>Cells too large</td><td>Repeat on a finer mesh</td></tr>
+<tr><td>Iteration</td><td>Stopped too early</td><td>Watch the flows and losses, not only residuals</td></tr></table></div>
+<p><b>Verification</b> asks: did we solve the equations correctly? (Mesh and iteration.) <b>Validation</b> asks: did we solve the right equations? (Model and input.) A finer mesh can never repair a wrong inlet flow.</p>
+<h3>Using two meshes to estimate the exact answer</h3>
+<p>If the method is second order, halving the cells leaves a quarter of the error. So:</p>
+<div class="eq">better estimate = fine + (fine − coarse) / 3</div>
+<p>Try it with Lecture 4, using 8 and 16 cells: 0.08398 + (0.08398 − 0.08594)/3 = 0.0833. The exact value is 0.08333. Real meshes with turbulence behave less neatly, so there use at least three meshes, and treat the result as an estimate of the error, not as proof.</p>
+<h3>The habit that matters most</h3>
+<p>Before each run, write down what you expect: the head loss, the highest speed, where the water will slow down. Afterwards, explain every difference. The computer always gives an answer. Knowing when it is wrong is the engineer's work.</p>
+
+<h2 id="sheet">Formula sheet</h2>
+<div class="tw"><table><tr><th>Name</th><th>Formula</th></tr>
+<tr><td>Continuity</td><td>∇·U = 0; Q = A V</td></tr><tr><td>Momentum</td><td>∂U/∂t + (U·∇)U = −(1/ρ)∇p + ν∇²U + g</td></tr><tr><td>Reynolds number</td><td>Re = V D<sub>h</sub>/ν, with D<sub>h</sub> = 4A/P</td></tr><tr><td>Courant number</td><td>Co = U Δt/Δx</td></tr><tr><td>Inlet turbulence</td><td>k = 1.5(VI)²; l = 0.07 D<sub>h</sub>; ε = 0.09<sup>0.75</sup>k<sup>1.5</sup>/l; ω = ε/(0.09k)</td></tr><tr><td>Friction velocity</td><td>u<sub>τ</sub> = √(τ<sub>w</sub>/ρ) = V√(f/8)</td></tr><tr><td>Wall distance</td><td>y⁺ = y u<sub>τ</sub>/ν</td></tr><tr><td>Friction loss</td><td>h<sub>f</sub> = f (L/D<sub>h</sub>) V²/2g; or slope = n²V²/R<sup>4/3</sup></td></tr><tr><td>Local loss</td><td>h = K V²/2g</td></tr><tr><td>Roughness</td><td>k<sub>s</sub> = (26n)⁶</td></tr></table></div>
+
+<h2 id="test">Test yourself</h2>
+<p>Answer aloud first, then open.</p>
+<details><summary>1. In steady flow through a nozzle, how can the water accelerate?</summary><p>It moves to places where the speed is higher. That is the (U·∇)U term.</p></details>
+<details><summary>2. The residuals are tiny. Is the answer right?</summary><p>Not necessarily. The equations are balanced on this mesh, with these inputs and this model. Any of the three can be wrong.</p></details>
+<details><summary>3. Why does averaging create new unknowns?</summary><p>The average of a product of fluctuations is not zero. Those products are the Reynolds stresses.</p></details>
+<details><summary>4. Is ν<sub>t</sub> a property of water?</summary><p>No. It describes the eddies at one place in one flow.</p></details>
+<details><summary>5. Your slow zone vanished after changing to upwind. Good news?</summary><p>No. False diffusion probably smeared it away.</p></details>
+<details><summary>6. Which model would you start with for a bend followed by a split, and what next?</summary><p>SST, because flow may leave the wall. Then repeat with realizable k-ε and compare.</p></details>
+<details><summary>7. V = 2 m/s, f = 0.02, D<sub>h</sub> = 2 m. What is the friction loss over 100 m?</summary><p>0.02 × (100/2) × 2²/19.62 = 0.20 m.</p></details>
+
+<h3>Sources for deeper reading</h3>
+<p>H. K. Versteeg and W. Malalasekera, <i>An Introduction to Computational Fluid Dynamics: The Finite Volume Method</i>. S. B. Pope, <i>Turbulent Flows</i>. F. R. Menter (1994), <i>AIAA Journal</i> 32(8). These lectures were written from general knowledge; the books were not re-read for them.</p>
+</main><p style="height:60px"></p></body></html>
