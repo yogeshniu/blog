@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barrage flood: will the water reach the deck? OpenFOAM practice</title>
+<meta name="description" content="Run a flood through a made-up barrage in OpenFOAM, check the answer by hand and see what one shut gate does.">
+<style>
+:root{--ink:#1c2830;--soft:#55656f;--line:#d5dde2;--water:#0f6a86;--pale:#eef4f6;--warn:#9a4a12;--warnbg:#fcf3ea}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+main,header{max-width:900px;margin:0 auto;padding:0 24px}header{padding-top:52px}
+h1{font-size:36px;line-height:1.15;margin:0 0 12px}h2{font-size:26px;margin:60px 0 12px;padding-top:18px;border-top:2px solid var(--water)}
+h3{font-size:19px;margin:30px 0 6px}p,li{max-width:74ch}a{color:var(--water)}
+code{font:14.5px/1.5 Consolas,monospace;background:var(--pale);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:#14242d;color:#e4eef2;padding:14px 16px;border-radius:6px;overflow-x:auto;font:14.5px/1.55 Consolas,monospace}pre code{background:none;padding:0;color:inherit}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:22px 0}figure img,figure svg{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}figcaption{font-size:15px;color:var(--soft);margin-top:6px}
+.note{background:var(--pale);padding:12px 16px;border-radius:6px;margin:18px 0}.warn{background:var(--warnbg);color:#5b2d0c;padding:12px 16px;border-radius:6px;margin:18px 0}
+.note p,.warn p{margin:0}nav ol{columns:2;padding-left:22px}nav a{text-decoration:none}@media(max-width:640px){nav ol{columns:1}h1{font-size:29px}}
+@media print{h2{break-after:avoid}figure,table,pre{break-inside:avoid}pre{background:#fff;color:#000;border:1px solid #999}}
+
+.eq{font:19px/1.7 Cambria,"Times New Roman",serif;background:var(--pale);padding:10px 16px;border-radius:6px;margin:14px 0;overflow-x:auto}
+details{margin:12px 0;border:1px solid var(--line);border-radius:6px;padding:10px 14px}summary{cursor:pointer;font-weight:600}
+
+section{margin:0 0 10px}table{margin:14px 0}.quiz-q button{font:inherit;font-size:16px;margin:4px 6px 4px 0;padding:7px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}.quiz-q .ok{background:#d3ecd8}.quiz-q .no{background:#f6d5cc}</style></head><body>
+<header><p><a href="/learn/">Learn</a></p><h1>Barrage flood: will the water reach the deck?</h1><p>A complete practice for beginners, using OpenFOAM and an invented barrage.</p></header>
+<main>
+<section>
+<h2>The question</h2>
+<p>A flood comes down the river. All the gates are open. How high will the water stand upstream, and will it reach the deck?</p>
+<p>The barrage here is <b>invented</b>, with round numbers. It is not a real project. We cut one slice, 1 m wide, through the middle of a gate.</p>
+<table><tr><th>Item</th><th>Value</th></tr><tr><td>Flow</td><td>20 m³/s for each metre of width</td></tr><tr><td>Gate opening</td><td>3 m high, sill at level 0</td></tr><tr><td>Deck</td><td>level 11</td></tr><tr><td>Stilling basin floor</td><td>level -3</td></tr><tr><td>River level downstream</td><td>level 4</td></tr></table>
+<figure><img src="bar-0.png" loading="lazy" alt="Side view of the made-up barrage"><figcaption>Side view of the made-up barrage</figcaption></figure>
+<p>You need Ubuntu and OpenFOAM. Both are free. You do not need to write any file.</p>
+<details><summary>I do not have them yet: install on Windows</summary>
+<p>1. Open PowerShell as administrator, type this, and restart the computer when asked:</p><pre>wsl --install -d Ubuntu-24.04</pre>
+<p>2. Open <b>Ubuntu</b> from the Start menu, choose a user name and password, then type these lines one at a time:</p>
+<pre>curl https://dl.openfoam.com/add-debian-repo.sh | sudo bash</pre><pre>sudo apt-get install openfoam2512-default</pre><pre>echo "source /usr/lib/openfoam/openfoam2512/etc/bashrc" &gt;&gt; ~/.bashrc</pre>
+<p>3. Close Ubuntu, open it again and type <code>interFoam -help</code>. If a list of options appears, it is ready. The full instructions are at <a href="https://www.openfoam.com/" rel="noopener" target="_blank">openfoam.com</a>.</p></details>
+<p>New to CFD? Read the <a href="/cfd/lectures/">ten CFD lectures</a> first.</p>
+</section>
+<section>
+<h2>Step 1: Estimate the answer by hand</h2>
+<p>Always do this first. It is how you will know if the computer is wrong.</p>
+<ol><li>Water squeezes as it passes under a gate. The jet is about 0.61 of the opening: 0.61 × 3 = <b>1.83 m</b> thick.</li><li>Its speed is flow ÷ thickness: 20 ÷ 1.83 = <b>10.9 m/s</b>.</li><li>The height needed to make that speed is v² ÷ (2 × 9.81) = <b>6.1 m</b>.</li><li>Add the jet thickness: 6.1 + 1.83 = 7.9 m of energy. The river upstream is already moving, which accounts for about 0.3 m.</li></ol>
+<p><b>Hand estimate: the water stands at about 7.6 m.</b> The deck is at 11, so it should be safe.</p>
+</section>
+<section>
+<h2>Step 2: Get the practice folder</h2>
+<p>Download <a href="barrage-flood.zip">barrage-flood.zip</a> and extract it in your Downloads folder with right-click, <b>Extract All</b>. Then open Ubuntu and type these lines one at a time. Put your Windows user name in place of <code>YOURNAME</code>.</p>
+<pre>cd &quot;/mnt/c/Users/YOURNAME/Downloads/barrage-flood&quot;</pre>
+<pre>ls</pre>
+<p>You should see <code>0.orig  constant  result.sh  run.sh  system</code>. If you see only another <code>barrage-flood</code>, type <code>cd barrage-flood</code> and try <code>ls</code> again.</p>
+<p>Now copy the folder to the Ubuntu disk, where it runs faster:</p>
+<pre>cp -r . ~/barrage &amp;&amp; cd ~/barrage</pre>
+</section>
+<section>
+<h2>Step 3: Know the numbers you may change</h2>
+<p>Only these matter to you. Leave everything else alone.</p>
+<table><tr><th>Number</th><th>File</th><th>Meaning</th></tr><tr><td><code>flowRate constant 20.0</code></td><td><code>0.orig/U</code></td><td>the flood</td></tr><tr><td><code>value 4</code></td><td><code>constant/hRef</code></td><td>river level downstream</td></tr><tr><td><code>n 1</code></td><td><code>system/blockMeshDict</code></td><td>1 = coarse mesh, 2 = fine mesh</td></tr></table>
+<p>To look inside a file, type <code>nano 0.orig/U</code>. To leave, press Ctrl+X.</p>
+</section>
+<section>
+<h2>Step 4: Run it</h2>
+<pre>bash run.sh</pre>
+<p>This took 5 minutes on a laptop. The script does four jobs in order:</p>
+<ol><li><code>blockMesh</code> makes the grid of cells.</li><li><code>checkMesh</code> checks the grid.</li><li><code>setFields</code> puts water in the river, as a first guess.</li><li><code>interFoam</code> moves the water, a tiny step at a time, for 150 seconds of river time.</li></ol>
+<figure><img src="bar-1.png" loading="lazy" alt="Coarse and fine mesh around the gate"><figcaption>The coarse mesh (n = 1) and the fine mesh (n = 2) around the gate</figcaption></figure>
+<p><b>If it stops early</b>, the script prints the last lines of the log. Look for the word FATAL. It names the file with the mistake.</p>
+</section>
+<section>
+<h2>Step 5: Read the result</h2>
+<p>At the end you see a table. Yours should end close to this:</p>
+<pre>Last 30 seconds: level 7.30 m on average, 7.46 m highest. Flow in 19.8, flow out 20.1</pre>
+<p>Now watch how the water behaved:</p>
+<figure><img src="bar-2.png" loading="lazy" alt="Water at the start, at 10 seconds and at 150 seconds"><figcaption>At the start, after 10 s and after 150 s. The white patches are air mixed into the water</figcaption></figure>
+<figure><img src="bar-3.png" loading="lazy" alt="Speed of the water at 150 seconds"><figcaption>Speed at 150 s. The jet runs along the basin floor and then slows down</figcaption></figure>
+</section>
+<section>
+<h2>Step 6: Has it settled?</h2>
+<p>Never use a level until you have checked two things.</p>
+<ol><li><b>The level has stopped changing.</b></li><li><b>Flow out equals flow in.</b> If less water leaves than enters, the river is still filling.</li></ol>
+<figure><img src="bar-4.png" loading="lazy" alt="Upstream level and flow against time"><figcaption>Fine mesh. Before about 60 s the level is only the first guess washing out</figcaption></figure>
+<p>At 9 seconds the level touched 10 m. Someone who stopped there would have reported a level 2.4 m too high.</p>
+</section>
+<section>
+<h2>Step 7: Use smaller cells</h2>
+<p>Open the mesh file, change <code>n 1;</code> to <code>n 2;</code>, save with Ctrl+O and Enter, and leave with Ctrl+X.</p>
+<pre>nano system/blockMeshDict</pre>
+<pre>bash run.sh</pre>
+<p>This has four times as many cells and shorter time steps. Allow 40 minutes or more.</p>
+<table><tr><th>Method</th><th>Upstream level</th></tr><tr><td>Hand estimate</td><td>7.6 m</td></tr><tr><td>Coarse mesh</td><td>7.2 to 7.3 m</td></tr><tr><td>Fine mesh</td><td>7.6 m</td></tr></table>
+<p>The coarse mesh has only a few cells across the jet, so it misses part of the squeeze and reads about 0.3 to 0.4 m low. To be sure about the fine mesh, you would run a finer one again and see that the level stays the same.</p>
+</section>
+<section>
+<h2>Step 8: Shut one gate</h2>
+<p>Gates get stuck in floods. Suppose the barrage has four equal gates and one will not open. The other three must carry everything, so each metre now takes 20 × 4 ÷ 3 = <b>26.7 m³/s</b>.</p>
+<p>Do the hand estimate yourself first. Then change <code>20.0</code> to <code>26.667</code>:</p>
+<pre>nano 0.orig/U</pre>
+<pre>bash run.sh</pre>
+<figure><img src="bar-5.png" loading="lazy" alt="Upstream level with four gates and with three gates"><figcaption>Four gates open against three (fine mesh)</figcaption></figure>
+<figure><img src="bar-6.png" loading="lazy" alt="Water going over the deck with three gates open"><figcaption>Three gates open, at 150 s</figcaption></figure>
+<p>The level rises to <b>12.2 m</b> on the fine mesh. The hand estimate is 12.4 m. <b>Water goes over the deck.</b> One shut gate raised the river by 4.6 m, because the height needed grows with the square of the speed.</p>
+<p>Look downstream too. The rough, white part of the water has moved almost to the end of the basin. The basin can no longer hold it, and a real river bed there would be scoured. The water had not settled at that end, so do not read an exact level from it.</p>
+</section>
+<section>
+<h2>A mistake worth seeing</h2>
+<p>The first time this case was run, the water was fed in through only the bottom 5 m. The three-gate run then gave <b>9.9 m</b>, below the deck. It looked safe.</p>
+<p>The hand estimate said 12.4 m, so something was wrong. The picture showed it: the water shot along the floor straight at the gate, which gave it a push that no real river has.</p>
+<figure><img src="bar-7.png" loading="lazy" alt="Wrong inlet above, right inlet below"><figcaption>The same flood with the wrong inlet and the right inlet</figcaption></figure>
+<p>The program gave no error. Only the hand estimate caught it.</p>
+</section>
+<section>
+<h2>What this model cannot tell you</h2>
+<ul><li>It is a slice, so it has no piers, no side walls and no curved river.</li><li>It has no sediment and no floating trees.</li><li>It cannot replace a full design check or a physical model.</li></ul>
+<h2>Check yourself</h2>
+<div class="quiz-q"><p>Flow in is 20 and flow out is 15. What do you do?</p><button type="button" data-ok>Run it longer</button><button type="button">Report the level</button><button type="button">Change the deck level</button><p class="quiz-why" hidden>The river is still filling, so the level will change.</p></div>
+<div class="quiz-q"><p>The computer says 9.9 m and your hand estimate says 12.4 m. What do you do?</p><button type="button" data-ok>Look for the reason before using either</button><button type="button">Trust the computer</button><button type="button">Take the average</button><p class="quiz-why" hidden>A big gap means a mistake in one of them. Find it.</p></div>
+<div class="quiz-q"><p>Why test with one gate shut?</p><button type="button" data-ok>A gate can jam during a flood</button><button type="button">It runs faster</button><button type="button">The mesh needs it</button><p class="quiz-why" hidden>With one gate out of four shut, the water went over the deck.</p></div>
+</section>
+</main><p style="height:60px"></p><script>document.querySelectorAll('.quiz-q button').forEach(function(b){b.onclick=function(){b.className=b.hasAttribute('data-ok')?'ok':'no';b.parentNode.querySelector('.quiz-why').hidden=false}})</script></body></html>
