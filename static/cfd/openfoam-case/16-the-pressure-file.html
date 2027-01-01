@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The pressure file | OpenFOAM case, from zero</title><meta name="description" content="p_rgh, line by line, and a check of the golden rule on your own files."><link rel="canonical" href="https://yogeshsn.com.np/cfd/openfoam-case/16-the-pressure-file.html"><script>(function(){var t;try{t=localStorage.getItem("pref-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script><style>:root{--ink:#1c2830;--soft:#55656f;--line:#d5dde2;--water:#0f6a86;--pale:#eef4f6}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:17px/1.65 "Segoe UI",system-ui,sans-serif}main{max-width:860px;margin:0 auto;padding:28px 22px 90px}h1{font-size:33px;line-height:1.18;margin:.5em 0 .2em}h2{font-size:24px;margin:46px 0 10px;padding-top:16px;border-top:2px solid var(--water)}h3{font-size:19px;margin:26px 0 4px}p,li{max-width:74ch}a{color:var(--water)}.lead{color:var(--soft);font-size:19px;margin:0 0 8px}.top{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft);flex-wrap:wrap}
+code{font:14.5px/1.5 Consolas,monospace;background:var(--pale);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}.cmd{position:relative;margin:12px 0}.cmd span{font-size:13px;color:var(--soft)}pre{font:14.5px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px;margin:2px 0}.cmd pre{background:#14242d;color:#e4eef2;padding:13px 80px 13px 15px}.show{background:var(--pale);padding:12px 15px;margin:12px 0}.cmd button{position:absolute;right:9px;top:35px}button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:5px 12px;cursor:pointer}.why,.see,.bad{padding:12px 16px;border-radius:6px;margin:16px 0}.why{background:var(--pale)}.see{background:#e8f4ea}.bad{background:#fcf3ea}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--soft)}figure{margin:20px 0}img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}figcaption{font-size:15px;color:var(--soft);margin-top:6px}.q{margin:18px 0}.q p{margin:0 0 6px}.q button{margin:3px 6px 3px 0}.ok{background:#d3ecd8}.no{background:#f6d5cc}.nav{display:flex;justify-content:space-between;gap:16px;margin-top:50px;border-top:1px solid var(--line);padding-top:18px}ol.idx{padding-left:0;list-style:none}ol.idx li{padding:13px 0;border-bottom:1px solid var(--line);max-width:none}ol.idx a{font-weight:600;font-size:18px}@media print{.cmd button,.nav,.q{display:none}figure,table{break-inside:avoid}}[data-theme=dark]{color-scheme:dark;--ink:#dde6ea;--soft:#9db0ba;--line:#2b3b45;--water:#66bfdc;--pale:#1b2d36}[data-theme=dark] body{background:#10181d}[data-theme=dark] .cmd pre{background:#0a1115}[data-theme=dark] button{background:#18232a}[data-theme=dark] .see{background:#16301f}[data-theme=dark] .bad{background:#35251a}[data-theme=dark] button.ok{background:#1f5a35}[data-theme=dark] button.no{background:#6b2f22}[data-theme=dark] img{filter:brightness(.9)}</style></head><body><main><div class="top"><span><a href="./">All lessons</a> · <a href="word-list.html">Word list</a></span><span>Lesson 16 of 25 · about 5 minutes to read</span></div><h1>The pressure file</h1><p class="lead">p_rgh, line by line, and a check of the golden rule on your own files.</p><div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>cd ~/weir</pre></div>
+<p>Remember lesson 12: <code>p_rgh</code> is the pressure without the weight of the water. In quiet water it is the same at every depth.</p>
+<h2>The file</h2>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>cat &gt; 0.orig/p_rgh &lt;&lt;'END'
+FoamFile
+{
+    version 2.0;
+    format  ascii;
+    class   volScalarField;
+    object  p_rgh;
+}
+
+dimensions    [1 -1 -2 0 0 0 0];
+internalField uniform 0;
+
+boundaryField
+{
+    inlet
+    {
+        type     fixedFluxPressure;
+        value    uniform 0;
+    }
+    outlet
+    {
+        type     fixedValue;
+        value    uniform 0;
+    }
+    atmosphere
+    {
+        type     totalPressure;
+        p0       uniform 0;
+        value    uniform 0;
+    }
+    "(weir|piers|ground|box|upstreamTop)"
+    {
+        type     fixedFluxPressure;
+        value    uniform 0;
+    }
+}
+END</pre></div>
+<p><b>The top.</b> <code>class volScalarField</code>, one number in each cell. <code>dimensions [1 -1 -2 0 0 0 0]</code> is kg/(m s²), and that is called Pascal, Pa.</p>
+<p><b><code>internalField uniform 0;</code></b> Zero everywhere at the start. OpenFOAM corrects it in the first time step.</p>
+<h2>inlet and walls: fixedFluxPressure</h2>
+<p>Here we gave the <i>speed</i>: 50 m³/s at the inlet, zero at the walls. So the pressure must be found.</p>
+<p><i>Flux</i> means "what flows through". In pieces: <i>the flow is fixed – find the pressure that fits</i>.</p>
+<p>Think of a wall. Water presses against it, but nothing goes through. So the wall must press back with exactly the same force. <code>fixedFluxPressure</code> calculates this.</p>
+<div class="why"><b>Why?</b> You will see older cases with <code>zeroGradient</code> here. With gravity and a water surface, <code>fixedFluxPressure</code> is more exact. Use it on every edge where you give the speed.</div>
+<h2>outlet: fixedValue 0</h2>
+<pre class="show">outlet
+{
+    type     fixedValue;
+    value    uniform 0;
+}</pre>
+<p>Together with <code>hRef</code> = 102 this says: <b>the river stands at 102</b>. It is the most important line of this file, and it looks like nothing.</p>
+<p>Is that not wrong for the part above 102, where there is air? No. Air is 1000 times lighter than water. Its weight is almost nothing, so 0 fits there too.</p>
+<h2>atmosphere: totalPressure</h2>
+<div class="tw"><table><tr><th>Line</th><th>Meaning</th></tr><tr><td><code>type totalPressure;</code></td><td>open air</td></tr><tr><td><code>p0 uniform 0;</code></td><td>the air outside has pressure 0. We count all pressure from the normal air pressure</td></tr><tr><td><code>value uniform 0;</code></td><td>a first value</td></tr></table></div>
+<p>Why not simply <code>fixedValue 0</code>? With <code>totalPressure</code>, the pressure falls a little when air streams in. That works like a soft brake, and the run stays calm.</p>
+<h2>Check the golden rule</h2>
+<p>Put U and p_rgh next to each other. At each edge, <b>one is given and one is found</b>:</p>
+<div class="tw"><table><tr><th>Edge</th><th>U</th><th>p_rgh</th></tr><tr><td>inlet</td><td><b>given:</b> <code>flowRateInletVelocity</code></td><td>found: <code>fixedFluxPressure</code></td></tr><tr><td>outlet</td><td>found: <code>pressureInletOutletVelocity</code></td><td><b>given:</b> <code>fixedValue</code></td></tr><tr><td>atmosphere</td><td>found: <code>pressureInletOutletVelocity</code></td><td><b>given:</b> <code>totalPressure</code></td></tr><tr><td>walls</td><td><b>given:</b> <code>noSlip</code></td><td>found: <code>fixedFluxPressure</code></td></tr></table></div>
+<p>Learn these four pairs. They are good for almost every weir, spillway and barrage. You will never invent them again. You will only ask: "Is this edge an inlet, an outlet, air or a wall?"</p>
+<h2>What if the situation is different?</h2>
+<div class="tw"><table><tr><th>Your edge</th><th>U</th><th>p_rgh</th><th>alpha.water</th></tr><tr><td>A canal takes 20 m³/s <b>out</b></td><td><code>flowRateOutletVelocity</code> with <code>volumetricFlowRate constant 20;</code></td><td><code>fixedFluxPressure</code></td><td><code>zeroGradient</code></td></tr><tr><td>A lake: level known, flow unknown</td><td><code>pressureInletOutletVelocity</code></td><td><code>fixedValue 0</code>, and <code>hRef</code> is the lake level</td><td><code>inletOutlet</code></td></tr><tr><td>A side far away, no friction wanted</td><td><code>slip</code></td><td><code>fixedFluxPressure</code></td><td><code>zeroGradient</code></td></tr></table></div>
+<p><b>Two openings with two different levels?</b> There is only one <code>hRef</code>. Say the outlet is at 102 and a lake at 105. Keep <code>hRef</code> at 102 and give the lake a <code>p_rgh</code> of 3 m × 9810 = <b>29,430</b>. This is right only if the opening to the lake is completely under water.</p>
+<div class="bad"><b>If it goes wrong:</b> <b>The level upstream rises and never stops:</b> the water can't get out. Look at the outlet, and at the names of the edges. <b>The river runs empty:</b> look at <code>hRef</code> first. <b>The run crashes in the first step:</b> perhaps you gave speed <i>and</i> pressure at the same edge.</div>
+<h2>Check</h2>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>grep -A3 outlet 0.orig/p_rgh; grep value constant/hRef</pre></div>
+<p>Read aloud: <i>"At the outlet the value is 0, measured from 102."</i></p>
+<h2>Check yourself</h2>
+<div class="q"><p>At an edge you gave noSlip for U. What goes into p_rgh?</p><button data-ok><code>fixedFluxPressure</code></button><button><code>totalPressure</code></button><button><code>fixedValue 0</code></button><p class="w" hidden>The speed is given (zero), so the pressure must be found.</p></div>
+<div class="q"><p>hRef is 200. A lake stands at 202. What is p_rgh there?</p><button data-ok>19,620</button><button>202</button><button>2</button><p class="w" hidden>2 m × 9810 Pa for each metre.</p></div>
+<div class="q"><p>Where in the whole case do you see the number 102 for the river downstream?</p><button>In U</button><button data-ok>In hRef, and later in setFieldsDict</button><button>In p_rgh</button><p class="w" hidden>In p_rgh there is only 0. The level is hidden in hRef.</p></div><div class="nav"><span><a href="15-the-files-for-water-and-speed.html">← The files for water and speed</a></span><span><a href="17-the-files-for-eddies-and-roughness.html">The files for eddies and roughness →</a></span></div></main><script>document.querySelectorAll('.cmd button').forEach(function(b){b.onclick=function(){var a=document.createElement('textarea');a.value=b.parentNode.querySelector('pre').textContent;document.body.append(a);a.select();document.execCommand('copy');a.remove();b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200)}});document.querySelectorAll('.q button').forEach(function(b){b.onclick=function(){b.className=b.hasAttribute('data-ok')?'ok':'no';b.parentNode.querySelector('.w').hidden=false}})</script></body></html>

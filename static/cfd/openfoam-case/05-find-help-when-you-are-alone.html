@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Find help when you are alone | OpenFOAM case, from zero</title><meta name="description" content="Five places where the answer already is, all on your own computer."><link rel="canonical" href="https://yogeshsn.com.np/cfd/openfoam-case/05-find-help-when-you-are-alone.html"><script>(function(){var t;try{t=localStorage.getItem("pref-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script><style>:root{--ink:#1c2830;--soft:#55656f;--line:#d5dde2;--water:#0f6a86;--pale:#eef4f6}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:17px/1.65 "Segoe UI",system-ui,sans-serif}main{max-width:860px;margin:0 auto;padding:28px 22px 90px}h1{font-size:33px;line-height:1.18;margin:.5em 0 .2em}h2{font-size:24px;margin:46px 0 10px;padding-top:16px;border-top:2px solid var(--water)}h3{font-size:19px;margin:26px 0 4px}p,li{max-width:74ch}a{color:var(--water)}.lead{color:var(--soft);font-size:19px;margin:0 0 8px}.top{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft);flex-wrap:wrap}
+code{font:14.5px/1.5 Consolas,monospace;background:var(--pale);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}.cmd{position:relative;margin:12px 0}.cmd span{font-size:13px;color:var(--soft)}pre{font:14.5px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px;margin:2px 0}.cmd pre{background:#14242d;color:#e4eef2;padding:13px 80px 13px 15px}.show{background:var(--pale);padding:12px 15px;margin:12px 0}.cmd button{position:absolute;right:9px;top:35px}button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:5px 12px;cursor:pointer}.why,.see,.bad{padding:12px 16px;border-radius:6px;margin:16px 0}.why{background:var(--pale)}.see{background:#e8f4ea}.bad{background:#fcf3ea}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--soft)}figure{margin:20px 0}img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}figcaption{font-size:15px;color:var(--soft);margin-top:6px}.q{margin:18px 0}.q p{margin:0 0 6px}.q button{margin:3px 6px 3px 0}.ok{background:#d3ecd8}.no{background:#f6d5cc}.nav{display:flex;justify-content:space-between;gap:16px;margin-top:50px;border-top:1px solid var(--line);padding-top:18px}ol.idx{padding-left:0;list-style:none}ol.idx li{padding:13px 0;border-bottom:1px solid var(--line);max-width:none}ol.idx a{font-weight:600;font-size:18px}@media print{.cmd button,.nav,.q{display:none}figure,table{break-inside:avoid}}[data-theme=dark]{color-scheme:dark;--ink:#dde6ea;--soft:#9db0ba;--line:#2b3b45;--water:#66bfdc;--pale:#1b2d36}[data-theme=dark] body{background:#10181d}[data-theme=dark] .cmd pre{background:#0a1115}[data-theme=dark] button{background:#18232a}[data-theme=dark] .see{background:#16301f}[data-theme=dark] .bad{background:#35251a}[data-theme=dark] button.ok{background:#1f5a35}[data-theme=dark] button.no{background:#6b2f22}[data-theme=dark] img{filter:brightness(.9)}</style></head><body><main><div class="top"><span><a href="./">All lessons</a> · <a href="word-list.html">Word list</a></span><span>Lesson 5 of 25 · about 4 minutes to read</span></div><h1>Find help when you are alone</h1><p class="lead">Five places where the answer already is, all on your own computer.</p><p>Nobody knows all the words of OpenFOAM by heart. Good engineers know <b>where to look</b>. Try each of these once now, so that you know them when you need them.</p>
+<h2>The word with the dollar sign</h2>
+<p>In this lesson you see <code>$FOAM_TUTORIALS</code>. It is a <b>nickname</b> for a long folder name. Ask what it stands for:</p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>echo $FOAM_TUTORIALS</pre></div>
+<div class="see"><b>You should see:</b> <code>/usr/lib/openfoam/openfoam2512/tutorials</code>. <code>echo</code> means "say it".</div>
+<div class="bad"><b>If it goes wrong:</b> <b>An empty line?</b> This window doesn't know OpenFOAM yet. Type <code>source /usr/lib/openfoam/openfoam2512/etc/bashrc</code>, then try again.</div>
+<h2>Help 1: finished cases</h2>
+<p>OpenFOAM brings hundreds of finished cases, the <b>tutorials</b>. They are sorted by the kind of flow:</p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>ls $FOAM_TUTORIALS</pre></div>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>ls $FOAM_TUTORIALS/multiphase/interFoam/RAS</pre></div>
+<div class="see"><b>You should see:</b> A list with <code>damBreak</code>, <code>waterChannel</code> and <code>weirOverflow</code>.</div>
+<div class="tw"><table><tr><th>Word</th><th>Meaning</th></tr><tr><td><code>multiphase</code></td><td>more than one fluid. For us, water and air</td></tr><tr><td><code>interFoam</code></td><td>the solver</td></tr><tr><td><code>RAS</code></td><td>with a turbulence model, see lesson 13</td></tr></table></div>
+<div class="why"><b>Why?</b> Almost nobody writes a case from nothing, not even people with twenty years of experience. They take the nearest finished case and change it. That is not cheating. Somebody has tested those files.</div>
+<h2>Help 2: how did others write it?</h2>
+<p>You found a word, for example <code>flowRateInletVelocity</code>, and don't know how to write it. Search for it in all tutorials:</p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>grep -r -A4 "flowRateInletVelocity" $FOAM_TUTORIALS/multiphase --include=U | head -12</pre></div>
+<div class="tw"><table><tr><th>Piece</th><th>Meaning</th></tr><tr><td><code>grep "word"</code></td><td>show the lines with this word</td></tr><tr><td><code>-r</code></td><td>look in all folders inside</td></tr><tr><td><code>-A4</code></td><td>also show the 4 lines <b>after</b> it</td></tr><tr><td><code>--include=U</code></td><td>only in files with the name <code>U</code></td></tr><tr><td><code>| head -12</code></td><td>only the first 12 lines, please</td></tr></table></div>
+<div class="see"><b>You should see:</b> Each line begins with the file where it was found. Behind it are the lines that you can copy.</div>
+<h2>Help 3: sample files with explanations</h2>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>mkdir -p ~/samples/system &amp;&amp; cd ~/samples &amp;&amp; foamGetDict -no-ext snappyHexMeshDict &amp;&amp; less system/snappyHexMeshDict</pre></div>
+<p><code>foamGetDict</code> means "get me a sample of this dictionary". In it, <b>each option has a note</b>. Space bar for the next page, <b>q</b> to leave. A warning about a missing <code>controlDict</code> does no harm.</p>
+<p>Which samples are there?</p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>ls $FOAM_ETC/caseDicts/annotated</pre></div>
+<p><i>Annotated</i> means "with notes".</p>
+<h2>Help 4: the manual of one boundary condition</h2>
+<p>Each boundary condition has a description inside OpenFOAM's own files:</p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>grep -A40 "^Description" $(find $FOAM_SRC -name "flowRateInletVelocityFvPatchVectorField.H" | grep -v lnInclude) | less</pre></div>
+<p>Don't learn this line. Copy it. For another condition, change only the name in the middle. For a speed the end is <code>FvPatchVectorField.H</code>, for a single number (pressure, water share) it is <code>FvPatchScalarField.H</code>.</p>
+<p>Look for two words in the text:</p>
+<ul><li><b>Description</b>: what it does. Here: a speed at the inlet that gives the flow you ask for.</li><li><b>Example</b>: lines that you can copy into your file.</li></ul>
+<h2>Help 5: write nonsense on purpose</h2>
+<p>Suppose you need a turbulence model and you don't know the names. Write <code>RASModel banana;</code> and start the solver. It answers:</p>
+<pre class="show">Unknown RAS model type banana
+
+Valid RAS model types :
+19
+(
+EBRSM
+LRR
+…
+kEpsilon
+kOmega
+kOmegaSST
+…</pre>
+<p>It doesn't know "banana", so it lists <b>every word it does know</b>. People really call this the <b>banana trick</b>. It works almost everywhere. You can't break anything with it.</p>
+<h2>And the internet?</h2>
+<p>Take the line of the error message, without your own file names and numbers, and search for it. The forum <b>CFD Online</b> has an answer for almost all of them. One warning: there are two families of OpenFOAM. Yours is from <b>openfoam.com</b>, version <b>v2512</b>. The other, openfoam.org, has versions such as 11 or 12, and some words are different there.</p>
+<div class="bad"><b>If it goes wrong:</b> Never post names, drawings or numbers of a real project in a forum.</div>
+<h2>Which help for which question?</h2>
+<div class="tw"><table><tr><th>Question</th><th>Help</th></tr><tr><td>How do I begin with this kind of problem?</td><td>1, a tutorial</td></tr><tr><td>I know the word, how is it written?</td><td>2, search the tutorials</td></tr><tr><td>Which settings does this file have?</td><td>3, a sample with notes</td></tr><tr><td>What does this boundary condition do?</td><td>4, its description</td></tr><tr><td>Which words exist at all?</td><td>5, banana</td></tr></table></div>
+<h2>Check yourself</h2>
+<div class="q"><p>You need a boundary condition for the outlet and don't know any name. What is quickest?</p><button data-ok>Write banana and read the list</button><button>Reinstall</button><button>Ask for a new computer</button><p class="w" hidden>The error lists all valid names. Then help 4 tells you what each one does.</p></div>
+<div class="q"><p>What does <code>-r</code> do in <code>grep -r</code>?</p><button data-ok>It looks in all folders inside</button><button>It removes lines</button><button>It repeats</button><p class="w" hidden>r stands for recursive: go into each folder.</p></div>
+<div class="q"><p>You find a tip from OpenFOAM version 11. Does it fit?</p><button>Yes, always</button><button data-ok>Perhaps not, that is the other family</button><button>Yes, it is older</button><p class="w" hidden>Yours is v2512 from openfoam.com. Most things agree, but not all words.</p></div><div class="nav"><span><a href="04-how-to-read-any-openfoam-file.html">← How to read any OpenFOAM file</a></span><span><a href="06-choose-the-solver-and-copy-a-tutorial.html">Choose the solver and copy a tutorial →</a></span></div></main><script>document.querySelectorAll('.cmd button').forEach(function(b){b.onclick=function(){var a=document.createElement('textarea');a.value=b.parentNode.querySelector('pre').textContent;document.body.append(a);a.select();document.execCommand('copy');a.remove();b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200)}});document.querySelectorAll('.q button').forEach(function(b){b.onclick=function(){b.className=b.hasAttribute('data-ok')?'ok':'no';b.parentNode.querySelector('.w').hidden=false}})</script></body></html>

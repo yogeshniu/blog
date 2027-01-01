@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>blockMeshDict, line by line | OpenFOAM case, from zero</title><meta name="description" content="We write the first file, run the first program, and look at the box."><link rel="canonical" href="https://yogeshsn.com.np/cfd/openfoam-case/09-blockmeshdict-line-by-line.html"><script>(function(){var t;try{t=localStorage.getItem("pref-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script><style>:root{--ink:#1c2830;--soft:#55656f;--line:#d5dde2;--water:#0f6a86;--pale:#eef4f6}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:17px/1.65 "Segoe UI",system-ui,sans-serif}main{max-width:860px;margin:0 auto;padding:28px 22px 90px}h1{font-size:33px;line-height:1.18;margin:.5em 0 .2em}h2{font-size:24px;margin:46px 0 10px;padding-top:16px;border-top:2px solid var(--water)}h3{font-size:19px;margin:26px 0 4px}p,li{max-width:74ch}a{color:var(--water)}.lead{color:var(--soft);font-size:19px;margin:0 0 8px}.top{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft);flex-wrap:wrap}
+code{font:14.5px/1.5 Consolas,monospace;background:var(--pale);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}.cmd{position:relative;margin:12px 0}.cmd span{font-size:13px;color:var(--soft)}pre{font:14.5px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px;margin:2px 0}.cmd pre{background:#14242d;color:#e4eef2;padding:13px 80px 13px 15px}.show{background:var(--pale);padding:12px 15px;margin:12px 0}.cmd button{position:absolute;right:9px;top:35px}button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:5px 12px;cursor:pointer}.why,.see,.bad{padding:12px 16px;border-radius:6px;margin:16px 0}.why{background:var(--pale)}.see{background:#e8f4ea}.bad{background:#fcf3ea}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--soft)}figure{margin:20px 0}img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}figcaption{font-size:15px;color:var(--soft);margin-top:6px}.q{margin:18px 0}.q p{margin:0 0 6px}.q button{margin:3px 6px 3px 0}.ok{background:#d3ecd8}.no{background:#f6d5cc}.nav{display:flex;justify-content:space-between;gap:16px;margin-top:50px;border-top:1px solid var(--line);padding-top:18px}ol.idx{padding-left:0;list-style:none}ol.idx li{padding:13px 0;border-bottom:1px solid var(--line);max-width:none}ol.idx a{font-weight:600;font-size:18px}@media print{.cmd button,.nav,.q{display:none}figure,table{break-inside:avoid}}[data-theme=dark]{color-scheme:dark;--ink:#dde6ea;--soft:#9db0ba;--line:#2b3b45;--water:#66bfdc;--pale:#1b2d36}[data-theme=dark] body{background:#10181d}[data-theme=dark] .cmd pre{background:#0a1115}[data-theme=dark] button{background:#18232a}[data-theme=dark] .see{background:#16301f}[data-theme=dark] .bad{background:#35251a}[data-theme=dark] button.ok{background:#1f5a35}[data-theme=dark] button.no{background:#6b2f22}[data-theme=dark] img{filter:brightness(.9)}</style></head><body><main><div class="top"><span><a href="./">All lessons</a> · <a href="word-list.html">Word list</a></span><span>Lesson 9 of 25 · about 6 minutes to read</span></div><h1>blockMeshDict, line by line</h1><p class="lead">We write the first file, run the first program, and look at the box.</p><div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>cd ~/weir</pre></div>
+<h2>Number the corners</h2>
+<p>On your paper, give each of the 12 corners a number. Always the same way:</p>
+<ol start="1"><li>Begin at the bottom, at the corner with the smallest x and the smallest y. That is <b>0</b>.</li><li>Go along x: <b>1</b>. Then along y: <b>2</b>. Then back: <b>3</b>. Seen from above, that is anticlockwise.</li><li>The next layer above: <b>4 5 6 7</b>, in the same way.</li><li>The top layer: <b>8 9 10 11</b>.</li></ol>
+<p>Compare with the picture in the last lesson. The computer counts from 0, not from 1.</p>
+<div class="why"><b>Why?</b> If you always number like this, you can copy the lower half of the file from project to project for ever. Only the coordinates change.</div>
+<h2>Write the file</h2>
+<p>Copy this box into Ubuntu. Or open <code>nano system/blockMeshDict</code> and type it. Type it yourself at least once in your life: it is the best way to learn.</p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>cat &gt; system/blockMeshDict &lt;&lt;'END'
+FoamFile
+{
+    version 2.0;
+    format  ascii;
+    class   dictionary;
+    object  blockMeshDict;
+}
+
+scale 1;
+
+vertices
+(
+    (-40 -15  99) ( 40 -15  99) ( 40  15  99) (-40  15  99)   // 0 1 2 3    bottom
+    (-40 -15 104) ( 40 -15 104) ( 40  15 104) (-40  15 104)   // 4 5 6 7    top of the inlet
+    (-40 -15 108) ( 40 -15 108) ( 40  15 108) (-40  15 108)   // 8 9 10 11  top of the box
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7)   (80 30 5) simpleGrading (1 1 1)
+    hex (4 5 6 7 8 9 10 11) (80 30 4) simpleGrading (1 1 1)
+);
+
+boundary
+(
+    inlet       { type patch; faces ((0 4 7 3)); }
+    upstreamTop { type wall;  faces ((4 8 11 7)); }
+    outlet      { type patch; faces ((1 2 6 5) (5 6 10 9)); }
+    atmosphere  { type patch; faces ((8 9 10 11)); }
+    box         { type wall;  faces ((0 1 5 4) (4 5 9 8) (3 7 6 2) (7 11 10 6) (0 3 2 1)); }
+);
+END</pre></div>
+<h2>Read it line by line</h2>
+<p><b><code>scale 1;</code></b> The numbers are metres. If you had typed millimetres, you would write 0.001.</p>
+<p><b><code>vertices ( … );</code></b> <i>Vertex</i> means corner. Here are the 12 corners, each with x y z. The first one in the list is number 0, without being told. After <code>//</code> is my note, so that I don't have to count.</p>
+<p><b><code>blocks ( … );</code></b> Here are the two boxes. Look at the first one:</p>
+<pre class="show">hex (0 1 2 3 4 5 6 7)   (80 30 5) simpleGrading (1 1 1)</pre>
+<div class="tw"><table><tr><th>Piece</th><th>Meaning</th></tr><tr><td><code>hex</code></td><td>a body with six sides, a box</td></tr><tr><td><code>(0 1 2 3 4 5 6 7)</code></td><td>its corners: first the four below, then the four above</td></tr><tr><td><code>(80 30 5)</code></td><td>the <b>number of cells</b> along x, y and z. The lower box is 5 m high, so 5</td></tr><tr><td><code>simpleGrading (1 1 1)</code></td><td>all cells the same size. Another number would stretch them</td></tr></table></div>
+<div class="bad"><b>If it goes wrong:</b> It is the number of cells, <b>not</b> the cell size. If you want 1 m and write <code>(1 1 1)</code>, you get one giant cell.</div>
+<p><b><code>boundary ( … );</code></b> Here we give a name to each side. One line:</p>
+<pre class="show">inlet       { type patch; faces ((0 4 7 3)); }</pre>
+<div class="tw"><table><tr><th>Piece</th><th>Meaning</th></tr><tr><td><code>inlet</code></td><td>the name. You choose it. We will need it in every file</td></tr><tr><td><code>type patch</code></td><td>an open side. Something may pass</td></tr><tr><td><code>type wall</code></td><td>a solid side</td></tr><tr><td><code>faces ((0 4 7 3))</code></td><td>which side? The one with the corners 0, 4, 7 and 3</td></tr></table></div>
+<h2>How to find the four corners of a side</h2>
+<p>Look at the picture. The inlet is the lower part of the left end. Its corners are 0, 4, 7, 3.</p>
+<p>Walk <b>around</b> the side, along its edges: 0 up to 4, across to 7, down to 3, back to 0. That is right. Going 0, 7, 4, 3 would cross over in the middle, like a twisted towel.</p>
+<div class="tw"><table><tr><th>Name</th><th>Which side</th><th>Corners</th></tr><tr><td><code>inlet</code></td><td>left end, below</td><td>0 4 7 3</td></tr><tr><td><code>upstreamTop</code></td><td>left end, above</td><td>4 8 11 7</td></tr><tr><td><code>outlet</code></td><td>right end, both boxes</td><td>1 2 6 5 and 5 6 10 9</td></tr><tr><td><code>atmosphere</code></td><td>the top</td><td>8 9 10 11</td></tr><tr><td><code>box</code></td><td>the long sides and the bottom</td><td>the other five</td></tr></table></div>
+<p>Which direction around? Stand <b>outside</b> the box, look at the side, and go anticlockwise. If you get it wrong, OpenFOAM tells you.</p>
+<p>A side can have several parts. The outlet has two, so there are two groups of four in its brackets.</p>
+<h2>Run it</h2>
+<p><code>controlDict</code> must exist for every program. The one from the tutorial is still there, and it is good enough for now.</p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>blockMesh &gt; log.blockMesh; tail -13 log.blockMesh</pre></div>
+<div class="see"><b>You should see:</b> Five names and a number behind each: inlet 150, upstreamTop 120, outlet 270, atmosphere 2400, box 3840. At the end: <code>End</code>.</div>
+<h2>Check it with your head</h2>
+<p><i>nFaces</i> is the number of small squares on a side. The inlet is 30 m wide and 5 m high, with squares of 1 m: 30 × 5 = <b>150</b>. Right! The top: 80 × 30 = <b>2400</b>. Right!</p>
+<p>Always check one. If it is right, your corners and your cell numbers are right.</p>
+<h2>Look at it</h2>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>touch case.foam</pre></div>
+<p><code>touch</code> makes an empty file. ParaView needs it only as a door to the folder.</p>
+<ol start="1"><li>Start ParaView in Windows. Choose <b>File</b>, then <b>Open</b>.</li><li>Paste this in the file name field, and press Enter:</li></ol>
+<div class="cmd"><span>ParaView file name</span><button>Copy</button><pre>\\wsl.localhost\Ubuntu-24.04\home\YOURNAME\weir\case.foam</pre></div>
+<p>Change <code>YOURNAME</code> to your Ubuntu name. It is the word before the <code>@</code> in the waiting line.</p>
+<ol start="3"><li>If it asks how to open it, choose the <b>OpenFOAM</b> reader.</li><li>Click the green button <b>Apply</b> on the left. Nothing appears in ParaView before you click Apply.</li><li>In the toolbar there is a list with the word <i>Surface</i>. Choose <b>Surface With Edges</b>. Now you see each cell.</li></ol>
+<figure><img alt="Your first mesh: a plain box with 21,600 cells" src="img/boxmesh.jpg"><figcaption>Your first mesh: a plain box with 21,600 cells</figcaption></figure>
+<p>Turn it with the left mouse button. The wheel zooms.</p>
+<div class="bad"><b>If it goes wrong:</b> <b>"face … does not correspond to a block face":</b> the four corners don't form one side. Look at the picture again. <b>"Inward-pointing faces"</b> or <b>"negative volume":</b> the corners of a <code>hex</code> are in the wrong order. <b>"Cannot open file":</b> you are not in the case folder; type <code>pwd</code>.</div>
+<h2>Check yourself</h2>
+<div class="q"><p>Your box is 120 m long and the cells should be 2 m. What do you write for x?</p><button data-ok>60</button><button>240</button><button>2</button><p class="w" hidden>120 ÷ 2 = 60 cells.</p></div>
+<div class="q"><p>Which corners has the side of the top?</p><button>0 1 2 3</button><button data-ok>8 9 10 11</button><button>4 5 6 7</button><p class="w" hidden>The top layer has the last four numbers. 4 5 6 7 is the floor between the two boxes, inside.</p></div>
+<div class="q"><p>Inlet: 20 m wide, 4 m high, cells 0.5 m. How many faces?</p><button>80</button><button>160</button><button data-ok>320</button><p class="w" hidden>40 along the width times 8 along the height.</p></div><div class="nav"><span><a href="08-the-big-box-on-paper.html">← The big box, on paper</a></span><span><a href="10-how-snappyhexmesh-thinks.html">How snappyHexMesh thinks →</a></span></div></main><script>document.querySelectorAll('.cmd button').forEach(function(b){b.onclick=function(){var a=document.createElement('textarea');a.value=b.parentNode.querySelector('pre').textContent;document.body.append(a);a.select();document.execCommand('copy');a.remove();b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200)}});document.querySelectorAll('.q button').forEach(function(b){b.onclick=function(){b.className=b.hasAttribute('data-ok')?'ok':'no';b.parentNode.querySelector('.w').hidden=false}})</script></body></html>

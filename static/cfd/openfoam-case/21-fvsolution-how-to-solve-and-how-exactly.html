@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>fvSolution: how to solve, and how exactly | OpenFOAM case, from zero</title><meta name="description" content="The last file. It tells the computer when an answer is good enough."><link rel="canonical" href="https://yogeshsn.com.np/cfd/openfoam-case/21-fvsolution-how-to-solve-and-how-exactly.html"><script>(function(){var t;try{t=localStorage.getItem("pref-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script><style>:root{--ink:#1c2830;--soft:#55656f;--line:#d5dde2;--water:#0f6a86;--pale:#eef4f6}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:17px/1.65 "Segoe UI",system-ui,sans-serif}main{max-width:860px;margin:0 auto;padding:28px 22px 90px}h1{font-size:33px;line-height:1.18;margin:.5em 0 .2em}h2{font-size:24px;margin:46px 0 10px;padding-top:16px;border-top:2px solid var(--water)}h3{font-size:19px;margin:26px 0 4px}p,li{max-width:74ch}a{color:var(--water)}.lead{color:var(--soft);font-size:19px;margin:0 0 8px}.top{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft);flex-wrap:wrap}
+code{font:14.5px/1.5 Consolas,monospace;background:var(--pale);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}.cmd{position:relative;margin:12px 0}.cmd span{font-size:13px;color:var(--soft)}pre{font:14.5px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px;margin:2px 0}.cmd pre{background:#14242d;color:#e4eef2;padding:13px 80px 13px 15px}.show{background:var(--pale);padding:12px 15px;margin:12px 0}.cmd button{position:absolute;right:9px;top:35px}button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:5px 12px;cursor:pointer}.why,.see,.bad{padding:12px 16px;border-radius:6px;margin:16px 0}.why{background:var(--pale)}.see{background:#e8f4ea}.bad{background:#fcf3ea}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--soft)}figure{margin:20px 0}img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}figcaption{font-size:15px;color:var(--soft);margin-top:6px}.q{margin:18px 0}.q p{margin:0 0 6px}.q button{margin:3px 6px 3px 0}.ok{background:#d3ecd8}.no{background:#f6d5cc}.nav{display:flex;justify-content:space-between;gap:16px;margin-top:50px;border-top:1px solid var(--line);padding-top:18px}ol.idx{padding-left:0;list-style:none}ol.idx li{padding:13px 0;border-bottom:1px solid var(--line);max-width:none}ol.idx a{font-weight:600;font-size:18px}@media print{.cmd button,.nav,.q{display:none}figure,table{break-inside:avoid}}[data-theme=dark]{color-scheme:dark;--ink:#dde6ea;--soft:#9db0ba;--line:#2b3b45;--water:#66bfdc;--pale:#1b2d36}[data-theme=dark] body{background:#10181d}[data-theme=dark] .cmd pre{background:#0a1115}[data-theme=dark] button{background:#18232a}[data-theme=dark] .see{background:#16301f}[data-theme=dark] .bad{background:#35251a}[data-theme=dark] button.ok{background:#1f5a35}[data-theme=dark] button.no{background:#6b2f22}[data-theme=dark] img{filter:brightness(.9)}</style></head><body><main><div class="top"><span><a href="./">All lessons</a> · <a href="word-list.html">Word list</a></span><span>Lesson 21 of 25 · about 5 minutes to read</span></div><h1>fvSolution: how to solve, and how exactly</h1><p class="lead">The last file. It tells the computer when an answer is good enough.</p><div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>cd ~/weir</pre></div>
+<h2>The one idea</h2>
+<p>Each cell depends on its neighbours, and they depend on theirs. So 53,025 questions must be answered <b>at the same time</b>. Nobody does that in one go. The computer guesses, looks how wrong the guess is, and improves it. Again and again.</p>
+<p>How wrong it still is, is a number: the <b>residual</b>, the rest of the error. Large residual: bad. Small residual: good.</p>
+<pre class="show">guess 1   residual 0.0026
+guess 2   residual 0.0004
+guess 3   residual 0.00003   good enough, stop</pre>
+<p>The question is only: <b>when is it good enough?</b> That is what this file says.</p>
+<h2>The file</h2>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>cat &gt; system/fvSolution &lt;&lt;'END'
+FoamFile
+{
+    version 2.0;
+    format  ascii;
+    class   dictionary;
+    object  fvSolution;
+}
+
+solvers
+{
+    "alpha.water.*"
+    {
+        nAlphaCorr      2;
+        nAlphaSubCycles 1;
+        cAlpha          1;
+        MULESCorr       yes;
+        nLimiterIter    5;
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-8;
+        relTol          0;
+    }
+    "pcorr.*"
+    {
+        solver          PCG;
+        preconditioner  DIC;
+        tolerance       1e-5;
+        relTol          0;
+    }
+    p_rgh
+    {
+        solver          GAMG;
+        smoother        DIC;
+        tolerance       1e-7;
+        relTol          0.02;
+    }
+    p_rghFinal
+    {
+        $p_rgh;
+        relTol          0;
+    }
+    "(U|k|omega).*"
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-7;
+        relTol          0.05;
+        minIter         1;
+    }
+}
+
+PIMPLE
+{
+    momentumPredictor        no;
+    nOuterCorrectors         1;
+    nCorrectors              3;
+    nNonOrthogonalCorrectors 1;
+}
+
+relaxationFactors
+{
+    equations
+    {
+        ".*" 1;
+    }
+}
+END</pre></div>
+<h2>Part 1: solvers</h2>
+<p>One group for each quantity. Look at the pressure:</p>
+<div class="tw"><table><tr><th>Line</th><th>Meaning</th></tr><tr><td><code>solver GAMG;</code></td><td>the method. GAMG first solves it roughly on large cells, then finely. Very fast for pressure</td></tr><tr><td><code>smoother DIC;</code></td><td>a helper that smooths the errors. Copy it</td></tr><tr><td><code>tolerance 1e-7;</code></td><td>stop when the residual is below 0.0000001</td></tr><tr><td><code>relTol 0.02;</code></td><td><b>or</b> stop when it has become 50 times smaller than at the beginning. <i>rel</i> means relative</td></tr></table></div>
+<p>The two rules work together: whichever comes first, stops it.</p>
+<p><b><code>p_rghFinal</code>.</b> In each time step the pressure is corrected several times. Only the <b>last</b> correction must be really exact. It has its own group: the same as <code>p_rgh</code> (<code>$p_rgh;</code> copies everything), but <code>relTol 0</code>. So only the strict rule counts.</p>
+<div class="why"><b>Why?</b> The first corrections are improved again anyway, so exact work there would be wasted. Only the last one counts.</div>
+<p><b>The names in quotes:</b></p>
+<div class="tw"><table><tr><th>Group</th><th>For</th></tr><tr><td><code>"(U|k|omega).*"</code></td><td>U, k, omega, and also UFinal, kFinal, omegaFinal. <code>.*</code> means "and anything after it"</td></tr><tr><td><code>"pcorr.*"</code></td><td>a small pressure correction at the very start</td></tr><tr><td><code>"alpha.water.*"</code></td><td>the water share. It has some lines of its own</td></tr></table></div>
+<p><b>The lines for the water:</b></p>
+<div class="tw"><table><tr><th>Line</th><th>Meaning</th></tr><tr><td><code>nAlphaCorr 2;</code></td><td>correct the water twice in each step</td></tr><tr><td><code>nAlphaSubCycles 1;</code></td><td>don't divide the time step further for the water</td></tr><tr><td><code>cAlpha 1;</code></td><td>pushes water and air apart, so the surface stays sharp. 0 is off, 1 is normal</td></tr><tr><td><code>MULESCorr yes; nLimiterIter 5;</code></td><td>a method that keeps the share between 0 and 1. Copy it</td></tr></table></div>
+<p><code>smoothSolver</code> and <code>PCG</code> are other methods. For the quantities here they are the usual choice.</p>
+<h2>Part 2: PIMPLE</h2>
+<p>Speed and pressure depend on each other. Change the pressure, and the speed changes, and then the pressure doesn't fit any more. So the computer goes back and forth between them. This procedure is called <b>PIMPLE</b>. (Really. It is made from the names of two older methods, PISO and SIMPLE.)</p>
+<div class="tw"><table><tr><th>Line</th><th>Meaning</th></tr><tr><td><code>momentumPredictor no;</code></td><td>don't make a first guess of the speed. Usual for water with a surface</td></tr><tr><td><code>nOuterCorrectors 1;</code></td><td>go through the whole procedure once per time step</td></tr><tr><td><code>nCorrectors 3;</code></td><td>correct the pressure 3 times in each step</td></tr><tr><td><code>nNonOrthogonalCorrectors 1;</code></td><td>each time, one extra round for crooked cells. 0 for a perfect box</td></tr></table></div>
+<p>So the pressure is solved 3 × (1 + 1) = <b>6 times</b> in each time step. Remember this 6. You will see six lines in the log in the next lesson.</p>
+<h2>Part 3: relaxationFactors</h2>
+<p><code>".*" 1;</code> means: accept each new answer fully. In steady solvers such as <code>simpleFoam</code> you will see 0.3 or 0.7: accept only a part, so that it doesn't jump. Here we don't need that.</p>
+<h2>When do I change something here?</h2>
+<p>Almost never.</p>
+<div class="tw"><table><tr><th>Problem</th><th>Change</th></tr><tr><td><code>Entry 'omegaFinal' not found</code></td><td>the quantity is missing in a group. Add its name in <code>"(U|k|omega).*"</code></td></tr><tr><td>Very crooked mesh, non-orthogonality above 65</td><td><code>nNonOrthogonalCorrectors 2</code></td></tr><tr><td>The run is nervous</td><td>first <code>maxCo 0.5</code> in controlDict. Not here</td></tr></table></div>
+<h2>The case is complete!</h2>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>ls 0.orig constant system</pre></div>
+<div class="see"><b>You should see:</b> Six files in <code>0.orig</code>, four files and two folders in <code>constant</code>, eight files in <code>system</code>. That is 18 files, and you know why each one exists. Compare with the picture in lesson 3.</div>
+<h2>Check yourself</h2>
+<div class="q"><p>What is a residual?</p><button>The number of cells</button><button>The water left in the river</button><button data-ok>How wrong the present guess still is</button><p class="w" hidden>It should fall. Small is good.</p></div>
+<div class="q"><p>tolerance is 1e-7, relTol is 0.02, and the residual starts at 0.001. When does it stop?</p><button data-ok>Below 0.00002</button><button>Below 0.0000001</button><button>At 0.02</button><p class="w" hidden>0.02 × 0.001 = 0.00002. This comes earlier than 1e-7.</p></div>
+<div class="q"><p>You add a quantity <code>T</code>, and OpenFOAM misses <code>TFinal</code>. What do you write?</p><button data-ok><code>"(U|k|omega|T).*"</code></button><button><code>T;</code></button><button>Nothing</button><p class="w" hidden>The group then also covers TFinal, because of the point and star.</p></div><div class="nav"><span><a href="20-fvschemes-how-to-do-the-sums.html">← fvSchemes: how to do the sums</a></span><span><a href="22-first-start-and-what-the-computer-tells-you.html">First start, and what the computer tells you →</a></span></div></main><script>document.querySelectorAll('.cmd button').forEach(function(b){b.onclick=function(){var a=document.createElement('textarea');a.value=b.parentNode.querySelector('pre').textContent;document.body.append(a);a.select();document.execCommand('copy');a.remove();b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200)}});document.querySelectorAll('.q button').forEach(function(b){b.onclick=function(){b.className=b.hasAttribute('data-ok')?'ok':'no';b.parentNode.querySelector('.w').hidden=false}})</script></body></html>

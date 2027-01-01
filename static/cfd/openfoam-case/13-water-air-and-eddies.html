@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Water, air and eddies | OpenFOAM case, from zero</title><meta name="description" content="The last two files in the constant folder. You will copy them from case to case for years."><link rel="canonical" href="https://yogeshsn.com.np/cfd/openfoam-case/13-water-air-and-eddies.html"><script>(function(){var t;try{t=localStorage.getItem("pref-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script><style>:root{--ink:#1c2830;--soft:#55656f;--line:#d5dde2;--water:#0f6a86;--pale:#eef4f6}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:17px/1.65 "Segoe UI",system-ui,sans-serif}main{max-width:860px;margin:0 auto;padding:28px 22px 90px}h1{font-size:33px;line-height:1.18;margin:.5em 0 .2em}h2{font-size:24px;margin:46px 0 10px;padding-top:16px;border-top:2px solid var(--water)}h3{font-size:19px;margin:26px 0 4px}p,li{max-width:74ch}a{color:var(--water)}.lead{color:var(--soft);font-size:19px;margin:0 0 8px}.top{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft);flex-wrap:wrap}
+code{font:14.5px/1.5 Consolas,monospace;background:var(--pale);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}.cmd{position:relative;margin:12px 0}.cmd span{font-size:13px;color:var(--soft)}pre{font:14.5px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px;margin:2px 0}.cmd pre{background:#14242d;color:#e4eef2;padding:13px 80px 13px 15px}.show{background:var(--pale);padding:12px 15px;margin:12px 0}.cmd button{position:absolute;right:9px;top:35px}button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:5px 12px;cursor:pointer}.why,.see,.bad{padding:12px 16px;border-radius:6px;margin:16px 0}.why{background:var(--pale)}.see{background:#e8f4ea}.bad{background:#fcf3ea}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--soft)}figure{margin:20px 0}img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}figcaption{font-size:15px;color:var(--soft);margin-top:6px}.q{margin:18px 0}.q p{margin:0 0 6px}.q button{margin:3px 6px 3px 0}.ok{background:#d3ecd8}.no{background:#f6d5cc}.nav{display:flex;justify-content:space-between;gap:16px;margin-top:50px;border-top:1px solid var(--line);padding-top:18px}ol.idx{padding-left:0;list-style:none}ol.idx li{padding:13px 0;border-bottom:1px solid var(--line);max-width:none}ol.idx a{font-weight:600;font-size:18px}@media print{.cmd button,.nav,.q{display:none}figure,table{break-inside:avoid}}[data-theme=dark]{color-scheme:dark;--ink:#dde6ea;--soft:#9db0ba;--line:#2b3b45;--water:#66bfdc;--pale:#1b2d36}[data-theme=dark] body{background:#10181d}[data-theme=dark] .cmd pre{background:#0a1115}[data-theme=dark] button{background:#18232a}[data-theme=dark] .see{background:#16301f}[data-theme=dark] .bad{background:#35251a}[data-theme=dark] button.ok{background:#1f5a35}[data-theme=dark] button.no{background:#6b2f22}[data-theme=dark] img{filter:brightness(.9)}</style></head><body><main><div class="top"><span><a href="./">All lessons</a> · <a href="word-list.html">Word list</a></span><span>Lesson 13 of 25 · about 6 minutes to read</span></div><h1>Water, air and eddies</h1><p class="lead">The last two files in the constant folder. You will copy them from case to case for years.</p><div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>cd ~/weir</pre></div>
+<h2>File 3: transportProperties</h2>
+<p><i>Which fluids are there, and what are they like?</i></p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>cat &gt; constant/transportProperties &lt;&lt;'END'
+FoamFile
+{
+    version 2.0;
+    format  ascii;
+    class   dictionary;
+    object  transportProperties;
+}
+
+phases (water air);
+
+water
+{
+    transportModel Newtonian;
+    nu             1e-06;
+    rho            1000;
+}
+
+air
+{
+    transportModel Newtonian;
+    nu             1.48e-05;
+    rho            1;
+}
+
+sigma 0.07;
+END</pre></div>
+<div class="tw"><table><tr><th>Line</th><th>Meaning</th><th>Change it?</th></tr><tr><td><code>phases (water air);</code></td><td>there are two fluids. The first name gives the field <code>alpha.water</code></td><td>no</td></tr><tr><td><code>water { … }</code></td><td>here come the properties of water</td><td></td></tr><tr><td><code>transportModel Newtonian;</code></td><td>an ordinary fluid. Mud or ketchup is not ordinary</td><td>no</td></tr><tr><td><code>nu 1e-06;</code></td><td>how thick the fluid is, like honey or like water. See below</td><td>hardly ever</td></tr><tr><td><code>rho 1000;</code></td><td>density: one m³ weighs 1000 kg</td><td>with much silt, for example 1050</td></tr><tr><td><code>sigma 0.07;</code></td><td>surface tension, the skin that makes drops</td><td>no. Too weak for big structures</td></tr></table></div>
+<p><b>What does <code>1e-06</code> mean?</b> A short way to write very small numbers. <code>e-06</code> means: move the point 6 places to the left. So 0.000001. And <code>1.48e-05</code> is 0.0000148.</p>
+<p><b>What is nu?</b> Pour honey and water from a spoon. Honey is thick: its nu is large. Water is thin: its nu is small. Cold water is a little thicker, 1.5e-06 at 5 °C. For a river you will not see the difference.</p>
+<p>Notice that the density of air is <b>1</b> and of water <b>1000</b>. That is why water falls through air, and why a wave is hardly slowed by wind.</p>
+<h2>What is turbulence?</h2>
+<p>Look at a river behind a bridge pier. The water doesn't flow in straight lines. It is full of whirls, large and small, and the large ones break up into smaller ones. This is <b>turbulence</b>. The whirls are called <b>eddies</b>.</p>
+<p>Eddies matter for two reasons. They <b>mix</b> the water, and they <b>eat energy</b>. Below a spillway they do most of the work.</p>
+<h2>The problem</h2>
+<p>The smallest eddies are less than a millimetre. To see them all, we would need cells of less than a millimetre: many billions. No computer in the world can do that for a river.</p>
+<h2>The way out</h2>
+<p>We calculate only the <b>average</b> flow. For the effect of the eddies we add a formula, called a <b>turbulence model</b>. It says: "Here the eddies are strong, so the water mixes as if it were thicker." This extra thickness is called <code>nut</code>.</p>
+<div class="why"><b>Why?</b> That is why a river can be calculated with cells of 1 m. We don't see each eddy. We only add what all of them do together.</div>
+<h2>File 4: turbulenceProperties</h2>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>cat &gt; constant/turbulenceProperties &lt;&lt;'END'
+FoamFile
+{
+    version 2.0;
+    format  ascii;
+    class   dictionary;
+    object  turbulenceProperties;
+}
+
+simulationType RAS;
+
+RAS
+{
+    RASModel    kOmegaSST;
+    turbulence  on;
+    printCoeffs on;
+}
+END</pre></div>
+<div class="tw"><table><tr><th>Line</th><th>Meaning</th></tr><tr><td><code>simulationType RAS;</code></td><td>calculate the average flow and add a model. RAS stands for <i>Reynolds-averaged simulation</i>, after the engineer Osborne Reynolds</td></tr><tr><td><code>RASModel kOmegaSST;</code></td><td>the name of the model</td></tr><tr><td><code>turbulence on;</code></td><td>yes, use it</td></tr><tr><td><code>printCoeffs on;</code></td><td>write its constants in the log</td></tr></table></div>
+<h2>Which model?</h2>
+<div class="tw"><table><tr><th>Model</th><th>Good for</th><th>Files it needs</th></tr><tr><td><code>kOmegaSST</code></td><td>structures, walls, water that leaves a wall. <b>The usual choice</b></td><td><code>k</code>, <code>omega</code>, <code>nut</code></td></tr><tr><td><code>kEpsilon</code></td><td>open water, far from walls</td><td><code>k</code>, <code>epsilon</code>, <code>nut</code></td></tr><tr><td>laminar (no model)</td><td>very slow or very thick flow; also a quick first test</td><td>none</td></tr></table></div>
+<p>The name tells you which files: <b>k</b>, <b>Omega</b>. SST is an improvement made for water that leaves a surface, as behind piers.</p>
+<p>So in <code>0.orig</code> we will need <code>k</code>, <code>omega</code> and <code>nut</code>. The tutorial had <code>epsilon</code>. That's why we deleted it.</p>
+<div class="why"><b>Why?</b> In your report you can write: <i>"Turbulence was modelled with the k-omega SST model."</i> It is well known, and nobody will be surprised.</div>
+<h2>Is the folder complete?</h2>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>ls constant</pre></div>
+<div class="see"><b>You should see:</b> <code>g  hRef  polyMesh  transportProperties  triSurface  turbulenceProperties</code></div>
+<div class="tw"><table><tr><th>Name</th><th>From where</th></tr><tr><td><code>g</code>, <code>hRef</code>, <code>transportProperties</code>, <code>turbulenceProperties</code></td><td>you, in the last two lessons</td></tr><tr><td><code>triSurface</code></td><td>your STL files</td></tr><tr><td><code>polyMesh</code></td><td>the mesh. <code>blockMesh</code> and <code>snappyHexMesh</code> made it</td></tr></table></div>
+<p>Never write in <code>polyMesh</code> yourself. It is a list of 61,220 corners and who belongs to whom.</p>
+<h2>For the next project</h2>
+<p>Of the four files you change <b>one number</b>: <code>hRef</code>. That is all. The folder <code>constant</code> is the easiest part of the work.</p>
+<h2>Check yourself</h2>
+<div class="q"><p>What is 2.5e-04?</p><button data-ok>0.00025</button><button>0.0025</button><button>25000</button><p class="w" hidden>Move the point four places to the left.</p></div>
+<div class="q"><p>You choose the model kOmegaSST. Which file must be in 0.orig?</p><button><code>epsilon</code></button><button data-ok><code>omega</code></button><button><code>hRef</code></button><p class="w" hidden>The name of the model tells you: k and omega.</p></div>
+<div class="q"><p>Why not calculate every eddy?</p><button>It is forbidden</button><button data-ok>It needs billions of cells</button><button>Eddies don't matter</button><p class="w" hidden>They matter, so we add their effect with a formula.</p></div><div class="nav"><span><a href="12-gravity-and-the-river-level.html">← Gravity and the river level</a></span><span><a href="14-what-happens-at-the-edges.html">What happens at the edges →</a></span></div></main><script>document.querySelectorAll('.cmd button').forEach(function(b){b.onclick=function(){var a=document.createElement('textarea');a.value=b.parentNode.querySelector('pre').textContent;document.body.append(a);a.select();document.execCommand('copy');a.remove();b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200)}});document.querySelectorAll('.q button').forEach(function(b){b.onclick=function(){b.className=b.hasAttribute('data-ok')?'ok':'no';b.parentNode.querySelector('.w').hidden=false}})</script></body></html>

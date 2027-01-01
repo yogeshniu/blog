@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How to read any OpenFOAM file | OpenFOAM case, from zero</title><meta name="description" content="One small grammar. Learn it once and you can read all 18 files."><link rel="canonical" href="https://yogeshsn.com.np/cfd/openfoam-case/04-how-to-read-any-openfoam-file.html"><script>(function(){var t;try{t=localStorage.getItem("pref-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script><style>:root{--ink:#1c2830;--soft:#55656f;--line:#d5dde2;--water:#0f6a86;--pale:#eef4f6}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:17px/1.65 "Segoe UI",system-ui,sans-serif}main{max-width:860px;margin:0 auto;padding:28px 22px 90px}h1{font-size:33px;line-height:1.18;margin:.5em 0 .2em}h2{font-size:24px;margin:46px 0 10px;padding-top:16px;border-top:2px solid var(--water)}h3{font-size:19px;margin:26px 0 4px}p,li{max-width:74ch}a{color:var(--water)}.lead{color:var(--soft);font-size:19px;margin:0 0 8px}.top{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft);flex-wrap:wrap}
+code{font:14.5px/1.5 Consolas,monospace;background:var(--pale);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}.cmd{position:relative;margin:12px 0}.cmd span{font-size:13px;color:var(--soft)}pre{font:14.5px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px;margin:2px 0}.cmd pre{background:#14242d;color:#e4eef2;padding:13px 80px 13px 15px}.show{background:var(--pale);padding:12px 15px;margin:12px 0}.cmd button{position:absolute;right:9px;top:35px}button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:5px 12px;cursor:pointer}.why,.see,.bad{padding:12px 16px;border-radius:6px;margin:16px 0}.why{background:var(--pale)}.see{background:#e8f4ea}.bad{background:#fcf3ea}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--soft)}figure{margin:20px 0}img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}figcaption{font-size:15px;color:var(--soft);margin-top:6px}.q{margin:18px 0}.q p{margin:0 0 6px}.q button{margin:3px 6px 3px 0}.ok{background:#d3ecd8}.no{background:#f6d5cc}.nav{display:flex;justify-content:space-between;gap:16px;margin-top:50px;border-top:1px solid var(--line);padding-top:18px}ol.idx{padding-left:0;list-style:none}ol.idx li{padding:13px 0;border-bottom:1px solid var(--line);max-width:none}ol.idx a{font-weight:600;font-size:18px}@media print{.cmd button,.nav,.q{display:none}figure,table{break-inside:avoid}}[data-theme=dark]{color-scheme:dark;--ink:#dde6ea;--soft:#9db0ba;--line:#2b3b45;--water:#66bfdc;--pale:#1b2d36}[data-theme=dark] body{background:#10181d}[data-theme=dark] .cmd pre{background:#0a1115}[data-theme=dark] button{background:#18232a}[data-theme=dark] .see{background:#16301f}[data-theme=dark] .bad{background:#35251a}[data-theme=dark] button.ok{background:#1f5a35}[data-theme=dark] button.no{background:#6b2f22}[data-theme=dark] img{filter:brightness(.9)}</style></head><body><main><div class="top"><span><a href="./">All lessons</a> · <a href="word-list.html">Word list</a></span><span>Lesson 4 of 25 · about 6 minutes to read</span></div><h1>How to read any OpenFOAM file</h1><p class="lead">One small grammar. Learn it once and you can read all 18 files.</p><h2>An example with everything in it</h2>
+<pre class="show">FoamFile
+{
+    version 2.0;
+    format  ascii;
+    class   dictionary;
+    object  controlDict;
+}
+
+endTime   60;        // seconds of river time
+
+water
+{
+    rho   1000;
+}
+
+gravity   (0 0 -9.81);</pre>
+<p>Let us read it from top to bottom.</p>
+<h2>Rule 1: word, value, semicolon</h2>
+<p><code>endTime 60;</code> is a word, its value, and a <b>semicolon</b> (the sign <code>;</code>). The semicolon is the full stop of the sentence. Without it, OpenFOAM thinks the sentence goes on in the next line. <b>Forgetting it is the most common mistake of all.</b></p>
+<p>You may put one space or ten between word and value. You may leave empty lines. The order of the lines doesn't matter.</p>
+<p>Capital letters do matter: <code>endTime</code> is right, <code>endtime</code> is a different word.</p>
+<h2>Rule 2: curly brackets make a group</h2>
+<pre class="show">water
+{
+    rho   1000;
+}</pre>
+<p>"Here comes a group called water. In it, rho is 1000." The group starts with <code>{</code> and ends with <code>}</code>. After <code>}</code> there is <b>no</b> semicolon.</p>
+<p>Groups can stand inside groups, like folders in folders. Each <code>{</code> needs its <code>}</code>.</p>
+<h2>Rule 3: round brackets make a list</h2>
+<p><code>(0 0 -9.81)</code> is a list of three numbers. For a place or a direction they are always x, y, z. So this is: nothing along x, nothing along y, −9.81 along z. It points down.</p>
+<p>Between the numbers are spaces, <b>not commas</b>. The decimal sign is a <b>point</b>: 9.81, never 9,81.</p>
+<h2>Rule 4: notes for people</h2>
+<p>Everything after <code>//</code> in a line is a note. The computer skips it. Use it a lot: in a year you will not remember why you wrote 0.05.</p>
+<p>A longer note goes between <code>/*</code> and <code>*/</code>. The big box of stars at the top of the tutorial files is only such a note.</p>
+<h2>Rule 5: short ways of writing</h2>
+<p>You will see three of them. You don't need to invent them, only to read them.</p>
+<div class="tw"><table><tr><th>You see</th><th>It means</th></tr><tr><td><code>"(weir|piers|ground)"</code></td><td>one group for three names. The bar means <i>or</i>. The quotes are needed</td></tr><tr><td><code>".*"</code> or <code>"alpha.*"</code></td><td>the point and star mean "and anything after it"</td></tr><tr><td><code>$p_rgh;</code></td><td>copy here everything from the group <code>p_rgh</code></td></tr><tr><td><code>#includeEtc "…"</code></td><td>read a standard file that comes with OpenFOAM</td></tr></table></div>
+<h2>The label at the top</h2>
+<p>Each file begins with a group <code>FoamFile</code>. It is the label on the jar:</p>
+<div class="tw"><table><tr><th>Line</th><th>Meaning</th></tr><tr><td><code>version 2.0;</code></td><td>always the same</td></tr><tr><td><code>format ascii;</code></td><td>the file is readable text</td></tr><tr><td><code>class dictionary;</code></td><td>the kind of file, see below</td></tr><tr><td><code>object controlDict;</code></td><td>the name of this file</td></tr></table></div>
+<div class="tw"><table><tr><th>Class</th><th>Used for</th></tr><tr><td><code>dictionary</code></td><td>settings: word and value</td></tr><tr><td><code>volScalarField</code></td><td>one number for each cell, for example pressure. <i>Scalar</i> means a single number</td></tr><tr><td><code>volVectorField</code></td><td>an arrow for each cell, for example speed. <i>Vector</i> means three numbers x, y, z</td></tr></table></div>
+<h2>The seven numbers in square brackets</h2>
+<p>In some files you find a strange line:</p>
+<pre class="show">dimensions [0 1 -1 0 0 0 0];</pre>
+<p>It is the <b>unit</b>, written with numbers. Each place belongs to one basic unit, always in this order:</p>
+<div class="tw"><table><tr><th>Place</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><td>Unit</td><td>kg</td><td>m</td><td>s</td><td>K</td><td>mol</td><td>A</td><td>cd</td></tr><tr><td>Here</td><td>0</td><td>1</td><td>-1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div>
+<p>The number says "to which power". m has 1, so metres on top. s has −1, so seconds below. Together: metres ÷ seconds, <b>m/s</b>. That is a speed.</p>
+<p>Places 4 to 7 (temperature, amount, current, light) are always 0 for us.</p>
+<div class="tw"><table><tr><th>Quantity</th><th>Unit</th><th>Written</th></tr><tr><td>length</td><td>m</td><td><code>[0 1 0 0 0 0 0]</code></td></tr><tr><td>speed</td><td>m/s</td><td><code>[0 1 -1 0 0 0 0]</code></td></tr><tr><td>gravity</td><td>m/s²</td><td><code>[0 1 -2 0 0 0 0]</code></td></tr><tr><td>pressure</td><td>Pa, which is kg/(m s²)</td><td><code>[1 -1 -2 0 0 0 0]</code></td></tr><tr><td>water share</td><td>no unit</td><td><code>[0 0 0 0 0 0 0]</code></td></tr></table></div>
+<div class="why"><b>Why?</b> OpenFOAM checks the units in every sum. If you would add a speed and a pressure, it stops. That is a free check of your work.</div>
+<h2>Practice</h2>
+<p>Make a small file with <b>two mistakes</b> in it:</p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>mkdir -p ~/learn4 &amp;&amp; cd ~/learn4 &amp;&amp; cat &gt; test &lt;&lt;'END'
+endTime  60
+deltaT   0.001;
+
+water
+{
+    Rho  1000;
+}
+END</pre></div>
+<p>Before you read on: can you find them? Then ask OpenFOAM what it understood. <code>foamDictionary</code> is a program that reads any such file and shows you one entry:</p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>foamDictionary -entry endTime test</pre></div>
+<div class="see"><b>You should see:</b> <code>endTime 60 deltaT 0.001;</code>. OpenFOAM thinks that the value of endTime is "60 deltaT 0.001". The semicolon after 60 is missing.</div>
+<p>Second mistake: <code>Rho</code> with a capital letter. OpenFOAM will look for <code>rho</code> and not find it. Repair both. <code>sed -i</code> replaces a piece of text inside a file, first the old, then the new:</p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>sed -i 's/60/60;/; s/Rho/rho/' test &amp;&amp; foamDictionary -entry endTime test &amp;&amp; foamDictionary -entry water/rho test</pre></div>
+<div class="see"><b>You should see:</b> <code>endTime 60;</code> and <code>rho 1000;</code>. With <code>/</code> you go into a group: <code>water/rho</code>.</div>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>cd ~ &amp;&amp; rm -r ~/learn4</pre></div>
+<div class="bad"><b>If it goes wrong:</b> <b>"foamDictionary: command not found":</b> your window doesn't know OpenFOAM yet. Type <code>source /usr/lib/openfoam/openfoam2512/etc/bashrc</code> and try again.</div>
+<h2>Check yourself</h2>
+<div class="q"><p>What is wrong: <code>value (0, 0, -9,81);</code></p><button>The semicolon</button><button>The brackets</button><button data-ok>Commas. It must be (0 0 -9.81)</button><p class="w" hidden>Only spaces between the numbers, and a point for decimals.</p></div>
+<div class="q"><p>What does <code>[0 2 -1 0 0 0 0]</code> mean?</p><button>kg m²/s</button><button>m/s²</button><button data-ok>m²/s</button><p class="w" hidden>The second place is m, here to the power 2. The third is s, to the power −1.</p></div>
+<div class="q"><p>After which sign is there NO semicolon?</p><button><code>)</code> at the end of a value</button><button data-ok><code>}</code></button><button><code>60</code></button><p class="w" hidden>A group ends with its bracket. Lines with values need the semicolon.</p></div><div class="nav"><span><a href="03-the-road-and-your-project-sheet.html">← The road, and your project sheet</a></span><span><a href="05-find-help-when-you-are-alone.html">Find help when you are alone →</a></span></div></main><script>document.querySelectorAll('.cmd button').forEach(function(b){b.onclick=function(){var a=document.createElement('textarea');a.value=b.parentNode.querySelector('pre').textContent;document.body.append(a);a.select();document.execCommand('copy');a.remove();b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200)}});document.querySelectorAll('.q button').forEach(function(b){b.onclick=function(){b.className=b.hasAttribute('data-ok')?'ok':'no';b.parentNode.querySelector('.w').hidden=false}})</script></body></html>

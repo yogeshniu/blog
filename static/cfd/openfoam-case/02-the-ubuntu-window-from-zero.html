@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Ubuntu window, from zero | OpenFOAM case, from zero</title><meta name="description" content="Fifteen minutes of practice in an empty folder, where you can&#x27;t break anything."><link rel="canonical" href="https://yogeshsn.com.np/cfd/openfoam-case/02-the-ubuntu-window-from-zero.html"><script>(function(){var t;try{t=localStorage.getItem("pref-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script><style>:root{--ink:#1c2830;--soft:#55656f;--line:#d5dde2;--water:#0f6a86;--pale:#eef4f6}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:17px/1.65 "Segoe UI",system-ui,sans-serif}main{max-width:860px;margin:0 auto;padding:28px 22px 90px}h1{font-size:33px;line-height:1.18;margin:.5em 0 .2em}h2{font-size:24px;margin:46px 0 10px;padding-top:16px;border-top:2px solid var(--water)}h3{font-size:19px;margin:26px 0 4px}p,li{max-width:74ch}a{color:var(--water)}.lead{color:var(--soft);font-size:19px;margin:0 0 8px}.top{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft);flex-wrap:wrap}
+code{font:14.5px/1.5 Consolas,monospace;background:var(--pale);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}.cmd{position:relative;margin:12px 0}.cmd span{font-size:13px;color:var(--soft)}pre{font:14.5px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px;margin:2px 0}.cmd pre{background:#14242d;color:#e4eef2;padding:13px 80px 13px 15px}.show{background:var(--pale);padding:12px 15px;margin:12px 0}.cmd button{position:absolute;right:9px;top:35px}button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:5px 12px;cursor:pointer}.why,.see,.bad{padding:12px 16px;border-radius:6px;margin:16px 0}.why{background:var(--pale)}.see{background:#e8f4ea}.bad{background:#fcf3ea}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--soft)}figure{margin:20px 0}img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;display:block}figcaption{font-size:15px;color:var(--soft);margin-top:6px}.q{margin:18px 0}.q p{margin:0 0 6px}.q button{margin:3px 6px 3px 0}.ok{background:#d3ecd8}.no{background:#f6d5cc}.nav{display:flex;justify-content:space-between;gap:16px;margin-top:50px;border-top:1px solid var(--line);padding-top:18px}ol.idx{padding-left:0;list-style:none}ol.idx li{padding:13px 0;border-bottom:1px solid var(--line);max-width:none}ol.idx a{font-weight:600;font-size:18px}@media print{.cmd button,.nav,.q{display:none}figure,table{break-inside:avoid}}[data-theme=dark]{color-scheme:dark;--ink:#dde6ea;--soft:#9db0ba;--line:#2b3b45;--water:#66bfdc;--pale:#1b2d36}[data-theme=dark] body{background:#10181d}[data-theme=dark] .cmd pre{background:#0a1115}[data-theme=dark] button{background:#18232a}[data-theme=dark] .see{background:#16301f}[data-theme=dark] .bad{background:#35251a}[data-theme=dark] button.ok{background:#1f5a35}[data-theme=dark] button.no{background:#6b2f22}[data-theme=dark] img{filter:brightness(.9)}</style></head><body><main><div class="top"><span><a href="./">All lessons</a> · <a href="word-list.html">Word list</a></span><span>Lesson 2 of 25 · about 6 minutes to read</span></div><h1>The Ubuntu window, from zero</h1><p class="lead">Fifteen minutes of practice in an empty folder, where you can't break anything.</p><h2>Why typing, and not clicking?</h2>
+<p>OpenFOAM has no windows and no buttons. You write a line, press <b>Enter</b>, and the computer does it. This is called a <b>command</b>. It looks old-fashioned, but it has one big advantage: you can save the line and do the same thing again tomorrow.</p>
+<p>OpenFOAM was made for <b>Linux</b>, which is another system like Windows. <b>Ubuntu</b> is a kind of Linux. After the installation (see the start page) you have it <i>inside</i> Windows. So you have one computer with two rooms: Windows, and Ubuntu.</p>
+<h2>Open it</h2>
+<p>Press the Windows key, type <code>Ubuntu</code>, press Enter. Or open PowerShell and type:</p>
+<div class="cmd"><span>PowerShell</span><button>Copy</button><pre>wsl -d Ubuntu-24.04</pre></div>
+<p>A line appears and waits for you. It looks like this:</p>
+<figure><img alt="How to read the line that waits for you" src="img/prompt.jpg"><figcaption>How to read the line that waits for you</figcaption></figure>
+<ul><li><code>~</code> means <b>your home folder</b>. In Ubuntu that is <code>/home/</code> and your user name. In the picture the user is called foam, so it is <code>/home/foam</code>.</li><li><code>$</code> means "I am ready". While a program runs, there is no <code>$</code>. Then you wait.</li></ul>
+<h2>Copy and paste</h2>
+<p>In this course each dark box has a <b>Copy</b> button. Click it, go to the Ubuntu window, <b>right-click</b>, and press <b>Enter</b>. If Windows warns you about several lines, choose <i>Paste anyway</i>.</p>
+<p>Some things are different from Windows:</p>
+<ul><li>Capital letters matter. <code>System</code> and <code>system</code> are two different names.</li><li>Spaces matter. <code>ls system</code> is right, <code>lssystem</code> is not.</li><li>If a command works, it often says <b>nothing</b>. Silence is good news.</li></ul>
+<h2>Where am I?</h2>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>cd ~ &amp;&amp; pwd</pre></div>
+<div class="see"><b>You should see:</b> <code>/home/</code> and your user name. <code>cd</code> means <i>change directory</i>, go to a folder. A directory is a folder. <code>pwd</code> means <i>print working directory</i>, show me where I am. <code>&amp;&amp;</code> means "and if that worked, do this too".</div>
+<h2>Make a folder and go into it</h2>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>mkdir ~/learn &amp;&amp; cd ~/learn</pre></div>
+<p><code>mkdir</code> means <i>make directory</i>. Look at your waiting line: it now says <code>~/learn</code>. Make two more folders in it, and look:</p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>mkdir system constant &amp;&amp; ls</pre></div>
+<div class="see"><b>You should see:</b> <code>constant  system</code>. <code>ls</code> means <i>list</i>: what is in here?</div>
+<h2>Move around</h2>
+<div class="tw"><table><tr><th>You type</th><th>You go</th></tr><tr><td><code>cd system</code></td><td>into the folder <code>system</code>, which is in here</td></tr><tr><td><code>cd ..</code></td><td>one folder up. Two dots mean "the folder above"</td></tr><tr><td><code>cd ~/learn</code></td><td>straight there, from anywhere</td></tr><tr><td><code>cd ~</code></td><td>home</td></tr></table></div>
+<p>Try each one, and read the waiting line after each step. At the end, go back:</p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>cd ~/learn</pre></div>
+<div class="bad"><b>If it goes wrong:</b> <b>"No such file or directory":</b> the name is wrong, or you are in another folder. Type <code>pwd</code> and then <code>ls</code>. This is the most common problem of all beginners, and these two commands solve it.</div>
+<h2>Write your first file</h2>
+<p><code>nano</code> is a small text editor, like Notepad.</p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>nano system/controlDict</pre></div>
+<p>Type these two lines:</p>
+<pre class="show">endTime 60;
+deltaT 0.001;</pre>
+<p>Now save: hold <b>Ctrl</b> and press <b>O</b>, then press <b>Enter</b>. Leave: <b>Ctrl</b> and <b>X</b>. The mouse doesn't work in nano. Use the arrow keys.</p>
+<p>There is a second way, without an editor. In the coming lessons I use it often:</p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>cat &gt; system/controlDict &lt;&lt;'END'
+endTime 60;
+deltaT 0.001;
+END</pre></div>
+<p>Read it like this: "Write everything that comes now into <code>system/controlDict</code>, until you see the word END." If the file exists, it is <b>replaced</b>.</p>
+<h2>Look into a file</h2>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>cat system/controlDict</pre></div>
+<div class="see"><b>You should see:</b> Your two lines. <code>cat</code> prints the whole file. For a long file use <code>less</code>:</div>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>less system/controlDict</pre></div>
+<p>Space bar: next page. <b>q</b>: leave. If you are ever stuck in a strange screen, press <b>q</b>.</p>
+<h2>Find one line in a file</h2>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>grep endTime system/controlDict</pre></div>
+<div class="see"><b>You should see:</b> <code>endTime 60;</code>. <code>grep</code> shows only the lines with that word. With a file of a million lines this is your best friend.</div>
+<h2>Copy, rename, delete</h2>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>cp system/controlDict constant/test &amp;&amp; mv constant/test constant/test2 &amp;&amp; ls constant</pre></div>
+<div class="see"><b>You should see:</b> <code>test2</code>. <code>cp</code> is <i>copy</i>: from, to. <code>mv</code> is <i>move</i>, and it is also how you rename.</div>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>rm constant/test2</pre></div>
+<div class="bad"><b>If it goes wrong:</b> <code>rm</code> is <i>remove</i>. <b>There is no recycle bin.</b> What is gone is gone. <code>rm -r name</code> removes a whole folder. Before every <code>rm</code>, type <code>pwd</code> and look where you are.</div>
+<p>For a whole folder, <code>cp</code> needs <code>-r</code> as well (<i>recursive</i>, with everything inside):</p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>cp -r ~/learn/system ~/learn/system_copy &amp;&amp; ls</pre></div>
+<h2>Send the answer into a file</h2>
+<p>OpenFOAM programs talk a lot. We catch their talk in a file, called a <b>log</b>:</p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>ls &gt; log.ls; tail -2 log.ls</pre></div>
+<div class="tw"><table><tr><th>Sign</th><th>Meaning</th></tr><tr><td><code>&gt;</code></td><td>don't show it on the screen, write it into this file</td></tr><tr><td><code>;</code></td><td>then do the next thing</td></tr><tr><td><code>tail -2</code></td><td>show only the last 2 lines. <code>head -2</code> shows the first 2</td></tr><tr><td><code>|</code></td><td>give the answer of the left command to the right command</td></tr></table></div>
+<p>Example of the last one: <code>ls | wc -l</code> counts how many things are in the folder.</p>
+<h2>Four tricks that save hours</h2>
+<ul><li><b>Tab key:</b> type <code>cd sys</code> and press Tab. Ubuntu finishes the word. If nothing happens, the name doesn't exist, or there are two that begin like this.</li><li><b>Arrow up:</b> brings back your last command. Change it and press Enter.</li><li><b>Ctrl+C:</b> stops a program that is running. In this window it does <i>not</i> mean copy.</li><li><b>Ctrl+L:</b> clean screen.</li></ul>
+<h2>Where are these files in Windows?</h2>
+<p>Open the File Explorer and paste this in the address bar:</p>
+<div class="cmd"><span>File Explorer address bar</span><button>Copy</button><pre>\\wsl.localhost\Ubuntu-24.04\home\YOURNAME</pre></div>
+<p>Change <code>YOURNAME</code> to your Ubuntu name. It is the word before the <code>@</code> in the waiting line.</p>
+<p>There is your folder <code>learn</code>. The other way round, your drive C is <code>/mnt/c</code> in Ubuntu.</p>
+<p>Done practising? Clean up:</p>
+<div class="cmd"><span>Ubuntu window</span><button>Copy</button><pre>cd ~ &amp;&amp; rm -r ~/learn</pre></div>
+<h2>Check yourself</h2>
+<div class="q"><p>You type <code>cd system</code> and it says "No such file or directory". What do you do first?</p><button>Reinstall Ubuntu</button><button><code>mkdir system</code></button><button data-ok><code>pwd</code> and <code>ls</code></button><p class="w" hidden>First see where you are and what is there. Usually you are simply in another folder.</p></div>
+<div class="q"><p>A command finishes and shows nothing. What does it mean?</p><button>The computer hangs</button><button>It failed</button><button data-ok>Probably it worked</button><p class="w" hidden>Linux speaks when there is a problem. If the <code>$</code> is back, it is finished.</p></div>
+<div class="q"><p>What does <code>blockMesh &gt; log.blockMesh</code> do?</p><button>Renames blockMesh</button><button>Compares two files</button><button data-ok>Runs blockMesh and writes its messages into a file</button><p class="w" hidden>The <code>&gt;</code> sends the text into the file on the right.</p></div><div class="nav"><span><a href="01-the-words-you-need.html">← The words you need</a></span><span><a href="03-the-road-and-your-project-sheet.html">The road, and your project sheet →</a></span></div></main><script>document.querySelectorAll('.cmd button').forEach(function(b){b.onclick=function(){var a=document.createElement('textarea');a.value=b.parentNode.querySelector('pre').textContent;document.body.append(a);a.select();document.execCommand('copy');a.remove();b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200)}});document.querySelectorAll('.q button').forEach(function(b){b.onclick=function(){b.className=b.hasAttribute('data-ok')?'ok':'no';b.parentNode.querySelector('.w').hidden=false}})</script></body></html>
